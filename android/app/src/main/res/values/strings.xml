@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Monize</string>
+    <string name="address_title">Monize server address</string>
+    <string name="address_hint">https://monize.local:3382</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="change_address">Change address</string>
+    <string name="retry">Retry</string>
+    <string name="load_failed">Cannot reach Monize. Check that the PC is on, the app is running with network access enabled, and the address is correct.</string>
+</resources>
