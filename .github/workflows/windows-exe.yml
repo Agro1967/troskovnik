@@ -31,7 +31,11 @@ jobs:
       - name: Stage and package the installer
         shell: bash
         working-directory: desktop
-        run: npm run dist
+        # cwebp is not installed on the runner; stage falls back to PNG.
+        run: |
+          npm run build
+          npm run stage
+          npx electron-builder --win --publish never
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: monize-windows-installer
