@@ -1,0 +1,37 @@
+name: Windows installer (manual)
+
+# Builds the unsigned Windows installer (.exe) from the current branch and
+# uploads it as an artifact. Manual trigger only; the release pipeline in ci.yml
+# is untouched.
+on:
+  workflow_dispatch:
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        shell: bash
+        run: |
+          (cd backend && npm ci)
+          (cd frontend && npm ci)
+          (cd desktop && npm ci)
+      - name: Build backend and frontend
+        shell: bash
+        run: |
+          (cd backend && npm run build)
+          (cd frontend && npm run build)
+      - name: Stage and package the installer
+        shell: bash
+        working-directory: desktop
+        run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monize-windows-installer
+          path: desktop/release/*.exe
+          if-no-files-found: error
