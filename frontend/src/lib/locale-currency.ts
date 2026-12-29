@@ -127,6 +127,7 @@ const REGION_CURRENCY: Readonly<Record<string, string>> = {
   CZ: "CZK",
   HU: "HUF",
   PL: "PLN",
+  RS: "RSD",
   RU: "RUB",
   TR: "TRY",
 
