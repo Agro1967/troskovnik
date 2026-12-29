@@ -407,3 +407,21 @@ describe('remapCsvMappingByHeaders', () => {
     expect(remapCsvMappingByHeaders({ ...mapping, hasHeader: false }, from, from)).toBeNull();
   });
 });
+
+describe('autoMatchCsvColumns with Serbian bank headers', () => {
+  it('maps a Banca Intesa statement (Isplata / Uplata)', () => {
+    const r = autoMatchCsvColumns([
+      'Datum valute', 'Datum knjiženja', 'Broj naloga', 'Primalac / Platilac', 'Svrha uplate',
+      'Šifra plaćanja', 'Model', 'Poziv na broj', 'Isplata', 'Uplata', 'Stanje',
+    ]);
+    expect(r).toMatchObject({ date: 1, payee: 3, memo: 4, debit: 8, credit: 9 });
+  });
+
+  it('maps a single Iznos column (OTP)', () => {
+    const r = autoMatchCsvColumns([
+      'Datum prometa', 'Datum valute', 'Naziv nalogodavca / primaoca', 'Račun nalogodavca / primaoca',
+      'Svrha plaćanja', 'Šifra', 'Poziv na broj', 'Iznos', 'Valuta', 'Stanje nakon promene',
+    ]);
+    expect(r).toMatchObject({ date: 0, payee: 2, memo: 4, amount: 7 });
+  });
+});

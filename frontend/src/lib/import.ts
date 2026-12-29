@@ -325,19 +325,22 @@ export function remapCsvMappingByHeaders(
  * Returns a partial CsvColumnMappingConfig with matched columns.
  */
 export function autoMatchCsvColumns(headers: string[]): Partial<CsvColumnMappingConfig> {
-  const normalized = headers.map((h) => h.trim().toLowerCase());
+  // Serbian bank headers are read without diacritics ("Datum knjiženja" is "datum knjizenja").
+  const normalized = headers.map((h) =>
+    h.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'),
+  );
   const result: Partial<CsvColumnMappingConfig> = {};
 
   const patterns: Record<string, string[]> = {
-    date: ['date', 'transaction date', 'trans date', 'posting date', 'trade date', 'settlement date', 'value date'],
-    amount: ['amount', 'sum', 'total', 'value', 'transaction amount'],
-    debit: ['debit', 'withdrawal', 'debit amount', 'withdrawals'],
-    credit: ['credit', 'deposit', 'credit amount', 'deposits'],
-    payee: ['payee', 'description', 'merchant', 'name', 'vendor', 'beneficiary', 'transaction description'],
+    date: ['date', 'transaction date', 'trans date', 'posting date', 'trade date', 'settlement date', 'value date', 'datum', 'datum prometa', 'datum knjizenja', 'datum transakcije', 'datum promene'],
+    amount: ['amount', 'sum', 'total', 'value', 'transaction amount', 'iznos'],
+    debit: ['debit', 'withdrawal', 'debit amount', 'withdrawals', 'duguje', 'isplata'],
+    credit: ['credit', 'deposit', 'credit amount', 'deposits', 'potrazuje', 'uplata'],
+    payee: ['payee', 'description', 'merchant', 'name', 'vendor', 'beneficiary', 'transaction description', 'primalac', 'platilac', 'nalogodavac', 'nalogodavca', 'primaoca', 'platioca', 'trgovac'],
     category: ['category', 'type', 'class', 'transaction type'],
     subcategory: ['subcategory', 'sub-category', 'sub category'],
-    memo: ['memo', 'note', 'notes', 'comment', 'comments', 'remarks', 'details', 'additional info'],
-    referenceNumber: ['reference', 'ref', 'check', 'check number', 'check no', 'reference number', 'ref no', 'transaction id', 'confirmation', 'receipt'],
+    memo: ['memo', 'note', 'notes', 'comment', 'comments', 'remarks', 'details', 'additional info', 'svrha', 'opis'],
+    referenceNumber: ['reference', 'ref', 'check', 'check number', 'check no', 'reference number', 'ref no', 'transaction id', 'confirmation', 'receipt', 'poziv na broj', 'referenca', 'broj naloga'],
     tags: ['tag', 'tags', 'label', 'labels', 'keyword', 'keywords'],
     reconciliationStatus: ['status', 'reconciliation status', 'reconciliation', 'reconciled', 'cleared', 'state'],
   };
@@ -355,6 +358,10 @@ export function autoMatchCsvColumns(headers: string[]): Partial<CsvColumnMapping
       (result as Record<string, number>)[field] = matchIndex;
     }
   }
+
+  // shortcut: a lone Iznos column with a D/P (debit/credit) column, as at Poštanska štedionica, is not
+  // read by the parser; the amount is left for the user to choose.
+  if (normalized.includes('d/p')) delete result.amount;
 
   // If amount matched, prefer it over debit/credit
   if (result.amount !== undefined) {

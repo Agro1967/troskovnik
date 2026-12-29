@@ -56,6 +56,7 @@ export function getDateFormatOptions(
     { value: 'YYYY-MM-DD', label: 'YYYY-MM-DD (2024-12-31)' },
     { value: 'MM/DD/YYYY', label: 'MM/DD/YYYY (12/31/2024)' },
     { value: 'DD/MM/YYYY', label: 'DD/MM/YYYY (31/12/2024)' },
+    { value: 'DD.MM.YYYY', label: 'DD.MM.YYYY (31.12.2024)' },
     { value: 'DD-MMM-YYYY', label: 'DD-MMM-YYYY (31-Dec-2024)' },
   ];
 }
