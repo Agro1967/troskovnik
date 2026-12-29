@@ -138,7 +138,7 @@ function extractBlocks(
  * would skip every row after the first as already imported. Such rows import
  * without a key, as every OFX row did before the import read it.
  */
-function dropRepeatedFitIds(
+export function dropRepeatedFitIds(
   transactions: readonly QifTransaction[],
 ): QifTransaction[] {
   const seen = new Map<string, number>();

@@ -26,6 +26,8 @@ const OFX_XML_DECLARATION = /<\?OFX[\s?]/i;
 const OFX_SGML_HEADER = /^\s*OFXHEADER\s*[:=]/i;
 /** The root element, `<OFX>` or `<OFX ...>`, never `<OFXEXTENSION>`. */
 const OFX_ROOT = /<OFX[\s>]/i;
+/** An ISO 20022 camt.053 statement, which the OFX importer route also reads. */
+const CAMT_STATEMENT = /camt\.053|<(?:\w+:)?BkToCstmrStmt[\s>]/i;
 
 export function sniffXmlImportKind(head: Uint8Array): XmlImportKind {
   if (head.length >= 2 && head[0] === 0x1f && head[1] === 0x8b) {
@@ -45,7 +47,8 @@ export function sniffXmlImportKind(head: Uint8Array): XmlImportKind {
   if (
     OFX_SGML_HEADER.test(text) ||
     OFX_XML_DECLARATION.test(text) ||
-    OFX_ROOT.test(text)
+    OFX_ROOT.test(text) ||
+    CAMT_STATEMENT.test(text)
   ) {
     return 'ofx';
   }

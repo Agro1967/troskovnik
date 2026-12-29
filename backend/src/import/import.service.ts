@@ -38,6 +38,7 @@ import {
   applyAccountTypeChoices,
 } from "./qif-account-type-choice";
 import { parseOfx, validateOfxContent } from "./ofx-parser";
+import { isCamtContent, parseCamt } from "./camt-parser";
 import {
   parseCsv,
   parseCsvHeaders as parseCsvHeadersFn,
@@ -1139,13 +1140,7 @@ export class ImportService {
     userId: string,
     content: string,
   ): Promise<ParsedQifResponseDto> {
-    const validation = validateOfxContent(content);
-    if (!validation.valid) {
-      throw new BadRequestException(validation.error);
-    }
-
-    const result = parseOfx(content);
-    return this.buildParsedResponse(result);
+    return this.buildParsedResponse(this.parseStatement(content));
   }
 
   async importOfxFile(
@@ -1180,11 +1175,17 @@ export class ImportService {
   }
 
   private parseOfxForImport(dto: ImportOfxDto): QifParseResult {
-    const validation = validateOfxContent(dto.content);
+    return this.parseStatement(dto.content);
+  }
+
+  /** An OFX file, or an ISO 20022 camt.053 statement, which the same route serves. */
+  private parseStatement(content: string): QifParseResult {
+    if (isCamtContent(content)) return parseCamt(content);
+    const validation = validateOfxContent(content);
     if (!validation.valid) {
       throw new BadRequestException(validation.error);
     }
-    return parseOfx(dto.content);
+    return parseOfx(content);
   }
 
   // --- CSV ---

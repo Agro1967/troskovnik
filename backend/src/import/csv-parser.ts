@@ -899,7 +899,8 @@ export const MAX_CSV_DATE_LENGTH = 64;
 function parseCsvDate(dateStr: string, format: string): string | null {
   const field = dateStr.trim();
   if (field.length > MAX_CSV_DATE_LENGTH) return null;
-  const trimmed = stripTime(field);
+  // Serbian dates end with a dot ("05.03.2026."), so one after a digit is dropped.
+  const trimmed = stripTime(field).replace(/(?<=\d)\.$/, "");
   if (!trimmed) {
     return null;
   }

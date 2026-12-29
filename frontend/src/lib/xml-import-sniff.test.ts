@@ -28,7 +28,7 @@ describe('sniffXmlImportKind', () => {
     [
       'a camt.053 bank statement',
       enc('<?xml version="1.0" encoding="UTF-8"?><Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.02"><BkToCstmrStmt/></Document>'),
-      'unknown',
+      'ofx',
     ],
     ['an element merely starting with OFX', enc('<?xml version="1.0"?><OFXEXTENSION/>'), 'unknown'],
     ['an empty file', new Uint8Array(0), 'unknown'],

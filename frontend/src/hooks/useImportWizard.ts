@@ -76,6 +76,7 @@ import { readXmlHead, sniffXmlImportKind } from '@/lib/xml-import-sniff';
 import { accountSelectOption } from '@/lib/account-utils';
 import { withCategoryIcons } from '@/components/categories/CategoryPickerIcon';
 import { mapWithConcurrency } from '@/lib/helpers/map-with-concurrency';
+import { readFileText } from '@/lib/read-file-text';
 
 const logger = createLogger('Import');
 
@@ -581,7 +582,7 @@ export function useImportWizard() {
       if (detectedFileType === 'csv') {
         // For CSV, read the first file and get headers
         const firstFile = fileArray[0];
-        const content = await firstFile.text();
+        const content = await readFileText(firstFile);
 
         const headersResponse = await importApi.parseCsvHeaders(content);
         setCsvHeaders(headersResponse.headers);
@@ -591,7 +592,7 @@ export function useImportWizard() {
         // Store all file contents
         const fileDataArray: ImportFileData[] = [];
         for (const file of fileArray) {
-          const fileContent = file === firstFile ? content : await file.text();
+          const fileContent = file === firstFile ? content : await readFileText(file);
           fileDataArray.push({
             fileName: file.name,
             fileContent,
@@ -624,7 +625,7 @@ export function useImportWizard() {
 
         // For a single QIF file, check if it's a multi-account export
         if (detectedFileType === 'qif' && fileArray.length === 1) {
-          const content = await fileArray[0].text();
+          const content = await readFileText(fileArray[0]);
 
           // Quick check: does this file contain multiple !Account sections or !Type:Cat?
           // Headers are matched in any case: Quicken for Mac writes !ACCOUNT and !TYPE:Cat.
@@ -669,7 +670,7 @@ export function useImportWizard() {
         let detectedConclusive = false;
 
         for (const file of fileArray) {
-          const content = await file.text();
+          const content = await readFileText(file);
           const parsed = detectedFileType === 'ofx'
             ? await importApi.parseOfx(content)
             : await importApi.parseQif(content);
