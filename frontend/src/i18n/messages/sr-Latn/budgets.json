@@ -1,0 +1,901 @@
+{
+  "summary503020": {
+    "title": "Raspodela 50/30/20",
+    "groups": {
+      "NEED": "Potrebe",
+      "WANT": "Želje",
+      "SAVING": "Štednja"
+    },
+    "target": "Cilj: {percent}",
+    "budgeted": "Planirano: {percent} ({amount})"
+  },
+  "categoryForm": {
+    "editTitle": "Izmena: {name}",
+    "budgetAmount": "Iznos budžeta",
+    "includeSubcategories": "Uključi potkategorije",
+    "includeSubcategoriesTooltip": "Računa i potrošnju svake potkategorije ove kategorije koja nema sopstvenu stavku budžeta. Potkategorija sa sopstvenom stavkom zadržava svoju potrošnju na toj stavci, tako da se ništa ne računa dvaput.",
+    "rolloverType": "Vrsta prenosa viška",
+    "rolloverTypeTooltip": "Višak u kategoriji rashoda povećava budžet sledećeg perioda. Prekoračenje ga smanjuje. Ograničenje prenosa važi samo za višak.",
+    "rolloverCap": "Ograničenje prenosa (opciono)",
+    "rolloverCapPlaceholder": "Bez ograničenja",
+    "flexGroup": "Fleksibilna grupa (opciono)",
+    "flexGroupPlaceholder": "npr. Džeparac",
+    "categoryGroup": "Grupa kategorije (50/30/20)",
+    "warningAt": "Upozorenje na (%)",
+    "criticalAt": "Kritično na (%)",
+    "notes": "Beleške (opciono)",
+    "notesPlaceholder": "Beleške o budžetu ove kategorije",
+    "rolloverOptions": {
+      "NONE": "Bez prenosa (resetuje se svaki period)",
+      "MONTHLY": "Mesečni prenos",
+      "QUARTERLY": "Tromesečni prenos",
+      "ANNUAL": "Godišnji prenos"
+    },
+    "groupOptions": {
+      "inherit": "Nasledi ({group})",
+      "inheritNone": "Nasledi (nijedna)",
+      "NEED": "Potreba",
+      "WANT": "Želja",
+      "SAVING": "Štednja"
+    },
+    "saving": "Čuvanje...",
+    "remove": "Ukloni iz budžeta",
+    "bucket": "Korpa",
+    "bucketUnassigned": "Nije dodeljeno"
+  },
+  "categoryList": {
+    "title": "Budžeti po kategorijama",
+    "empty": "U ovom budžetu nema kategorija rashoda.",
+    "sort": "Redosled:",
+    "sortAriaLabel": "Sortiraj kategorije",
+    "sortAscAriaLabel": "Sortiraj opadajuće",
+    "sortDescAriaLabel": "Sortiraj rastuće",
+    "sortDescTitle": "Sortiraj opadajuće",
+    "sortAscTitle": "Sortiraj rastuće",
+    "sortOptions": {
+      "percentUsed": "% iskorišćeno",
+      "spent": "Potrošeno",
+      "remaining": "Preostalo",
+      "name": "Naziv"
+    }
+  },
+  "categoryRow": {
+    "overPace": "Brže od plana",
+    "underPace": "Sporije od plana",
+    "onPace": "Prema planu",
+    "includesSubcategories": "Uklj. potkategorije",
+    "rollover": "Prenos: {type}",
+    "remaining": "Preostalo {amount}",
+    "over": "Prekoračeno {amount}",
+    "leftWord": "preostalo",
+    "overWord": "prekoračeno"
+  },
+  "categoryTrend": {
+    "title": "Trendovi kategorija",
+    "empty": "Još nema dovoljno podataka za prikaz trendova kategorija.",
+    "tableHeaders": {
+      "category": "Kategorija",
+      "avgBudget": "Prosečan budžet",
+      "avgActual": "Prosečno ostvareno",
+      "avgVariance": "Prosečno odstupanje"
+    }
+  },
+  "flexGroups": {
+    "title": "Fleksibilne grupe"
+  },
+  "form": {
+    "budgetName": "Naziv budžeta",
+    "description": "Opis (opciono)",
+    "descriptionPlaceholder": "Opis budžeta",
+    "budgetType": "Vrsta budžeta",
+    "strategy": "Strategija",
+    "baseIncome": "Osnovni prihod (opciono)",
+    "baseIncomePlaceholder": "Očekivani mesečni prihod",
+    "active": "Aktivan",
+    "saveChanges": "Sačuvaj izmene",
+    "typeOptions": {
+      "MONTHLY": "Mesečni",
+      "ANNUAL": "Godišnji",
+      "PAY_PERIOD": "Platni period"
+    },
+    "strategyOptions": {
+      "FIXED": "Fiksni",
+      "ROLLOVER": "Sa prenosom",
+      "ZERO_BASED": "Od nule",
+      "FIFTY_THIRTY_TWENTY": "50/30/20",
+      "BUCKET": "Korpe"
+    }
+  },
+  "healthGauge": {
+    "title": "Ocena stanja",
+    "labels": {
+      "excellent": "Odlično",
+      "good": "Dobro",
+      "needsAttention": "Traži pažnju",
+      "offTrack": "Van plana"
+    }
+  },
+  "heatmap": {
+    "title": "Toplotna mapa potrošnje - {monthLabel}",
+    "ariaLabel": "Toplotna mapa potrošnje",
+    "less": "Manje",
+    "more": "Više",
+    "readout": "{date}: {amount}"
+  },
+  "periodDetail": {
+    "summaryCards": {
+      "totalBudgeted": "Ukupno planirano",
+      "totalSpent": "Ukupno potrošeno",
+      "underBudget": "Ispod budžeta",
+      "overBudget": "Preko budžeta",
+      "saved": "ušteđeno",
+      "overspent": "prekoračeno",
+      "income": "Prihod",
+      "savings": "Štednja: {amount}"
+    },
+    "rolloverSummary": {
+      "title": "Pregled prenosa",
+      "carriedIn": "Preneto iz prethodnog:",
+      "carriedOut": "Preneto u sledeći:"
+    },
+    "noPositiveFunding": "Iskorišćenost zahteva pozitivno finansiranje.",
+    "overallUsage": "Ukupna iskorišćenost budžeta",
+    "expenseCategories": "Kategorije rashoda",
+    "incomeCategories": "Kategorije prihoda",
+    "categorySublabel": "{count} kategorija",
+    "rolloverBadge": "prenos {amount}",
+    "underBudgetLabel": "{amount} ispod budžeta",
+    "overBudgetLabel": "{amount} preko budžeta",
+    "carriedForward": "{amount} preneto dalje",
+    "dateRange": "{start} do {end}"
+  },
+  "periodSelector": {
+    "label": "Period:",
+    "currentPeriod": "Tekući period",
+    "current": "{label} (tekući)",
+    "projected": "{label} (projektovan)"
+  },
+  "progressBar": {
+    "ariaLabel": "Iskorišćeno {percent}",
+    "paceMarkerTitle": "Očekivani tempo: {percent}"
+  },
+  "scenarioPlanner": {
+    "title": "Planer scenarija „šta ako”",
+    "empty": "Nema kategorija rashoda za planiranje.",
+    "reset": "Resetuj",
+    "applyChanges": "Primeni izmene",
+    "currentBudget": "Trenutni budžet",
+    "proposedBudget": "Predloženi budžet",
+    "projectedSavings": "Projektovana štednja",
+    "savingsChange": "Promena štednje",
+    "original": "Original: {amount}"
+  },
+  "partialSpent": {
+    "reason": "Nije dostupan kurs za {pairs}, pa se potrošnja u tim valutama ne računa. Dodaj kurs na stranici Valute.",
+    "known": "Potrošnja koja je dosad mogla da se konvertuje: {amount}."
+  },
+  "summaryCards": {
+    "ariaLabel": "Ukupni iznosi budžeta",
+    "totalBudget": "Ukupan budžet",
+    "spent": "Potrošeno",
+    "remaining": "Preostalo",
+    "savings": "Štednja",
+    "periodEnded": "Period je završen",
+    "days": "{count, plural, one {# dan} few {# dana} other {# dana}}",
+    "onTrack": "Prema planu",
+    "overBudget": "Preko budžeta"
+  },
+  "trendChart": {
+    "title": "Trend budžeta i ostvarenja",
+    "empty": "Još nema dovoljno podataka za prikaz trendova.",
+    "budgeted": "Planirano",
+    "actual": "Ostvareno"
+  },
+  "upcomingBills": {
+    "title": "Predstojeći računi",
+    "empty": "Nema računa koji dospevaju u ovom periodu.",
+    "more": "+{count} još računa",
+    "totalUpcoming": "Ukupno predstojeće",
+    "trulyAvailable": "Zaista raspoloživo",
+    "over": " preko"
+  },
+  "velocity": {
+    "title": "Brzina potrošnje",
+    "titleTooltip": "Tvoja dnevna potrošnja i bezbedan tempo trošenja, projektovani do kraja perioda. Zaista raspoloživo oduzima zakazane račune koji tek dolaze, pa se budžet koji još ima prostora ne troši na novac koji je već dugovan.",
+    "dailyBurnRate": "Dnevna potrošnja",
+    "safeToSpend": "Bezbedno za trošenje",
+    "projectedMonthEnd": "Projekcija za kraj meseca",
+    "budgetTotal": "Ukupan budžet",
+    "billsComing": "Računi koji dolaze",
+    "trulyAvailable": "Zaista raspoloživo",
+    "over": " preko",
+    "dayProgress": "Dan {elapsed} od {total}",
+    "daysRemaining": "Preostalo dana: {count}",
+    "paceStatus": {
+      "under": "Tempo ispod budžeta",
+      "on_track": "Prema planu",
+      "over": "Tempo preko budžeta"
+    },
+    "perDay": "{amount}/dan",
+    "perDaySuffix": "/dan"
+  },
+  "wizard": {
+    "steps": {
+      "analyze": "Analiza",
+      "categories": "Kategorije",
+      "configure": "Podešavanje",
+      "review": "Pregled"
+    },
+    "ariaLabel": "Koraci čarobnjaka",
+    "back": "Nazad"
+  },
+  "wizardAnalysis": {
+    "chooseStrategy": "Izaberi strategiju budžeta",
+    "analysisPeriod": "Period analize",
+    "analysisPeriodHint": "Koliko meseci istorije transakcija treba analizirati da bi se predložili iznosi budžeta?",
+    "budgetProfile": "Profil budžeta",
+    "analyzeButton": "Analiziraj moju potrošnju",
+    "skipButton": "Preskoči analizu",
+    "skipHint": "Radije unosiš sopstvene iznose? Preskoči analizu da bi se prikazale sve kategorije i računi bez ikakvih popunjenih vrednosti.",
+    "analysisPeriods": {
+      "3": "3 meseca",
+      "6": "6 meseci",
+      "12": "12 meseci"
+    },
+    "strategies": {
+      "FIXED": {
+        "label": "Fiksni",
+        "description": "Postavi fiksne iznose po kategoriji. Neiskorišćeni budžet se resetuje svaki period."
+      },
+      "ROLLOVER": {
+        "label": "Sa prenosom",
+        "description": "Neiskorišćeni budžet se prenosi dalje. Podesi pravila prenosa po kategoriji."
+      },
+      "ZERO_BASED": {
+        "label": "Od nule",
+        "description": "Svaki dinar prihoda dobija namenu. Prihod minus rashodi jednako je nuli."
+      },
+      "FIFTY_THIRTY_TWENTY": {
+        "label": "50/30/20",
+        "description": "50% potrebe, 30% želje, 20% štednja. Kategorije se označavaju po grupi."
+      },
+      "BUCKET": {
+        "label": "Korpe",
+        "description": "Prihod se deli na nekoliko imenovanih korpi. Prati se svaka korpa, a ne svaka kategorija."
+      }
+    },
+    "profiles": {
+      "COMFORTABLE": {
+        "label": "Udobno",
+        "description": "Na osnovu tvoje potrošnje u 75. percentilu. Ostavlja prostora."
+      },
+      "ON_TRACK": {
+        "label": "Prema planu",
+        "description": "Na osnovu tvoje medijane potrošnje. Realni ciljevi."
+      },
+      "AGGRESSIVE": {
+        "label": "Agresivno",
+        "description": "Na osnovu tvog 25. percentila. Ambiciozan cilj za veću štednju."
+      }
+    },
+    "toasts": {
+      "analyzeFailed": "Analiza potrošnje nije uspela",
+      "skipFailed": "Učitavanje kategorija i računa nije uspelo"
+    }
+  },
+  "lineNames": {
+    "transfersFrom": "Prenosi sa: {name}",
+    "unknown": "Nepoznato",
+    "float": "Rezerva"
+  },
+  "transferIncomeForm": {
+    "hint": "Novac prebačen sa ovog računa računa se kao prihod budžeta, umanjen za sve što je vraćeno na njega.",
+    "account": "Sa računa",
+    "accountPlaceholder": "Izaberi račun",
+    "accountRequired": "Izaberi račun sa kog dolaze prenosi",
+    "amount": "Planirani iznos",
+    "submit": "Dodaj"
+  },
+  "addCategoryForm": {
+    "hint": "Izaberi kategoriju za budžet. Nadređena kategorija može da računa i potrošnju svojih potkategorija.",
+    "category": "Kategorija",
+    "categoryPlaceholder": "Izaberi kategoriju",
+    "categoryRequired": "Izaberi kategoriju za budžet",
+    "amount": "Planirani iznos",
+    "percentOfIncome": "Procenat prihoda",
+    "submit": "Dodaj"
+  },
+  "transfersInAsIncome": {
+    "label": "Računaj prenose sa isključenih računa kao prihod",
+    "hint": "Novac prebačen sa isključenog računa na račune ovog budžeta računa se kao prihod, umanjen za sve što je vraćeno na njega. Račun sa sopstvenom stavkom prenosa računa se na toj stavci.",
+    "noExcludedAccounts": "Ovaj budžet još ne isključuje nijedan račun, pa se ništa ne računa."
+  },
+  "wizardCategories": {
+    "title": "Pregled kategorija",
+    "noAnalysis": "Nema podataka analize. Vrati se i prvo pokreni analizu.",
+    "skippedHint": "Nijedna potrošnja nije analizirana. Označi svaku stavku koju želiš u budžetu i unesi njen iznos.",
+    "tableHeaders": {
+      "income": "Prihod",
+      "expenses": "Rashodi",
+      "transfers": "Prenosi / štednja",
+      "transferCategories": "Kategorije prenosa",
+      "transfersIn": "Prenosi na račun (prihod)",
+      "trendMedian": "Trend / medijana",
+      "amount": "Iznos"
+    },
+    "totals": {
+      "totalIncome": "Ukupan prihod",
+      "totalExpenses": "Ukupni rashodi",
+      "transfers": "Prenosi",
+      "remaining": "Preostalo"
+    },
+    "transfersInHint": "Novac prebačen sa označenog računa računa se kao prihod, umanjen za sve što je vraćeno na njega. Označi samo račune iz kojih crpiš prihod, kao što je štedna rezerva.",
+    "allocation503020": "Raspodela 50/30/20",
+    "allocationTarget": "(cilj {percent}%)",
+    "nextButton": "Dalje: Podešavanje",
+    "profiles": {
+      "COMFORTABLE": "Udobno",
+      "ON_TRACK": "Prema planu",
+      "AGGRESSIVE": "Agresivno"
+    },
+    "groupShort": {
+      "NEED": "P",
+      "WANT": "Ž",
+      "SAVING": "Š"
+    },
+    "fixedBadge": "Fiksno",
+    "includeSubcategories": "Uklj. potkategorije",
+    "includeSubcategoriesOf": "Uključi potkategorije kategorije {name}",
+    "combineInto": "Spoji u {name}"
+  },
+  "wizardStrategy": {
+    "title": "Podesi svoj budžet",
+    "sections": {
+      "budgetDetails": "Detalji budžeta",
+      "income": "Prihod",
+      "rolloverRules": "Pravila prenosa",
+      "alertThresholds": "Pragovi upozorenja",
+      "flexGroups": "Fleksibilne grupe",
+      "excludedAccounts": "Isključeni računi",
+      "float": "Rezerva"
+    },
+    "budgetNameLabel": "Naziv budžeta",
+    "budgetNameRequired": "Naziv budžeta je obavezan",
+    "budgetTypeLabel": "Vrsta budžeta",
+    "startDateLabel": "Datum početka",
+    "startDateRequired": "Datum početka je obavezan",
+    "strategyPrefix": "Strategija: {strategy}",
+    "strategyNotSelected": "Nije izabrano",
+    "strategyDescriptions": {
+      "FIXED": "Postavi iznose po kategoriji. Neiskorišćeni budžet se resetuje svaki period.",
+      "ROLLOVER": "Neiskorišćeni budžet se prenosi dalje prema pravilima prenosa po kategoriji.",
+      "ZERO_BASED": "Svaki dinar prihoda je dodeljen. Prihod minus rashodi treba da bude jednak nuli.",
+      "FIFTY_THIRTY_TWENTY": "Kategorije grupisane kao Potrebe (50%), Želje (30%), Štednja (20%).",
+      "BUCKET": "Prihod podeljen na imenovane korpe. Svaka kategorija pripada jednoj korpi."
+    },
+    "linkBudgetToIncome": "Veži budžet za prihod",
+    "linkBudgetToIncomeHint": "Iznosi kategorija postaju procenti tvog osnovnog prihoda",
+    "baseMonthlyIncome": "Osnovni mesečni prihod",
+    "estimatedFromAnalysis": "Procenjeno iz analize: {amount}/mes.",
+    "defaultRolloverType": "Podrazumevana vrsta prenosa",
+    "rolloverHint": "Ovo postavlja podrazumevanu vrednost za sve kategorije. Pojedinačne kategorije možeš prilagoditi nakon kreiranja budžeta.",
+    "rolloverTooltip": "Višak u kategoriji rashoda povećava budžet sledećeg perioda. Prekoračenje ga smanjuje. Ograničenje prenosa važi samo za višak.",
+    "rolloverOptions": {
+      "NONE": "Bez prenosa -- Resetuje se svaki period",
+      "MONTHLY": "Mesečno -- Prenosi se svakog meseca",
+      "QUARTERLY": "Tromesečno -- Prenosi se svakog tromesečja",
+      "ANNUAL": "Godišnje -- Prenosi se svake godine"
+    },
+    "warningAt": "Upozorenje na (%)",
+    "warningHint": "Pokreće upozorenje kada potrošnja dostigne ovaj % budžeta",
+    "criticalAt": "Kritično na (%)",
+    "criticalHint": "Pokreće kritično upozorenje kada potrošnja dostigne ovaj % budžeta",
+    "flexGroupsHide": "Sakrij",
+    "flexGroupsConfigure": "Podesi",
+    "flexGroupsHint": "Grupiši srodne kategorije rashoda. Potrošnja se prati kao zbir grupe, što daje fleksibilnost unutar svake grupe.",
+    "flexGroupsTableHeaders": {
+      "category": "Kategorija",
+      "flexGroup": "Fleksibilna grupa"
+    },
+    "flexGroupPlaceholder": "npr. Džeparac",
+    "excludedAccountsHint": "Transakcije sa isključenih računa neće se računati u ukupne iznose budžeta.",
+    "excludedAccountsTooltip": "Isključivanje računa uklanja njegove transakcije samo iz potrošnje, prihoda, prenosa i ocene stanja ovog budžeta. One se i dalje normalno prikazuju u transakcijama i izveštajima, kao i u svakom drugom budžetu koji taj račun ne isključuje.",
+    "excludedCount": "{count} {count, plural, one {račun isključen} few {računa isključena} other {računa isključeno}}",
+    "categoriesAndTransfers": "Izabrano: kategorija {categories}, prenosa {transfers}",
+    "budgetTypeOptions": {
+      "MONTHLY": "Mesečni",
+      "ANNUAL": "Godišnji",
+      "PAY_PERIOD": "Platni period"
+    },
+    "nextButton": "Dalje: Pregled",
+    "addFloat": "Dodaj rezervu",
+    "addFloatHint": "Jedan iznos za sve što ne planiraš po kategorijama: potrošnju u svakoj neizabranoj kategoriji i potrošnju bez kategorije.",
+    "floatPercent": "Rezerva (% prihoda)",
+    "floatSuggested": "Predlog: {amount}, tvoja prosečna mesečna potrošnja tokom analize u kategorijama koje ovaj budžet izostavlja i bez kategorije.",
+    "useFloatSuggestion": "Koristi predlog"
+  },
+  "wizardReview": {
+    "title": "Pregled budžeta",
+    "fields": {
+      "name": "Naziv",
+      "type": "Vrsta",
+      "strategy": "Strategija",
+      "startDate": "Datum početka",
+      "rollover": "Prenos",
+      "alerts": "Upozorenja",
+      "incomeLinked": "Vezano za prihod",
+      "excludedAccounts": "Isključeni računi",
+      "transfersInAsIncome": "Prenosi na račun"
+    },
+    "transfersInAsIncomeOn": "Sa isključenih računa računaju se kao prihod",
+    "rolloverOff": "Isključeno",
+    "alertsValue": "Upozorenje {warn}% / Kritično {critical}%",
+    "accountCount": "{count} {count, plural, one {račun} few {računa} other {računa}}",
+    "strategyNotSelected": "Nije izabrano",
+    "summaryCards": {
+      "estIncome": "Proc. prihod",
+      "totalExpenses": "Ukupni rashodi",
+      "transfers": "Prenosi",
+      "remaining": "Preostalo"
+    },
+    "tableHeaders": {
+      "category": "Kategorija",
+      "amount": "Iznos",
+      "type": "Vrsta"
+    },
+    "categoryTypes": {
+      "income": "Prihod",
+      "expense": "Rashod",
+      "transfer": "Prenos",
+      "transferIn": "Prenos na račun"
+    },
+    "createButton": "Kreiraj budžet",
+    "categoryCount": "{count} kategorija",
+    "accountsCount": "{count} računa",
+    "toasts": {
+      "created": "Budžet je uspešno kreiran",
+      "failed": "Kreiranje budžeta nije uspelo"
+    },
+    "perMonth": "{amount}/mes."
+  },
+  "wizardBuckets": {
+    "targetSummary": "Ciljevi u procentima ukupno čine {percent}. Ciljevi u iznosima ukupno čine {amount} mesečno.",
+    "title": "Korpe",
+    "description": "Podeli prihod na korpe, pa u nastavku izaberi korpu za svaki rashod i prenos.",
+    "selectLabel": "Korpa za {name}",
+    "unassigned": "Nije dodeljeno",
+    "tallyTitle": "Stavke po korpi",
+    "tallyValue": "{count, plural, one {# stavka} few {# stavke} other {# stavki}} · {amount}",
+    "review": {
+      "lineCount": "{count, plural, one {# stavka} few {# stavke} other {# stavki}}",
+      "unassigned": "{count, plural, one {# stavka rashoda ili prenosa nije} few {# stavke rashoda ili prenosa nisu} other {# stavki rashoda ili prenosa nije}} ni u jednoj korpi. I dalje možeš da kreiraš budžet i da ih dodeliš kasnije na stranici za izmenu.",
+      "noBuckets": "Ovaj budžet još nema korpe. I dalje možeš da ga kreiraš i da korpe dodaš kasnije na stranici za izmenu."
+    }
+  },
+  "zeroBasedBar": {
+    "title": "Dodela od nule",
+    "fullyAssigned": "Potpuno dodeljeno",
+    "overAssigned": "Dodeljeno previše",
+    "underAssigned": "Dodeljeno premalo",
+    "assigned": "Dodeljeno: {assigned} / {income}",
+    "unassigned": "{amount} nedodeljeno",
+    "over": "{amount} preko"
+  },
+  "strategyCard": {
+    "pros": "Prednosti",
+    "cons": "Mane",
+    "bestFor": "Najbolje za: ",
+    "strategies": {
+      "FIXED": {
+        "title": "Fiksni budžet",
+        "description": "Postavi fiksni limit potrošnje za svaku kategoriju u svakom periodu. Neiskorišćeni novac se resetuje na kraju perioda umesto da se prenosi dalje.",
+        "pros": [
+          "Jednostavno za podešavanje i razumevanje",
+          "Jasni limiti potrošnje po kategoriji",
+          "Predvidivo planiranje iz meseca u mesec",
+          "Dobra polazna tačka za početnike u budžetiranju"
+        ],
+        "cons": [
+          "Neiskorišćeni novac se ne prenosi",
+          "Nema fleksibilnosti između kategorija",
+          "Ne prilagođava se nepravilnim rashodima",
+          "Može delovati kruto ako se potrošnja menja"
+        ],
+        "bestFor": "Ljude koji žele jednostavno budžetiranje sa jasnim limitima i predvidivom potrošnjom."
+      },
+      "ROLLOVER": {
+        "title": "Budžet sa prenosom",
+        "description": "Neiskorišćeni budžet se prenosi u sledeći period prema pravilima prenosa po kategoriji. Gradi rezerve za kategorije sa nepravilnom ili sezonskom potrošnjom.",
+        "pros": [
+          "Gradi štednju za nepravilne rashode",
+          "Nagrađuje manju potrošnju u kategorijama",
+          "Fleksibilna pravila prenosa po kategoriji",
+          "Prirodno obuhvata sezonska odstupanja"
+        ],
+        "cons": [
+          "Složenije za početno podešavanje",
+          "Nagomilana stanja treba pratiti",
+          "Može prikriti prekoračenje ako su ograničenja previsoka",
+          "Zahteva povremenu proveru pravila prenosa"
+        ],
+        "bestFor": "Ljude sa nepravilnim rashodima kao što su održavanje automobila, godišnje pretplate ili sezonski troškovi, koji žele postepeno da štede."
+      },
+      "ZERO_BASED": {
+        "title": "Budžet od nule",
+        "description": "Svaki dinar prihoda dobija konkretnu namenu. Prihod minus svi planirani iznosi treba da bude nula, tako da nijedan novac ne ostaje nedodeljen.",
+        "pros": [
+          "Maksimalna kontrola nad svakim dinarom",
+          "Primorava na promišljene odluke o trošenju",
+          "Brzo otkriva rasipanje",
+          "Veoma efikasno za ciljeve otplate duga"
+        ],
+        "cons": [
+          "Zahteva da se unapred zna tačan prihod",
+          "Oduzima vreme za održavanje u svakom periodu",
+          "Manje fleksibilno za promenljiv prihod",
+          "Nekim korisnicima može delovati ograničavajuće"
+        ],
+        "bestFor": "Ljude koji žele potpunu kontrolu nad finansijama i spremni su da u svakom periodu planiraju kuda ide svaki dinar."
+      },
+      "FIFTY_THIRTY_TWENTY": {
+        "title": "Budžet 50/30/20",
+        "description": "Uravnotežen pristup koji deli prihod u tri grupe: 50% za potrebe (stanovanje, namirnice, komunalije), 30% za želje (restorani, zabava) i 20% za štednju i otplatu dugova.",
+        "pros": [
+          "Lako za pamćenje i praćenje",
+          "Ugrađena raspodela za štednju",
+          "Uravnotežen pristup potrošnji",
+          "Fleksibilno unutar svake grupe"
+        ],
+        "cons": [
+          "Možda ne odgovara sredinama sa visokim troškovima života",
+          "Fiksni odnosi ne odgovaraju svim situacijama",
+          "Manje detaljna kontrola po kategorijama",
+          "Zahteva razvrstavanje svakog rashoda u grupu"
+        ],
+        "bestFor": "Ljude koji žele uravnotežen, orijentacioni pristup bez praćenja svake kategorije pojedinačno."
+      },
+      "BUCKET": {
+        "title": "Budžet sa korpama",
+        "description": "Prihod se deli na nekoliko imenovanih korpi, svaka sa ciljem koji je udeo prihoda ili fiksan iznos. Svaka kategorija pripada jednoj korpi, pa pratiš korpu umesto svake kategorije. Korpa može preneti ono što je ostalo u sledeći period.",
+        "pros": [
+          "Manje brojeva za praćenje",
+          "Fleksibilno unutar svake korpe",
+          "Korpe za štednju mogu rasti tokom vremena",
+          "Radi i sa nepravilnom potrošnjom unutar korpe"
+        ],
+        "cons": [
+          "Manje detalja za svaku kategoriju",
+          "Zahteva razvrstavanje kategorija u korpe",
+          "Ciljevi u procentima zahtevaju poznat prihod",
+          "Prenesena stanja treba povremeno proveriti"
+        ],
+        "bestFor": "Ljude kojima su budžeti po kategorijama previše sitničavi, a žele više strukture od 50/30/20."
+      }
+    }
+  },
+  "pages": {
+    "list": {
+      "eyebrow": "Knjiga budžeta",
+      "title": "Budžeti",
+      "subtitle": "Upravljaj budžetima i prati potrošnju",
+      "newBudget": "+ Novi budžet",
+      "empty": {
+        "title": "Još nema budžeta",
+        "description": "Kreiraj prvi budžet analizom istorije potrošnje. Čarobnjak će predložiti realne iznose na osnovu tvojih transakcija.",
+        "cta": "Kreiraj prvi budžet"
+      },
+      "loading": "Učitavanje budžeta...",
+      "columns": {
+        "name": "Naziv",
+        "strategy": "Strategija",
+        "type": "Vrsta",
+        "categories": "Kategorije",
+        "started": "Počeo",
+        "status": "Status"
+      },
+      "card": {
+        "active": "Aktivan",
+        "inactive": "Neaktivan"
+      }
+    },
+    "create": {
+      "title": "Kreiranje budžeta",
+      "subtitle": "Analiziraj potrošnju i kreiraj personalizovani budžet"
+    },
+    "detail": {
+      "backToBudgets": "Nazad na budžete",
+      "switchBudget": "Pređi na drugi budžet",
+      "switchPlaceholder": "Filtriraj budžete...",
+      "switchNoMatches": "Nijedan budžet ne odgovara",
+      "notFound": "Budžet nije pronađen",
+      "delete": {
+        "title": "Brisanje budžeta",
+        "message": "Da li sigurno želiš da obrišeš \"{name}\"? Time se uklanjaju svi podaci budžeta, uključujući periode i upozorenja. Ova radnja se ne može poništiti.",
+        "confirm": "Obriši",
+        "cancel": "Otkaži"
+      },
+      "toasts": {
+        "deleted": "Budžet je obrisan",
+        "deleteFailed": "Brisanje budžeta nije uspelo",
+        "loadFailed": "Učitavanje budžeta nije uspelo",
+        "periodFailed": "Učitavanje perioda nije uspelo"
+      },
+      "subtitle": "Budžet: {strategy} - {currency}",
+      "annualPlan": "Godišnji plan"
+    },
+    "edit": {
+      "subtitlePrefix": "Izmena: ",
+      "subtitle": "Ažuriraj podešavanja budžeta i raspodelu po kategorijama",
+      "backToBudget": "Nazad na {name}",
+      "budgetSettings": "Podešavanja budžeta",
+      "categoryAllocations": "Raspodela po kategorijama",
+      "income": "Prihod",
+      "addTransferIncome": "Dodaj prihod od prenosa",
+      "addTransferIncomeTitle": "Dodavanje prihoda od prenosa",
+      "addCategory": "Dodaj kategoriju",
+      "addCategoryTitle": "Dodavanje kategorije",
+      "outsideTransferIncome": "Prenosi sa računa van ovog budžeta",
+      "outsideTransferIncomeHint": "Računa se u ovom periodu jer budžet računa prenose sa svojih isključenih računa kao prihod.",
+      "expensesWithCount": "Rashodi ({count})",
+      "resetsEachPeriod": "Resetuje se svaki period",
+      "percentUsed": "Iskorišćeno {percent}%",
+      "rolloverType": "Prenos: {type}",
+      "editCategoryTitle": "Izmena: {name}",
+      "remove": {
+        "title": "Uklanjanje kategorije",
+        "message": "Ukloniti \"{name}\" iz ovog budžeta? Njena raspodela od {amount} više neće biti planirana, a njena istorija u prošlim periodima budžeta biće obrisana. Tvoje transakcije nisu pogođene. Ova radnja se ne može poništiti.",
+        "confirm": "Ukloni"
+      },
+      "toasts": {
+        "updated": "Budžet je ažuriran",
+        "updateFailed": "Ažuriranje budžeta nije uspelo",
+        "categoryUpdated": "Kategorija je ažurirana",
+        "categoryFailed": "Ažuriranje kategorije nije uspelo",
+        "loadFailed": "Učitavanje budžeta nije uspelo",
+        "categoryRemoved": "Kategorija je uklonjena iz budžeta",
+        "categoryRemoveFailed": "Uklanjanje kategorije nije uspelo",
+        "transferIncomeAdded": "Prihod od prenosa je dodat",
+        "transferIncomeFailed": "Dodavanje prihoda od prenosa nije uspelo",
+        "categoryAdded": "Kategorija je dodata u budžet",
+        "categoryAddFailed": "Dodavanje kategorije nije uspelo",
+        "floatAdded": "Rezerva je dodata u budžet",
+        "floatAddFailed": "Dodavanje rezerve nije uspelo"
+      },
+      "buckets": "Korpe",
+      "unassignedBucket": "Nije dodeljeno",
+      "addFloat": "Dodaj rezervu",
+      "addFloatTitle": "Dodavanje rezerve"
+    }
+  },
+  "validation": {
+    "nameRequired": "Naziv budžeta je obavezan",
+    "nameMax": "Naziv budžeta može imati najviše 255 znakova",
+    "descriptionMax": "Opis može imati najviše 1000 znakova"
+  },
+  "categoryValidation": {
+    "amountMin": "Iznos mora biti 0 ili veći",
+    "mustBeNumber": "Mora biti broj"
+  },
+  "bucketEditor": {
+    "presetLabel": "Počni od šablona",
+    "presets": {
+      "THREE": "Tri korpe",
+      "FOUR": "Četiri korpe (60/10/10/20)",
+      "SCRATCH": "Počni od nule"
+    },
+    "presetBucketNames": {
+      "fixedCosts": "Fiksni troškovi",
+      "everydaySpending": "Svakodnevna potrošnja",
+      "savings": "Štednja",
+      "dailyExpenses": "Dnevni rashodi",
+      "splurge": "Luksuz",
+      "longTermGoals": "Dugoročni ciljevi",
+      "safetyAndDebt": "Sigurnost i dugovi"
+    },
+    "listLabel": "Korpe",
+    "empty": {
+      "title": "Još nema korpi",
+      "description": "Počni od šablona ili dodaj korpu, pa svakoj kategoriji dodeli po jednu."
+    },
+    "add": "Dodaj korpu",
+    "limitReached": "Budžet može imati najviše {max} korpi.",
+    "newTitle": "Nova korpa",
+    "editTitle": "Izmena: {name}",
+    "summary": "Ciljevi u procentima ukupno čine {percent}. Ciljevi u iznosima ukupno čine {amount}.",
+    "row": {
+      "percentTarget": "{percent} prihoda",
+      "amountTarget": "{amount} po periodu",
+      "noCarry": "Svaki period počinje iznova",
+      "carries": "Prenosi se",
+      "carriesUpTo": "Prenosi se, do {cap}",
+      "caption": "{target} · {carry}",
+      "edit": "Izmeni",
+      "delete": "Obriši",
+      "editLabel": "Izmeni {name}",
+      "deleteLabel": "Obriši {name}"
+    },
+    "targetTypes": {
+      "PERCENT": "Procenat prihoda",
+      "AMOUNT": "Fiksni iznos"
+    },
+    "form": {
+      "name": "Naziv",
+      "namePlaceholder": "npr. Štednja",
+      "targetType": "Cilj",
+      "targetTypeTooltip": "Cilj u procentima je udeo prihoda budžeta: prihod primljen u ovom periodu za budžet vezan za prihod, inače osnovni prihod, inače iznosi kategorija prihoda. Fiksni iznos je isti u svakom periodu.",
+      "targetPercent": "Procenat prihoda",
+      "targetAmount": "Iznos po periodu",
+      "carryOver": "Prenesi stanje",
+      "carryOverTooltip": "Pozitivno stanje povećava sledeću raspodelu korpe. Negativno stanje je smanjuje. Ograničenje prenosa važi samo za pozitivno stanje.",
+      "carryCap": "Ograničenje prenosa (opciono)",
+      "carryCapPlaceholder": "Bez ograničenja",
+      "save": "Sačuvaj",
+      "saveChanges": "Sačuvaj izmene"
+    },
+    "validation": {
+      "nameRequired": "Unesi naziv",
+      "nameMax": "Naziv može imati najviše {max} znakova",
+      "nameDuplicate": "Druga korpa već ima ovaj naziv",
+      "targetRequired": "Unesi cilj",
+      "percentRange": "Cilj u procentima mora biti veći od 0 i najviše 100",
+      "percentDecimals": "Cilj u procentima može imati najviše dve decimale",
+      "amountPositive": "Cilj u iznosu mora biti veći od 0",
+      "capNeedsCarryOver": "Ograničenje prenosa zahteva uključen prenos",
+      "capPositive": "Ograničenje prenosa mora biti veće od 0"
+    },
+    "delete": {
+      "title": "Brisanje korpe",
+      "message": "Obrisati korpu \"{name}\"? Njene kategorije postaju nedodeljene.",
+      "confirm": "Obriši"
+    },
+    "replace": {
+      "title": "Zamena korpi",
+      "message": "Zameniti trenutne korpe šablonom \"{preset}\"? Trenutne korpe se brišu, a njihove kategorije postaju nedodeljene.",
+      "clearMessage": "Obrisati svaku korpu i početi od nule? Njihove kategorije postaju nedodeljene.",
+      "confirm": "Zameni"
+    },
+    "toasts": {
+      "created": "Korpa je dodata",
+      "updated": "Korpa je ažurirana",
+      "deleted": "Korpa je obrisana",
+      "saveFailed": "Čuvanje korpe nije uspelo",
+      "deleteFailed": "Brisanje korpe nije uspelo",
+      "presetApplied": "Šablon je primenjen",
+      "presetFailed": "Primena šablona nije uspela"
+    }
+  },
+  "bucketSummary": {
+    "title": "Raspodela po korpama",
+    "loading": "Učitavanje raspodele po korpama",
+    "loadFailed": "Raspodelu po korpama nije moguće učitati. Pokušaj ponovo za trenutak.",
+    "emptyTitle": "Još nema korpi",
+    "emptyDescription": "Dodaj korpe da podeliš prihod na imenovane celine.",
+    "emptyAction": "Dodaj korpe",
+    "income": "Prihod korpi",
+    "incomeUnknown": "Nepoznato",
+    "incomeSource": {
+      "ACTUAL": "Na osnovu stvarnog prihoda u ovom periodu",
+      "BASE_INCOME": "Na osnovu osnovnog prihoda budžeta",
+      "INCOME_LINES": "Na osnovu planiranih kategorija prihoda",
+      "NONE": "Prihod nije pronađen"
+    },
+    "totalAllocated": "Ukupno raspodeljeno",
+    "allocatedSoFar": "Raspodeljeno dosad",
+    "allocatedSoFarHint": "Neke korpe još nemaju poznat iznos, pa je ovo delimičan podatak.",
+    "unallocated": "Neraspodeljeno",
+    "unallocatedUnknown": "Nepoznato",
+    "overAllocatedHint": "Raspodeljeno previše: korpe zajedno premašuju tvoj prihod.",
+    "targetPercent": "{percent} prihoda",
+    "targetAmount": "{amount} po periodu",
+    "carriedIn": "Preneto {amount}",
+    "spent": "Potrošeno",
+    "available": "Raspoloživo",
+    "overspent": "Prekoračeno",
+    "categories": "{count, plural, one {# kategorija} few {# kategorije} other {# kategorija}}",
+    "allocationUnknown": "Postavi osnovni prihod budžeta ili dodaj kategoriju prihoda.",
+    "allocationUnknownAction": "Izmeni budžet",
+    "unassignedTitle": "Nije dodeljeno",
+    "unassignedDescription": "{count, plural, one {# stavka kategorije nije} few {# stavke kategorije nisu} other {# stavki kategorije nije}} ni u jednoj korpi.",
+    "unassignedPlanned": "Planirano",
+    "unassignedAction": "Dodeli ih"
+  },
+  "periodBuckets": {
+    "title": "Korpe",
+    "name": "Korpa",
+    "target": "Cilj",
+    "allocated": "Raspodeljeno",
+    "allocatedUnknown": "Nepoznato",
+    "carriedIn": "Preneto iz prethodnog",
+    "spent": "Potrošeno",
+    "carriedOut": "Preneto u sledeći",
+    "targetPercent": "{percent} prihoda",
+    "targetAmount": "{amount} po periodu"
+  },
+  "funding": {
+    "actualIncome": "Stvarni prihod",
+    "transferFunding": "Finansiranje prenosima",
+    "totalFunding": "Ukupno finansiranje budžeta",
+    "hint": "Finansiranje prenosima je novac prebačen sa tvojih sopstvenih računa. Finansira budžet, ali nije prihod u izveštajima.",
+    "thisPeriod": "Ovaj period",
+    "parts": "Stvarni prihod {income}, finansiranje prenosima {transfers}"
+  },
+  "wizardAmounts": {
+    "monthlyAmount": "Mesečni iznos",
+    "annualAmount": "Godišnji iznos",
+    "monthlyAmountFor": "Mesečni iznos za {name}",
+    "amountFor": "Iznos za {name}",
+    "monthlyTotals": "Mesečni zbirovi",
+    "total": "Ukupno",
+    "perYear": "{amount}/god.",
+    "monthlyAndYearly": "{monthly} ({yearly})",
+    "monthlyFloat": "Mesečni iznos rezerve",
+    "monthlyHint": "Unesi svaki iznos po mesecu. Za Godišnji budžet, koji možeš izabrati u sledećem koraku, čuva se dvanaest meseci svakog iznosa.",
+    "annualNote": "Iznosi u ovom čarobnjaku su mesečni. Godišnji budžet čuva dvanaest meseci svakog.",
+    "annualNoteIncomeLinked": "Godišnji budžet čuva dvanaest meseci svakog iznosa prihoda i fiksnog cilja korpe. Procenti prihoda čuvaju se kakvi jesu."
+  },
+  "amountPeriod": {
+    "ANNUAL": "Godišnje. Svaki mesec planira jednu dvanaestinu.",
+    "PAY_PERIOD": "Po platnom periodu. Svaki mesec planira platne periode u godini podeljene sa dvanaest."
+  },
+  "floatForm": {
+    "hint": "Rezerva pokriva potrošnju koju nijedna druga stavka ovog budžeta ne računa: svaku kategoriju bez sopstvene stavke i potrošnju bez kategorije.",
+    "amount": "Iznos rezerve",
+    "rolloverHint": "Rezerva sa prenosom prenosi u sledeći period ono što je ostalo ili što je prekoračeno.",
+    "submit": "Dodaj"
+  },
+  "floatBreakdown": {
+    "title": "Gde je otišla rezerva",
+    "tooltip": "Potrošnja u kategorijama koje nijedna druga stavka ovog budžeta ne računa i potrošnja bez kategorije. Povraćaji se prebijaju sa svojom kategorijom.",
+    "category": "Kategorija",
+    "spent": "Potrošeno",
+    "uncategorized": "Bez kategorije",
+    "empty": "U ovom periodu ništa nije obračunato na teret rezerve.",
+    "skippedInflows": "{count, plural, one {# uplata bez kategorije izostavljena je} few {# uplate bez kategorije izostavljene su} other {# uplata bez kategorije izostavljeno je}} iz rezerve: uplata bez kategorije može biti prihod, a ne povraćaj."
+  },
+  "plan": {
+    "title": "Godišnji plan",
+    "subtitle": "{name} ({currency})",
+    "backToBudget": "Nazad na budžet",
+    "hint": "Planiraj svaku stavku mesec po mesec. Siv iznos je mesečni iznos same stavke; upiši preko njega da bi taj mesec planirao drugačije, ili isprazni polje da se vratiš na iznos stavke. Izmene se čuvaju dok ne sačuvaš.",
+    "yearLabel": "Godina",
+    "previousYear": "Prethodna godina",
+    "nextYear": "Sledeća godina",
+    "colLine": "Stavka",
+    "colYear": "Godina",
+    "income": "Prihod",
+    "expenses": "Rashodi",
+    "noLines": "Nema stavki",
+    "totalIncome": "Ukupan prihod",
+    "totalExpenses": "Ukupni rashodi",
+    "netCashFlow": "Neto novčani tok",
+    "selectLine": "Izaberi {name}",
+    "selectAll": "Izaberi svaku stavku",
+    "cellLabel": "{name}, {month}",
+    "rollsOver": "Prenosi se",
+    "fill": "Postavi iznos",
+    "copyActuals": "Kopiraj ostvareno",
+    "discard": "Odbaci izmene",
+    "save": "Sačuvaj plan",
+    "saved": "Plan je sačuvan",
+    "saveFailed": "Plan nije moguće sačuvati",
+    "unsaved": "{count, plural, one {# nesačuvana izmena} few {# nesačuvane izmene} other {# nesačuvanih izmena}}",
+    "fillTitle": "Postavljanje iznosa",
+    "fillHint": "{count, plural, one {Postavlja iznos za izabranu stavku u svakom mesecu raspona.} few {Postavlja iznos za # izabrane stavke u svakom mesecu raspona.} other {Postavlja iznos za # izabranih stavki u svakom mesecu raspona.}}",
+    "copyTitle": "Kopiranje ostvarenog u plan",
+    "copyHint": "{count, plural, one {Planira svaki mesec raspona prema onome što se stvarno desilo tog meseca, za izabranu stavku.} few {Planira svaki mesec raspona prema onome što se stvarno desilo tog meseca, za # izabrane stavke.} other {Planira svaki mesec raspona prema onome što se stvarno desilo tog meseca, za # izabranih stavki.}}",
+    "amount": "Iznos",
+    "source": "Ostvareno iz",
+    "sourceThisYear": "Ove godine",
+    "sourceLastYear": "Istih meseci prošle godine",
+    "fromMonth": "Od",
+    "toMonth": "Do",
+    "fillApply": "Postavi iznos",
+    "copyApply": "Kopiraj ostvareno",
+    "copyFailed": "Ostvarene iznose nije moguće učitati",
+    "copySkippedUnknown": "{count, plural, one {# mesec je ostavljen kakav jeste: njegovo ostvarenje je nepoznato jer nedostaje kurs.} few {# meseca su ostavljena kakva jesu: njihova ostvarenja su nepoznata jer nedostaje kurs.} other {# meseci je ostavljeno kakvi jesu: njihova ostvarenja su nepoznata jer nedostaje kurs.}}",
+    "copySkippedFuture": "{count, plural, one {# mesec je ostavljen kakav jeste: još nije završen, pa nema ostvarenja za kopiranje.} few {# meseca su ostavljena kakva jesu: još nisu završena, pa nemaju ostvarenja za kopiranje.} other {# meseci je ostavljeno kakvi jesu: još nisu završeni, pa nemaju ostvarenja za kopiranje.}}",
+    "notFixedTitle": "Mesečni iznosi zahtevaju Fiksni budžet",
+    "notFixedDescription": "Godišnji plan može se voditi na Fiksnom mesečnom budžetu koji nije vezan za prihod. Promeni strategiju budžeta na Fiksni da bi planirao njegove mesece.",
+    "editBudget": "Izmeni budžet"
+  }
+}

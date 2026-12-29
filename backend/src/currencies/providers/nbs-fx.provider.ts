@@ -1,0 +1,141 @@
+import { Injectable, Logger } from "@nestjs/common";
+import { isCalendarDate } from "../../common/validators/is-calendar-date.validator";
+import { isRecord } from "../../common/helpers/is-record";
+import { isPositiveFinite } from "../../common/helpers/is-positive-finite";
+import { addDaysYMD, todayYMD } from "../../common/date-utils";
+import {
+  FxObservation,
+  FxProviderName,
+  FxRateProvider,
+} from "./fx-provider.interface";
+
+const RSD = "RSD";
+const BASE_URL = "https://kurs.resenje.org/api/v1";
+const TIMEOUT_MS = 15_000;
+/** Largest `count` window asked per call; longer series are fetched in pieces. */
+const WINDOW_DAYS = 365;
+const CODE = /^[A-Z]{3}$/;
+
+/**
+ * Official middle exchange rates of the National Bank of Serbia (NBS), read
+ * through kurs.resenje.org, a public no-key JSON mirror of the NBS web
+ * service. Answers only pairs with the Serbian dinar on one side; every other
+ * pair is passed on to the next provider (`null`).
+ *
+ * `exchange_middle` is dinars per `parity` units of the foreign currency
+ * (parity is 100 for a few, e.g. JPY), so the observation is
+ * `{ from: foreign, to: RSD, rate: middle / parity }`.
+ * shortcut: no circuit breaker (`ProviderHealthService`), a failed call is
+ * just "did not answer"; add one if the mirror proves flaky.
+ */
+@Injectable()
+export class NbsFxProvider implements FxRateProvider {
+  readonly name: FxProviderName = "nbs";
+  readonly source = "nbs";
+  private readonly logger = new Logger(NbsFxProvider.name);
+
+  async carries(code: string): Promise<boolean> {
+    return CODE.test(code.toUpperCase());
+  }
+
+  async fetchLatest(
+    base: string,
+    quotes: readonly string[],
+  ): Promise<ReadonlyMap<string, FxObservation> | null> {
+    // Not a dinar pair: not this provider's to answer, so the chain moves on.
+    if (!quotes.some((quote) => this.foreignOf(base, quote) !== null)) {
+      return null;
+    }
+    const found = new Map<string, FxObservation>();
+    for (const quote of quotes) {
+      const foreign = this.foreignOf(base, quote);
+      if (foreign === null) continue;
+      const body = await this.get(`currencies/${foreign}/rates/today`);
+      if (body === null) return null;
+      const point = this.toPoint(body, foreign);
+      if (point === null) continue;
+      found.set(quote, base.toUpperCase() === RSD ? this.invert(point) : point);
+    }
+    return found;
+  }
+
+  async fetchDailySeries(
+    from: string,
+    to: string,
+    start: string,
+    end: string,
+  ): Promise<FxObservation[] | null> {
+    if (!isCalendarDate(start) || !isCalendarDate(end)) {
+      throw new Error(
+        `NBS daily series needs YYYY-MM-DD bounds, got "${start}" and "${end}"`,
+      );
+    }
+    const foreign = this.foreignOf(from, to);
+    if (foreign === null) return null;
+    const last = end < todayYMD() ? end : todayYMD();
+    const points: FxObservation[] = [];
+    // The count endpoint walks back from a date, so page from the end.
+    for (let cursor = last; cursor >= start;) {
+      const body = await this.get(
+        `currencies/${foreign}/rates/${cursor}/count/${WINDOW_DAYS}`,
+      );
+      if (body === null) return null;
+      const rows =
+        isRecord(body) && Array.isArray(body.rates) ? body.rates : [];
+      for (const row of rows) {
+        const point = this.toPoint(row, foreign);
+        // A day with no NBS list repeats the last known one (`date_from` earlier).
+        if (point === null || point.date < start || point.date > last) continue;
+        points.push(from.toUpperCase() === RSD ? this.invert(point) : point);
+      }
+      cursor = addDaysYMD(cursor, -WINDOW_DAYS);
+    }
+    const unique = new Map(points.map((p) => [p.date, p]));
+    return [...unique.values()].sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  /** The non-dinar side of a pair that has the dinar on exactly one side, else `null`. */
+  private foreignOf(a: string, b: string): string | null {
+    const x = a.toUpperCase();
+    const y = b.toUpperCase();
+    if (x === RSD && y !== RSD && CODE.test(y)) return y;
+    if (y === RSD && x !== RSD && CODE.test(x)) return x;
+    return null;
+  }
+
+  /** Foreign-to-dinar observation of one NBS record, or `null` when it has no usable middle rate. */
+  private toPoint(row: unknown, foreign: string): FxObservation | null {
+    if (!isRecord(row)) return null;
+    const { date, exchange_middle: middle, parity } = row;
+    if (!isCalendarDate(date)) return null;
+    if (typeof middle !== "number" || !isPositiveFinite(middle)) return null;
+    const units = typeof parity === "number" && parity > 0 ? parity : 1;
+    return { from: foreign, to: RSD, date, rate: middle / units };
+  }
+
+  private invert(point: FxObservation): FxObservation {
+    return {
+      from: point.to,
+      to: point.from,
+      date: point.date,
+      rate: 1 / point.rate,
+    };
+  }
+
+  /** Parsed JSON body, or `null` for "did not answer" (a 404 is also `null`: nothing to store). */
+  private async get(path: string): Promise<unknown | null> {
+    try {
+      const res = await fetch(`${BASE_URL}/${path}`, {
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+        headers: { "User-Agent": "Monize" },
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (error) {
+      this.logger.warn(
+        `NBS rate call failed for ${path}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return null;
+    }
+  }
+}

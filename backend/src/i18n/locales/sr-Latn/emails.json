@@ -1,0 +1,442 @@
+{
+  "test": {
+    "subject": "Monize probni imejl",
+    "heading": "Monize probni imejl",
+    "greeting": "Zdravo {{ name }},",
+    "body": "Ovo je probni imejl od Monize. Ako ste ga primili, vaša imejl obaveštenja rade ispravno."
+  },
+  "billReminder": {
+    "subjectOne": "Monize: 1 predstojeći račun zahteva pažnju",
+    "subjectMany": "Monize: predstojećih računa koji zahtevaju pažnju: {{ count }}",
+    "heading": "Podsetnik o predstojećem računu",
+    "greeting": "Zdravo {{ name }},",
+    "introOne": "Imate 1 predstojeći račun koji zahteva pažnju:",
+    "introMany": "Broj predstojećih računa koji zahtevaju pažnju: {{ count }}:",
+    "colPayee": "Primalac",
+    "colDueDate": "Datum dospeća",
+    "colType": "Vrsta",
+    "colAmount": "Iznos",
+    "typeIncome": "Prihod",
+    "typeExpense": "Rashod",
+    "typeUnknown": "Smer nepoznat",
+    "amountUnavailable": "Iznos nije dostupan",
+    "estimated": "Procenjeno",
+    "estimateUnknown": "Procena nepoznata: unesite iznos kada ga knjižite",
+    "button": "Pogledaj račune i uplate"
+  },
+  "mortgageReminder": {
+    "subject": "Monize: 1 period hipotekarne stope uskoro ističe",
+    "subjectPlural": "Monize: periodi hipotekarne stope koji uskoro ističu: {{ count }}",
+    "heading": "Podsetnik o periodu hipotekarne stope",
+    "greeting": "Zdravo {{ name }},",
+    "introOne": "Imate 1 hipoteku čiji tekući period stope uskoro ističe. Obratite se kreditoru pre isteka da dogovorite sledeću stopu ili obnovu:",
+    "introMany": "Broj hipoteka čiji tekući period stope uskoro ističe: {{ count }}. Obratite se kreditoru pre isteka svakog da dogovorite sledeću stopu ili obnovu:",
+    "colMortgage": "Hipoteka",
+    "colTermEndDate": "Datum isteka perioda",
+    "colTimeRemaining": "Preostalo vreme",
+    "daysRemainingOne": "1 dan",
+    "daysRemainingMany": "{{ count }} dana",
+    "button": "Pogledaj račune"
+  },
+  "severity": {
+    "critical": "Kritično",
+    "warning": "Upozorenje",
+    "success": "Dobre vesti",
+    "info": "Informacija"
+  },
+  "budgetAlertImmediate": {
+    "subject": "Monize: Upozorenje - {{ title }}",
+    "subjectPlural": "Monize: upozorenja koja zahtevaju pažnju: {{ count }}",
+    "heading": "Upozorenje",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Vaš budžet zahteva pažnju:",
+    "colSeverity": "Ozbiljnost",
+    "colAlert": "Upozorenje",
+    "colDetails": "Detalji",
+    "button": "Pogledaj budžet"
+  },
+  "budgetWeeklyDigest": {
+    "subject": "Monize: Vaš nedeljni pregled budžeta",
+    "heading": "Nedeljni pregled budžeta",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Evo vašeg nedeljnog pregleda budžeta za: <strong>{{ budgets }}</strong>",
+    "criticalOne": "kritično",
+    "criticalMany": "kritičnih",
+    "warningOne": "upozorenje",
+    "warningMany": "upozorenja",
+    "positiveOne": "pozitivno",
+    "positiveMany": "pozitivnih",
+    "thisWeek": "Ove nedelje:",
+    "noAlerts": "Nema upozorenja",
+    "totalAlerts": "Ukupno upozorenja: {{ count }}",
+    "topAlertsHeading": "Najvažnija upozorenja",
+    "andMore": "...i još {{ count }}",
+    "button": "Pogledaj kontrolnu tablu budžeta"
+  },
+  "budgetMonthlySummary": {
+    "subject": "Monize: Mesečni pregled budžeta - {{ period }}",
+    "subjectPlural": "Monize: Mesečni pregled budžeta za {{ count }} budžeta",
+    "heading": "Mesečni pregled budžeta",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Evo vašeg mesečnog pregleda budžeta za period koji je upravo završen:",
+    "overBudget": "Prekoračen budžet",
+    "healthScore": "Ocena stanja:",
+    "labelBudgeted": "Planirano",
+    "labelSpent": "Potrošeno",
+    "labelRemaining": "Preostalo",
+    "percentUsed": "Iskorišćeno {{ percent }}",
+    "topCategories": "Najvažnije kategorije",
+    "button": "Pogledaj kontrolnu tablu budžeta"
+  },
+  "oidcLink": {
+    "subject": "Monize: Potvrdite povezivanje SSO naloga",
+    "heading": "Povežite svoj SSO nalog",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Neko je pokušao da se prijavi putem SSO sa imejlom koji se poklapa sa vašim postojećim Monize nalogom. Da biste povezali SSO identitet sa ovim nalogom, kliknite na dugme ispod:",
+    "button": "Potvrdi povezivanje naloga",
+    "disclaimer": "Ako niste vi pokrenuli ovaj zahtev, slobodno zanemarite ovaj imejl. Veza ističe za 1 sat."
+  },
+  "accountLocked": {
+    "subject": "Nalog je privremeno zaključan",
+    "heading": "Nalog je privremeno zaključan",
+    "greeting": "Zdravo {{ name }},",
+    "body1": "Vaš Monize nalog je privremeno zaključan zbog više neuspelih pokušaja prijave. Ovo je bezbednosna mera za zaštitu vašeg naloga.",
+    "body2": "Zaključavanje će isteći automatski. Ako se niste vi pokušali prijaviti, preporučujemo da odmah resetujete lozinku."
+  },
+  "passwordReset": {
+    "subject": "Monize resetovanje lozinke",
+    "heading": "Zahtev za resetovanje lozinke",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Primili smo zahtev za resetovanje vaše lozinke. Kliknite na dugme ispod da postavite novu lozinku:",
+    "button": "Resetuj lozinku",
+    "disclaimer": "Ova veza ističe za 1 sat. Ako niste tražili resetovanje lozinke, slobodno zanemarite ovaj imejl."
+  },
+  "emailVerification": {
+    "subject": "Potvrdite svoj Monize imejl",
+    "heading": "Potvrdite svoju imejl adresu",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Hvala što ste se registrovali na Monize. Potvrdite svoju imejl adresu da biste aktivirali nalog i prijavili se:",
+    "button": "Potvrdi imejl",
+    "disclaimer": "Ova veza ističe za 24 sata. Ako niste napravili Monize nalog, slobodno zanemarite ovaj imejl."
+  },
+  "emailChangeConfirm": {
+    "subject": "Potvrdite svoj novi Monize imejl",
+    "heading": "Potvrdite svoju novu imejl adresu",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Podnet je zahtev da se ova adresa koristi za Monize nalog. Vaš imejl se neće promeniti dok ga ne potvrdite klikom na dugme ispod:",
+    "button": "Potvrdi promenu imejla",
+    "disclaimer": "Ova veza ističe za 24 sata. Ako niste tražili ovu promenu, slobodno zanemarite ovaj imejl."
+  },
+  "emailChangeNotice": {
+    "subject": "Zatražena promena Monize imejla",
+    "heading": "Zatražena promena imejla",
+    "greeting": "Zdravo {{ name }},",
+    "body1": "Podnet je zahtev da se imejl adresa vašeg Monize naloga promeni u {{ email }}. Promena stupa na snagu tek kada se potvrdi sa te adrese.",
+    "body2": "Ako niste vi podneli ovaj zahtev, odmah promenite lozinku i pregledajte uređaje prijavljene na vaš nalog."
+  },
+  "accountInvite": {
+    "subject": "Vaš Monize nalog je spreman",
+    "heading": "Vaš Monize nalog je spreman",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Administrator vam je napravio Monize nalog. Kliknite na dugme ispod da postavite lozinku i prijavite se:",
+    "button": "Postavite lozinku",
+    "disclaimer": "Ova veza ističe za 24 sata. Ako ovo niste očekivali, slobodno zanemarite ovaj imejl."
+  },
+  "delegateInvite": {
+    "subject": "Pozvani ste u Monize",
+    "heading": "Pozvani ste u Monize",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "{{ owner }} vas je pozvao da pristupite njegovom Monize nalogu kao delegat. Kliknite na dugme ispod da postavite lozinku i počnete:",
+    "button": "Postavite lozinku",
+    "disclaimer": "Ova veza ističe za 24 sata. Ako ovu pozivnicu niste očekivali, slobodno zanemarite ovaj imejl."
+  },
+  "emergencyAccessReminder": {
+    "subjectOne": "Monize: vaš nalog je neaktivan 1 dan",
+    "subjectMany": "Monize: vaš nalog je neaktivan {{ daysSinceLogin }} dana",
+    "heading": "Monize podsetnik o hitnom pristupu",
+    "greeting": "Zdravo {{ name }},",
+    "grantPhraseToday": "danas",
+    "grantPhraseFutureOne": "za 1 dan",
+    "grantPhraseFutureMany": "za {{ count }} dana",
+    "bodyOne": "Niste se prijavili u Monize <strong>1 dan</strong>. Ako ostanete neaktivni, vaši određeni kontakti za hitne slučajeve dobiće potpun pristup vašem nalogu {{ grantPhrase }}.",
+    "bodyMany": "Niste se prijavili u Monize <strong>{{ daysSinceLogin }} dana</strong>. Ako ostanete neaktivni, vaši određeni kontakti za hitne slučajeve dobiće potpun pristup vašem nalogu {{ grantPhrase }}.",
+    "contactsLabel": "Određeni kontakti:",
+    "button": "Prijavite se sada",
+    "footer": "Prijavom se tajmer resetuje. Ako više ne želite ovu funkciju, možete je isključiti u Podešavanja → Hitni pristup."
+  },
+  "emergencyAccessGrant": {
+    "subject": "Dobili ste hitni pristup Monize nalogu korisnika {{ owner }}",
+    "heading": "Hitni pristup odobren",
+    "greeting": "Zdravo {{ name }},",
+    "body": "<strong>{{ owner }}</strong> vas je ranije odredio kao kontakt za hitne slučajeve na svom Monize nalogu. Pošto se dugo nije prijavljivao, sada vam se odobrava potpun pristup da preuzmete nalog.",
+    "claimIntro": "Da biste preuzeli pristup, kliknite na vezu ispod i postavite novu lozinku. Bićete prijavljeni kao vlasnik naloga.",
+    "button": "Preuzmi hitni pristup",
+    "expiry": "Ova veza važi do <strong>{{ expiry }}</strong> i može se iskoristiti samo jednom. Ako je ovaj imejl primilo više kontakata, nalog preuzima onaj ko prvi zatraži."
+  },
+  "emergencyAccessGrantRevoked": {
+    "subject": "Monize: hitni pristup je odobren dok ste bili odsutni",
+    "heading": "Hitni pristup je odobren dok ste bili odsutni",
+    "greeting": "Zdravo {{ name }},",
+    "body1": "Pošto je vaš nalog bio neaktivan, vaši određeni kontakti za hitne slučajeve dobili su veze za preuzimanje naloga. Sada ste se ponovo prijavili, pa su <strong>te veze opozvane</strong> i zaštita je ponovo aktivirana.",
+    "body2": "Ako ste ovo očekivali, nije potrebna nikakva radnja. Ako niste, pregledajte aktivnost prijava i podešavanja hitnog pristupa.",
+    "button": "Pregledaj hitni pristup"
+  },
+  "providerOutage": {
+    "subject": "Monize: {{ provider }} ne odgovara",
+    "heading": "Dobavljač tržišnih podataka nije dostupan",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Monize ne može da dopre do <strong>{{ provider }}</strong> od {{ since }} ({{ duration }}). Zahtevi ka njemu su za sada obustavljeni i ponavljaju se u sve dužim razmacima.",
+    "labelFailures": "Neuspeli pokušaji",
+    "labelLastError": "Poslednja greška",
+    "labelLastSuccess": "Poslednji uspešan odgovor",
+    "valueNever": "nikad",
+    "valueUnknown": "nepoznato",
+    "impact": "Cene, grafikoni i poređenja sa indeksima koji zavise od ovog dobavljača mogu nedostajati ili biti zastareli dok ponovo ne odgovori. Ništa evidentirano u Monize nije izgubljeno.",
+    "whatToCheck": "Ako sam dobavljač radi, proverite odlazni mrežni pristup i DNS ovog servera -- kontejner koji ne može da razreši ili dosegne dobavljača otkazuje upravo ovako.",
+    "throttleNote": "Dobićete još jedan imejl kada se oporavi. Upozorenja o istom dobavljaču šalju se najviše jednom na {{ hours }} sati, pa dobavljač koji stalno prekida ne može da vam napuni sanduče.",
+    "durationMinutes": "{{ minutes }} min",
+    "durationHoursMinutes": "{{ hours }} h {{ minutes }} min"
+  },
+  "providerRecovery": {
+    "subject": "Monize: {{ provider }} ponovo odgovara",
+    "heading": "Dobavljač tržišnih podataka ponovo odgovara",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "<strong>{{ provider }}</strong> je ponovo odgovorio u {{ restoredAt }}. Prekid je trajao {{ duration }}.",
+    "backfill": "Cene i istorija indeksa propušteni tokom prekida preuzimaju se pri sledećem zakazanom osvežavanju; nije potrebna nikakva radnja."
+  },
+  "systemAlert": {
+    "subject": "Monize: {{ title }}",
+    "heading": "Sistemsko upozorenje",
+    "greeting": "Zdravo {{ name }},",
+    "intro": "Problem na vašoj Monize instalaciji zahteva pažnju administratora.",
+    "footer": "Ovo upozorenje se prikazuje i u zvonu obaveštenja u aplikaciji. Podiže se najviše jednom po pojavi, bez obzira na to koliko je replika servera to primetilo."
+  },
+  "notificationImmediate": {
+    "subject": "Imate novo Monize obaveštenje",
+    "eyebrow": "Monize obaveštenje",
+    "button": "Otvori u Monize",
+    "footer": "Primate ovo jer je trenutni imejl uključen za ovu vrstu obaveštenja. Promenite to u Podešavanja, Obaveštenja."
+  },
+  "notificationCopy": {
+    "billDue": {
+      "titleOverdue": "{{ payee }} kasni",
+      "titleToday": "{{ payee }} dospeva danas",
+      "titleTomorrow": "{{ payee }} dospeva sutra",
+      "titleInDays": "{{ payee }} dospeva za {{ days }} dana",
+      "amountDue": "{{ amount }} dospeva {{ date }}",
+      "amountUnavailable": "Iznos nije dostupan (nema aktuelnog kursa), dospeva {{ date }}"
+    },
+    "gemSignal": {
+      "riskTitle": "{{ strategy }} je prešla na {{ state }}",
+      "riskMessage": "Vaša GEM strategija \"{{ strategy }}\" promenila se iz {{ fromState }} u {{ toState }}. Otvorite da pregledate preporuku.",
+      "allocationTitle": "{{ strategy }} je promenila cilj",
+      "allocationMessage": "Vaša GEM strategija \"{{ strategy }}\" sada cilja {{ target }}. Otvorite da pregledate preporuku.",
+      "riskOn": "rizičan režim",
+      "riskOff": "bezrizičan režim",
+      "roles": {
+        "US_EQUITY": "S&P 500",
+        "EX_US_EQUITY": "Razvijena tržišta bez SAD",
+        "EM_EQUITY": "Tržišta u razvoju",
+        "SAFE": "Sigurna imovina",
+        "RISK_FREE": "Bezrizična referenca"
+      },
+      "allocationMessageUnknown": "Vaša GEM strategija \"{{ strategy }}\" promenila je cilj. Otvorite da pregledate preporuku."
+    },
+    "emailReceiptsAttention": {
+      "title": "Imejl računi zahtevaju pažnju",
+      "message": "U vašem sandučetu za račune: {{ noParser }} bez profila i {{ parseFailed }} koje njihov profil nije prepoznao. Otvorite da pregledate."
+    },
+    "aiReview": {
+      "readyTitle": "Predlozi AI pregleda čekaju vas",
+      "readyMessage": "Predloga koji čekaju vašu odluku: {{ count }}. Novih od poslednjeg obaveštenja: {{ added }}. Otvorite da pregledate.",
+      "expiringTitle": "Predlozi AI pregleda uskoro ističu",
+      "expiringMessage": "Predloga koji ističu u roku od 3 dana: {{ count }}. Prvi ističe {{ date }}. Otvorite da pregledate."
+    },
+    "warranty": {
+      "expiringTitle": "{{ name }}: garancija uskoro ističe",
+      "expiringMessage": "Garancija za {{ name }} ističe {{ date }}. Otvorite da pregledate dokumenta ili evidentirate reklamaciju.",
+      "todayTitle": "{{ name }}: garancija ističe danas",
+      "todayMessage": "Garancija za {{ name }} ističe danas, {{ date }}. Otvorite da pregledate dokumenta ili evidentirate reklamaciju."
+    },
+    "security": {
+      "oauthTitle": "Povezana nova aplikacija: {{ clientName }}",
+      "oauthMessage": "Aplikaciji {{ clientName }} upravo je odobren pristup vašem Monize nalogu. Ako to niste bili vi, odmah promenite lozinku: time se opoziva pristup svih povezanih aplikacija.",
+      "oauthConnectedTitle": "Nova aplikacija povezana sa vašim Monize nalogom",
+      "oauthConnectedMessage": "Aplikaciji koja se naziva {{ clientName }} odobren je pristup, a njene autorizacije idu na {{ destination }}. Ako to niste bili vi, opozovite je u Podešavanjima, Povezane aplikacije.",
+      "relayTitle": "Nova veza je odgovorila u vašem AI ćaskanju",
+      "relayMessage": "Veza koja ranije nije odgovarala u vašem Monize AI ćaskanju upravo je preuzela upit. Ako niste povezali ovog asistenta, promenite lozinku."
+    },
+    "payrollDeduction": {
+      "resetTitle": "{{ category }}: potvrdite maksimum za narednu godinu",
+      "resetMessage": "Odbitak {{ category }} na {{ bill }} resetuje se {{ date }}. Ažurirajte godišnji maksimum ako se menja; u suprotnom ponovo važi {{ amount }}."
+    },
+    "portfolioMovement": {
+      "titleUp": "Investicije su porasle {{ percent }}%",
+      "titleDown": "Investicije su pale {{ percent }}%",
+      "messageUp": "Vaše investicije su porasle {{ percent }}% od {{ from }} do {{ to }}, bez uplata i isplata. Otvorite da pregledate.",
+      "messageDown": "Vaše investicije su pale {{ percent }}% od {{ from }} do {{ to }}, bez uplata i isplata. Otvorite da pregledate."
+    },
+    "balanceThreshold": {
+      "titleLow": "{{ account }} je ispod vašeg praga",
+      "titleHigh": "{{ account }} je iznad vašeg praga",
+      "messageLow": "{{ account }} je pao na {{ balance }}, ispod vašeg praga od {{ threshold }}.",
+      "messageHigh": "{{ account }} je porastao na {{ balance }}, iznad vašeg praga od {{ threshold }}."
+    },
+    "system": {
+      "backupFailed": {
+        "title": "Automatska rezervna kopija nije uspela",
+        "message": "Automatska rezervna kopija za {{ user }} nije uspela: {{ error }}"
+      },
+      "backupPartial": {
+        "title": "Automatska rezervna kopija nepotpuna",
+        "messageAttachments": "Rezervna kopija za {{ user }} je zapisana, ali {{ missing }} od {{ expected }} priloga nije moglo biti uključeno, a {{ inconsistent }} se nije poklapalo sa metapodacima. Potpune rezervne kopije su sačuvane.",
+        "messagePromotion": "Dnevna rezervna kopija za {{ user }} je uspela, ali njena nedeljna ili mesečna kopija nije mogla biti zapisana: {{ error }}",
+        "messageRetention": "Rezervna kopija za {{ user }} je uspela, ali stari fajlovi rezervnih kopija nisu mogli biti očišćeni: {{ error }}"
+      },
+      "encryptionKeyMissing": {
+        "title": "Ključ za šifrovanje nije podešen",
+        "message": "ENCRYPTION_KEY nije postavljen, pa se rezervne kopije zapisuju nešifrovane i tajne se ne mogu čuvati. Buduće izdanje odbiće da se pokrene bez njega."
+      },
+      "jwtSecretWeak": {
+        "title": "JWT_SECRET je slab",
+        "message": "JWT_SECRET je objavljeni primer ili previše predvidiv, pa se tokeni sesije mogu falsifikovati. Napravite jak (openssl rand -base64 32). Promena prekida rad kodova autentifikatora i zaboravlja poverljive uređaje: korisnici se prijavljuju rezervnim kodom i ponovo podešavaju 2FA, a vi resetujete 2FA u Upravljanju korisnicima za svakoga ko ga nema. Prvo pogledajte docs/backend/modules-and-runtime.md (Changing JWT_SECRET)."
+      },
+      "smtpFailure": {
+        "title": "Isporuka imejla ne uspeva",
+        "message": "Monize nije mogao da pošalje imejl: {{ error }}. Obaveštenja i podsetnici se ne isporučuju."
+      },
+      "providerOutage": {
+        "title": "{{ provider }} ne odgovara",
+        "message": "Tržišni podaci od {{ provider }} nisu dostupni. Cene i podaci o indeksima mogu biti zastareli dok ne odgovori ponovo."
+      },
+      "providerRecovered": {
+        "title": "{{ provider }} ponovo odgovara",
+        "message": "Prekid je završen i tržišni podaci od {{ provider }} se ponovo ažuriraju."
+      },
+      "scheduledPostFailed": {
+        "title": "{{ name }} nije mogao biti knjižen",
+        "message": "Vaša zakazana transakcija koja dospeva {{ date }} nije automatski knjižena: {{ error }}. Možete je ručno knjižiti u Računima."
+      }
+    },
+    "budget": {
+      "floatLineName": "Rezerva",
+      "overTitle": "{{ category }} je prekoračila budžet",
+      "overMessage": "Potrošili ste {{ amount }} od budžeta od {{ limit }} za {{ category }} ({{ percent }}%).",
+      "criticalTitle": "{{ category }} se približava ograničenju",
+      "warningTitle": "{{ category }} dostiže budžetsko ograničenje",
+      "thresholdMessage": "Iskoristili ste {{ percent }}% budžeta za {{ category }} ({{ amount }} od {{ limit }}).",
+      "projectedTitle": "Predviđeno prekoračenje za {{ category }}",
+      "projectedMessage": "Pri trenutnom tempu, {{ category }} će do kraja perioda dostići {{ projected }} (budžet: {{ budgeted }}).",
+      "flexTitle": "Fleksibilna grupa \"{{ group }}\" na {{ percent }}%",
+      "flexMessage": "Fleksibilna grupa \"{{ group }}\" potrošila je {{ spent }} od zajedničkog budžeta od {{ budgeted }} ({{ percent }}%).",
+      "incomeTitle": "Prihod ispod očekivanog",
+      "incomeMessage": "Vaše ukupno budžetsko finansiranje ({{ actual }}) iznosi {{ ratio }}% očekivanog prihoda ({{ expected }}) u ovom trenutku perioda.",
+      "netActivityTitle": "Aktivnost budžeta",
+      "netSpendingMessage": "Neto potrošnja: {{ spent }}. Budžet: {{ budgeted }}.",
+      "netIncomeMessage": "Neto budžetsko finansiranje: {{ actual }}. Očekivani prihod do danas: {{ expected }}.",
+      "milestoneTitle": "Budžet je u planu",
+      "milestoneMessage": "Prošli ste {{ progress }}% perioda i iskoristili samo {{ percent }}% ukupnog budžeta. Samo tako!",
+      "seasonalTitle": "Očekuje se sezonski skok za {{ category }}",
+      "seasonalMessage": "Prošle godine u mesecu {{ month }} potrošili ste {{ increase }}x više nego obično na {{ category }}. Razmislite o prilagođavanju budžeta."
+    },
+    "priceMovement": {
+      "title": "Upozorenje o promeni cene: {{ symbol }} ({{ percent }}%)",
+      "message": "{{ symbol }}: {{ percent }}% u odnosu na prethodnu dostupnu sesiju."
+    },
+    "bankSync": {
+      "expiringTitleToday": "{{ institution }}: pristup banci ističe danas",
+      "expiringTitleOneDay": "{{ institution }}: pristup banci ističe u roku od 1 dana",
+      "expiringTitleDays": "{{ institution }}: pristup banci ističe u roku od {{ days }} dana",
+      "expiringMessage": "Vaša saglasnost da Monize čita {{ institution }} ističe {{ date }}. Obnovite vezu u Monize da nastavite sa sinhronizacijom.",
+      "expiredTitle": "{{ institution }}: pristup banci je istekao",
+      "expiredMessage": "Vaša saglasnost da Monize čita {{ institution }} je istekla. Obnovite vezu u Monize da nastavite sa sinhronizacijom.",
+      "failedTitle": "{{ institution }}: sinhronizacija nije uspela",
+      "failedMessage": "Dnevna sinhronizacija {{ institution }} nije uspela za: {{ accounts }}. Otvorite podešavanja sinhronizacije banke da vidite zašto.",
+      "failedCredentialsMessage": "Dnevna sinhronizacija {{ institution }} nije mogla da počne jer kredencijali za sinhronizaciju banke nedostaju ili su odbijeni. Proverite ih u podešavanjima sinhronizacije banke.",
+      "unnamedAccount": "račun",
+      "importedTitle": "{{ institution }}: uvezene nove transakcije",
+      "importedMessage": "Transakcije koje je dnevna sinhronizacija uvezla iz {{ institution }}: {{ imported }}.",
+      "importedNoneTitle": "{{ institution }}: nema novih transakcija",
+      "importedNoneMessage": "Dnevna sinhronizacija {{ institution }} nije našla nove transakcije.",
+      "duplicatesHeldTitle": "{{ institution }}: mogući duplikati za pregled",
+      "duplicatesHeldMessage": "Dnevna sinhronizacija {{ institution }} zadržala je transakcije koje liče na one već u vašim računima: {{ held }}. Otvorite podešavanja sinhronizacije banke da odlučite šta ćete s njima."
+    },
+    "bond": {
+      "maturitySoonTitle": "{{ series }} dospeva {{ date }}",
+      "maturitySoonMessage": "{{ quantity }} x {{ series }} dospeva {{ date }}. {{ payout }}",
+      "interestTitle": "{{ series }}: isplata kamate {{ date }}",
+      "interestMessage": "{{ quantity }} x {{ series }} isplaćuje {{ amount }} kamate {{ date }}. Knjižite je na stranici hartije ako još nije na vašem računu.",
+      "interestMessageUnknown": "{{ quantity }} x {{ series }} isplaćuje kamatu {{ date }}. Iznos još nije poznat: stopa od koje zavisi nije objavljena.",
+      "rateResetTitle": "{{ series }}: novi kamatni period",
+      "rateResetMessage": "{{ series }} je ušla u period {{ period }} dana {{ date }} po stopi od {{ rate }} godišnje.",
+      "unbookedTitle": "{{ series }}: dospela, otkup nije knjižen",
+      "unbookedMessage": "{{ quantity }} x {{ series }} dospelo je {{ date }}, a otkup nije knjižen. {{ payout }} Knjižite otkup na stranici hartije.",
+      "payoutKnown": "Isplata iznosi {{ payout }}.",
+      "payoutUnknown": "Isplata još nije poznata: {{ reason }}.",
+      "reason": {
+        "RATE_UNKNOWN": "stopa od koje zavisi još nije objavljena",
+        "TERMS_INCOMPLETE": "uslovi serije su nepotpuni",
+        "PURCHASE_OUTSIDE_SALE_WINDOW": "datum kupovine je van perioda prodaje serije",
+        "PURCHASE_AFTER_MATURITY": "datum kupovine je na datum dospeća serije ili posle njega",
+        "other": "ne može se izračunati iz sačuvanih podataka"
+      },
+      "benchmarkTitle": "{{ benchmark }}: novo zapažanje {{ observation }}",
+      "benchmarkMessage": "{{ publisher }} je objavio {{ benchmark }} za {{ observation }}: {{ value }}. Čita ga {{ series }}.",
+      "benchmarkMessageMore": "{{ publisher }} je objavio {{ benchmark }} za {{ observation }}: {{ value }}. Čita ga {{ series }} i još {{ more }}.",
+      "missingTitle": "Podaci o obveznicama još nisu poznati",
+      "missingMessage": "Neki podaci o obveznicama ne mogu se izračunati: {{ causes }}.",
+      "benchmarks": {
+        "PL_CPI_GUS_YOY": "CPI, 12 meseci (GUS)",
+        "PL_NBP_REFERENCE": "Referentna stopa NBP"
+      },
+      "cause": {
+        "observation": "zapažanje {{ observation }} za {{ benchmark }} ({{ publisher }}) nije sačuvano: još nije objavljeno ili izvor nije preuzet od tada; osvežite na stranici obveznice",
+        "observationNoPublisher": "zapažanje {{ observation }} za {{ benchmark }} nije sačuvano: još nije objavljeno ili izvor nije preuzet od tada; osvežite na stranici obveznice",
+        "terms": "uslovi serije {{ series }} su nepotpuni; osvežite seriju na stranici obveznice",
+        "purchase": "kupovina serije {{ series }} dana {{ date }} je van perioda prodaje ({{ from }} do {{ to }}); ispravite datum kupovine",
+        "purchaseAfterMaturity": "kupovina serije {{ series }} dana {{ date }} je na datum dospeća ({{ maturity }}) ili posle njega; ispravite datum kupovine",
+        "lots": "lotovi se ne mogu izvesti iz knjige ({{ code }}); ispravite knjigu",
+        "lotsRow": "{{ action }} od {{ date }} onemogućava izvođenje lotova ({{ code }}); ispravite transakciju",
+        "lotsRowSeries": "{{ action }} od {{ date }} nije svrstana u seriju ({{ code }}); izaberite seriju na toj transakciji",
+        "lotsRowRemoval": "{{ action }} od {{ date }} uklanja više nego što račun drži te serije ({{ code }}); ispravite transakciju"
+      },
+      "action": {
+        "BUY": "kupovina",
+        "SELL": "prodaja",
+        "REINVEST": "reinvestiranje",
+        "ADD_SHARES": "dodavanje udela",
+        "REMOVE_SHARES": "uklanjanje udela",
+        "SPLIT": "podela akcija",
+        "TRANSFER_IN": "dolazni prenos",
+        "TRANSFER_OUT": "odlazni prenos",
+        "other": "transakcija"
+      }
+    },
+    "shared": {
+      "title": "Zajednički troškovi",
+      "message": "Zajednička grupa ima novost. Otvorite Monize da je pregledate."
+    }
+  },
+  "backupOffsite": {
+    "copySubject": "Monize rezervna kopija {{ filename }}",
+    "copyHeading": "Vaša Monize rezervna kopija je u prilogu",
+    "copyIntro": "Ovo je automatska {{ tier }} rezervna kopija vašeg Monize naloga za {{ date }}. Fajl je u prilogu ovog imejla.",
+    "copyEncrypted": "Prilog je šifrovan vašom lozinkom za Monize rezervne kopije. Ne može se otvoriti bez te lozinke, a Monize je ne može povratiti -- čuvajte lozinku na nekom drugom mestu, a ne u ovom sandučetu.",
+    "copyRestore": "Da biste je vratili, otvorite Monize, idite na Podešavanja, Rezervne kopije i vraćanje, otpremite ovaj fajl i unesite lozinku za rezervne kopije.",
+    "copyVerify": "SHA-256 iznad odnosi se na priložene bajtove, pa kasnije možete proveriti da je kopija koju ste sačuvali ona koju je ovaj imejl isporučio.",
+    "tooLargeSubject": "Monize rezervna kopija {{ filename }} bila je prevelika za slanje imejlom",
+    "tooLargeHeading": "Vaša Monize rezervna kopija nije poslata imejlom",
+    "tooLargeIntro": "Današnja rezervna kopija je {{ size }}, što premašuje ograničenje od {{ limit }} koje ova instalacija dozvoljava za rezervnu kopiju poslatu imejlom (BACKUP_EMAIL_MAX_BYTES).",
+    "tooLargeNoBytes": "Ništa nije priloženo uz ovaj imejl i ne nudi se veza za preuzimanje -- veza bi zahtevala kredencijal koji može čitati vaše rezervne kopije iz skladišta, a ova funkcija ga ne drži.",
+    "tooLargeUnaffected": "Sama rezervna kopija je normalno zapisana. Kopija na ovom serveru nije pogođena, kao ni kopija na vašem S3 odredištu ako ga imate uključenog.",
+    "tooLargeWhatToDo": "Da biste čuvali kopiju ovolike rezervne kopije van mašine, preuzmite je iz Podešavanja, Rezervne kopije i vraćanje, uključite S3 odredište ili zamolite administratora da podigne ograničenje za imejl.",
+    "labelFile": "Fajl",
+    "labelSize": "Veličina",
+    "labelTier": "Zadržavanje",
+    "labelLimit": "Ograničenje imejla",
+    "labelDigest": "SHA-256",
+    "tierDaily": "dnevna",
+    "tierWeekly": "nedeljna",
+    "tierMonthly": "mesečna"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "page": {
+    "title": "Valute",
+    "subtitle": "Upravljaj valutama koje se koriste na tvojim računima i hartijama od vrednosti",
+    "refreshRates": "Osveži kurseve",
+    "refreshing": "Osvežavanje...",
+    "statusFilterLabel": "Status",
+    "newCurrency": "+ Nova valuta",
+    "searchPlaceholder": "Pretraži po oznaci ili nazivu...",
+    "statusAll": "Sve ({count})",
+    "statusActive": "Aktivne ({count})",
+    "statusInactive": "Neaktivne ({count})",
+    "modalTitleEdit": "Izmena valute",
+    "modalTitleNew": "Nova valuta",
+    "loading": "Učitavanje valuta...",
+    "count": "{count, plural, one {# valuta} few {# valute} other {# valuta}}",
+    "providers": {
+      "line": "Kursevi iz: {providers}",
+      "separator": ", pa ",
+      "names": {
+        "euro_fixed": "Kursevi konverzije evra (fiksni)",
+        "nbs": "Narodna banka Srbije (NBS)",
+        "frankfurter_v2": "Frankfurter (kursevi centralnih banaka)",
+        "yahoo": "Yahoo Finance",
+        "crypto": "Kripto parovi (Yahoo)"
+      }
+    },
+    "toasts": {
+      "loadFailed": "Učitavanje valuta nije uspelo",
+      "updated": "Valuta je uspešno ažurirana",
+      "created": "Valuta je uspešno napravljena",
+      "updateFailed": "Ažuriranje valute nije uspelo",
+      "createFailed": "Pravljenje valute nije uspelo",
+      "deactivated": "Valuta je deaktivirana",
+      "activated": "Valuta je aktivirana",
+      "statusFailed": "Ažuriranje statusa valute nije uspelo",
+      "ratesRefreshed": "Kursevi su osveženi: ažurirano parova: {updated}",
+      "ratesRefreshedWithFailed": "Kursevi su osveženi: ažurirano {updated}, neuspešno {failed}",
+      "ratesAllFailed": "Nijedan kurs nije mogao da se preuzme; provajder nije odgovorio",
+      "ratesFailed": "Osvežavanje kurseva nije uspelo"
+    },
+    "summary": {
+      "totalCurrencies": "Ukupno valuta",
+      "active": "Aktivne",
+      "inactive": "Neaktivne"
+    }
+  },
+  "list": {
+    "columns": {
+      "code": "Oznaka",
+      "name": "Naziv",
+      "symbol": "Simbol",
+      "decimals": "Decimale",
+      "usage": "Upotreba",
+      "rate": "Kurs ({currency})",
+      "status": "Status",
+      "actions": "Radnje"
+    },
+    "defaultBadge": "Podrazumevana",
+    "cryptoBadge": "Kripto",
+    "noPriceSymbol": "Nema simbola cene",
+    "statusBadge": {
+      "active": "Aktivna",
+      "activeShort": "Akt",
+      "inactive": "Neaktivna",
+      "inactiveShort": "Neakt"
+    },
+    "actions": {
+      "edit": "Izmeni",
+      "deactivate": "Deaktiviraj",
+      "activate": "Aktiviraj",
+      "details": "Detalji"
+    },
+    "contextMenu": {
+      "editCurrency": "Izmeni valutu",
+      "deactivate": "Deaktiviraj",
+      "activate": "Aktiviraj",
+      "deleteCurrency": "Obriši valutu"
+    },
+    "usageAccounts": "{count, plural, one {# račun} few {# računa} other {# računa}}",
+    "usageSecurities": "{count, plural, one {# hartija} few {# hartije} other {# hartija}}",
+    "rateHelp": "Vrednost jedne jedinice svake valute u {currency}.",
+    "rateMissing": "Nema sačuvanog kursa za {from} u {to}.",
+    "empty": {
+      "title": "Nema valuta",
+      "subtitle": "Počni dodavanjem valute."
+    },
+    "deleteConfirm": {
+      "title": "Obrisati \"{code}\"?",
+      "message": "Ova valuta će biti trajno obrisana. To radi samo ako valutu ne koristi nijedan račun ni hartija od vrednosti.",
+      "confirmLabel": "Obriši",
+      "cancelLabel": "Otkaži"
+    },
+    "toasts": {
+      "deleted": "Valuta je uspešno obrisana",
+      "deleteFailed": "Brisanje valute nije uspelo. Možda se koristi."
+    }
+  },
+  "form": {
+    "codeLabel": "Oznaka valute",
+    "codePlaceholder": "npr. USD, EUR, GBP",
+    "nameLabel": "Naziv",
+    "namePlaceholderCreate": "npr. Kanadski dolar, Malezija, Ringit (koristi se i za pretragu)",
+    "namePlaceholderEdit": "npr. Kanadski dolar",
+    "symbolLabel": "Simbol",
+    "symbolPlaceholder": "npr. $, €, £, ¥",
+    "decimalPlacesLabel": "Broj decimala",
+    "kindLabel": "Vrsta",
+    "kindOptions": {
+      "fiat": "Zvanična valuta",
+      "crypto": "Kriptovaluta"
+    },
+    "kindLocked": "{code} se koristi, pa se njegova vrsta ne može menjati.",
+    "quoteSymbolLabel": "Simbol cene (opciono)",
+    "quoteSymbolPlaceholder": "npr. BTC-EUR",
+    "quoteSymbolHelp": "Yahoo Finance simbol po kome se kovanica ceni: njena oznaka, crtica i valuta u kojoj se kotira, na primer BTC-EUR. Kursevi za kovanicu preuzimaju se preko njega.",
+    "verifyButton": "Proveri",
+    "quoteSymbolPricedIn": "Cena u valuti {currency}",
+    "quoteSymbolMissing": "Bez simbola cene valuta nema kurs.",
+    "quoteSymbolNotCrypto": "{symbol} nije kriptovaluta. Unesi par kovanice, na primer BTC-EUR.",
+    "quoteSymbolNotFound": "Nijedna kriptovaluta nije pronađena za {symbol}",
+    "lookupButton": "Potraži",
+    "lookingUp": "Pretraga...",
+    "clearButton": "Obriši",
+    "clearTitle": "Obriši sva polja",
+    "submitCreate": "Napravi valutu",
+    "submitUpdate": "Ažuriraj valutu",
+    "inactiveNotice": "{code} je već na tvojoj listi, ali je neaktivna.",
+    "nonIsoNotice": "{code} nije standardna oznaka valute. Ako je reč o kriptovaluti, postavi vrstu na Kriptovaluta. <guide>Pročitaj o kriptovalutama u korisničkom vodiču</guide>.",
+    "switchToCrypto": "Koristi kriptovalutu",
+    "cryptoPrecisionNotice": "Iznosi u kriptovaluti čuvaju se na najviše osam decimala, što je preciznost sa kojom se skladište, pa se provizija manja od {smallest} ne može uneti. <guide>Pogledaj kako se evidentiraju provizije novčanika</guide>.",
+    "reactivateButton": "Ponovo aktiviraj {code}",
+    "reactivating": "Ponovna aktivacija...",
+    "toasts": {
+      "lookupTooShort": "Unesi oznaku ili naziv valute (najmanje 2 znaka) za pretragu",
+      "found": "Pronađeno: {details}",
+      "notFound": "Nijedna valuta nije pronađena za \"{query}\"",
+      "lookupFailed": "Pretraga nije uspela - pokušaj ponovo",
+      "reactivateFailed": "Ponovna aktivacija valute nije uspela",
+      "verifyEmpty": "Unesi simbol cene, na primer BTC-EUR, za proveru",
+      "verifyFailed": "Provera simbola cene nije uspela"
+    }
+  },
+  "validation": {
+    "codeLength": "Oznaka valute mora imati tačno 3 znaka",
+    "nameRequired": "Naziv je obavezan",
+    "nameMax": "Naziv može imati najviše 100 znakova",
+    "symbolRequired": "Simbol je obavezan",
+    "symbolMax": "Simbol može imati najviše 10 znakova",
+    "quoteSymbolMax": "Simbol cene može imati najviše 20 znakova",
+    "quoteSymbolRequiresCrypto": "Samo kriptovaluta ima simbol cene",
+    "quoteSymbolNotAPair": "Unesi par kao što je BTC-EUR: kovanica, crtica i trocifrena oznaka valute"
+  },
+  "rateHistory": {
+    "title": "Istorija kurseva",
+    "stored": "Sačuvana istorija: {start} do {end} ({count} zapažanja)",
+    "none": "Nema sačuvane istorije za {pair}",
+    "loading": "Provera sačuvane istorije kurseva...",
+    "loadFailed": "Sačuvana istorija kurseva nije mogla da se pročita",
+    "fillGaps": "Popuni praznine u istoriji kurseva",
+    "filling": "Preuzimanje kurseva koji nedostaju...",
+    "fillGapsTitle": "Preuzima dnevne kurseve koji nedostaju tvojim izveštajima, od prvog datuma u kom tvoji podaci koriste {code} do danas.",
+    "hint": "Izveštaji sa datumom pre prvog sačuvanog kursa ne mogu da pretvaraju {pair}.",
+    "toasts": {
+      "filled": "Sačuvano kurseva: {count}; istorija sada počinje {start}",
+      "partial": "Sačuvano kurseva: {count}; istorija sada počinje {start}. Još praznina za preuzimanje: {windows}, pritisni ponovo da nastaviš.",
+      "moreToFetch": "Ovog puta nijedan kurs nije sačuvan; još praznina za preuzimanje: {windows}, pritisni ponovo da nastaviš.",
+      "noGaps": "{pair} već ima dnevni kurs za svaki datum koji tvoji izveštaji traže",
+      "noNewRates": "Za {pair} nije sačuvan nijedan novi kurs",
+      "unused": "Nijedan tvoj račun, pozicija ni transakcija ne koristi {code}, pa nema kurseva za preuzimanje",
+      "providerFloor": "Provajder nema kurseve za {pair} pre {date}",
+      "failed": "Istorija kurseva nije mogla da se popuni"
+    }
+  }
+}

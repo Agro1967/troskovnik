@@ -41,6 +41,7 @@ const PROVIDER_SOURCE_SLUGS = [
   "frankfurter_v2",
   "yahoo_crypto",
   "euro_fixed",
+  "nbs",
 ] as const;
 
 const SOURCE_LITERAL = new RegExp(

@@ -1,0 +1,53 @@
+{
+  "page": {
+    "title": "Uvidi u potrošnju",
+    "subtitle": "Analiza tvojih obrazaca potrošnje i odstupanja uz pomoć AI"
+  },
+  "list": {
+    "refreshButton": "Osveži uvide",
+    "refreshAge": "({time})",
+    "summary": {
+      "active": "Aktivni uvidi",
+      "alerts": "Upozorenja",
+      "warnings": "Opomene"
+    },
+    "allTypes": "Sve vrste",
+    "typeFilterLabel": "Vrsta",
+    "severityFilterLabel": "Ozbiljnost",
+    "severityFilter": {
+      "all": "Sve ({count})",
+      "alert": "Upozorenja ({count})",
+      "warning": "Opomene ({count})",
+      "info": "Informacije ({count})"
+    },
+    "showDismissed": "Prikaži odbačene",
+    "emptyNoInsights": "Uvidi još nisu generisani. Klikni na „Osveži uvide“ da analiziraš svoje obrasce potrošnje.",
+    "emptyFiltered": "Nijedan uvid ne odgovara trenutnim filterima.",
+    "generateButton": "Generiši uvide",
+    "errorLoadFailed": "Učitavanje uvida nije uspelo. Pokušaj ponovo.",
+    "errorGenerateFailed": "Generisanje uvida nije uspelo. Proveri da li imaš podešenog AI provajdera.",
+    "errorDismissFailed": "Odbacivanje uvida nije uspelo. Pokušaj ponovo.",
+    "errorTimeout": "Generisanje uvida traje duže nego što se očekivalo. Sačekaj ili osveži stranicu."
+  },
+  "card": {
+    "dismiss": "Odbaci",
+    "dismissing": "Odbacivanje..."
+  },
+  "notConfigured": {
+    "heading": "AI nije podešen",
+    "message": "Nije podešen nijedan AI provajder. Da bi koristio Uvide u potrošnju, {link} u podešavanjima."
+  },
+  "insightTypes": {
+    "anomaly": "Odstupanje",
+    "trend": "Trend",
+    "subscription": "Pretplata",
+    "budget_pace": "Tempo budžeta",
+    "seasonal": "Sezonsko",
+    "new_recurring": "Nova ponavljajuća"
+  },
+  "insightSeverities": {
+    "info": "Informacija",
+    "warning": "Opomena",
+    "alert": "Upozorenje"
+  }
+}

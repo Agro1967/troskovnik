@@ -1,0 +1,120 @@
+{
+  "view": {
+    "label": "Prikaz",
+    "table": "Tabela",
+    "calendar": "Kalendar"
+  },
+  "grid": {
+    "label": "Mesec"
+  },
+  "toolbar": {
+    "layers": "Slojevi"
+  },
+  "layers": {
+    "transactions": "Transakcije",
+    "balances": "Stanja",
+    "values": "Vrednosti",
+    "dailyChange": "Dnevna promena"
+  },
+  "legend": {
+    "label": "Legenda",
+    "scheduled": "Zakazano"
+  },
+  "chip": {
+    "noPayee": "Bez primaoca",
+    "overdue": "Kasni",
+    "scheduled": "Zakazano",
+    "noSymbol": "Bez simbola"
+  },
+  "day": {
+    "itemCount": "{count, plural, one {# stavka} few {# stavke} other {# stavki}}",
+    "moreChips": "+ još {count}",
+    "newTransaction": "Nova transakcija na ovaj dan",
+    "noItems": "Nema ničega na ovaj dan.",
+    "scheduledHint": "Zakazano. Otvori Obaveze i uplate da to promeniš.",
+    "newInvestmentTransaction": "Nova investiciona transakcija na ovaj dan"
+  },
+  "banner": {
+    "title": "Neki iznosi nisu prikazani",
+    "rowCap": "Ovaj mesec ima {count} transakcija, više nego što kalendar može da prikaže ({limit}). Suzi filtere da bi ih video.",
+    "scheduledUnavailable": "Zakazane stavke nije bilo moguće učitati za ovaj mesec. Prikazani redovi su potpuni; zakazani nedostaju.",
+    "scheduledTruncated": "Neke zakazane stavke se ne prikazuju ovoliko unapred. Priđi bliže današnjem danu da vidiš sve.",
+    "balancesScopeEmpty": "Nijedan račun nije obuhvaćen, pa nema stanja za prikaz. Izaberi račun u filterima.",
+    "balancesMissingRates": "Kurs za {pairs} nije dostupan za pojedine dane ovog meseca, pa ti zbirovi nisu prikazani. Otvori Valute i osveži kurseve.",
+    "balancesForecastGaps": "Projektovano stanje je izostavljeno jer za ove zakazane stavke još nije moguće odrediti vrednost: {schedules}.",
+    "balancesForecastWithheld": "Projektovano stanje je izostavljeno: za bar jednu zakazanu stavku još nije moguće odrediti vrednost, a razlog nije prijavljen.",
+    "balancesUnforecastable": "{count, plural, one {# obuhvaćeni račun nema sopstvenu projekciju, pa su projektovani zbirovi izostavljeni.} few {# obuhvaćena računa nemaju sopstvenu projekciju, pa su projektovani zbirovi izostavljeni.} other {# obuhvaćenih računa nema sopstvenu projekciju, pa su projektovani zbirovi izostavljeni.}}",
+    "valuesUnpriced": "Cena za {securities} nije dostupna za pojedine dane ovog meseca, pa te vrednosti nisu prikazane. Dodaj cenu u istoriji cena hartije od vrednosti ili osveži cene.",
+    "valuesMissingRates": "Kurs za {pairs} nije dostupan za pojedine dane ovog meseca, pa te vrednosti nisu prikazane. Otvori Valute i osveži kurseve.",
+    "notesUnavailable": "Tvoje beleške za ovaj mesec nije bilo moguće učitati. Sve što si napisao i dalje je sačuvano."
+  },
+  "errors": {
+    "monthFailed": "Ovaj mesec nije bilo moguće učitati.",
+    "balancesFailed": "Stanja za ovaj mesec nije bilo moguće učitati.",
+    "valuesFailed": "Vrednosti portfolija za ovaj mesec nije bilo moguće učitati.",
+    "movementsFailed": "Dnevne promene za ovaj mesec nije bilo moguće učitati.",
+    "movementDetailFailed": "Raspodelu za ovaj dan nije bilo moguće učitati."
+  },
+  "balance": {
+    "actualTitle": "Stanje na kraju dana",
+    "projectedTitle": "Projektovano stanje",
+    "projected": "Projektovano",
+    "projectedHint": "Projektovano na osnovu stanja na kraju današnjeg dana i svih zakazanih stavki do ovog dana.",
+    "projectedFromItems": "Projektovano na osnovu stanja na kraju današnjeg dana i svih zakazanih stavki do ovog dana, uključujući i one navedene ispod.",
+    "partial": "Delimično: za deo obuhvata moglo se izračunati {amount}, a za ostatak nije, pa ukupan zbir nije prikazan.",
+    "missingRates": "Nema kursa za {pairs} na dan za koji se ovaj iznos vrednuje. Otvori Valute i osveži kurseve.",
+    "unforecastable": "{count, plural, one {# obuhvaćeni račun nema sopstvenu projekciju, pa je projektovani zbir izostavljen.} few {# obuhvaćena računa nemaju sopstvenu projekciju, pa je projektovani zbir izostavljen.} other {# obuhvaćenih računa nema sopstvenu projekciju, pa je projektovani zbir izostavljen.}}"
+  },
+  "value": {
+    "title": "Vrednost portfolija",
+    "unpriced": "Cena za {securities} nije dostupna za ovaj dan, pa vrednost nije prikazana. Dodaj cenu u istoriji cena hartije od vrednosti ili osveži cene.",
+    "missingRates": "Nema kursa za {pairs} na ovaj dan, pa vrednost nije prikazana. Otvori Valute i osveži kurseve."
+  },
+  "change": {
+    "openDetail": "Prikaži šta se promenilo na ovaj dan",
+    "detailTitle": "Šta se promenilo dana {date}",
+    "headline": "Kretanje na tržištu",
+    "headlineValue": "{amount} ({percent})",
+    "gains": "Dobici",
+    "losses": "Gubici",
+    "unchanged": "{count, plural, one {# hartija od vrednosti je zatvorena bez promene.} few {# hartije od vrednosti su zatvorene bez promene.} other {# hartija od vrednosti je zatvoreno bez promene.}}",
+    "remainder": "Gotovina, isplate i trgovanje",
+    "row": "{quantity} akcija, {from} do {to} {currency}",
+    "reasons": {
+      "notTradingDay": "Nijedna posedovana hartija nije imala cenu na ovaj dan, pa nema berzanske sesije za prikaz.",
+      "unpricedHolding": "Jedna pozicija nije imala cenu ni na ovaj ni na prethodni dan, pa je kretanje nepoznato.",
+      "missingRate": "Nedostajao je kurs, pa kretanje nije moglo da se preračuna.",
+      "flowIncomplete": "Uplata ili isplata na ovaj dan nije mogla da se preračuna, pa se kretanje ne može odvojiti od nje.",
+      "cashIncomplete": "Gotovinski račun nije prijavio stanje za ovaj dan, pa je vrednost dana nepotpuna, a kretanje nepoznato.",
+      "noPriorValue": "Nema ranije vrednosti sa kojom bi se ovaj dan uporedio.",
+      "zeroBaseline": "Portfolio je prethodnog dana bio prazan, pa nema procenta za izračunavanje."
+    }
+  },
+  "notes": {
+    "title": "Beleška",
+    "add": "Dodaj belešku",
+    "saveFailed": "Belešku nije bilo moguće sačuvati. Pokušaj ponovo.",
+    "deleteFailed": "Belešku nije bilo moguće obrisati. Pokušaj ponovo.",
+    "deleteTitle": "Obrisati ovu belešku?",
+    "deleteMessage": "Beleška na ovaj dan se uklanja. Ovo se ne može poništiti.",
+    "discardTitle": "Odbaciti ovu belešku?",
+    "discardMessage": "Beleška koju pišeš nije sačuvana. Napuštanjem ovog dana se odbacuje.",
+    "discardConfirm": "Odbaci",
+    "startDate": "Prvi dan",
+    "endDate": "Poslednji dan",
+    "spanRange": "{start} do {end}",
+    "spanCount": "{count, plural, one {# dan} few {# dana} other {# dana}}",
+    "spanBackwards": "Poslednji dan ne može biti pre prvog.",
+    "spanTooLong": "Beleška može obuhvatiti najviše {days} dana.",
+    "spanMissesDay": "Izabrani dani ne uključuju dan na koji pišeš ovu belešku.",
+    "deleteSpanMessage": "{count, plural, one {Beleška na ovaj dan se uklanja. Ovo se ne može poništiti.} few {Ova beleška obuhvata # dana i briše se sa svih. Ovo se ne može poništiti.} other {Ova beleška obuhvata # dana i briše se sa svih. Ovo se ne može poništiti.}}"
+  },
+  "monthPicker": {
+    "title": "Idi na drugi mesec",
+    "typeLabel": "Unesi mesec ili godinu",
+    "placeholder": "npr. mar 1998, 1998-03, 3/1998",
+    "unreadable": "Ovo nije mesec koji možemo da pročitamo. Probaj godinu, naziv meseca ili 1998-03.",
+    "previousYear": "Prethodna godina",
+    "nextYear": "Sledeća godina"
+  }
+}

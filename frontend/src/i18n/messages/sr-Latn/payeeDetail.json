@@ -1,0 +1,154 @@
+{
+  "loading": "Učitavanje podataka o primaocu...",
+  "notFound": "Primalac nije pronađen",
+  "loadFailed": "Učitavanje podataka o primaocu nije uspelo",
+  "backToPayees": "Nazad na primaoce",
+  "error": {
+    "retry": "Pokušaj ponovo"
+  },
+  "header": {
+    "inactiveBadge": "Neaktivan",
+    "edit": "Izmeni",
+    "merge": "Spoji",
+    "deactivate": "Deaktiviraj",
+    "reactivate": "Ponovo aktiviraj",
+    "viewTransactions": "Prikaži transakcije",
+    "switchPayee": "Promeni primaoca",
+    "switchPlaceholder": "Filtriraj primaoce...",
+    "switchNoMatches": "Nijedan primalac se ne poklapa",
+    "visitWebsite": "Otvori veb-sajt primaoca {name} u novoj kartici",
+    "since": "Primalac od {date}"
+  },
+  "toasts": {
+    "deactivated": "{name} je deaktiviran",
+    "deactivateFailed": "Deaktiviranje primaoca nije uspelo",
+    "reactivated": "{name} je ponovo aktiviran",
+    "reactivateFailed": "Ponovna aktivacija primaoca nije uspela"
+  },
+  "deactivate": {
+    "confirmTitle": "Deaktiviraj primaoca",
+    "confirmMessage": "Deaktivirati {name}? Zadržava istoriju, ali se više ne pojavljuje u predlozima primalaca. Možeš ga ponovo aktivirati u bilo kom trenutku.",
+    "confirmButton": "Deaktiviraj"
+  },
+  "summary": {
+    "spentThisYear": "Potrošeno ove godine",
+    "receivedThisYear": "Primljeno ove godine",
+    "vsLastYear": "{percent} u odnosu na isti period prošle godine",
+    "vsLastYearNew": "Ništa u ovom periodu prošle godine",
+    "averageTransaction": "Prosečna transakcija",
+    "transactions": "Transakcije",
+    "sinceYear": "Od {year}",
+    "lastTransaction": "Poslednja transakcija",
+    "recurring": "Ponavljajuće",
+    "recurringValue": "{cadence} · ~{amount}",
+    "priceUp": "Više od {amount}",
+    "priceDown": "Manje od {amount}",
+    "uncategorized": "Bez kategorije",
+    "uncategorizedApply": "Klikni da primeniš podrazumevanu kategoriju",
+    "uncategorizedSetDefault": "Klikni da postaviš podrazumevanu kategoriju",
+    "convertedNote": "Pretvoreno u {currency}"
+  },
+  "cadence": {
+    "weekly": "Nedeljno",
+    "biweekly": "Svake 2 nedelje",
+    "monthly": "Mesečno",
+    "quarterly": "Kvartalno",
+    "yearly": "Godišnje"
+  },
+  "topCategories": {
+    "title": "Najveće kategorije",
+    "subtitle": "Poslednjih 12 meseci",
+    "empty": "Nema potrošnje u poslednjih 12 meseci",
+    "uncategorized": "Bez kategorije",
+    "subtitleAllTime": "Za sve vreme",
+    "emptyAllTime": "Nema evidentirane potrošnje za ovog primaoca",
+    "range12m": "12 meseci",
+    "rangeAll": "Sve vreme"
+  },
+  "accountsPanel": {
+    "title": "Plaćeno sa računa",
+    "subtitle": "Za sve vreme",
+    "empty": "Još nema transakcija"
+  },
+  "recurringPanel": {
+    "title": "Obaveze i ponavljajuće uplate",
+    "empty": "Nije otkriven ponavljajući obrazac u poslednjih 12 meseci",
+    "detectedTooltip": "Otkriveno iz ponovljenih naplata u poslednjih 12 meseci.",
+    "frequencyValue": "{cadence} · {amount}",
+    "wasAmount": "bilo {amount}",
+    "usualDay": "Obično oko {day}. dana u mesecu",
+    "nextBill": "Sledeći račun",
+    "nextBillLoadFailed": "Sledeći račun nije mogao da se učita.",
+    "viewBills": "Prikaži u Obaveze i uplate"
+  },
+  "keyInfo": {
+    "title": "Ključne informacije",
+    "defaultCategory": "Podrazumevana kategorija",
+    "status": "Status",
+    "active": "Aktivan",
+    "inactive": "Neaktivan",
+    "created": "Dodat",
+    "firstTransaction": "Prva transakcija",
+    "lastTransaction": "Poslednja transakcija",
+    "aliases": "Aliasi",
+    "largestTransaction": "Najveća transakcija",
+    "largestValue": "{amount} dana {date}",
+    "largestUnknownRates": "Nepoznato: nema kursa iz {currencies} u {reportingCurrency}. Dodaj ili osveži kurseve na stranici Valute.",
+    "overpaymentFor": "Primalac prekomerne uplate za",
+    "website": "Veb-sajt",
+    "address": "Adresa",
+    "phone": "Telefon",
+    "email": "E-pošta",
+    "notes": "Beleške"
+  },
+  "tabs": {
+    "ariaLabel": "Odeljci detalja primaoca",
+    "overview": "Pregled",
+    "transactions": "Transakcije",
+    "aliases": "Aliasi"
+  },
+  "transactionsTab": {
+    "title": "Transakcije",
+    "empty": "Za ovog primaoca još nema transakcija",
+    "loadFailed": "Učitavanje transakcija nije uspelo",
+    "titleWithCount": "Transakcije ({count})",
+    "openInRegister": "Otvori u registru"
+  },
+  "aliasesTab": {
+    "description": "Aliasi preslikavaju nazive uvezenih transakcija na ovog primaoca. Dozvoljeni su džokeri, npr. STARBUCKS*."
+  },
+  "applyDefault": {
+    "confirmTitle": "Primeni podrazumevanu kategoriju",
+    "confirmMessage": "Dodeliti {category} za {count, plural, one {# transakciju bez kategorije} few {# transakcije bez kategorije} other {# transakcija bez kategorije}} od primaoca {name}? Ručno kategorisane transakcije ostaju nepromenjene.",
+    "confirmButton": "Primeni",
+    "applied": "{count, plural, one {# transakcija kategorisana} few {# transakcije kategorisane} other {# transakcija kategorisano}}",
+    "failed": "Primena podrazumevane kategorije nije uspela"
+  },
+  "seasonality": {
+    "title": "Sezonalnost",
+    "tooltip": "Koliko košta tipičan mesec sa ovim primaocem, u proseku kroz sve godine istorije.",
+    "peak": "Potrošnja se koncentriše u periodu: {month}.",
+    "even": "Potrošnja je ravnomerno raspoređena tokom godine.",
+    "needsMoreHistory": "Potrebno je najmanje {years} godina istorije da bi se sezonski obrazac razlikovao od šuma.",
+    "empty": "Još nema potrošnje za razlaganje po mesecima",
+    "monthTooltip": "{month}: {amount} u proseku kroz {years, plural, one {# godinu} few {# godine} other {# godina}}"
+  },
+  "contactLookup": {
+    "button": "Potraži kontakt podatke",
+    "inProgress": "Pretraga...",
+    "nothingNew": "Nisu pronađeni novi kontakt podaci.",
+    "noProvider": "Podesi izvor pretrage u podešavanjima pretrage primalaca da bi pronašao kontakt podatke.",
+    "failed": "Pretraga nije mogla da se završi. Pokušaj ponovo kasnije.",
+    "dialogTitle": "Potvrdi kontakt podatke",
+    "dialogSubtitle": "Ništa se ne čuva za {name} dok ne potvrdiš.",
+    "pickMatch": "Taj naziv se poklapa sa: {count, plural, one {# firma} few {# firme} other {# firmi}}. Izaberi onu kojoj plaćaš:",
+    "unlabelledMatch": "Poklapanje bez naziva",
+    "willAdd": "Dodaj",
+    "willReplace": "Zameni",
+    "cancel": "Otkaži",
+    "confirm": "Sačuvaj {count, plural, one {# izmenu} few {# izmene} other {# izmena}}",
+    "applied": "{count, plural, one {Sačuvan # kontakt podatak} few {Sačuvana # kontakt podatka} other {Sačuvano # kontakt podataka}}",
+    "applyFailed": "Kontakt podaci nisu mogli da se sačuvaju",
+    "quotaExceeded": "Pretrage preko Google Places za ovaj mesec su iskorišćene. Povećaj ograničenje u podešavanjima pretrage primalaca ili sačekaj sledeći mesec."
+  }
+}

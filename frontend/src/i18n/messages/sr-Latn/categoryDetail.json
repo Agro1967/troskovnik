@@ -1,0 +1,119 @@
+{
+  "loading": "Učitavanje detalja kategorije...",
+  "notFound": "Kategorija nije pronađena",
+  "loadFailed": "Nije uspelo učitavanje detalja kategorije",
+  "backToCategories": "Nazad na kategorije",
+  "error": {
+    "retry": "Pokušaj ponovo"
+  },
+  "header": {
+    "incomePill": "Prihod",
+    "expensePill": "Rashod",
+    "systemBadge": "Sistemska",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "viewTransactions": "Prikaži transakcije",
+    "switchCategory": "Promeni kategoriju",
+    "switchPlaceholder": "Filtriraj kategorije...",
+    "switchNoMatches": "Nema odgovarajućih kategorija",
+    "since": "Kategorija od {date}",
+    "transferPill": "Prenos"
+  },
+  "summary": {
+    "spentThisYear": "Potrošeno ove godine",
+    "receivedThisYear": "Primljeno ove godine",
+    "vsLastYear": "{percent} u odnosu na isti period prošle godine",
+    "vsLastYearNew": "Nema ničega u istom periodu prošle godine",
+    "monthlyAverage": "Mesečni prosek",
+    "averageTransaction": "Prosečna transakcija",
+    "transactions": "Transakcije",
+    "sinceYear": "Od {year}",
+    "lastTransaction": "Poslednja transakcija",
+    "convertedNote": "Preračunato u {currency}",
+    "partialRatesNote": "Za neke mesece nema kursa",
+    "outgoingThisYear": "Odlivi ove godine",
+    "incomingThisYear": "Prilivi ove godine",
+    "netThisYear": "Neto ove godine"
+  },
+  "topPayees": {
+    "title": "Najčešći primaoci",
+    "subtitle": "Poslednjih 12 meseci",
+    "empty": "Nema aktivnosti u poslednjih 12 meseci",
+    "subtitleAllTime": "Sve vreme",
+    "emptyAllTime": "Za ovu kategoriju nema zabeležene aktivnosti",
+    "noPayee": "Bez primaoca",
+    "range12m": "12 meseci",
+    "rangeAll": "Sve vreme"
+  },
+  "subcategoriesPanel": {
+    "title": "Potkategorije",
+    "subtitle": "Sve vreme, svaka zajedno sa sopstvenim potkategorijama",
+    "empty": "Ova kategorija nema potkategorija",
+    "thisCategory": "Ova kategorija"
+  },
+  "accountsPanel": {
+    "title": "Plaćeno sa računa",
+    "subtitle": "Sve vreme",
+    "empty": "Još nema transakcija"
+  },
+  "scheduledPanel": {
+    "title": "Predstojeće zakazano",
+    "subtitle": "Obaveze i uplate u ovoj kategoriji",
+    "empty": "Ništa nije zakazano u ovoj kategoriji",
+    "loadFailed": "Nije moguće učitati zakazane obaveze.",
+    "categoriesLoadFailed": "Nije moguće učitati spisak kategorija, pa se zakazane obaveze njenih potkategorija ne mogu naći.",
+    "noPayee": "Bez primaoca"
+  },
+  "tagPanel": {
+    "title": "Raspodela po oznakama",
+    "subtitle": "Potrošnja u ovoj kategoriji po vrednosti oznake",
+    "keyLabel": "Ključ oznake"
+  },
+  "keyInfo": {
+    "title": "Osnovne informacije",
+    "type": "Tip",
+    "income": "Prihod",
+    "expense": "Rashod",
+    "parent": "Nadređena kategorija",
+    "subcategories": "Potkategorije",
+    "payees": "Primaoci",
+    "created": "Dodato",
+    "firstTransaction": "Prva transakcija",
+    "largestTransaction": "Najveća transakcija",
+    "largestValue": "{amount} dana {date}",
+    "largestUnknownRates": "Nepoznato: nema kursa iz {currencies} u {reportingCurrency}. Dodaj ili osveži kurseve na stranici Valute.",
+    "defaultFor": "Podrazumevana kategorija za",
+    "defaultForMore": "+ još {count}",
+    "description": "Opis",
+    "transfer": "Prenos"
+  },
+  "tabs": {
+    "ariaLabel": "Odeljci detalja kategorije",
+    "overview": "Pregled",
+    "transactions": "Transakcije",
+    "subcategories": "Potkategorije"
+  },
+  "transactionsTab": {
+    "title": "Transakcije",
+    "empty": "U ovoj kategoriji još nema transakcija",
+    "loadFailed": "Nije uspelo učitavanje transakcija",
+    "titleWithCount": "Transakcije ({count})",
+    "openInRegister": "Otvori u registru"
+  },
+  "subcategoriesTab": {
+    "loadFailed": "Nije moguće učitati spisak kategorija, pa se potkategorije ne mogu prikazati.",
+    "empty": "Ova kategorija nema potkategorija",
+    "name": "Naziv",
+    "total": "Ukupno",
+    "transactions": "Transakcije"
+  },
+  "seasonality": {
+    "title": "Sezonalnost",
+    "tooltip": "Koliko košta tipičan mesec u ovoj kategoriji, u proseku za sve godine istorije.",
+    "peak": "Potrošnja je koncentrisana u periodu: {month}.",
+    "even": "Potrošnja je ravnomerno raspoređena tokom godine.",
+    "needsMoreHistory": "Potrebno je najmanje {years} godina istorije da bi se sezonski obrazac mogao razlikovati od šuma.",
+    "empty": "Još nema potrošnje za raspodelu po mesecima",
+    "monthTooltip": "{month}: {amount} u proseku za {years, plural, one {# godinu} few {# godine} other {# godina}}"
+  }
+}

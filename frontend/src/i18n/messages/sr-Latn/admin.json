@@ -1,0 +1,214 @@
+{
+  "createUserModal": {
+    "title": "Dodaj korisnika",
+    "description": "Napravi novi nalog. Možeš poslati pozivnicu e-poštom, sam postaviti lozinku ili generisati privremenu za deljenje.",
+    "emailLabel": "E-pošta",
+    "emailPlaceholder": "korisnik@example.com",
+    "firstNameLabel": "Ime (opciono)",
+    "firstNamePlaceholder": "Ime",
+    "lastNameLabel": "Prezime (opciono)",
+    "lastNamePlaceholder": "Prezime",
+    "roleLabel": "Uloga",
+    "roleUser": "Korisnik",
+    "roleAdmin": "Administrator",
+    "credentialsLegend": "Pristupni podaci",
+    "inviteLabel": "Pošalji pozivnicu e-poštom za postavljanje lozinke",
+    "inviteSmtpNote": "Zahteva podešen SMTP.",
+    "setPasswordLabel": "Postavi lozinku odmah",
+    "tempPasswordLabel": "Generiši privremenu lozinku",
+    "tempPasswordNote": "Prikazuje se jednom nakon kreiranja. Korisnik mora da je promeni pri prvoj prijavi.",
+    "passwordFieldLabel": "Lozinka",
+    "passwordPlaceholder": "Postavi lozinku",
+    "createButton": "Kreiraj korisnika",
+    "validation": {
+      "invalidPassword": "Neispravna lozinka."
+    },
+    "toasts": {
+      "createFailed": "Nije uspelo kreiranje korisnika"
+    }
+  },
+  "resetPasswordModal": {
+    "defaultTitle": "Lozinka je uspešno resetovana",
+    "defaultDescription": "Privremena lozinka je postavljena za korisnika {userName}.",
+    "temporaryPasswordLabel": "Privremena lozinka",
+    "copy": "Kopiraj",
+    "copied": "Kopirano",
+    "notShownAgain": "Ova lozinka se neće ponovo prikazati.",
+    "mustChangeOnLogin": "Korisnik će morati da promeni lozinku pri sledećoj prijavi.",
+    "toasts": {
+      "copied": "Lozinka je kopirana u privremenu memoriju",
+      "copyFailed": "Nije uspelo kopiranje u privremenu memoriju"
+    }
+  },
+  "userTable": {
+    "colUser": "Korisnik",
+    "colRole": "Uloga",
+    "colProvider": "Provajder",
+    "colStatus": "Status",
+    "colLastLogin": "Poslednja prijava",
+    "colBackups": "Rezervne kopije",
+    "colAttachments": "Prilozi",
+    "colActions": "Radnje",
+    "youSuffix": "(ti)",
+    "noEmail": "Nema e-pošte",
+    "unknown": "Nepoznato",
+    "never": "Nikad",
+    "providerSso": "SSO",
+    "providerLocal": "Lokalni",
+    "roleAdmin": "Administrator",
+    "roleUser": "Korisnik",
+    "statusActive": "Aktivan",
+    "statusDisabled": "Onemogućen",
+    "clickToDisable": "Klikni da onemogućiš",
+    "clickToEnable": "Klikni da omogućiš",
+    "resetPassword": "Resetuj lozinku",
+    "resetTwoFactor": "Resetuj 2FA",
+    "unlinkSso": "Prekini SSO vezu",
+    "noUsers": "Korisnici nisu pronađeni.",
+    "storageLoading": "Učitavanje…",
+    "storageUnavailable": "Nedostupno",
+    "storageUnavailableHint": "Zauzeće prostora nije bilo moguće učitati. Osveži stranicu da pokušaš ponovo.",
+    "storageUnknown": "Nepoznato",
+    "storageUnknownStore": "Skladište rezervnih kopija nije bilo moguće pročitati za ovog korisnika, pa je količina nepoznata. Proveri lokaciju rezervnih kopija na stranici Rezervne kopije.",
+    "storageNotReported": "Nije prijavljeno",
+    "storageNotReportedHint": "Ovaj nalog nije bio u poslednjem očitavanju prostora. Osveži stranicu da bi bio uključen.",
+    "backupsOff": "Isključeno",
+    "backupsOffHint": "Automatske rezervne kopije nisu omogućene za ovog korisnika i nijedna nije sačuvana.",
+    "backupScheduleOff": "Raspored isključen",
+    "backupScheduleOffHint": "Automatske rezervne kopije su isključene; ovo su fajlovi koje čuvanje još nije uklonilo.",
+    "backupCount": "{count, plural, =0 {Nema rezervnih kopija} one {# rezervna kopija} few {# rezervne kopije} other {# rezervnih kopija}}",
+    "attachmentCount": "{count, plural, =0 {Nema fajlova} one {# fajl} few {# fajla} other {# fajlova}}"
+  },
+  "usersPage": {
+    "title": "Upravljanje korisnicima",
+    "userCount": "{count, plural, one {# korisnik} few {# korisnika} other {# korisnika}}",
+    "newUser": "+ Novi korisnik",
+    "loadingUsers": "Učitavanje korisnika...",
+    "toasts": {
+      "inviteSent": "Pozivnica je poslata na adresu {email}",
+      "userCreated": "Korisnik {name} je kreiran",
+      "userUpgraded": "Korisnik {name} je unapređen u potpun nalog",
+      "roleChanged": "Korisnik {name} je sada: {role}",
+      "roleAdmin": "administrator",
+      "roleUser": "korisnik",
+      "userEnabled": "Korisnik {name} je omogućen",
+      "userDisabled": "Korisnik {name} je onemogućen",
+      "userDeleted": "Korisnik {name} je obrisan",
+      "userDowngraded": "Sopstveni podaci korisnika {name} su uklonjeni; pristup kao delegata ostaje.",
+      "loadFailed": "Nije uspelo učitavanje korisnika",
+      "deleteFailed": "Nije uspelo brisanje korisnika",
+      "disableFailed": "Nije uspelo onemogućavanje korisnika",
+      "resetFailed": "Nije uspelo resetovanje lozinke",
+      "twoFactorReset": "Dvofaktorska autentifikacija je resetovana za korisnika {name}. Korisnik je odjavljen.",
+      "resetTwoFactorFailed": "Nije uspelo resetovanje dvofaktorske autentifikacije",
+      "unlinkSsoFailed": "Nije uspelo prekidanje SSO veze"
+    },
+    "dialogs": {
+      "promoteTitle": "Unaprediti korisnika?",
+      "demoteTitle": "Smanjiti ulogu korisnika?",
+      "promoteMessage": "Da li sigurno želiš da korisniku {name} dodeliš ulogu: {role}?",
+      "demoteMessage": "Da li sigurno želiš da korisniku {name} smanjiš ulogu na: {role}?",
+      "promoteConfirm": "Unapredi u administratora",
+      "demoteConfirm": "Vrati na korisnika",
+      "disableTitle": "Onemogućiti korisnika?",
+      "disableMessage": "Da li sigurno želiš da onemogućiš korisnika {name}? Neće moći da se prijavi.",
+      "disableConfirm": "Onemogući korisnika",
+      "resetTitle": "Resetovati lozinku?",
+      "resetMessage": "Ovo će generisati novu privremenu lozinku za korisnika {name}. Biće obavezan da je promeni pri sledećoj prijavi.",
+      "resetConfirm": "Resetuj lozinku",
+      "unlinkSsoTitle": "Prekinuti SSO vezu?",
+      "unlinkSsoMessage": "Ovo pretvara nalog korisnika {name} u lokalni nalog. Kasnija SSO prijava sa istom adresom e-pošte može ponovo da ga poveže. Sistem generiše privremenu lozinku, a {name} mora da je promeni pri sledećoj prijavi.",
+      "unlinkSsoConfirm": "Prekini SSO vezu",
+      "unlinkSsoResultTitle": "SSO veza prekinuta",
+      "unlinkSsoResultDesc": "Nalog korisnika {name} je sada lokalni. Podeli ovu privremenu lozinku sa njim da bi se prijavio.",
+      "resetTwoFactorTitle": "Resetovati dvofaktorsku autentifikaciju?",
+      "resetTwoFactorMessage": "Ovo isključuje dvofaktorsku autentifikaciju za korisnika {name}, briše njegove rezervne kodove i pouzdane uređaje i odjavljuje ga svuda. Zatim se može prijaviti lozinkom i ponovo podesiti 2FA. Koristi ovo kada je korisnik izgubio aplikaciju za autentifikaciju i rezervne kodove, ili nakon promene vrednosti JWT_SECRET.",
+      "resetTwoFactorConfirm": "Resetuj 2FA",
+      "deleteTitle": "Obrisati korisnika?",
+      "deleteMessage": "Da li sigurno želiš da obrišeš korisnika {name}? Ovo trajno uklanja nalog i sve povezane podatke. Radnja se ne može poništiti. Ako je korisnik delegat drugog naloga, njegovi sopstveni podaci se uklanjaju, ali se prijava zadržava da bi delegiranje i dalje radilo -- postaje korisnik samo sa ulogom delegata.",
+      "deleteConfirm": "Obriši korisnika",
+      "tempPasswordTitleCreated": "Korisnik je kreiran",
+      "tempPasswordTitleUpgraded": "Nalog je unapređen",
+      "tempPasswordDescCreated": "Privremena lozinka je generisana za korisnika {name}. Podeli je sa njim da bi se prijavio.",
+      "tempPasswordDescUpgraded": "Postojeći deljeni korisnik je unapređen u potpun nalog. Podeli ovu privremenu lozinku sa korisnikom {name}."
+    }
+  },
+  "notificationsPage": {
+    "title": "Obaveštenja",
+    "subtitle": "Kanali isporuke koje nudi ova Monize instanca i push identitet iza njih.",
+    "loading": "Učitavanje podešavanja obaveštenja...",
+    "loadUnavailable": "Monize nije mogao da pročita podešavanja obaveštenja sa servera. Osveži stranicu da pokušaš ponovo.",
+    "channelsHeading": "Kanali isporuke",
+    "identityHeading": "Web Push identitet",
+    "perAccountNote": "Uređaji, probna obaveštenja i podešavanja po obaveštenju pripadaju svakom nalogu i uređuju se u Podešavanjima. Administrator podešava instancu i nikad ne šalje niti vidi tuđa obaveštenja.",
+    "channelState": {
+      "on": "Uključeno",
+      "off": "Isključeno",
+      "unconfigured": "Nedostupno",
+      "unknown": "Nepoznato"
+    },
+    "channels": {
+      "inApp": {
+        "name": "Obaveštenja u aplikaciji",
+        "description": "Zvonce u zaglavlju. Uvek je dostupno i ne može se isključiti: tu obaveštenje ostaje čak i kada svi ostali kanali zakažu."
+      },
+      "webPush": {
+        "name": "Push u pregledaču",
+        "description": "Obaveštenja stižu na telefon ili računar čak i kada je Monize zatvoren. Ne treba Firebase, Google Play ni Apple Developer nalog.",
+        "toggleLabel": "Omogući push u pregledaču za ovu instancu",
+        "missingKeys": "Ova instanca nema par push ključeva. Postavi ENCRYPTION_KEY i restartuj: Monize sam generiše par pri sledećem pokretanju.",
+        "keyUnreadable": "Ova instanca ne može da dešifruje sačuvani par push ključeva, pa se ništa ne može isporučiti. Rotiraj par ključeva ispod da bi se oporavila.",
+        "serverKeyMissing": "Ova instanca nema ENCRYPTION_KEY, pa ne može da otvori sačuvani par push ključeva. Postavi ENCRYPTION_KEY u okruženju i restartuj — rotiranje ne pomaže dok ključ nedostaje."
+      },
+      "email": {
+        "name": "E-pošta",
+        "description": "Podsetnici za obaveze, pregledi budžeta i sistemska upozorenja šalju se na adresu e-pošte svakog naloga.",
+        "missingSmtp": "Nije podešen server e-pošte. Postavi SMTP promenljive okruženja da bi se e-pošta omogućila.",
+        "statusUnavailable": "Monize nije mogao da pročita status servera e-pošte."
+      },
+      "ntfy": {
+        "name": "ntfy i UnifiedPush",
+        "description": "Isti šifrovani push, isporučen samostalno hostovanom UnifiedPush distributeru (ntfy, NextPush) umesto Google ili Apple infrastrukturi. Deli par push ključeva i prekidač ove instance; svako registruje svoju krajnju tačku iz svoje UnifiedPush aplikacije i uključuje kanal u Podešavanjima.",
+        "followsWebPush": "Nedostupno dok je push u pregledaču isključen ili se njegov par ključeva ne može koristiti — ovaj kanal se isporučuje istim parom ključeva."
+      }
+    },
+    "identity": {
+      "fingerprintLabel": "Otisak ključa",
+      "generatedLabel": "Generisano",
+      "devicesLabel": "Registrovani uređaji",
+      "deviceCounts": "Aktivnih: {live}, povučenih: {disabled}",
+      "rotateDescription": "Rotiranje zamenjuje par ključeva ove instance. Svaki registrovani uređaj postaje nedostupan i mora ponovo da uključi push, pa rotiraj samo ako je ključ možda bio izložen.",
+      "rotateButton": "Rotiraj par ključeva",
+      "rotatingButton": "Rotiranje...",
+      "missingEncryptionKey": "Ova instanca nema par push ključeva jer ENCRYPTION_KEY nije postavljen, a privatni ključ bi morao da se čuva nešifrovan. Postavi ga i restartuj: Monize sam generiše par.",
+      "keyUnreadable": "Ova instanca ima par push ključeva koji više ne može da dešifruje, pa se ništa ne može isporučiti. To se dešava kada se ENCRYPTION_KEY promeni nad aktivnom bazom ili kada se rezervna kopija vrati na drugu instancu. Rotiraj par ključeva da bi se oporavila; svi uređaji će se ponovo registrovati.",
+      "serverKeyMissing": "Ova instanca nema postavljen ENCRYPTION_KEY, pa ne može da otvori sačuvani par push ključeva. Rotiranje ne pomaže dok ključ nedostaje: postavi ENCRYPTION_KEY u okruženju i restartuj, i push ponovo radi sa postojećim uređajima."
+    },
+    "dialogs": {
+      "rotateTitle": "Rotirati par push ključeva?",
+      "rotateMessage": "{count, plural, =0 {Nijedan uređaj još nije registrovan, pa se ništa ne gubi.} one {Jedan registrovani uređaj prestaće da prima obaveštenja dok neko ponovo ne uključi push u tom pregledaču.} few {# registrovana uređaja prestaće da primaju obaveštenja dok neko ponovo ne uključi push u svakom pregledaču.} other {# registrovanih uređaja prestaće da primaju obaveštenja dok neko ponovo ne uključi push u svakom pregledaču.}}",
+      "rotateConfirm": "Rotiraj"
+    },
+    "toasts": {
+      "loadFailed": "Nije moguće učitati podešavanja obaveštenja",
+      "pushEnabled": "Push u pregledaču je omogućen za ovu instancu",
+      "pushDisabled": "Push u pregledaču je onemogućen za ovu instancu",
+      "pushToggleFailed": "Nije moguće promeniti podešavanje push-a u pregledaču",
+      "rotated": "{count, plural, =0 {Par ključeva je rotiran} one {Par ključeva je rotiran; 1 uređaj mora ponovo da se registruje} few {Par ključeva je rotiran; # uređaja mora ponovo da se registruje} other {Par ključeva je rotiran; # uređaja mora ponovo da se registruje}}",
+      "rotateFailed": "Nije moguće rotirati par ključeva"
+    }
+  },
+  "backupsPage": {
+    "title": "Rezervne kopije",
+    "subtitle": "Zakazani, kompresovani fajlovi rezervnih kopija sopstvenih finansijskih zapisa svakog naloga.",
+    "scope": {
+      "heading": "Nije potpuna rezervna kopija baze",
+      "perUser": "Po rasporedu ispod, server upisuje kompresovani fajl rezervne kopije sopstvenih finansijskih zapisa svakog naloga i briše starije prema pravilima čuvanja. Obuhvaćen je svaki aktivan nalog.",
+      "notFullDatabase": "Ovo nije PostgreSQL izvoz: ne obuhvata šemu, podešavanja servera niti išta van sopstvenih finansijskih zapisa naloga. Za oporavak cele instance posle havarije, sam napravi rezervnu kopiju baze i skladišta priloga svojim alatima."
+    },
+    "demoRestricted": {
+      "heading": "Ograničeno u demo režimu",
+      "body": "Podešavanje automatskih rezervnih kopija je onemogućeno u demo režimu."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "currentBalance": "Trenutno stanje",
+    "projectedBalance": "Projektovano stanje",
+    "projectedNote": "Za 90 dana",
+    "moneyIn": "Priliv",
+    "moneyOut": "Odliv",
+    "thisMonth": "Ovaj mesec",
+    "interestRate": "Kamatna stopa",
+    "interestEarnedYtd": "Zarađena kamata",
+    "ytd": "Od početka godine",
+    "averageBalance": "Prosečno stanje",
+    "averageNote": "Poslednjih 12 meseci",
+    "loadFailed": "Ova cifra nije mogla da se učita. Ponovo učitaj stranicu da pokušaš opet."
+  },
+  "chart": {
+    "title": "Istorija stanja",
+    "empty": "Još nema istorije stanja"
+  },
+  "cashFlow": {
+    "title": "Novčani tok",
+    "subtitle": "Neto tok u poslednjih 12 meseci",
+    "empty": "Nema aktivnosti u poslednjih 12 meseci"
+  },
+  "topCategories": {
+    "title": "Najveće kategorije",
+    "empty": "Nema kategorisane aktivnosti ovog meseca"
+  },
+  "topPayees": {
+    "title": "Najveći primaoci",
+    "empty": "Nema aktivnosti primalaca ovog meseca"
+  },
+  "uncategorised": "Bez kategorije"
+}

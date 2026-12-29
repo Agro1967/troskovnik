@@ -17,6 +17,7 @@ import {
 } from "./providers/fx-provider.interface";
 import { YahooFxProvider } from "./providers/yahoo-fx.provider";
 import { EuroFixedFxProvider } from "./providers/euro-fixed-fx.provider";
+import { NbsFxProvider } from "./providers/nbs-fx.provider";
 import { CryptoFxProvider } from "./providers/crypto-fx.provider";
 import {
   FrankfurterV2FxProvider,
@@ -51,6 +52,7 @@ import {
     CurrenciesService,
     CurrencyDetailService,
     EuroFixedFxProvider,
+    NbsFxProvider,
     YahooFxProvider,
     CryptoFxProvider,
     {
@@ -71,12 +73,14 @@ import {
       provide: FxProviderChain,
       useFactory: (
         euroFixed: EuroFixedFxProvider,
+        nbs: NbsFxProvider,
         frankfurterV2: FrankfurterV2FxProvider,
         yahoo: YahooFxProvider,
         crypto: CryptoFxProvider,
       ) => {
         const byName: Record<FxProviderName, FxRateProvider> = {
           euro_fixed: euroFixed,
+          nbs,
           frankfurter_v2: frankfurterV2,
           yahoo,
         };
@@ -87,6 +91,7 @@ import {
       },
       inject: [
         EuroFixedFxProvider,
+        NbsFxProvider,
         FrankfurterV2FxProvider,
         YahooFxProvider,
         CryptoFxProvider,

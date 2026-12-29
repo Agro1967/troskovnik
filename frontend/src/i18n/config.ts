@@ -53,6 +53,8 @@ const ALL_LOCALES: readonly SupportedLocale[] = [
   { code: "pt", label: "Português", dir: "ltr" },
   { code: "pt-BR", label: "Português (Brasil)", dir: "ltr" },
   { code: "ru", label: "Русский", dir: "ltr" },
+  { code: "sr-Latn", label: "Srpski (latinica)", dir: "ltr" },
+  { code: "sr-Cyrl", label: "Српски (ћирилица)", dir: "ltr" },
   { code: "tr", label: "Türkçe", dir: "ltr" },
   { code: "uk", label: "Українська", dir: "ltr" },
   { code: "vi", label: "Tiếng Việt", dir: "ltr" },

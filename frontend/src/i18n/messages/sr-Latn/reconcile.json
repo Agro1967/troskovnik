@@ -1,0 +1,113 @@
+{
+  "title": "Usaglašavanje računa",
+  "eyebrow": "List za usaglašavanje",
+  "subtitle": "Uporedi svoje evidencije sa bankarskim izvodom",
+  "subtitleActive": "Usaglašavanje: {name}",
+  "setup": {
+    "title": "Početak usaglašavanja",
+    "intro": "Usaglasi račun sa bankarskim izvodom da bi se evidencije poklapale.",
+    "accountLabel": "Račun",
+    "accountPlaceholder": "Izaberi račun...",
+    "statementDateLabel": "Datum izvoda",
+    "statementBalanceLabel": "Završno stanje na izvodu",
+    "start": "Počni usaglašavanje"
+  },
+  "previousStatement": {
+    "balance": "Prethodni izvod ({date}) se završio sa {amount}. Ovaj izvod treba da počne sa tim stanjem.",
+    "balanceShort": "Prethodni: {amount} na dan {date}",
+    "noBalance": "Prethodni izvod ({date}) je evidentiran bez završnog stanja.",
+    "noBalanceShort": "Prethodni ({date}): stanje nije evidentirano",
+    "none": "Za ovaj račun nije evidentiran nijedan raniji izvod.",
+    "loadFailed": "Prethodni izvod nije mogao da se učita.",
+    "retry": "Pokušaj ponovo"
+  },
+  "summary": {
+    "statementBalance": "Stanje na izvodu",
+    "reconciledBalance": "Usaglašeno stanje",
+    "selected": "Izabrano ({count})",
+    "difference": "Razlika"
+  },
+  "list": {
+    "heading": "Neusaglašene transakcije ({count})",
+    "selectAll": "Izaberi sve",
+    "selectNone": "Ne izaberi nijednu",
+    "empty": "Nema neusaglašenih transakcija za ovaj period.",
+    "colSelect": "Izbor",
+    "colDate": "Datum",
+    "colPayee": "Primalac",
+    "colCategory": "Kategorija",
+    "colAmount": "Iznos",
+    "colStatus": "Status",
+    "finish": "Završi usaglašavanje",
+    "colActions": "Radnje",
+    "selectRow": "Izaberi transakciju za primaoca {payee}",
+    "groupByFlow": "Grupiši po prilivu i odlivu novca",
+    "groupCredits": "Priliv ({count})",
+    "groupDebits": "Odliv ({count})",
+    "groupSubtotal": "Međuzbir grupe {amount}",
+    "addTransaction": "Dodaj transakciju",
+    "lockedRow": "Zaključano"
+  },
+  "status": {
+    "cleared": "Proknjiženo",
+    "unreconciled": "Neusaglašeno",
+    "void": "Poništeno",
+    "reconciled": "Usaglašeno"
+  },
+  "complete": {
+    "title": "Usaglašavanje završeno",
+    "message": "Račun je uspešno usaglašen na dan {date}.",
+    "existingPayment": "Ovaj račun ima zakazano plaćanje, <b>{name}</b>. Želiš li da se njegova sledeća stavka ažurira na usaglašeno stanje od <b>{amount}</b>?",
+    "updatePayment": "Ažuriraj sledeće plaćanje",
+    "noPayment": "Za ovaj račun nije pronađeno zakazano plaćanje. Želiš li da napraviš jedno za usaglašeno stanje od <b>{amount}</b>?",
+    "createPayment": "Napravi zakazano plaćanje",
+    "backToAccounts": "Nazad na račune",
+    "reconcileAnother": "Usaglasi drugi račun",
+    "viewStatements": "Prikaži izvode ovog računa"
+  },
+  "statementFiles": {
+    "hint": "Čuvaj izvod od {date} uz ovaj račun. Dodavanjem datoteke izvod se evidentira.",
+    "add": "Dodaj datoteke izvoda",
+    "ensureFailed": "Evidentiranje izvoda nije uspelo"
+  },
+  "toasts": {
+    "loadAccountsFailed": "Učitavanje računa nije uspelo",
+    "fillAllFields": "Popuni sva polja",
+    "loadDataFailed": "Učitavanje podataka za usaglašavanje nije uspelo",
+    "differenceRequired": "Razlika mora biti {amount} da bi se usaglašavanje završilo",
+    "noneSelected": "Nijedna transakcija nije izabrana za usaglašavanje",
+    "success": "{count, plural, one {Uspešno usaglašena # transakcija} few {Uspešno usaglašene # transakcije} other {Uspešno usaglašeno # transakcija}}",
+    "reconcileFailed": "Usaglašavanje transakcija nije uspelo",
+    "deleted": "Transakcija je obrisana",
+    "transferDeleted": "Prenos je obrisan",
+    "deleteFailed": "Brisanje transakcije nije uspelo",
+    "voidStatus": "Poništena transakcija može da se menja samo iz obrasca transakcije",
+    "statusFailed": "Promena statusa nije uspela"
+  },
+  "form": {
+    "newTitle": "Nova transakcija",
+    "editTitle": "Izmena transakcije"
+  },
+  "delete": {
+    "title": "Brisanje transakcije",
+    "message": "Obrisati ovu transakciju? Biće uklonjena sa računa i iz ovog usaglašavanja.",
+    "transferTitle": "Brisanje prenosa",
+    "splitLegTitle": "Uklanjanje prenosa iz podeljene transakcije",
+    "splitLegMessage": "Ovaj prenos je jedna stavka podeljene transakcije {hasPayee, select, true {sa primaocem {payee} } other {}}od {date}. Brisanjem se uklanja samo ova stavka i ponovo se računa ukupan iznos podele. Podela i njene ostale stavke ostaju. Prenos se uklanja i iz ovog usaglašavanja.",
+    "transferMessage": "Obrisati ovaj prenos? Biće uklonjene obe strane prenosa, na ovom i na drugom računu."
+  },
+  "stale": {
+    "missedChip": "Propušteno",
+    "missedTooltip": "Ova transakcija je datirana na dan poslednjeg usaglašenog izvoda ili pre njega, pa je taj izvod usaglašen bez nje.",
+    "overdueChip": "Zakasnelo",
+    "overdueTooltip": "Ova transakcija čeka usaglašavanje duže od jednog ciklusa izvoda."
+  },
+  "reminder": {
+    "title": "Usaglašavanje",
+    "badgeLabel": "{count, plural, one {# transakcija čeka usaglašavanje} few {# transakcije čekaju usaglašavanje} other {# transakcija čeka usaglašavanje}}",
+    "accountLine": "{count, plural, one {# transakcija} few {# transakcije} other {# transakcija}}, najstarija {date}",
+    "missedLine": "{count, plural, one {# izostavljena iz usaglašenog izvoda} few {# izostavljene iz usaglašenih izvoda} other {# izostavljeno iz usaglašenih izvoda}}",
+    "overdueLine": "{count, plural, one {# starija od {days} dana} few {# starije od {days} dana} other {# starijih od {days} dana}}",
+    "reconcileAction": "Usaglasi"
+  }
+}

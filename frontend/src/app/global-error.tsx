@@ -22,6 +22,8 @@ import plCommon from '@/i18n/messages/pl/common.json';
 import ptCommon from '@/i18n/messages/pt/common.json';
 import ptBrCommon from '@/i18n/messages/pt-BR/common.json';
 import ruCommon from '@/i18n/messages/ru/common.json';
+import srLatnCommon from '@/i18n/messages/sr-Latn/common.json';
+import srCyrlCommon from '@/i18n/messages/sr-Cyrl/common.json';
 import trCommon from '@/i18n/messages/tr/common.json';
 import ukCommon from '@/i18n/messages/uk/common.json';
 import viCommon from '@/i18n/messages/vi/common.json';
@@ -46,6 +48,8 @@ const COMMON_MESSAGES: Record<string, typeof enCommon> = {
   pt: ptCommon,
   'pt-BR': ptBrCommon,
   ru: ruCommon,
+  'sr-Latn': srLatnCommon,
+  'sr-Cyrl': srCyrlCommon,
   tr: trCommon,
   uk: ukCommon,
   vi: viCommon,

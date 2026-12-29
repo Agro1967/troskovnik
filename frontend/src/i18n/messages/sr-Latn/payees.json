@@ -1,0 +1,322 @@
+{
+  "page": {
+    "title": "Primaoci",
+    "subtitle": "Upravljaj primaocima i njihovim podrazumevanim kategorijama",
+    "deactivateUnused": "Deaktiviraj nekorišćene",
+    "autoAssignCategories": "Automatski dodeli kategorije",
+    "maintenance": "Održavanje",
+    "autoMergePayees": "Automatski spoji primaoce",
+    "newPayee": "+ Novi primalac",
+    "searchPlaceholder": "Pretraga primalaca...",
+    "statusFilterLabel": "Status",
+    "statusAll": "Svi ({count})",
+    "statusActive": "Aktivni ({count})",
+    "statusInactive": "Neaktivni ({count})",
+    "categoryFilterLabel": "Podrazumevana kategorija",
+    "categoryFilterAll": "Svi primaoci ({count})",
+    "categoryFilterNoCategory": "Bez podrazumevane kategorije ({count})",
+    "categoryFilterUncategorized": "Transakcije bez kategorije ({count})",
+    "modalTitleEdit": "Izmena primaoca",
+    "modalTitleNew": "Novi primalac",
+    "loading": "Učitavanje primalaca...",
+    "count": "{count, plural, one {# primalac} few {# primaoca} other {# primalaca}}",
+    "toasts": {
+      "loadFailed": "Učitavanje podataka nije uspelo",
+      "updated": "Primalac je uspešno ažuriran",
+      "created": "Primalac je uspešno kreiran",
+      "reactivated": "Primalac \"{name}\" je ponovo aktiviran",
+      "reactivateFailed": "Ponovna aktivacija primaoca nije uspela",
+      "updateFailed": "Ažuriranje primaoca nije uspelo",
+      "createFailed": "Kreiranje primaoca nije uspelo",
+      "categorized": "{count, plural, one {Kategorizovana # transakcija} few {Kategorizovane # transakcije} other {Kategorizovano # transakcija}}"
+    },
+    "summary": {
+      "totalPayees": "Ukupno primalaca",
+      "active": "Aktivni",
+      "inactive": "Neaktivni",
+      "withoutCategory": "Bez kategorije"
+    },
+    "applyDefaultCategories": "Primeni podrazumevane kategorije",
+    "lookupSettings": "Podešavanja pretrage primaoca",
+    "eyebrow": "Indeks primalaca"
+  },
+  "list": {
+    "columns": {
+      "name": "Naziv",
+      "defaultCategory": "Podrazumevana kategorija",
+      "count": "Broj",
+      "aliases": "Aliasi",
+      "lastUsed": "Poslednja upotreba",
+      "created": "Kreirano",
+      "status": "Status",
+      "notes": "Beleške",
+      "actions": "Radnje"
+    },
+    "noCategory": "Nema",
+    "statusBadge": {
+      "active": "Aktivan",
+      "inactive": "Neaktivan"
+    },
+    "actions": {
+      "reactivate": "Ponovo aktiviraj",
+      "merge": "Spoji",
+      "edit": "Izmeni",
+      "delete": "Obriši"
+    },
+    "viewTransactionsTitle": "Prikaži transakcije sa ovim primaocem",
+    "uncategorizedBadge": "{count, plural, one {# bez kategorije} few {# bez kategorije} other {# bez kategorije}}",
+    "uncategorizedTitle": "{count, plural, one {# transakcija ovog primaoca nema kategoriju} few {# transakcije ovog primaoca nemaju kategoriju} other {# transakcija ovog primaoca nema kategoriju}}",
+    "empty": {
+      "title": "Nema primalaca",
+      "subtitle": "Počni kreiranjem novog primaoca."
+    },
+    "deleteConfirm": {
+      "title": "Obrisati \"{name}\"?",
+      "message": "Ova radnja se ne može poništiti.",
+      "confirmLabel": "Obriši",
+      "cancelLabel": "Otkaži"
+    },
+    "toasts": {
+      "deleted": "Primalac je uspešno obrisan",
+      "deleteFailed": "Brisanje primaoca nije uspelo"
+    },
+    "inUse": {
+      "mergeHint": "Da bi zadržao ove stavke, spoji ovog primaoca sa drugim primaocem. Spajanjem se sve stavke prebacuju na primaoca koga izabereš.",
+      "mergeInstead": "Spoji umesto toga"
+    }
+  },
+  "form": {
+    "nameLabel": "Naziv primaoca",
+    "abbreviationsLabel": "Skraćenice (opciono)",
+    "abbreviationsPlaceholder": "hd, depot",
+    "abbreviationsTaken": "Drugi primalac ili kategorija već koristi jednu od ovih skraćenica",
+    "abbreviationsHelp": "Kratke šifre koje prizivaju ovog primaoca kada se ukucaju u transakciji ili u Brzom unosu. Odvoji ih zarezima; svaka mora biti jedinstvena među primaocima i kategorijama.",
+    "categoryLabel": "Podrazumevana kategorija",
+    "notesLabel": "Beleške (opciono)",
+    "websiteLabel": "Veb-sajt",
+    "addressLabel": "Adresa",
+    "emailLabel": "E-pošta",
+    "phoneLabel": "Telefon",
+    "submitCreate": "Kreiraj primaoca",
+    "submitUpdate": "Ažuriraj primaoca",
+    "applyCategoryLabel": "Primeni ovu kategoriju na postojeće transakcije",
+    "applyCategoryNone": "Ne menjaj postojeće transakcije",
+    "applyCategoryUncategorized": "Samo transakcije bez kategorije ({count})",
+    "applyCategoryAll": "Sve transakcije ({count})",
+    "applyCategoryHelp": "Prenosi i podeljene transakcije se nikad ne menjaju.",
+    "lookup": {
+      "button": "Potraži detalje",
+      "searching": "Traženje kontakt podataka...",
+      "suggested": "Predlog pretrage:",
+      "replaced": "Zamenjeno pretragom:",
+      "clear": "Poništi izmene pretrage",
+      "nothingFound": "Nisu pronađeni javni kontakt podaci za ovaj naziv.",
+      "noProvider": "Podesi izvor pretrage u <link>podešavanjima pretrage primaoca</link> da bi pronašao kontakt podatke.",
+      "failed": "Pretragu nije bilo moguće završiti. Pokušaj ponovo kasnije.",
+      "quotaExceeded": "Ovomesečne Google Places pretrage su iskorišćene. Povećaj ograničenje u <link>podešavanjima pretrage primaoca</link> ili sačekaj sledeći mesec."
+    }
+  },
+  "merge": {
+    "title": "Spajanje primaoca",
+    "mergeFromLabel": "Spoji iz (biće obrisan):",
+    "transactionCount": "{count, plural, one {# transakcija će biti prebačena} few {# transakcije će biti prebačene} other {# transakcija će biti prebačeno}}",
+    "mergeIntoLabel": "Spoji u (ciljni primalac)",
+    "addAsAliasLabel": "Dodaj \"{name}\" kao alias ciljnom primaocu",
+    "willLabel": "Ovo će:",
+    "willMoveTransactions": "Prebaciti sve transakcije sa \"{source}\" na \"{target}\"",
+    "willRepointRules": "{count, plural, one {Promeniti # pravilo koje koristi \"{source}\" da umesto toga koristi \"{target}\"} few {Promeniti # pravila koja koriste \"{source}\" da umesto toga koriste \"{target}\"} other {Promeniti # pravila koja koriste \"{source}\" da umesto toga koriste \"{target}\"}}",
+    "willRepointReports": "{count, plural, one {Promeniti # prilagođeni izveštaj koji filtrira po \"{source}\" da umesto toga filtrira po \"{target}\"} few {Promeniti # prilagođena izveštaja koja filtriraju po \"{source}\" da umesto toga filtriraju po \"{target}\"} other {Promeniti # prilagođenih izveštaja koji filtriraju po \"{source}\" da umesto toga filtriraju po \"{target}\"}}",
+    "willAddAlias": "Dodati \"{source}\" kao alias da se budući uvozi automatski prepoznaju",
+    "willDelete": "Obrisati primaoca \"{source}\"",
+    "merging": "Spajanje...",
+    "mergeButton": "Spoji primaoca",
+    "toasts": {
+      "merged": "Spojeno u \"{target}\": {details}",
+      "transactionsMigrated": "{count, plural, one {# transakcija prebačena} few {# transakcije prebačene} other {# transakcija prebačeno}}",
+      "aliasAdded": "alias dodat",
+      "sourceDeleted": "\"{name}\" obrisan",
+      "failed": "Spajanje primalaca nije uspelo"
+    },
+    "targetPlaceholder": "Izaberi ciljnog primaoca..."
+  },
+  "categoryAutoAssign": {
+    "title": "Automatska dodela podrazumevanih kategorija",
+    "howItWorksBody": "Ova funkcija analizira istoriju transakcija da bi predložila podrazumevane kategorije za primaoce. Gleda koja se kategorija najčešće koristi za svakog primaoca i predlaže da se dodeli kao njegova podrazumevana kategorija za buduće transakcije. Podrazumevanu kategoriju uvek možeš da promeniš.",
+    "minTransactionsLabel": "Minimalan broj transakcija: {count}",
+    "minTransactionsHelp": "Razmatraj samo primaoce sa najmanje toliko transakcija",
+    "matchPercentageLabel": "Procenat poklapanja kategorije: {percent}%",
+    "matchPercentageHelp": "Kategorija mora biti korišćena u bar toliko procenata transakcija",
+    "onlyWithoutCategoryLabel": "Samo primaoci bez podrazumevane kategorije",
+    "backfillLabel": "Kategorizuj i {count, plural, one {# postojeću transakciju bez kategorije} few {# postojeće transakcije bez kategorije} other {# postojećih transakcija bez kategorije}}",
+    "backfillHelp": "Primenjuje izabranu kategoriju na transakcije koje je trenutno nemaju. Postojeće kategorije, prenosi i podeljene transakcije ostaju nepromenjeni.",
+    "viewUncategorizedTitle": "Prikaži {count, plural, one {# transakciju bez kategorije} few {# transakcije bez kategorije} other {# transakcija bez kategorije}} za {name}",
+    "previewButton": "Pregled predloga",
+    "loading": "Učitavanje...",
+    "suggestionsHeader": "Predlozi (pronađeno: {count})",
+    "selectAll": "Izaberi sve",
+    "selectNone": "Ne izaberi nijedan",
+    "selectPayeeLabel": "Izaberi {name}",
+    "empty": {
+      "line1": "Nijedan primalac ne odgovara trenutnim kriterijumima.",
+      "line2": "Probaj da izmeniš podešavanja iznad."
+    },
+    "columns": {
+      "assign": "Dodeli",
+      "payee": "Primalac",
+      "suggestedCategory": "Predložena kategorija",
+      "match": "Poklapanje"
+    },
+    "selectedCount": "{count, plural, one {Izabran # primalac} few {Izabrana # primaoca} other {Izabrano # primalaca}}",
+    "applyButton": "Primeni na {count, plural, one {# primaoca} few {# primaoca} other {# primalaca}}",
+    "applying": "Primenjivanje...",
+    "toasts": {
+      "selectAtLeastOne": "Izaberi bar jednog primaoca za ažuriranje",
+      "updated": "{count, plural, one {Ažuriran # primalac} few {Ažurirana # primaoca} other {Ažurirano # primalaca}}",
+      "backfilled": "{count, plural, one {Kategorizovana # transakcija} few {Kategorizovane # transakcije} other {Kategorizovano # transakcija}}",
+      "loadFailed": "Učitavanje predloga nije uspelo",
+      "applyFailed": "Primena dodele kategorija nije uspela"
+    },
+    "transactionCount": "{count, plural, one {# transakcija} few {# transakcije} other {# transakcija}}"
+  },
+  "autoMerge": {
+    "title": "Automatsko spajanje primalaca",
+    "howItWorksBody": "Ova funkcija pretražuje primaoce i grupiše varijante u kojima jedan naziv proširuje drugi - na primer \"Lidl\", \"LIDL sp. z o.o.\" i \"LIDL WARSZAWA 0421\" svi se naslanjaju na \"Lidl\". Svaka grupa se spaja u jednog osnovnog primaoca, a pravi se i alias sa džokerom (kao što je \"*LIDL*\") da se budući uvozi prepoznaju automatski. Primaoci koji samo dele uobičajenu reč (kao \"Royal Electric\" i \"Royal City Nursery\") ostaju razdvojeni. Pregledaj i prilagodi svaku grupu pre primene.",
+    "backupRecommendation": "Preporuka: napravi <link>rezervnu kopiju</link> pre izmena.",
+    "minGroupSizeLabel": "Minimalna veličina grupe: {count}",
+    "minGroupSizeHelp": "Predlaži samo grupe sa najmanje toliko primalaca",
+    "similarityLabel": "Prag sličnosti: {percent}%",
+    "similarityHelp": "Tolerancija pravopisa: smanji je da se grupišu i bliska poklapanja poput LIDL / LIDI; 100% zahteva tačno poklapanje ključne reči.",
+    "minTokenLengthLabel": "Minimalna dužina ključne reči: {count}",
+    "minTokenLengthHelp": "Zanemari ključne reči kraće od ovoga pri grupisanju",
+    "includeInactiveLabel": "Uključi neaktivne primaoce",
+    "previewButton": "Pregled grupa",
+    "loading": "Učitavanje...",
+    "groupsHeader": "Grupe (pronađeno: {count})",
+    "empty": {
+      "line1": "Nijedna grupa za spajanje ne odgovara trenutnim kriterijumima.",
+      "line2": "Probaj da smanjiš prag sličnosti ili veličinu grupe."
+    },
+    "includeGroupLabel": "Uključi ovu grupu",
+    "canonicalNameLabel": "Zadrži kao primaoca",
+    "aliasLabel": "Alias za buduće uvoze",
+    "defaultCategoryLabel": "Podrazumevana kategorija (opciono)",
+    "backfillLabel": "Kategorizuj i {count, plural, one {# postojeću transakciju bez kategorije} few {# postojeće transakcije bez kategorije} other {# postojećih transakcija bez kategorije}}",
+    "aliasPlaceholder": "npr. *LIDL*",
+    "keepLabel": "Zadrži ovog primaoca",
+    "includeMemberLabel": "Uključi u spajanje",
+    "keepBadge": "Zadrži",
+    "keepColumn": "Zadrži",
+    "mergeColumn": "Spoji",
+    "membersHelp": "Izaberi primaoca koga zadržavaš. Ostali se spajaju u njega.",
+    "memberTransactions": "{count, plural, one {# transakcija} few {# transakcije} other {# transakcija}}",
+    "selectedCount": "{count, plural, one {Izabrana # grupa} few {Izabrane # grupe} other {Izabrano # grupa}}",
+    "payeesMergedCount": "{count, plural, one {# primalac za spajanje} few {# primaoca za spajanje} other {# primalaca za spajanje}}",
+    "applyButton": "Spoji {count, plural, one {# grupu} few {# grupe} other {# grupa}}",
+    "applying": "Spajanje...",
+    "toasts": {
+      "selectAtLeastOne": "Izaberi bar jednu grupu za spajanje",
+      "applied": "Spojeno: {groups, plural, one {# grupa} few {# grupe} other {# grupa}} (objedinjeno primalaca: {payees})",
+      "backfilled": "{count, plural, one {Kategorizovana # transakcija} few {Kategorizovane # transakcije} other {Kategorizovano # transakcija}}",
+      "aliasesSkipped": "{count, plural, one {Preskočen je # alias zbog sukoba} few {Preskočena su # aliasa zbog sukoba} other {Preskočeno je # aliasa zbog sukoba}}: {aliases}",
+      "loadFailed": "Učitavanje grupa za spajanje nije uspelo",
+      "applyFailed": "Spajanje primalaca nije uspelo",
+      "someGroupsFailed": "{count, plural, one {# grupu nije bilo moguće spojiti} few {# grupe nije bilo moguće spojiti} other {# grupa nije bilo moguće spojiti}}: {reason}"
+    },
+    "categoryMatchLabel": "Spajaj samo primaoce u istoj kategoriji",
+    "categoryMatchHelp": "Drži primaoce razdvojene kada im se kategorije razlikuju, čime se smanjuju pogrešna poklapanja.",
+    "granularityLabel": "Nivo poklapanja kategorije",
+    "selectAll": "Izaberi sve",
+    "deselectAll": "Poništi izbor svih",
+    "granularity": {
+      "category": "Kategorija",
+      "subcategory": "Potkategorija"
+    },
+    "ignoreCommonWordsLabel": "Zanemari uobičajene reči",
+    "ignoreCommonWordsHelp": "Ne osnivaj grupe na opštim rečima (Restoran, Kafić, nazivi država) ni na rečima kojima počinju nazivi mnogih različitih primalaca.",
+    "commonWordSensitivityLabel": "Osetljivost na uobičajene reči: {count}+ varijanti",
+    "commonWordSensitivityHelp": "Početna reč se smatra uobičajenom kada se iz nje grana bar toliko različitih primalaca. Manje = agresivnije filtriranje.",
+    "viewUncategorizedTitle": "Prikaži {count, plural, one {# transakciju bez kategorije} few {# transakcije bez kategorije} other {# transakcija bez kategorije}} za {name}"
+  },
+  "deactivateUnused": {
+    "title": "Deaktiviranje nekorišćenih primalaca",
+    "howItWorksBody": "Ova funkcija pronalazi primaoce koji se retko koriste i deaktivira ih. Deaktivirani primaoci se ne prikazuju u padajućim listama primalaca pri kreiranju transakcija, ali njihove istorijske transakcije ostaju sačuvane. Primaoca možeš ponovo da aktiviraš u bilo kom trenutku sa spiska primalaca.",
+    "maxTransactionsLabel": "{count, plural, one {# transakcija ili manje} few {# transakcije ili manje} other {# transakcija ili manje}}",
+    "maxTransactionsHelp": "Uključi samo primaoce sa toliko transakcija ili manje",
+    "monthsUnusedLabel": "Poslednja upotreba pre više od {label}",
+    "monthsUnusedHelp": "Uključi samo primaoce koji nisu korišćeni toliko dugo (ili nikad)",
+    "previewButton": "Pregled nekorišćenih primalaca",
+    "loading": "Učitavanje...",
+    "candidatesHeader": "Kandidati (pronađeno: {count})",
+    "selectAll": "Izaberi sve",
+    "selectNone": "Ne izaberi nijedan",
+    "selectPayeeLabel": "Izaberi {name}",
+    "neverUsed": "Nikad korišćen",
+    "empty": {
+      "line1": "Nijedan primalac ne odgovara trenutnim kriterijumima.",
+      "line2": "Probaj da izmeniš podešavanja iznad."
+    },
+    "columns": {
+      "deactivate": "Deaktiviraj",
+      "payee": "Primalac",
+      "transactions": "Transakcije",
+      "lastUsed": "Poslednja upotreba"
+    },
+    "selectedCount": "{count, plural, one {Izabran # primalac} few {Izabrana # primaoca} other {Izabrano # primalaca}}",
+    "deactivateButton": "Deaktiviraj {count, plural, one {# primaoca} few {# primaoca} other {# primalaca}}",
+    "deactivating": "Deaktiviranje...",
+    "toasts": {
+      "selectAtLeastOne": "Izaberi bar jednog primaoca za deaktiviranje",
+      "deactivated": "{count, plural, one {Deaktiviran # primalac} few {Deaktivirana # primaoca} other {Deaktivirano # primalaca}}",
+      "loadFailed": "Učitavanje pregleda nije uspelo",
+      "deactivateFailed": "Deaktiviranje primalaca nije uspelo"
+    },
+    "rangeMin": "6 meseci",
+    "rangeMid": "5 godina",
+    "rangeMax": "10 godina"
+  },
+  "reactivate": {
+    "title": "Ponovna aktivacija primaoca",
+    "message": "Primalac \"{name}\" je ranije deaktiviran. Da li želiš da ga ponovo aktiviraš da se opet prikazuje u padajućim listama primalaca?",
+    "keepInactiveButton": "Ne, ostavi neaktivnim",
+    "reactivateButton": "Ponovo aktiviraj",
+    "reactivating": "Ponovna aktivacija..."
+  },
+  "aliases": {
+    "heading": "Aliasi",
+    "description": "Aliasi povezuju uvezene nazive primalaca sa ovim primaocem. Koristi * kao džoker (npr. \"STARBUCKS*\"). Ne razlikuje velika i mala slova.",
+    "loading": "Učitavanje aliasa...",
+    "noAliases": "Nijedan alias nije podešen",
+    "removeTitle": "Ukloni alias",
+    "removeButton": "Ukloni",
+    "addButton": "Dodaj",
+    "adding": "Dodavanje...",
+    "placeholder": "npr. STARBUCKS #*",
+    "toasts": {
+      "alreadyAdded": "Alias \"{alias}\" je već dodat",
+      "added": "Alias \"{alias}\" je dodat",
+      "removed": "Alias \"{alias}\" je uklonjen",
+      "loadFailed": "Učitavanje aliasa nije uspelo",
+      "addFailed": "Dodavanje aliasa nije uspelo",
+      "removeFailed": "Uklanjanje aliasa nije uspelo"
+    }
+  },
+  "selectCategoryPlaceholder": "Izaberi kategoriju...",
+  "validation": {
+    "nameRequired": "Naziv primaoca je obavezan",
+    "emailInvalid": "Unesi važeću adresu e-pošte",
+    "phoneInvalid": "Unesi važeći broj telefona",
+    "phoneNeedsCountryCode": "Dodaj pozivni broj države, na primer +1 206 448 8762",
+    "abbreviationsTooMany": "Primalac može imati najviše 10 skraćenica",
+    "abbreviationTooLong": "Svaka skraćenica može imati najviše 20 znakova"
+  },
+  "defaultCategoryBackfill": {
+    "allConfirmTitle": "Primeniti podrazumevane kategorije?",
+    "allConfirmMessage": "Ovo će kategorizovati {transactions, plural, one {# transakciju bez kategorije} few {# transakcije bez kategorije} other {# transakcija bez kategorije}} kod {payees, plural, one {# primaoca} few {# primaoca} other {# primalaca}} prema podrazumevanoj kategoriji svakog primaoca. Ručno kategorizovane transakcije, prenosi i podeljene transakcije ostaju nepromenjeni.",
+    "confirmButton": "Primeni",
+    "toasts": {
+      "nothingToDo": "Nema transakcija bez kategorije za kategorizaciju",
+      "applied": "{count, plural, one {Kategorizovana # transakcija} few {Kategorizovane # transakcije} other {Kategorizovano # transakcija}}",
+      "failed": "Kategorizacija transakcija nije uspela"
+    }
+  }
+}

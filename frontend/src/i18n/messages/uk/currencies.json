@@ -19,6 +19,7 @@
       "separator": ", потім ",
       "names": {
         "euro_fixed": "Курси перерахунку в євро (фіксовані)",
+        "nbs": "National Bank of Serbia (NBS)",
         "frankfurter_v2": "Frankfurter (курси центральних банків)",
         "yahoo": "Yahoo Finance",
         "crypto": "Криптопари (Yahoo)"

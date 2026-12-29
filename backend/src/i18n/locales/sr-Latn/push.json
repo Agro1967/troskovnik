@@ -1,0 +1,67 @@
+{
+  "test": {
+    "title": "Monize probno obaveštenje",
+    "body": "Push obaveštenja rade na ovom uređaju."
+  },
+  "notification": {
+    "payments": {
+      "title": "Podsetnik za plaćanje",
+      "body": "Račun ili zakazano plaćanje zahteva vašu pažnju. Otvorite Monize za detalje."
+    },
+    "budgets": {
+      "title": "Upozorenje o budžetu",
+      "body": "Jedan od vaših budžeta zahteva vašu pažnju. Otvorite Monize za detalje."
+    },
+    "system": {
+      "title": "Sistemsko obaveštenje",
+      "body": "Monize ima sistemsko obaveštenje za vas. Otvorite aplikaciju za detalje."
+    },
+    "balances": {
+      "title": "Upozorenje o stanju",
+      "body": "Stanje računa je prešlo prag koji ste podesili. Otvorite Monize za detalje."
+    },
+    "investments": {
+      "title": "Kretanje investicija",
+      "body": "Vaše investicije su se danas promenile. Otvorite Monize za detalje."
+    },
+    "strategies": {
+      "title": "Signal strategije",
+      "body": "Jedna od vaših strategija promenila je preporuku. Otvorite Monize za detalje."
+    },
+    "bank_sync": {
+      "title": "Veza sa bankom",
+      "body": "Veza sa bankom zahteva vašu pažnju. Otvorite Monize za detalje."
+    },
+    "bank_sync_activity": {
+      "title": "Sinhronizacija banke",
+      "body": "Ima novosti u sinhronizaciji vaše banke. Otvorite Monize za detalje."
+    },
+    "email_receipts": {
+      "title": "Imejl računi zahtevaju pažnju",
+      "body": "Nekim imejlovima u vašem sandučetu za račune treba profil ili ispravka. Otvorite Monize za detalje."
+    },
+    "bonds": {
+      "title": "Obaveštenje o obveznici",
+      "body": "Ima novosti o jednoj od vaših obveznica. Otvorite Monize za detalje."
+    },
+    "ai_review": {
+      "title": "Predlozi AI pregleda",
+      "body": "Neki predlozi AI pregleda čekaju vašu odluku. Otvorite Monize za detalje."
+    },
+    "warranties": {
+      "title": "Podsetnik o garanciji",
+      "body": "Jedna od vaših garancija uskoro ističe. Otvorite Monize za detalje."
+    },
+    "security": {
+      "title": "Bezbednosno obaveštenje",
+      "body": "Nešto se promenilo u tome ko ima pristup vašem Monize nalogu. Otvorite Monize za detalje."
+    },
+    "shared_expenses": {
+      "title": "Zajednički troškovi",
+      "body": "Zajednička grupa ima novost. Otvorite Monize da je pregledate."
+    }
+  },
+  "actions": {
+    "stopReminder": "Zaustavi podsetnike"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "summary": {
+    "currentValue": "Trenutna vrednost",
+    "purchaseValue": "Nabavna vrednost",
+    "appreciation": "Ukupan rast vrednosti",
+    "annualized": "Godišnje",
+    "category": "Kategorija",
+    "notSet": "Nije podešeno",
+    "acquired": "Stečeno {date}"
+  },
+  "chart": {
+    "title": "Istorija vrednosti",
+    "empty": "Još nema istorije vrednosti"
+  },
+  "equity": {
+    "title": "Kapital",
+    "subtitle": "Vrednost imovine umanjena za stanje povezanog kredita",
+    "assetValue": "Vrednost imovine",
+    "loanBalance": "Stanje kredita",
+    "equity": "Kapital",
+    "chartTitle": "Kapital tokom vremena",
+    "linkPrompt": "Poveži kredit ili hipoteku da bi se pratio kapital u ovoj imovini.",
+    "selectLoan": "Izaberi kredit",
+    "link": "Poveži kredit",
+    "linkedTo": "Povezano sa: {name}",
+    "unlink": "Prekini vezu",
+    "noLoans": "Nema kreditnih ili hipotekarnih računa za povezivanje.",
+    "linked": "Kredit je povezan",
+    "unlinked": "Veza sa kreditom je prekinuta",
+    "actionFailed": "Nije uspelo ažuriranje povezanog kredita"
+  },
+  "updateValue": {
+    "open": "Ažuriraj vrednost",
+    "title": "Ažuriraj vrednost imovine",
+    "newValue": "Nova vrednost",
+    "date": "Na dan",
+    "save": "Sačuvaj",
+    "saving": "Čuvanje...",
+    "cancel": "Otkaži",
+    "saved": "Vrednost je ažurirana",
+    "failed": "Nije uspelo ažuriranje vrednosti",
+    "invalid": "Unesi vrednost i datum",
+    "memo": "Usklađivanje vrednosti"
+  }
+}

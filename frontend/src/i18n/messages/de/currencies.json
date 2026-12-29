@@ -19,6 +19,7 @@
       "separator": ", dann ",
       "names": {
         "euro_fixed": "Euro-Umrechnungskurse (fest)",
+        "nbs": "National Bank of Serbia (NBS)",
         "frankfurter_v2": "Frankfurter (Zentralbankkurse)",
         "yahoo": "Yahoo Finance",
         "crypto": "Krypto-Paare (Yahoo)"

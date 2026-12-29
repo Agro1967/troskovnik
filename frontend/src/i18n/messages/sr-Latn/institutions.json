@@ -1,0 +1,81 @@
+{
+  "page": {
+    "title": "Finansijske institucije",
+    "eyebrow": "Registar institucija",
+    "subtitle": "Banke i brokerske kuće kojima pripadaju vaši računi",
+    "newInstitution": "Nova institucija",
+    "loading": "Učitavanje institucija...",
+    "searchPlaceholder": "Pretraga institucija...",
+    "modalTitleNew": "Nova institucija",
+    "modalTitleEdit": "Izmena institucije",
+    "summary": {
+      "total": "Ukupno institucija",
+      "withLogo": "Sa logotipom",
+      "linkedAccounts": "Povezani računi"
+    },
+    "toasts": {
+      "loadFailed": "Učitavanje institucija nije uspelo",
+      "created": "Institucija je kreirana",
+      "updated": "Institucija je ažurirana",
+      "createFailed": "Kreiranje institucije nije uspelo",
+      "updateFailed": "Ažuriranje institucije nije uspelo"
+    }
+  },
+  "list": {
+    "empty": "Još nema institucija. Kreiraj jednu da bi počeo da grupišeš račune.",
+    "columns": {
+      "name": "Naziv",
+      "website": "Veb-sajt",
+      "country": "Država",
+      "accounts": "Računi",
+      "actions": "Radnje"
+    },
+    "accountCount": "{count, plural, =0 {Nema računa} one {# račun} few {# računa} other {# računa}}",
+    "actions": {
+      "manageAccounts": "Računi"
+    },
+    "deleteTitle": "Brisanje institucije",
+    "deleteMessage": "Obrisati \"{name}\"? Računi dodeljeni instituciji biće otpušteni, ali neće biti obrisani.",
+    "deleting": "Brisanje...",
+    "deleted": "Obrisano: \"{name}\"",
+    "deleteFailed": "Brisanje institucije nije uspelo"
+  },
+  "form": {
+    "nameLabel": "Naziv",
+    "websiteLabel": "Veb-sajt",
+    "websitePlaceholder": "npr. td.com",
+    "countryLabel": "Država (opciono)",
+    "countryPlaceholder": "Kod od 2 slova, npr. CA",
+    "logoHint": "Logotip brenda se automatski preuzima sa veb-sajta.",
+    "submitCreate": "Kreiraj instituciju",
+    "submitUpdate": "Sačuvaj izmene"
+  },
+  "validation": {
+    "nameRequired": "Naziv je obavezan",
+    "websiteRequired": "Veb-sajt je obavezan",
+    "websiteInvalid": "Unesi važeći veb-sajt (npr. td.com)",
+    "countryInvalid": "Koristi kod države od 2 slova"
+  },
+  "accountsManager": {
+    "title": "Računi u instituciji {name}",
+    "addLabel": "Dodaj račun",
+    "addPlaceholder": "Izaberi račun za dodavanje...",
+    "noneToAdd": "Svi tvoji računi su već dodeljeni nekoj instituciji.",
+    "loading": "Učitavanje računa...",
+    "empty": "Ovoj instituciji još nije dodeljen nijedan račun.",
+    "noneMatch": "Nijedan račun ne odgovara izabranom filteru.",
+    "filter": {
+      "all": "Svi",
+      "active": "Aktivni",
+      "closed": "Zatvoreni"
+    },
+    "remove": "Ukloni",
+    "viewTransactions": "Prikaži transakcije za ovaj račun",
+    "added": "Račun je dodat",
+    "removed": "Račun je uklonjen",
+    "addFailed": "Dodavanje računa nije uspelo",
+    "removeFailed": "Uklanjanje računa nije uspelo",
+    "loadFailed": "Učitavanje računa nije uspelo",
+    "done": "Gotovo"
+  }
+}

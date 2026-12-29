@@ -27,6 +27,7 @@ export type RateSourceLabelKey =
   | 'euroFixed'
   | 'mnyImport'
   | 'kmyImport'
+  | 'nbs'
   | 'transaction'
   | 'unknown';
 
@@ -42,6 +43,8 @@ export function rateSourceLabelKey(source: string | null): RateSourceLabelKey {
       return 'frankfurterV2';
     case 'euro_fixed':
       return 'euroFixed';
+    case 'nbs':
+      return 'nbs';
     case 'mny_import':
       return 'mnyImport';
     case 'kmy_import':

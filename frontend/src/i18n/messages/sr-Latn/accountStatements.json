@@ -1,0 +1,53 @@
+{
+  "title": "Izvodi",
+  "add": "Dodaj izvod",
+  "loadFailed": "Učitavanje izvoda nije uspelo",
+  "retry": "Pokušaj ponovo",
+  "empty": {
+    "title": "Još nema izvoda",
+    "description": "Izvodi se beleže kad završiš usaglašavanje, a ovde možeš da dodaš izvod da bi njegovi fajlovi bili uz račun."
+  },
+  "columns": {
+    "period": "Period",
+    "statementDate": "Datum izvoda",
+    "balance": "Saldo",
+    "files": "Fajlovi",
+    "actions": "Radnje"
+  },
+  "period": {
+    "range": "{start} – {end}",
+    "through": "Do {end}"
+  },
+  "balanceUnknown": "Saldo nije zabeležen",
+  "expand": "Prikaži fajlove izvoda od {date}",
+  "collapse": "Sakrij fajlove izvoda od {date}",
+  "filesCount": "{count, plural, one {# fajl} few {# fajla} other {# fajlova}}",
+  "edit": "Izmeni izvod od {date}",
+  "delete": "Obriši izvod od {date}",
+  "form": {
+    "addTitle": "Dodaj izvod",
+    "editTitle": "Izmeni izvod",
+    "date": "Datum izvoda",
+    "balance": "Saldo izvoda",
+    "balanceHint": "Nije obavezno. Ostavi prazno ako ga nemaš.",
+    "save": "Sačuvaj",
+    "dateRequired": "Izaberi datum izvoda",
+    "dateTaken": "Drugi izvod već ima ovaj datum"
+  },
+  "alreadyExisted": "Izvod od {date} već postoji, pa je otvoren.",
+  "alreadyExistedBalanceSaved": "Izvod od {date} već postoji, pa je otvoren i uneti saldo je sačuvan u njemu.",
+  "alreadyExistedFilesAdded": "Izvod od {date} već postoji, pa {count, plural, one {je fajl dodat} few {su fajlovi dodati} other {su fajlovi dodati}} u njega.",
+  "alreadyExistedBalanceSavedFilesAdded": "Izvod od {date} već postoji, pa {count, plural, one {je fajl dodat} few {su fajlovi dodati} other {su fajlovi dodati}} u njega, a uneti saldo je sačuvan.",
+  "uploadFailed": "Izvod je sačuvan, ali {count, plural, one {ovaj fajl nije mogao} few {ovi fajlovi nisu mogli} other {ovi fajlovi nisu mogli}} da se otpremi: {names}. Dodaj {count, plural, one {taj fajl} few {te fajlove} other {te fajlove}} iz fajlova izvoda.",
+  "added": "Izvod je dodat",
+  "saved": "Izvod je sačuvan",
+  "saveFailed": "Čuvanje izvoda nije uspelo",
+  "deleted": "Izvod je obrisan",
+  "deleteFailed": "Brisanje izvoda nije uspelo",
+  "deleteConfirm": {
+    "title": "Obrisati izvod?",
+    "message": "Izvod od {date} i {count, plural, one {njegov # fajl} few {njegova # fajla} other {njegovih # fajlova}} biće trajno obrisani.",
+    "messageNoFiles": "Izvod od {date} biće trajno obrisan.",
+    "confirm": "Obriši"
+  }
+}

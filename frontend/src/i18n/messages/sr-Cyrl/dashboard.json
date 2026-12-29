@@ -1,0 +1,778 @@
+{
+  "page": {
+    "greeting": {
+      "morning": "Добро јутро",
+      "morningWithName": "Добро јутро, {name}",
+      "afternoon": "Добар дан",
+      "afternoonWithName": "Добар дан, {name}",
+      "evening": "Добро вече",
+      "eveningWithName": "Добро вече, {name}"
+    }
+  },
+  "hero": {
+    "label": "Преглед нето вредности",
+    "netWorth": "Нето вредност",
+    "changeThisMonth": "<dir>{direction, select, up {Пораст} other {Пад}}</dir> {amount} овог месеца",
+    "changeThisMonthWithPercent": "<dir>{direction, select, up {Пораст} other {Пад}}</dir> {amount} · {percent} овог месеца",
+    "assets": "<strong><value></value></strong> имовина",
+    "liabilities": "<strong><value></value></strong> обавезе",
+    "invested": "<strong><value></value></strong> уложено",
+    "investedUnpriced": "Нема актуелне цене за {symbols}, па позиције које представљају нису укључене. Освежи цене на страници Инвестиције или додај цену у историји цена хартије од вредности.",
+    "portfolioLabel": "Преглед портфолија",
+    "portfolioValueFor": "Вредност портфолија <names>({accounts})</names>",
+    "portfolioEmpty": "Још нема инвестиционих рачуна. Додај један да би овде видео портфолио.",
+    "portfolioLoadFailed": "Портфолио није могуће учитати. Поново учитај контролну таблу да покушаш опет.",
+    "portfolioChangeFailed": "Промену у овом периоду није могуће учитати. Поново учитај контролну таблу да покушаш опет.",
+    "changeOverWindow": "<dir>{direction, select, up {Пораст} other {Пад}}</dir> {amount} · {window}",
+    "holdings": "<strong><value></value></strong> позиције",
+    "cash": "<strong><value></value></strong> готовина",
+    "metricLine": "<strong><value></value></strong> {metric}",
+    "metricNames": {
+      "simpleReturn": "једноставан принос",
+      "twr": "ТWР",
+      "mwr": "МWР",
+      "cagr": "ЦАГР"
+    },
+    "showSet": "Прикажи: {name}",
+    "cycleControls": "Изабери шта главни приказ показује",
+    "cagrUnavailable": "ЦАГР захтева бар годину дана историје улагања на овим рачунима, уз више уплаћеног него исплаћеног.",
+    "intradayUnavailable": "Неке од ових позиција немају унутардневне цене, па се једнодневни графикон не може нацртати. Изабери дужи временски оквир у Прилагођавању.",
+    "assetsLabel": "Имовина",
+    "liabilitiesLabel": "Обавезе",
+    "investedLabel": "Уложено",
+    "holdingsLabel": "Позиције",
+    "cashLabel": "Готовина",
+    "high": "Највише {value}",
+    "low": "Најниже {value}",
+    "historyLabel": "Нето вредност по месецима: {high} у највишој тачки, {low} у најнижој, {latest} сада",
+    "nextUp": {
+      "heading": "{when, select, overdue {Касни} today {Следеће, данас} tomorrow {Следеће, сутра} other {Следеће, {date}}}",
+      "meta": "{manual, select, true {Плаћа се ручно} other {Књижи се аутоматски}}",
+      "metaWithPayee": "{payee} · {manual, select, true {плаћа се ручно} other {књижи се аутоматски}}",
+      "record": "{kind, select, deposit {Евидентирај уплату} transfer {Евидентирај пренос} reminder {Евидентирај} other {Евидентирај плаћање}}"
+    },
+    "showAmounts": "Прикажи износе у овом одељку",
+    "hideAmounts": "Сакриј износе у овом одељку",
+    "amountHidden": "(износ је скривен)",
+    "historyLabelHidden": "Нето вредност по месецима, износи су скривени"
+  },
+  "trivia": {
+    "title": "Занимљивости",
+    "position": "{index} од {total}",
+    "previous": "Претходна чињеница",
+    "next": "Следећа чињеница",
+    "empty": "Чињенице се појављују овде када има довољно историје за причу: два месеца нето вредности, инвестиције са ценама, неколико месеци потрошње и прихода или гаранције које пратиш. Списак се обнавља сваког јутра.",
+    "off": "AI занимљивости су искључене. Укључи их у <link>AI подешавањима</link>.",
+    "topics": {
+      "netWorth": "Нето вредност",
+      "investments": "Инвестиције",
+      "spending": "Потрошња",
+      "income": "Приход",
+      "activity": "Твоје евиденције",
+      "warranties": "Гаранције"
+    },
+    "aiGenerated": "Написала вештачка интелигенција на основу твојих бројева",
+    "units": {
+      "days": "{count, plural, one {{value} дан} few {{value} дана} other {{value} дана}}",
+      "years": "{count, plural, one {{value} година} few {{value} године} other {{value} година}}"
+    },
+    "facts": {
+      "netWorthSinceStart": "Твоја нето вредност била је {startAmount} у {startMonth}. Од тада је порасла за {startGain}, што је множилац раста {startMultiple}.",
+      "netWorthBiggestJump": "{jumpMonth} је био твој највећи скок у једном месецу. Нето вредност порасла је за {jumpAmount}, са {jumpFrom} у {jumpPreviousMonth} на {jumpTo}.",
+      "netWorthHighPoint": "Твој врхунац био је {peakAmount} у {peakMonth}. Сада си {peakBelow} испод тога.",
+      "netWorthAtHighPoint": "На врхунцу си: нето вредност никад није била изнад {currentHigh}.",
+      "netWorthBiggestDip": "Твој највећи пад спустио је нето вредност са {dipFromAmount} у {dipFromMonth} на {dipToAmount} у {dipToMonth}, што је пад од {dipPercent}.",
+      "netWorthBiggestDipRecovered": "Твој највећи пад спустио је нето вредност са {dipFromAmount} у {dipFromMonth} на {dipToAmount} у {dipToMonth}. До {dipRecoveredMonth} си се опоравио.",
+      "netWorthLargestAsset": "{assetName} вреди {assetValue}, односно {assetPercent} твоје имовине.",
+      "investmentsShareOfAssets": "Твоје инвестиције вреде {investmentsValue}, што је {investmentsPercent} твоје имовине.",
+      "investmentsGain": "Твоје инвестиције су зарадиле {gainAmount} ({gainPercent}) изнад набавне вредности од {gainCostBasis}.",
+      "investmentsLoss": "Твоје инвестиције су ниже за {gainAmount} ({gainPercent}) од набавне вредности од {gainCostBasis}.",
+      "investmentsCagr": "Годишњи принос твојих инвестиција је око {cagrPercent} (ЦАГР).",
+      "investmentsBiggestHolding": "Твоја највећа позиција је {holdingSymbol} са око {holdingPercent} портфолија ({holdingValue} у {holdingAccounts}).",
+      "investmentsBestPerformer": "Твој најбољи учинак има {bestSymbol}, са порастом од {bestPercent}. Коштао је {bestCost}, а сада вреди {bestValue}.",
+      "investmentsForeignAccount": "Твој рачун {foreignName} води се у валути {foreignCurrency}. Његових {foreignBalance} позиција износи {foreignConverted} по курсу од око {foreignRate}.",
+      "investmentsLargestAccount": "Твој највећи инвестициони рачун је {largestName} са {largestValue}.",
+      "spendingTopCategory": "У последњих дванаест месеци највише твоје потрошње отишло је на {topCategoryName}: {topCategoryAmount}, односно {topCategoryPercent}.",
+      "spendingTopPayee": "У последњих дванаест месеци највише си потрошио код примаоца {topPayeeName}: {topPayeeAmount}.",
+      "spendingBiggestMonth": "{biggestSpendMonth} је био твој месец са највећом потрошњом у последњих дванаест, са {biggestSpendAmount}.",
+      "incomeKeptShare": "У последњих дванаест месеци задржао си {keptAmount} од онога што је стигло, што је {keptPercent} твог прихода.",
+      "incomeSurplusMonths": "Месеци од последњих {windowMonths} у којима је стигло више него што је отишло: {surplusMonths}.",
+      "incomeTopSource": "{topSourceName} је донео {topSourcePercent} твог прихода у последњих дванаест месеци.",
+      "activityTransactions": "Трансакција у твојим регистрима: {transactionCount}, уназад до {firstTransactionMonth}.",
+      "activityPayees": "Прималаца које водиш у апликацији Monize: {payeeCount}. Категорија: {categoryCount}.",
+      "activityScheduled": "Заказаних трансакција које Monize прати за тебе: {scheduledCount}.",
+      "warrantiesCovered": "Гаранција које пратиш и које још важе: {warrantyCount}.",
+      "warrantiesNextExpiry": "Следећа гаранција која истиче је {nextWarrantyName}, у {nextWarrantyMonth}.",
+      "spendingMonthToDateLess": "До {mtdThrough} овог месеца потрошио си {mtdSpent}, што је {mtdDifference} мање него до истог дана прошлог месеца ({mtdPreviousSpent}).",
+      "spendingMonthToDateMore": "До {mtdThrough} овог месеца потрошио си {mtdSpent}, што је {mtdDifference} више него до истог дана прошлог месеца ({mtdPreviousSpent}).",
+      "spendingLastDay": "Дана {lastDayDate} потрошио си {lastDaySpent}.",
+      "spendingLastSevenDays": "У седам дана од {weekFrom} потрошио си {weekSpent}.",
+      "spendingBiggestRecentPurchase": "Твоја највећа куповина у последњих седам дана била је {recentPurchaseAmount} код примаоца {recentPurchasePayee} дана {recentPurchaseDay}.",
+      "spendingNoSpendStreak": "Нема евидентиране потрошње у трајању од {noSpendDays}, од {lastSpendDay}.",
+      "spendingDaysSincePayee": "Прошло је {sincePayeeDays} откако си последњи пут потрошио код примаоца {sincePayeeName}, дана {sincePayeeDay}.",
+      "activityBillsDueThisWeek": "Рачуна који доспевају у наредних седам дана: {billsDueCount}, укупно {billsDueTotal}.",
+      "activityNextBill": "Твој следећи рачун је {nextBillName}, на {nextBillAmount}, доспева {nextBillDate}.",
+      "spendingBudgetPace": "{budgetName} — Нето потрошња: {budgetSpent} ({budgetUsedPercent}). Буџет: {budgetTotal}. Протекло је {budgetMonthPercent} месеца.",
+      "investmentsTopMoverUp": "Твој највећи покретач на дан {moverSession} био је {moverSymbol}, уз пораст од {moverPercent}, што је твојој позицији додало {moverValueChange}.",
+      "investmentsTopMoverDown": "Твој највећи покретач на дан {moverSession} био је {moverSymbol}, уз пад од {moverPercent}, што је од твоје позиције одузело {moverValueChange}.",
+      "activityAnniversary": "Ове недеље се навршава {anniversaryYears} од твоје прве трансакције у апликацији Monize, дана {anniversaryFirstDate}.",
+      "activityAccountAnniversary": "Твој рачун {anniversaryAccountName} ове недеље пуни {anniversaryAccountYears} у апликацији Monize: прва трансакција била је {anniversaryAccountSince}.",
+      "netWorthMilestone": "У {milestoneMonth} твоја нето вредност прешла је {milestoneAmount}.",
+      "activityTransactionMilestone": "У последњих 30 дана евидентирао си трансакцију број {transactionMilestone}.",
+      "warrantiesExpiresSoon": "Твоја гаранција за {expiringWarrantyName} истиче за {expiringWarrantyDays}, дана {expiringWarrantyDate}.",
+      "spendingYearAgoMonth": "Пре годину дана, у {yearAgoMonth}, потрошио си {yearAgoSpent}, а највише је отишло на {yearAgoTopCategoryName}.",
+      "netWorthYearAgoUp": "Пре годину дана, у {yearAgoNetWorthMonth}, твоја нето вредност била је {yearAgoNetWorth}. Сада је већа за {yearAgoNetWorthChange}.",
+      "netWorthYearAgoDown": "Пре годину дана, у {yearAgoNetWorthMonth}, твоја нето вредност била је {yearAgoNetWorth}. Сада је мања за {yearAgoNetWorthChange}.",
+      "spendingTopCategoryWindow": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, највише твоје потрошње отишло је на {topCategoryName}: {topCategoryAmount}, односно {topCategoryPercent}.",
+      "spendingTopPayeeWindow": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, највише си потрошио код примаоца {topPayeeName}: {topPayeeAmount}.",
+      "incomeTopSourceWindow": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, {topSourceName} је донео {topSourcePercent} твог прихода.",
+      "spendingRankedCategory": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, {rankedCategoryName} је била на месту {rankedCategoryRank} међу твојим категоријама потрошње, са {rankedCategoryAmount} ({rankedCategoryPercent} укупног износа).",
+      "spendingRankedPayee": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, {rankedPayeeName} је био на месту {rankedPayeeRank} међу примаоцима код којих си највише потрошио, са {rankedPayeeAmount}.",
+      "incomeRankedSource": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, {rankedSourceName} је био на месту {rankedSourceRank} међу твојим изворима прихода и донео {rankedSourcePercent} прихода.",
+      "spendingPayeeInCategoryMonths": "У последњих дванаест месеци потрошио си {equivPayeeAmount} код примаоца {equivPayeeName}. Месеци твоје просечне потрошње на {equivCategoryName}: око {equivCategoryMonths}.",
+      "spendingDailyAverage": "У последњих дванаест месеци твоја потрошња износила је у просеку око {dailyAverageSpent} дневно.",
+      "incomeKeptCoversDays": "Износ од {keptCoversAmount} који си задржао у последњих дванаест месеци покрио би око {keptCoversDays} твоје потрошње.",
+      "investmentsGainInMonthsOfSpending": "Зарада твојих инвестиција од {gainCoversAmount}, изражена у месецима твоје просечне потрошње: око {gainCoversMonths}."
+    },
+    "variants": {
+      "netWorthSinceStart": {
+        "b": "Од {startMonth} твоја нето вредност порасла је за {startGain}, са {startAmount}. Множилац раста: {startMultiple}.",
+        "c": "Нето вредност у односу на {startAmount} у {startMonth}: добитак од {startGain} и множилац раста {startMultiple}."
+      },
+      "netWorthBiggestJump": {
+        "b": "Нето вредност прешла је са {jumpFrom} у {jumpPreviousMonth} на {jumpTo} у {jumpMonth}, пораст од {jumpAmount} и твој највећи скок у једном месецу.",
+        "c": "Твој највећи скок у једном месецу, {jumpAmount}, догодио се у {jumpMonth}, када је нето вредност порасла са {jumpFrom} у {jumpPreviousMonth} на {jumpTo}."
+      },
+      "netWorthHighPoint": {
+        "b": "Нето вредност достигла је врхунац од {peakAmount} у {peakMonth}, а данас је {peakBelow} испод тога.",
+        "c": "Испод свог врхунца од {peakAmount}, постигнутог у {peakMonth}, налазиш се за {peakBelow}."
+      },
+      "netWorthAtHighPoint": {
+        "b": "Нето вредност никад није била већа од {currentHigh}, и то је управо твоје стање сада.",
+        "c": "{currentHigh} је твоја нето вредност данас, а то је уједно и твој врхунац."
+      },
+      "netWorthBiggestDip": {
+        "b": "Нето вредност пала је {dipPercent} у твом највећем паду, са {dipFromAmount} у {dipFromMonth} на {dipToAmount} у {dipToMonth}.",
+        "c": "Од {dipFromMonth} до {dipToMonth} нето вредност пала је са {dipFromAmount} на {dipToAmount}, пад од {dipPercent} и твој највећи пад."
+      },
+      "netWorthBiggestDipRecovered": {
+        "b": "Нето вредност опоравила се до {dipRecoveredMonth} од свог највећег пада, који је ишао са {dipFromAmount} у {dipFromMonth} на {dipToAmount} у {dipToMonth}.",
+        "c": "У {dipFromMonth} нето вредност износила је {dipFromAmount}, а до {dipToMonth} била је {dipToAmount}, што је њен највећи пад. До {dipRecoveredMonth} се опоравила."
+      },
+      "netWorthLargestAsset": {
+        "b": "Са вредношћу од {assetValue}, {assetName} чини {assetPercent} твоје имовине.",
+        "c": "{assetName} чини {assetPercent} твоје имовине и вреди {assetValue}."
+      },
+      "investmentsShareOfAssets": {
+        "b": "{investmentsPercent} твоје имовине је у инвестицијама, укупне вредности {investmentsValue}.",
+        "c": "Инвестиције чине {investmentsPercent} твоје имовине, вредности {investmentsValue}."
+      },
+      "investmentsGain": {
+        "b": "Наспрам набавне вредности од {gainCostBasis}, твоје инвестиције су веће за {gainAmount}, односно {gainPercent}.",
+        "c": "Твоје инвестиције су {gainPercent} изнад набавне вредности од {gainCostBasis}, што је добитак од {gainAmount}."
+      },
+      "investmentsLoss": {
+        "b": "Наспрам набавне вредности од {gainCostBasis}, твоје инвестиције су ниже за {gainAmount}, односно {gainPercent}.",
+        "c": "Твоје инвестиције су {gainPercent} испод набавне вредности од {gainCostBasis}, што је губитак од {gainAmount}."
+      },
+      "investmentsCagr": {
+        "b": "Мерен као ЦАГР, принос твојих инвестиција износи око {cagrPercent} годишње.",
+        "c": "Отприлике {cagrPercent}: то је годишњи принос (ЦАГР) твојих инвестиција."
+      },
+      "investmentsBiggestHolding": {
+        "b": "{holdingSymbol} је твоја највећа позиција, вреди {holdingValue} у {holdingAccounts} и чини око {holdingPercent} портфолија.",
+        "c": "Око {holdingPercent} твог портфолија, односно {holdingValue} у {holdingAccounts}, налази се у {holdingSymbol}, твојој највећој позицији."
+      },
+      "investmentsBestPerformer": {
+        "b": "{bestSymbol} има твој најбољи учинак, са порастом од {bestPercent}: коштао је {bestCost}, а сада вреди {bestValue}.",
+        "c": "Са порастом од {bestPercent}, {bestSymbol} предводи твоје позиције. Са набавне вредности од {bestCost} попео се на вредност од {bestValue}."
+      },
+      "investmentsForeignAccount": {
+        "b": "Твој рачун {foreignName} држи {foreignBalance} у валути {foreignCurrency}, што износи {foreignConverted} по курсу од око {foreignRate}.",
+        "c": "По курсу од око {foreignRate}, {foreignBalance} позиција на твом рачуну {foreignName} ({foreignCurrency}) износи {foreignConverted}."
+      },
+      "investmentsLargestAccount": {
+        "b": "{largestName} је твој највећи инвестициони рачун, вредности {largestValue}.",
+        "c": "Међу твојим инвестиционим рачунима, {largestName} је највећи, са {largestValue}."
+      },
+      "spendingTopCategory": {
+        "b": "{topCategoryName} је била твоја водећа категорија у последњих дванаест месеци, са {topCategoryPercent} потрошње, односно {topCategoryAmount}.",
+        "c": "Категорија на коју си највише потрошио у последњих дванаест месеци била је {topCategoryName}: {topCategoryAmount}, односно {topCategoryPercent}."
+      },
+      "spendingTopPayee": {
+        "b": "{topPayeeName} је добио више твог новца од било ког другог примаоца у последњих дванаест месеци: {topPayeeAmount}.",
+        "c": "Твој највећи прималац у последњих дванаест месеци био је {topPayeeName}, са потрошених {topPayeeAmount}."
+      },
+      "spendingBiggestMonth": {
+        "b": "Потрошња ти је достигла врхунац у {biggestSpendMonth} са {biggestSpendAmount}, што је највећи месец у последњих дванаест.",
+        "c": "Од последњих дванаест месеци, {biggestSpendMonth} је имао највећу потрошњу, са {biggestSpendAmount}."
+      },
+      "incomeKeptShare": {
+        "b": "{keptPercent} твог прихода у последњих дванаест месеци је задржано, што је {keptAmount}.",
+        "c": "Од свега што је стигло у последњих дванаест месеци, задржао си {keptAmount}, односно {keptPercent}."
+      },
+      "incomeSurplusMonths": {
+        "b": "{surplusMonths} од последњих {windowMonths} месеци донело је више него што је отишло.",
+        "c": "У {surplusMonths} од последњих {windowMonths} месеци примио си више него што си потрошио."
+      },
+      "incomeTopSource": {
+        "b": "У последњих дванаест месеци, {topSourcePercent} твог прихода долазило је од {topSourceName}.",
+        "c": "Твој приход у последњих дванаест месеци долазио је {topSourcePercent} од {topSourceName}."
+      },
+      "activityTransactions": {
+        "b": "Од {firstTransactionMonth}, твоји регистри садрже оволико трансакција: {transactionCount}.",
+        "c": "Од {firstTransactionMonth} евидентирао си оволико трансакција: {transactionCount}."
+      },
+      "activityPayees": {
+        "b": "У апликацији Monize водиш ове бројеве: прималаца {payeeCount}, категорија {categoryCount}.",
+        "c": "Monize чува твоје примаоце ({payeeCount}) и твоје категорије ({categoryCount})."
+      },
+      "activityScheduled": {
+        "b": "Monize прати твоје заказане трансакције, укупно {scheduledCount}.",
+        "c": "Подешено у апликацији Monize и заказано за тебе: {scheduledCount}."
+      },
+      "warrantiesCovered": {
+        "b": "Још увек важи, међу гаранцијама које пратиш: {warrantyCount}.",
+        "c": "Од твојих праћених гаранција, оне које још нису истекле: {warrantyCount}."
+      },
+      "warrantiesNextExpiry": {
+        "b": "У {nextWarrantyMonth}, твоја гаранција за {nextWarrantyName} следећа истиче.",
+        "c": "Следећа која истиче међу твојим гаранцијама: {nextWarrantyName}, у {nextWarrantyMonth}."
+      },
+      "spendingMonthToDateLess": {
+        "b": "Овог месеца до {mtdThrough} потрошио си {mtdSpent}, што је {mtdDifference} мање од {mtdPreviousSpent} потрошених до истог дана прошлог месеца.",
+        "c": "До истог дана прошлог месеца био си потрошио {mtdPreviousSpent}. До {mtdThrough} овог месеца то је {mtdSpent}, односно {mtdDifference} мање."
+      },
+      "spendingMonthToDateMore": {
+        "b": "Овог месеца до {mtdThrough} потрошио си {mtdSpent}, што је {mtdDifference} више од {mtdPreviousSpent} потрошених до истог дана прошлог месеца.",
+        "c": "До истог дана прошлог месеца био си потрошио {mtdPreviousSpent}. До {mtdThrough} овог месеца то је {mtdSpent}, односно {mtdDifference} више."
+      },
+      "spendingLastDay": {
+        "b": "Твоја потрошња дана {lastDayDate} износила је {lastDaySpent}.",
+        "c": "{lastDaySpent} је отишло дана {lastDayDate}."
+      },
+      "spendingLastSevenDays": {
+        "b": "Твоја потрошња у седам дана од {weekFrom} износила је {weekSpent}.",
+        "c": "{weekSpent} је оно што си потрошио у седам дана од {weekFrom}."
+      },
+      "spendingBiggestRecentPurchase": {
+        "b": "Дана {recentPurchaseDay} потрошио си {recentPurchaseAmount} код примаоца {recentPurchasePayee}, што је твоја највећа куповина у последњих седам дана.",
+        "c": "{recentPurchasePayee} је узео {recentPurchaseAmount} дана {recentPurchaseDay}, што је највећа куповина коју си направио у последњих седам дана."
+      },
+      "spendingNoSpendStreak": {
+        "b": "{noSpendDays} без евидентиране потрошње: последња је била {lastSpendDay}.",
+        "c": "Од {lastSpendDay} нема евидентиране потрошње у трајању од {noSpendDays}."
+      },
+      "spendingDaysSincePayee": {
+        "b": "Последњи пут си потрошио код примаоца {sincePayeeName} дана {sincePayeeDay}, пре {sincePayeeDays}.",
+        "c": "Твоја последња потрошња код примаоца {sincePayeeName} била је дана {sincePayeeDay}, пре {sincePayeeDays}."
+      },
+      "activityBillsDueThisWeek": {
+        "b": "Доспева у наредних седам дана, као број рачуна: {billsDueCount}, укупно {billsDueTotal}.",
+        "c": "Рачуни који доспевају у наредних седам дана: {billsDueCount}, укупно {billsDueTotal}."
+      },
+      "activityNextBill": {
+        "b": "{nextBillName} је твој следећи рачун: {nextBillAmount}, доспева {nextBillDate}.",
+        "c": "Доспева {nextBillDate}, твој следећи рачун је {nextBillName} на {nextBillAmount}."
+      },
+      "spendingBudgetPace": {
+        "b": "{budgetName} — Буџет: {budgetTotal}. Нето потрошња: {budgetSpent} ({budgetUsedPercent}). Протекло је {budgetMonthPercent} месеца.",
+        "c": "{budgetName} — Протекло је {budgetMonthPercent} месеца. Буџет: {budgetTotal}. Нето потрошња: {budgetSpent} ({budgetUsedPercent})."
+      },
+      "investmentsTopMoverUp": {
+        "b": "{moverSymbol} је био највећи покретач твог портфолија на дан {moverSession}: пораст од {moverPercent}, што је твојој позицији додало {moverValueChange}.",
+        "c": "На дан {moverSession} твој највећи покретач био је {moverSymbol}, уз пораст од {moverPercent}, добитак од {moverValueChange} на твојој позицији."
+      },
+      "investmentsTopMoverDown": {
+        "b": "{moverSymbol} је био највећи покретач твог портфолија на дан {moverSession}: пад од {moverPercent}, што је од твоје позиције одузело {moverValueChange}.",
+        "c": "На дан {moverSession} твој највећи покретач био је {moverSymbol}, уз пад од {moverPercent}, губитак од {moverValueChange} на твојој позицији."
+      },
+      "activityAnniversary": {
+        "b": "Твоја прва трансакција у апликацији Monize била је дана {anniversaryFirstDate}, а ове недеље се навршава {anniversaryYears} од тада.",
+        "c": "Ове недеље је {anniversaryYears} откако си евидентирао прву трансакцију у апликацији Monize, дана {anniversaryFirstDate}."
+      },
+      "activityAccountAnniversary": {
+        "b": "Твој рачун {anniversaryAccountName} први пут се појављује у апликацији Monize дана {anniversaryAccountSince}, а ове недеље пуни {anniversaryAccountYears}.",
+        "c": "Ове недеље твој рачун {anniversaryAccountName} навршава {anniversaryAccountYears} у апликацији Monize, рачунајући од прве трансакције дана {anniversaryAccountSince}."
+      },
+      "netWorthMilestone": {
+        "b": "Твоја нето вредност прешла је {milestoneAmount} у {milestoneMonth}.",
+        "c": "{milestoneMonth} је када је твоја нето вредност прешла {milestoneAmount}."
+      },
+      "activityTransactionMilestone": {
+        "b": "Трансакција број {transactionMilestone} стигла је у твоје регистре у последњих 30 дана.",
+        "c": "У последњих 30 дана број твојих трансакција достигао је {transactionMilestone}."
+      },
+      "warrantiesExpiresSoon": {
+        "b": "Дана {expiringWarrantyDate}, за {expiringWarrantyDays}, истиче твоја гаранција за {expiringWarrantyName}.",
+        "c": "Твоја гаранција за {expiringWarrantyName} завршава се дана {expiringWarrantyDate}, за {expiringWarrantyDays}."
+      },
+      "spendingYearAgoMonth": {
+        "b": "У {yearAgoMonth} пре годину дана потрошио си {yearAgoSpent}, а највећи део отишао је на {yearAgoTopCategoryName}.",
+        "c": "{yearAgoTopCategoryName} је однела највише од {yearAgoSpent} које си потрошио пре годину дана, у {yearAgoMonth}."
+      },
+      "netWorthYearAgoUp": {
+        "b": "Твоја нето вредност је за {yearAgoNetWorthChange} већа од {yearAgoNetWorth}, колико је била пре годину дана, у {yearAgoNetWorthMonth}.",
+        "c": "Пораст од {yearAgoNetWorthChange} у годину дана: са {yearAgoNetWorth} у {yearAgoNetWorthMonth} на данашње стање."
+      },
+      "netWorthYearAgoDown": {
+        "b": "Твоја нето вредност је за {yearAgoNetWorthChange} мања од {yearAgoNetWorth}, колико је била пре годину дана, у {yearAgoNetWorthMonth}.",
+        "c": "Пад од {yearAgoNetWorthChange} у годину дана: са {yearAgoNetWorth} у {yearAgoNetWorthMonth} на данашње стање."
+      },
+      "spendingTopCategoryWindow": {
+        "b": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, твоја водећа категорија потрошње била је {topCategoryName}: {topCategoryAmount}, односно {topCategoryPercent} твоје потрошње.",
+        "c": "{topCategoryName} је однела највише твоје потрошње {window, select, d30 {у последњих 30 дана} d90 {у последњих 90 дана} ytd {од почетка ове године} m12 {у последњих дванаест месеци} all {откако водиш евиденцију} other {у овом периоду}}: {topCategoryAmount}, односно {topCategoryPercent}."
+      },
+      "spendingTopPayeeWindow": {
+        "b": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, {topPayeeName} је добио више твог новца од било ког другог примаоца: {topPayeeAmount}.",
+        "c": "Највише си потрошио код примаоца {topPayeeName} {window, select, d30 {у последњих 30 дана} d90 {у последњих 90 дана} ytd {од почетка ове године} m12 {у последњих дванаест месеци} all {откако водиш евиденцију} other {у овом периоду}}, са {topPayeeAmount}."
+      },
+      "incomeTopSourceWindow": {
+        "b": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, {topSourcePercent} твог прихода долазило је од {topSourceName}.",
+        "c": "{topSourceName} је био извор {topSourcePercent} твог прихода {window, select, d30 {у последњих 30 дана} d90 {у последњих 90 дана} ytd {од почетка ове године} m12 {у последњих дванаест месеци} all {откако водиш евиденцију} other {у овом периоду}}."
+      },
+      "spendingRankedCategory": {
+        "b": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, твоја категорија потрошње број {rankedCategoryRank} била је {rankedCategoryName}: {rankedCategoryAmount}, односно {rankedCategoryPercent} укупног износа.",
+        "c": "{rankedCategoryName} је на месту {rankedCategoryRank} међу твојим категоријама потрошње {window, select, d30 {у последњих 30 дана} d90 {у последњих 90 дана} ytd {од почетка ове године} m12 {у последњих дванаест месеци} all {откако водиш евиденцију} other {у овом периоду}}, са {rankedCategoryAmount} ({rankedCategoryPercent} укупног износа)."
+      },
+      "spendingRankedPayee": {
+        "b": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, потрошио си {rankedPayeeAmount} код примаоца {rankedPayeeName}, број {rankedPayeeRank} међу твојим примаоцима по потрошњи.",
+        "c": "На месту {rankedPayeeRank} међу примаоцима код којих си највише потрошио {window, select, d30 {у последњих 30 дана} d90 {у последњих 90 дана} ytd {од почетка ове године} m12 {у последњих дванаест месеци} all {откако водиш евиденцију} other {у овом периоду}} је {rankedPayeeName}, са {rankedPayeeAmount}."
+      },
+      "incomeRankedSource": {
+        "b": "{window, select, d30 {У последњих 30 дана} d90 {У последњих 90 дана} ytd {Од почетка ове године} m12 {У последњих дванаест месеци} all {Откако водиш евиденцију} other {У овом периоду}}, {rankedSourceName} је донео {rankedSourcePercent} твог прихода, број {rankedSourceRank} међу твојим изворима.",
+        "c": "Међу твојим изворима прихода {window, select, d30 {у последњих 30 дана} d90 {у последњих 90 дана} ytd {од почетка ове године} m12 {у последњих дванаест месеци} all {откако водиш евиденцију} other {у овом периоду}}, на месту {rankedSourceRank} је {rankedSourceName}, са {rankedSourcePercent} прихода."
+      },
+      "spendingPayeeInCategoryMonths": {
+        "b": "Твојих {equivPayeeAmount} код примаоца {equivPayeeName} у последњих дванаест месеци, изражено у месецима твоје просечне потрошње на {equivCategoryName}: око {equivCategoryMonths}.",
+        "c": "Потрошено код примаоца {equivPayeeName} у последњих дванаест месеци: {equivPayeeAmount}, односно око {equivCategoryMonths} у месецима твоје просечне потрошње на {equivCategoryName}."
+      },
+      "spendingDailyAverage": {
+        "b": "Твоја потрошња у последњих дванаест месеци износи око {dailyAverageSpent} дневно.",
+        "c": "Око {dailyAverageSpent} дневно: то је твоја просечна потрошња у последњих дванаест месеци."
+      },
+      "incomeKeptCoversDays": {
+        "b": "У последњих дванаест месеци задржао си {keptCoversAmount}, довољно да покрије око {keptCoversDays} твоје потрошње.",
+        "c": "Око {keptCoversDays} твоје потрошње било би покривено износом од {keptCoversAmount} који си задржао у последњих дванаест месеци."
+      },
+      "investmentsGainInMonthsOfSpending": {
+        "b": "Изражено у месецима твоје просечне потрошње, {gainCoversAmount} колико су твоје инвестиције зарадиле износи око {gainCoversMonths}.",
+        "c": "Твоје инвестиције су зарадиле {gainCoversAmount}. Месеци твоје просечне потрошње које то покрива: око {gainCoversMonths}."
+      }
+    }
+  },
+  "favouriteAccounts": {
+    "title": "Омиљени рачуни",
+    "empty": "Још нема омиљених рачуна. Означи рачуне као омиљене да би се приказали овде.",
+    "reorder": "Промени редослед",
+    "dragToReorder": "Превуци рачуне да промениш редослед или користи дугмад са стрелицама.",
+    "done": "Готово",
+    "moveUp": "Помери горе",
+    "moveDown": "Помери доле",
+    "marketValue": "Тржишна вредност",
+    "due": "Доспева: {ordinal}",
+    "dueTooltip": "Дан у месецу када доспева плаћање кредитне картице",
+    "settlement": "Обрачун: {ordinal}",
+    "settlementTooltip": "Последњи дан циклуса обрачуна. Трансакције књижене тог дана или пре њега појављују се на текућем изводу.",
+    "dueShort": "доспева {ordinal}",
+    "metaWithDue": "{institution} · {due}",
+    "loadFailed": "Рачуни нису могли да се учитају. Поново учитај контролну таблу да покушаш опет."
+  },
+  "upcomingBills": {
+    "title": "Предстојећи рачуни и уплате",
+    "empty": "Нема закаснелих ни предстојећих рачуна, уплата или преноса у оквиру њихових прозора подсетника.",
+    "postTransaction": "Књижи ову трансакцију",
+    "manual": "Ручно",
+    "overdraftOn": "Рачун {account} би пао на {balance} дана {date}",
+    "overdraftWhenPosted": "Рачун {account} би пао на {balance} након књижења",
+    "overdraftUnchecked": "Нису могле да се учитају све трансакције које су већ датиране после данас, па рачун који би прекорачио {accounts} можда није означен. Поново учитај контролну таблу да покушаш опет.",
+    "moreItems": "+{count} још",
+    "overdue": "Касни",
+    "today": "Данас",
+    "tomorrow": "Сутра",
+    "daysUntil": "{count, plural, one {# дан} few {# дана} other {# дана}}",
+    "typeBadge": {
+      "bill": "Рачун",
+      "deposit": "Уплата",
+      "transfer": "Пренос",
+      "reminder": "Подсетник",
+      "unknown": "Непознато"
+    },
+    "scope": {
+      "dueSoon": "Ускоро доспева",
+      "all": "Све предстојеће"
+    },
+    "viewLabel": "Приказ",
+    "viewList": "Листа",
+    "viewCalendar": "Календар",
+    "previousMonth": "Претходни месец",
+    "nextMonth": "Следећи месец",
+    "emptyAll": "Нема заказаних активних рачуна, уплата ни преноса.",
+    "estimated": "Процењено",
+    "stripLabel": "Наредне две недеље, дан по дан: уплате расту изнад линије, рачуни падају испод ње",
+    "dayEmpty": "За овај дан нису заказани рачуни ни уплате.",
+    "metaPayee": "· {payee}",
+    "metaManual": "· плаћа се ручно",
+    "metaWhen": "· {when}",
+    "loadFailed": "Предстојећи рачуни нису могли да се учитају. Поново учитај контролну таблу да покушаш опет."
+  },
+  "cashFlowForecast": {
+    "title": "Прогноза новчаног тока",
+    "period": "Период прогнозе",
+    "loadFailed": "Трансакције које су већ датиране после данас нису могле да се учитају, па се прогноза не може приказати. Поново учитај контролну таблу да покушаш опет."
+  },
+  "gettingStarted": {
+    "title": "Почетак рада",
+    "subtitle": "Подеси налог у неколико брзих корака",
+    "dismiss": "Одбаци",
+    "steps": {
+      "settings": {
+        "title": "Прегледај подешавања",
+        "description": "Постави валуту, формат датума и тему"
+      },
+      "categories": {
+        "title": "Подеси категорије",
+        "description": "Креирај категорије или увези подразумевани скуп"
+      },
+      "account": {
+        "title": "Додај први рачун",
+        "description": "Креирај банковни рачун да почнеш праћење"
+      },
+      "import": {
+        "title": "Увези трансакције",
+        "description": "Подржаних формата фајлова: {count}, укључујући CSV, OFX, QIF, Мицрософт Монеy и КМyМонеy"
+      }
+    }
+  },
+  "budgetStatus": {
+    "title": "Стање буџета",
+    "noBudget": "Није пронађен активан буџет. Креирај буџет да би пратио потрошњу.",
+    "createBudget": "Креирај буџет",
+    "viewFullBudget": "Прикажи цео буџет",
+    "daysLeft": "{count, plural, one {Преостао # дан} few {Преостала # дана} other {Преостало # дана}}",
+    "safeToSpend": "Безбедно за трошење данас",
+    "topCategories": "Највеће категорије",
+    "loadFailed": "Стање буџета није могло да се учита. Поново учитај контролну таблу да покушаш опет."
+  },
+  "insights": {
+    "title": "Увиди у потрошњу",
+    "empty": "Нема доступних увида. Отвори страницу Увиди да генеришеш прву анализу.",
+    "goToInsights": "Иди на Увиде",
+    "activeCount": "{count} активних"
+  },
+  "warrantiesExpiring": {
+    "title": "Гаранције које ускоро истичу",
+    "empty": "Ништа не истиче у наредних 30 дана",
+    "loadFailed": "Гаранције које истичу нису могле да се учитају. Поново учитај контролну таблу да покушаш опет."
+  },
+  "deliveries": {
+    "title": "Испоруке",
+    "empty": "Тренутно се не прати ниједан пакет",
+    "loadFailed": "Испоруке нису могле да се учитају. Поново учитај контролну таблу да покушаш опет.",
+    "updated": "Ажурирано {time}"
+  },
+  "retirementPlans": {
+    "title": "Пензиони планови",
+    "plans": "Планови",
+    "allPlans": "Сви планови",
+    "planWithHolder": "{name} ({holder})",
+    "planYear": "Година плана {year}",
+    "endsIn": "Година плана {year}: {days, plural, one {преостао # дан} few {преостала # дана} other {преостало # дана}} за уплату",
+    "endsToday": "Година плана {year}: последњи дан за уплату",
+    "warning": "Нешто у години плана {year} за {plan} тражи пажњу. Отвори Пензионе рачуне за детаље.",
+    "empty": "Још нема пензионих планова. <link>Подеси један</link> да пратиш уплате у односу на њихове лимите.",
+    "loadFailed": "Пензиони планови нису могли да се учитају. Поново учитај контролну таблу да покушаш опет."
+  },
+  "topMovers": {
+    "title": "Највећи покретачи",
+    "empty": {
+      "noInvestments": "Додај инвестиционе рачуне да би пратио дневне покретаче.",
+      "noPrices": "Још нема доступних промена цена.",
+      "noGainers": "Данас нема добитника.",
+      "noLosers": "Данас нема губитника."
+    },
+    "dailyChange": "Дневна промена",
+    "dailyChangeOn": "Дневна промена · {date}",
+    "openPriceHistory": "Историја цена за {symbol}",
+    "refreshPrices": "Освежи цене",
+    "viewPortfolio": "Прикажи портфолио",
+    "filter": {
+      "all": "Сви ({count})",
+      "gainers": "Добитници ({count})",
+      "losers": "Губитници ({count})",
+      "label": "Смер"
+    },
+    "metric": {
+      "label": "Прикажи",
+      "price": "Цена",
+      "holdings": "Позиције"
+    }
+  },
+  "favouriteSecurities": {
+    "title": "Омиљене хартије од вредности",
+    "empty": "Још нема омиљених хартија од вредности. Отвори <securitiesLink>страницу Хартије од вредности</securitiesLink> и означи звездицом оне које желиш да пратиш овде.",
+    "noPriceYet": "Још нема цене",
+    "dailyChange": "Дневна промена",
+    "dailyChangeOn": "Дневна промена · {date}",
+    "openPriceHistory": "Историја цена за {symbol}",
+    "refreshPrices": "Освежи цене"
+  },
+  "netWorth": {
+    "title": "Нето вредност",
+    "empty": "Још нема података о нето вредности.",
+    "barStyle": "Стил трака",
+    "barStyleNetWorth": "Нето вредност",
+    "barStyleAccountType": "По врсти рачуна",
+    "loadFailed": "Историја нето вредности није могла да се учита. Поново учитај контролну таблу да покушаш опет."
+  },
+  "assetsVsLiabilities": {
+    "title": "Имовина и обавезе",
+    "empty": "Још нема података о нето вредности.",
+    "current": "Тренутно",
+    "netWorthLabel": "Нето вредност",
+    "assets": "Имовина",
+    "liabilities": "Обавезе",
+    "partialName": "{name} (делимично)",
+    "viewCallouts": "Ознаке",
+    "viewLegend": "Легенда"
+  },
+  "expensesPieChart": {
+    "title": "Расходи по категоријама",
+    "empty": "Нема података о расходима за овај период.",
+    "total": "Укупно",
+    "uncategorized": "Без категорије",
+    "other": "Остало",
+    "insideOther": "{count, plural, one {# категорија у Осталом} few {# категорије у Осталом} other {# категорија у Осталом}}",
+    "netRefunds": "Повраћаји пребијени",
+    "topLevelOnly": "Категорије највишег нивоа",
+    "topLevelOnlyHint": "Поткатегорије се рачунају уз надређену",
+    "viewCallouts": "Ознаке",
+    "viewLegend": "Легенда",
+    "loadFailed": "Потрошња по категоријама није могла да се учита. Поново учитај контролну таблу да покушаш опет."
+  },
+  "incomeExpenses": {
+    "title": "Приходи и расходи",
+    "income": "Приход",
+    "expenses": "Расходи",
+    "net": "Нето",
+    "loadFailed": "Приходи и расходи нису могли да се учитају. Поново учитај контролну таблу да покушаш опет.",
+    "includeRealizedGains": "Остварени добици",
+    "includeRealizedGainsHint": "Укључи остварене капиталне добитке и губитке",
+    "realizedGains": "Остварени добици",
+    "realizedLosses": "Остварени губици",
+    "operatingResult": "Оперативни резултат",
+    "totalResult": "Укупан резултат"
+  },
+  "customize": {
+    "button": "Прилагоди",
+    "moveEarlier": "Помери {name} раније",
+    "moveLater": "Помери {name} касније",
+    "atLeastOne": "Изабери бар један виџет за приказ на контролној табли.",
+    "reset": "Врати на подразумевано",
+    "toasts": {
+      "saveFailed": "Чување распореда контролне табле није успело"
+    },
+    "hero": {
+      "title": "Главни приказ контролне табле",
+      "description": "Уводне бројке и графикон испод поздрава: твоја нето вредност, твој портфолио или Аутоматски да се смењују сваког минута док сам не изабереш једно.",
+      "show": "Прикажи главни приказ контролне табле",
+      "maskHeadline": "Сакриј бројке на почетку сваке посете",
+      "maskHeadlineScope": "Сваки износ у главном приказу отвара се скривен сваки пут, чак и ако си их прошли пут приказао: велики број, бројке око њега и вредности на графикону. Виџети испод и даље приказују своје. Око поред великог броја у сваком тренутку сакрива или приказује износе. Важи само за овај прегледач, па телефон може да их сакрије док их рачунар приказује.",
+      "range": "Графикон",
+      "set": "Прикажи",
+      "sets": {
+        "auto": "Аутоматски",
+        "netWorth": "Нето вредност",
+        "portfolio": "Вредност портфолија"
+      },
+      "metric": "Бројка",
+      "metrics": {
+        "simpleReturn": "Једноставан принос",
+        "twr": "ТWР",
+        "mwr": "МWР",
+        "cagr": "ЦАГР"
+      }
+    }
+  },
+  "edit": {
+    "barLabel": "Уреди контролну таблу",
+    "addWidget": "Додај виџет",
+    "heroSettings": "Подешавања главног приказа",
+    "done": "Готово",
+    "phoneNote": "Величине виџета важе на ширим екранима.",
+    "remove": "Уклони {name}",
+    "grip": "Помери {name}",
+    "gripHint": "Превуци да помериш {name} или користи тастере са стрелицама",
+    "moved": "{name} је померен на позицију {position} од {count}",
+    "removed": "{name} је уклоњен",
+    "added": "{name} је додат",
+    "resized": "{name} је сада {size}",
+    "resizedBoth": "{name} је сада {width} и {height}",
+    "twoChanges": "{first}. {second}",
+    "placeholder": "Приказује се на контролној табли када буде имао шта да прикаже.",
+    "addTitle": "Додај виџет",
+    "addDescription": "Виџет који додаш иде на крај контролне табле. Ништа се не чува док не изабереш Готово.",
+    "addEmpty": "Сваки виџет је већ на твојој контролној табли",
+    "addToSpace": "Додај виџет у овај простор ({width})",
+    "addSlotDescription": "Наведени су само виџети који стају у овај простор, а онај који изабереш попуњава га. Ништа се не чува док не изабереш Готово.",
+    "addSlotEmpty": "Ниједан скривени виџет не стаје у овај простор. Превуци виџет овамо да га преместиш.",
+    "resize": "Промени величину: {name}",
+    "resizeHint": "Превуци да промениш величину виџета {name} или користи тастере са стрелицама",
+    "widthLabel": "Ширина",
+    "heightLabel": "Висина",
+    "presetName": "{short}, {name}",
+    "widthOf": "Ширина виџета {name}",
+    "heightOf": "Висина виџета {name}",
+    "widthShort": {
+      "third": "1/3",
+      "half": "1/2",
+      "twoThirds": "2/3",
+      "full": "Пуна"
+    },
+    "widthName": {
+      "third": "Једна трећина ширине",
+      "half": "Пола ширине",
+      "twoThirds": "Две трећине ширине",
+      "full": "Пуна ширина"
+    },
+    "heightShort": {
+      "auto": "Ауто",
+      "compact": "С",
+      "standard": "М",
+      "tall": "Л"
+    },
+    "heightName": {
+      "auto": "Аутоматска висина",
+      "compact": "Компактна висина",
+      "standard": "Стандардна висина",
+      "tall": "Велика висина"
+    }
+  },
+  "favouriteReports": {
+    "title": "Омиљени извештаји",
+    "empty": "Још нема омиљених извештаја. Означи извештаје звездицом на страници Извештаји да би се приказали овде.",
+    "browseReports": "Прегледај извештаје"
+  },
+  "widgets": {
+    "configure": "Подеси: {name}",
+    "asOf": "на дан {date}",
+    "done": "Готово",
+    "configSaveFailed": "Подешавања виџета нису сачувана. Покушај поново.",
+    "timeframe": "Временски оквир",
+    "accounts": "Рачуни",
+    "chartType": "Врста графикона",
+    "view": "Приказ",
+    "viewCalloutsHint": "Ознаке захтевају шири екран. Где не стају, приказује се легенда.",
+    "displayName": "Приказани назив",
+    "description": "Опис",
+    "descriptionPlaceholder": "Додај опциони опис",
+    "rangeLabels": {
+      "1d": "1Д",
+      "1w": "1Н",
+      "mtd": "МТД",
+      "1m": "1М",
+      "3m": "3М",
+      "6m": "6М",
+      "1y": "1Г",
+      "2y": "2Г",
+      "5y": "5Г",
+      "10y": "10Г",
+      "ytd": "YТД",
+      "all": "Све"
+    }
+  },
+  "portfolioValue": {
+    "title": "Вредност портфолија током времена",
+    "empty": "Још нема историје улагања за приказ.",
+    "refresh": "Освежи тренутну вредност",
+    "investmentResult": "Резултат улагања",
+    "periodBreakdownInvestedTooltip": "Хартије од вредности промениле су вредност за {valueChange} у овом периоду. Од тога је {netInvested} уплаћено, умањено за продаје, а исплатиле су {income} дивиденди и камате. Исплата реинвестирана у акције рачуна се у оба. Горња бројка је оно што су саме инвестиције зарадиле, без неуложеног готовинског новца.",
+    "notAvailable": "Н/Д"
+  },
+  "spendingByPayee": {
+    "title": "Потрошња по примаоцима",
+    "empty": "Нема потрошње у овом периоду.",
+    "totalLabel": "Укупно"
+  },
+  "monthlySpendingTrend": {
+    "title": "Тренд месечне потрошње",
+    "empty": "Нема података за овај период.",
+    "expenses": "Расходи",
+    "income": "Приход"
+  },
+  "incomeBySource": {
+    "title": "Приход по изворима",
+    "empty": "Нема прихода у овом периоду.",
+    "totalLabel": "Укупан приход"
+  },
+  "creditUtilizationAccounts": {
+    "title": "Искоришћеност кредита по рачунима",
+    "empty": "Нема кредитних рачуна са постављеним лимитом.",
+    "utilization": "Искоришћеност",
+    "used": "Искоришћено",
+    "noRate": "недоступно (нема курса за {currency})"
+  },
+  "creditUtilizationTotal": {
+    "title": "Укупна искоришћеност кредита",
+    "empty": "Нема кредитних рачуна са постављеним лимитом.",
+    "used": "Искоришћено",
+    "available": "Расположиво"
+  },
+  "sectorWeightings": {
+    "title": "Расподела по секторима",
+    "empty": "Нема доступних података о секторима.",
+    "direct": "Директно",
+    "etf": "ETF"
+  },
+  "securityTypeAllocation": {
+    "title": "Расподела по врсти хартије од вредности",
+    "empty": "Нема позиција за приказ.",
+    "types": {
+      "STOCK": "Акције",
+      "ETF": "ETF-ови",
+      "MUTUAL_FUND": "Инвестициони фондови",
+      "BOND": "Обвезнице",
+      "CASH": "Готовина"
+    },
+    "viewType": "Врста хартије од вредности",
+    "viewAssetClass": "Класа имовине",
+    "otherAssetClasses": "Остало",
+    "emptyAssetClass": "Расподела по класи имовине још није доступна."
+  },
+  "geographicAllocation": {
+    "title": "Географска расподела",
+    "empty": "Нема позиција за приказ.",
+    "viewRegion": "Регион",
+    "viewExchange": "Берза",
+    "viewCountry": "Држава",
+    "listingBasisNote": "Груписано према месту на ком је свака позиција котирана. Пређи на Државу да видиш унутар фондова."
+  },
+  "recurringExpenses": {
+    "title": "Највећи понављајући расходи",
+    "empty": "Нема пронађених понављајућих расхода.",
+    "minOccurrences": "Минималан број појављивања",
+    "minOccurrencesOption": "{count} или више",
+    "occurrences": "{count} појављивања",
+    "monthlyEstimate": "Месечна процена",
+    "viewCallouts": "Ознаке",
+    "viewLegend": "Легенда"
+  },
+  "weekendVsWeekday": {
+    "title": "Потрошња викендом и радним данима",
+    "empty": "Нема потрошње у овом периоду.",
+    "weekendLabel": "Викенд",
+    "weekdayLabel": "Радни дан",
+    "viewOverview": "Преглед",
+    "viewByDay": "По данима"
+  },
+  "cashFlowSankey": {
+    "title": "Санкеy дијаграм новчаног тока",
+    "empty": "Нема прихода, потрошње ни преноса у овом периоду.",
+    "depth": "Детаљи",
+    "depthCategories": "Категорије",
+    "depthSubcategories": "Поткатегорије",
+    "viewDiagram": "Дијаграм",
+    "viewTable": "Табела"
+  },
+  "accountsLoadFailed": "Рачуни нису могли да се учитају, па се овај виџет не може приказати. Поново учитај контролну таблу да покушаш опет."
+}

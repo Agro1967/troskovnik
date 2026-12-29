@@ -19,6 +19,7 @@
       "separator": ", sau đó ",
       "names": {
         "euro_fixed": "Tỷ giá chuyển đổi euro (cố định)",
+        "nbs": "National Bank of Serbia (NBS)",
         "frankfurter_v2": "Frankfurter (tỷ giá ngân hàng trung ương)",
         "yahoo": "Yahoo Finance",
         "crypto": "Cặp tiền mã hóa (Yahoo)"

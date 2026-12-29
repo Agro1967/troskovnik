@@ -1,0 +1,402 @@
+{
+  "chartFlag": {
+    "dismiss": "Sakrij ovu vrednost"
+  },
+  "appVersion": {
+    "releaseNotes": "Pogledaj napomene uz izdanje za v{version}"
+  },
+  "whatsNew": {
+    "title": "Šta je novo",
+    "versionLabel": "Verzija {version}",
+    "expandAll": "Proširi sve",
+    "collapseAll": "Skupi sve",
+    "changeCount": "{count, plural, one {# izmena} few {# izmene} other {# izmena}}",
+    "otherSections": "Ispravke i detalji",
+    "viewFullNotes": "Pogledaj sve napomene uz izdanje",
+    "dontShowAgain": "Ne prikazuj ovo ponovo",
+    "showNextLogin": "Prikaži pri sledećoj prijavi",
+    "close": "Zatvori",
+    "unavailable": "Napomene uz izdanje za ovu verziju nisu dostupne.",
+    "englishOnly": "Napomene uz izdanje u nastavku postoje samo na engleskom. Sam Monize, uključujući vođene ture, prati tvoje podešavanje jezika."
+  },
+  "transferPayee": "{direction, select, to {Prenos na {name}} other {Prenos sa {name}}}",
+  "transferBadge": "Prenos",
+  "save": "Sačuvaj",
+  "cancel": "Otkaži",
+  "delete": "Obriši",
+  "edit": "Izmeni",
+  "close": "Zatvori",
+  "actions": {
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "view": "Prikaži",
+    "duplicate": "Dupliraj",
+    "merge": "Spoji",
+    "reactivate": "Ponovo aktiviraj",
+    "reconcile": "Usaglasi",
+    "post": "Knjiži",
+    "skip": "Preskoči",
+    "close": "Zatvori",
+    "reopen": "Ponovo otvori",
+    "scheduleRecurring": "Učini ponavljajućim",
+    "more": "Više radnji"
+  },
+  "columns": {
+    "button": "Kolone",
+    "buttonWithHidden": "Kolone, sakriveno: {count}",
+    "menuLabel": "Prikaži ili sakrij kolone",
+    "showAll": "Prikaži sve",
+    "hideColumn": "Sakrij kolonu",
+    "sheetSubtitle": "Vrati je iz menija Kolone."
+  },
+  "loading": "Učitavanje...",
+  "pagination": {
+    "showing": "Prikazano",
+    "of": "od",
+    "firstPage": "Prva stranica",
+    "lastPage": "Poslednja stranica",
+    "previousPage": "Prethodna stranica",
+    "nextPage": "Sledeća stranica",
+    "back10Pages": "Nazad 10 stranica",
+    "forward10Pages": "Napred 10 stranica",
+    "enterPageNumber": "Unesi broj stranice"
+  },
+  "confirmDialog": {
+    "confirm": "Potvrdi"
+  },
+  "unsavedChanges": {
+    "title": "Nesačuvane izmene",
+    "message": "Imaš nesačuvane izmene. Šta želiš da uradiš?",
+    "discard": "Odbaci"
+  },
+  "exportDropdown": {
+    "export": "Izvezi",
+    "exportCsv": "Izvezi CSV",
+    "exporting": "Izvoz...",
+    "exportPdf": "Izvezi PDF",
+    "exportReport": "Izvezi izveštaj",
+    "failedPdf": "Izvoz PDF-a nije uspeo. Pokušaj ponovo."
+  },
+  "dateRange": {
+    "custom": "Prilagođeno",
+    "startDate": "Početni datum",
+    "endDate": "Krajnji datum",
+    "previousPeriod": "Prethodni period",
+    "nextPeriod": "Sledeći period",
+    "choosePeriod": "Period: {period}. Izaberi drugi",
+    "periods": "Periodi",
+    "startYear": "Početna godina",
+    "endYear": "Krajnja godina"
+  },
+  "colorPicker": {
+    "custom": "Prilagođeno:",
+    "apply": "Primeni"
+  },
+  "chartDownload": {
+    "downloadAsPng": "Preuzmi {filename} kao PNG",
+    "unableToCapture": "Nije moguće snimiti sliku grafikona",
+    "failedToDownload": "Preuzimanje grafikona nije uspelo"
+  },
+  "csvDownload": {
+    "downloadAsCsv": "Preuzmi {filename} kao CSV"
+  },
+  "chartViewToggle": {
+    "pieChart": "Kružni grafikon",
+    "barChart": "Stubičasti grafikon",
+    "stackedChart": "100% naslagani stubići",
+    "lineChart": "Linijski grafikon",
+    "areaChart": "Površinski grafikon",
+    "sankeyChart": "Dijagram toka",
+    "table": "Tabela"
+  },
+  "formActions": {
+    "cancel": "Otkaži",
+    "save": "Sačuvaj"
+  },
+  "themeToggle": {
+    "light": "Svetla",
+    "dark": "Tamna",
+    "system": "Sistemska",
+    "title": "Tema: {label}. Klikni da promeniš."
+  },
+  "errorPage": {
+    "title": "Nešto je pošlo naopako",
+    "description": "Došlo je do neočekivane greške. Pokušaj ponovo ili se obrati podršci ako se problem nastavi.",
+    "errorId": "ID greške: {digest}",
+    "tryAgain": "Pokušaj ponovo",
+    "goToDashboard": "Idi na kontrolnu tablu"
+  },
+  "errorBoundary": {
+    "defaultMessage": "Nešto je pošlo naopako pri prikazu ove komponente."
+  },
+  "calendar": {
+    "clear": "Obriši",
+    "today": "Danas"
+  },
+  "multiSelect": {
+    "search": "Pretraga...",
+    "selectAll": "Izaberi sve",
+    "clear": "Obriši",
+    "clearSearch": "Obriši pretragu",
+    "noOptions": "Nema pronađenih opcija",
+    "selectedCount": "Izabrano: {count}",
+    "all": "Sve",
+    "allExcept": "Sve osim {count}",
+    "allExcluded": "Ništa",
+    "tooMany": "Izabrano je previše. Izaberi najviše {max}.",
+    "tooManyUseSelectAll": "Izabrano je previše. Koristi Izaberi sve, pa isključi one koje ne želiš.",
+    "tooManyClearSearch": "Izabrano je previše. Obriši pretragu, koristi Izaberi sve, pa isključi one koje ne želiš."
+  },
+  "categoryFilter": {
+    "uncategorized": "Bez kategorije",
+    "transfers": "Prenosi",
+    "allIncome": "Sve kategorije prihoda",
+    "allExpenses": "Sve kategorije rashoda"
+  },
+  "combobox": {
+    "createOption": "Napravi \"{value}\"",
+    "deleteOption": "Obriši \"{value}\"",
+    "selectOrType": "Izaberi ili ukucaj...",
+    "aliasMatch": "alias: {keyword}"
+  },
+  "iconSelect": {
+    "filter": "Pretraga...",
+    "noMatches": "Nema poklapanja"
+  },
+  "iconPicker": {
+    "searchLabel": "Pretraži ikone",
+    "searchPlaceholder": "Pretraži ikone, npr. hrana ili auto",
+    "suggested": "Predloženo",
+    "common": "Uobičajeno",
+    "loading": "Učitavanje ikona...",
+    "searchHint": "Ukucaj da pretražiš svih {count, number} ikona.",
+    "results": "{count, plural, one {# ikona} few {# ikone} other {# ikona}}",
+    "resultsTruncated": "Prikazano {shown, number} od {count, number} ikona. Nastavi da kucaš da suziš listu.",
+    "noResults": "Nijedna ikona se ne poklapa sa „{query}“."
+  },
+  "passwordInput": {
+    "show": "Prikaži unos",
+    "hide": "Sakrij unos"
+  },
+  "currencyInput": {
+    "openCalculator": "Otvori kalkulator",
+    "calculator": "Kalkulator",
+    "toggleSign": "Promeni znak",
+    "apply": "Primeni",
+    "operators": {
+      "plus": "Dodaj operator sabiranja",
+      "minus": "Dodaj operator oduzimanja",
+      "multiply": "Dodaj operator množenja",
+      "divide": "Dodaj operator deljenja"
+    }
+  },
+  "dateInput": {
+    "shortcutsTitle": "Prečice na tastaturi",
+    "openPicker": "Otvori izbor datuma",
+    "today": "Danas",
+    "firstDayOfYear": "Prvi dan godine",
+    "lastDayOfYear": "Poslednji dan godine",
+    "firstDayOfMonth": "Prvi dan meseca",
+    "lastDayOfMonth": "Poslednji dan meseca",
+    "nextDay": "Sledeći dan",
+    "previousDay": "Prethodni dan",
+    "nextMonth": "Sledeći mesec",
+    "previousMonth": "Prethodni mesec",
+    "partialDateHint": "Ukucaj deo datuma, a ostalo se popunjava: dan i mesec preuzimaju tekuću godinu."
+  },
+  "accountTypes": {
+    "CHEQUING": "Tekući račun",
+    "SAVINGS": "Štedni račun",
+    "CREDIT_CARD": "Kreditna kartica",
+    "INVESTMENT": "Investicioni račun",
+    "LOAN": "Kredit",
+    "MORTGAGE": "Hipoteka",
+    "CASH": "Gotovina",
+    "LINE_OF_CREDIT": "Kreditna linija",
+    "ASSET": "Imovina",
+    "CRYPTO": "Kripto novčanik",
+    "OTHER": "Ostalo"
+  },
+  "accountFilter": {
+    "allAccounts": "Svi računi",
+    "allBut": "Svi osim {names}"
+  },
+  "passwordRequirements": "Lozinka mora imati najmanje 12 znakova i sadržati veliko slovo, malo slovo, broj i poseban znak.",
+  "passwordValidation": {
+    "min": "Lozinka mora imati najmanje 12 znakova",
+    "max": "Lozinka može imati najviše 100 znakova",
+    "lowercase": "Mora sadržati malo slovo",
+    "uppercase": "Mora sadržati veliko slovo",
+    "number": "Mora sadržati broj",
+    "special": "Mora sadržati poseban znak"
+  },
+  "codeValidation": {
+    "length": "Kôd mora imati tačno 6 cifara",
+    "digits": "Kôd mora imati 6 cifara"
+  },
+  "monthsShort": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "Maj",
+    "Jun",
+    "Jul",
+    "Avg",
+    "Sep",
+    "Okt",
+    "Nov",
+    "Dec"
+  ],
+  "weekdaysShort": [
+    "Ned",
+    "Pon",
+    "Uto",
+    "Sre",
+    "Čet",
+    "Pet",
+    "Sub"
+  ],
+  "weekdaysMin": [
+    "Ne",
+    "Po",
+    "Ut",
+    "Sr",
+    "Če",
+    "Pe",
+    "Su"
+  ],
+  "weekdaysNarrow": [
+    "N",
+    "P",
+    "U",
+    "S",
+    "Č",
+    "P",
+    "S"
+  ],
+  "dateFormat": {
+    "browserAuto": "Koristi jezik pregledača (automatski prepoznato kao {sample})",
+    "custom": "Prilagođeno..."
+  },
+  "emailInvalid": "Unesi ispravnu adresu e-pošte",
+  "noSectionAccess": "Nemaš pristup tom odeljku.",
+  "undoRedo": {
+    "nothingToUndo": "Nema šta da se poništi",
+    "cannotUndo": "Ova radnja se ne može poništiti",
+    "undoFailed": "Poništavanje nije uspelo",
+    "nothingToRedo": "Nema šta da se ponovi",
+    "cannotRedo": "Ova radnja se ne može ponoviti",
+    "redoFailed": "Ponavljanje nije uspelo"
+  },
+  "partialTotal": {
+    "srSuffix": "(delimičan zbir)",
+    "explanation": "Delimičan zbir: {count, plural, one {# iznos nije mogao} few {# iznosa nisu mogla} other {# iznosa nije moglo}} da bude uključen, pa prikazana cifra njih ne sadrži. Za {displayCurrency} nema dostupnog kursa za: {currencies}.",
+    "explanationExcluded": "Delimičan zbir: {count, plural, one {# iznos nije mogao} few {# iznosa nisu mogla} other {# iznosa nije moglo}} da bude izračunat, pa prikazana cifra njih ne sadrži."
+  },
+  "provisionalTotal": {
+    "srSuffix": "(uključuje procenjene iznose)",
+    "explanation": "Uključuje procenjene iznose: {count, plural, one {# iznos u ovoj cifri je procena} few {# iznosa u ovoj cifri su procene} other {# iznosa u ovoj cifri je procena}} koju je Monize napravio po istorijskom kursu za drugu stranu prenosa u drugoj valuti. Svaka ostaje procena dok se ne uveze datoteka tog računa ili dok se iznos ne potvrdi. Pretraži transakcije po is:provisional da ih izlistaš."
+  },
+  "unknownAmount": {
+    "marker": "—",
+    "srLabel": "Iznos nije dostupan",
+    "scheduledFx": "Trenutni iznos ne može da se izračuna: nema dostupnog kursa za par valuta poravnanja ove zakazane stavke. Sačuvani iznos je izračunat po starijem kursu, pa se ne prikazuje.",
+    "displayFx": "Ova cifra ne može da se prikaže ovde: iznos je poznat, ali nema dostupnog kursa za pretvaranje u valutu u kojoj se prikazuje ovaj zbir. Osveži kurseve na stranici Valute.",
+    "noCashBalance": "Ova vrednost ne može da se izračuna: gotovinski račun u ovom prikazu nije prijavio stanje za ovaj dan, pa je nepoznato šta je držao, a ne da je nula. Ponovo učitaj izveštaj; ako se ponavlja, stanja za taj dan nisu mogla da se izračunaju i vredi to prijaviti.",
+    "noPrice": "Ova vrednost ne može da se izračuna: broj posedovanih hartija je poznat, ali hartija od vrednosti nema cenu po kojoj bi se vrednovale. Osveži cene ili dodaj jednu ručno u istoriji cena hartije.",
+    "noBaseline": "Ova cifra ne može da se izračuna: reč je o poređenju, a ne postoji ranija vrednost sa kojom bi se merila. Ništa ne nedostaje, pa nema šta da se doda.",
+    "staleQuote": "Promena za dan ne može da se izračuna: najnovija cena hartije od vrednosti je starija od poslednje berzanske sesije, pa bi svaka promena od nje bila iz ranijeg dana. Osveži cene ili proveri provajdera kotacija hartije.",
+    "unknownCurrency": "Ovaj iznos ne može da se prikaže: zapis ne navodi hartiju od vrednosti, pa je valuta cifre nepoznata. Otvori transakciju i dodeli joj hartiju da bi se njeni iznosi mogli označiti."
+  },
+  "density": {
+    "title": "Promeni gustinu redova",
+    "normal": "Normalna",
+    "compact": "Zbijena",
+    "dense": "Gusta"
+  },
+  "scheduledOverdue": {
+    "included": "Uključuje {count, plural, one {# zakasnelu zakazanu transakciju} few {# zakasnele zakazane transakcije} other {# zakasnelih zakazanih transakcija}}"
+  },
+  "recordInUse": {
+    "intro": "Ne može da se obriše dok ga koriste ove stavke. Otvori neku da je vidiš:",
+    "kinds": {
+      "transactions": "{count, plural, one {# transakcija} few {# transakcije} other {# transakcija}}",
+      "scheduledTransactions": "{count, plural, one {# zakazana transakcija} few {# zakazane transakcije} other {# zakazanih transakcija}}",
+      "warranties": "{count, plural, one {# garancija} few {# garancije} other {# garancija}}",
+      "emailReceiptParsers": "{count, plural, one {# profil za potvrde iz e-pošte} few {# profila za potvrde iz e-pošte} other {# profila za potvrde iz e-pošte}}",
+      "aiReviewProposals": "{count, plural, one {# predlog AI pregleda na čekanju} few {# predloga AI pregleda na čekanju} other {# predloga AI pregleda na čekanju}}",
+      "loanOverpaymentPayee": "{count, plural, one {# račun kredita (primalac prekomerne uplate)} few {# računa kredita (primalac prekomerne uplate)} other {# računa kredita (primalac prekomerne uplate)}}",
+      "sharedPeople": "{count, plural, one {# osoba u podeljenim troškovima} few {# osobe u podeljenim troškovima} other {# osoba u podeljenim troškovima}}",
+      "sharedPostings": "{count, plural, one {# knjiženje podeljenog troška} few {# knjiženja podeljenog troška} other {# knjiženja podeljenog troška}}",
+      "categoryTaxLines": "{count, plural, one {# stavka poreskog obrasca kategorije (uračunava ili izostavlja ovog primaoca)} few {# stavke poreskog obrasca kategorije (uračunavaju ili izostavljaju ovog primaoca)} other {# stavki poreskog obrasca kategorije (uračunavaju ili izostavljaju ovog primaoca)}}",
+      "rules": "{count, plural, one {# pravilo} few {# pravila} other {# pravila}}",
+      "subcategories": "{count, plural, one {# potkategorija} few {# potkategorije} other {# potkategorija}}",
+      "budgetLines": "{count, plural, one {# stavka budžeta} few {# stavke budžeta} other {# stavki budžeta}}",
+      "budgetPeriods": "{count, plural, one {# period budžeta} few {# perioda budžeta} other {# perioda budžeta}}",
+      "payrollDeductionRules": "{count, plural, one {# pravilo odbitka od zarade} few {# pravila odbitka od zarade} other {# pravila odbitka od zarade}}",
+      "loanFees": "{count, plural, one {# naknada za kredit} few {# naknade za kredit} other {# naknada za kredit}}",
+      "loanAccounts": "{count, plural, one {# račun kredita} few {# računa kredita} other {# računa kredita}}",
+      "customReports": "{count, plural, one {# prilagođeni izveštaj} few {# prilagođena izveštaja} other {# prilagođenih izveštaja}}",
+      "monteCarloScenarios": "{count, plural, one {# Monte Karlo scenario} few {# Monte Karlo scenarija} other {# Monte Karlo scenarija}}",
+      "investmentReports": "{count, plural, one {# investicioni izveštaj} few {# investiciona izveštaja} other {# investicionih izveštaja}}",
+      "holdings": "{count, plural, one {# pozicija} few {# pozicije} other {# pozicija}}",
+      "investmentTransactions": "{count, plural, one {# investiciona transakcija} few {# investicione transakcije} other {# investicionih transakcija}}",
+      "gemStrategies": "{count, plural, one {# GEM strategija} few {# GEM strategije} other {# GEM strategija}}",
+      "securityDocuments": "{count, plural, one {# dokument hartije od vrednosti} few {# dokumenta hartije od vrednosti} other {# dokumenata hartije od vrednosti}}",
+      "bankSyncLinks": "{count, plural, one {# veza za bankovnu sinhronizaciju} few {# veze za bankovnu sinhronizaciju} other {# veza za bankovnu sinhronizaciju}}",
+      "sharedIntegrations": "{count, plural, one {# deljena integracija} few {# deljene integracije} other {# deljenih integracija}}",
+      "linkedAccounts": "{count, plural, one {# povezan račun} few {# povezana računa} other {# povezanih računa}}",
+      "securities": "{count, plural, one {# hartija od vrednosti} few {# hartije od vrednosti} other {# hartija od vrednosti}}"
+    },
+    "title": "Ne može da se obriše \"{name}\"",
+    "close": "Zatvori"
+  },
+  "notFoundPage": {
+    "title": "Stranica nije pronađena",
+    "description": "Stranica koju tražiš ne postoji ili je premeštena.",
+    "goToDashboard": "Idi na kontrolnu tablu",
+    "signIn": "Prijavi se"
+  },
+  "tradingCharges": {
+    "categoryNote": "Od toga je {amount} investiciona provizija i porez, koji su takođe sadržani u tvojoj investicionoj osnovici i ostvarenim dobicima.",
+    "gainNote": "Dobici i osnovica su posle investicionih provizija i poreza. Provizija ili porez kojima dodeliš kategoriju pojavljuju se i u izveštajima po kategorijama."
+  },
+  "filters": {
+    "title": "Filteri",
+    "applied": "{count, plural, one {# filter primenjen} few {# filtera primenjena} other {# filtera primenjeno}}",
+    "clearAll": "Obriši sve",
+    "cleared": "Filteri obrisani",
+    "undo": "Poništi",
+    "close": "Zatvori filtere",
+    "any": "Bilo koji",
+    "chipLabel": "{label}:",
+    "edit": "Promeni filter {label}",
+    "remove": "Ukloni filter {label}",
+    "andMore": "{first} +{count}",
+    "clearSearch": "Obriši pretragu",
+    "rowsContaining": "Redovi koji sadrže \"{text}\"",
+    "suggestions": "Filteri koji se poklapaju",
+    "suggestionCount": "{count, plural, =0 {Nema filtera koji se poklapaju} one {# filter se poklapa} few {# filtera se poklapaju} other {# filtera se poklapa}}",
+    "labelled": "{label}: {value}",
+    "separator": "; "
+  },
+  "savedFilters": {
+    "title": "Sačuvani filteri",
+    "button": "Sačuvano",
+    "empty": "Na ovoj stranici još nemaš sačuvanih filtera.",
+    "emptyHint": "Na ovoj stranici još nemaš sačuvanih filtera. Podesi filtere koje želiš, pa ih sačuvaj ovde da ih vratiš jednim klikom.",
+    "loadFailed": "Tvoji sačuvani filteri nisu mogli da se učitaju.",
+    "saveThese": "Sačuvaj ove filtere",
+    "saveCurrent": "Sačuvaj trenutno uključene filtere",
+    "name": "Naziv",
+    "replace": "Zameni",
+    "rename": "Preimenuj",
+    "change": "Preimenuj ili obriši {name}",
+    "saved": "{name} sačuvano",
+    "replaced": "{name} ažurirano na trenutno uključene filtere",
+    "deleted": "{name} obrisano",
+    "saveFailed": "Filteri nisu mogli da se sačuvaju.",
+    "deleteFailed": "Sačuvani filter nije mogao da se obriše."
+  }
+}

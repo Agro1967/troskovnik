@@ -1,0 +1,84 @@
+{
+  "page": {
+    "title": "Oznake",
+    "subtitle": "Označi transakcije sopstvenim oznakama",
+    "newButton": "+ Nova oznaka",
+    "summary": {
+      "totalTags": "Ukupno oznaka",
+      "tagsWithColour": "Oznake sa bojom",
+      "tagsWithIcon": "Oznake sa ikonom"
+    },
+    "search": {
+      "placeholder": "Pretraga oznaka..."
+    },
+    "loading": "Učitavanje oznaka...",
+    "emptyState": {
+      "title": "Još nema oznaka",
+      "body": "Oznake pomažu da označiš i filtriraš transakcije. Kreiraj prvu oznaku da počneš.",
+      "createButton": "Kreiraj prvu oznaku"
+    },
+    "modal": {
+      "newTitle": "Nova oznaka",
+      "editTitle": "Izmena oznake"
+    },
+    "totalCount": "{count, plural, one {# oznaka} few {# oznake} other {# oznaka}}",
+    "delete": {
+      "title": "Brisanje oznake",
+      "withUsesMessage": "Da li sigurno želiš da obrišeš \"{name}\"? Oznaka će biti uklonjena sa: {places}. Ostalo na njima se ne menja. Ova radnja se ne može poništiti.",
+      "simpleMessage": "Da li sigurno želiš da obrišeš \"{name}\"? Nigde se ne koristi. Ova radnja se ne može poništiti.",
+      "unknownMessage": "Nije moguće proveriti gde se \"{name}\" koristi. Ako je obrišeš, biće uklonjena sa svake transakcije, stavke podele, zakazane transakcije i hartije od vrednosti koje je koriste. Ova radnja se ne može poništiti.",
+      "kinds": {
+        "transactions": "{count, plural, one {# transakcije} few {# transakcije} other {# transakcija}}",
+        "transactionSplits": "{count, plural, one {# stavke podele transakcije} few {# stavke podele transakcije} other {# stavki podele transakcije}}",
+        "scheduledTransactions": "{count, plural, one {# zakazane transakcije} few {# zakazane transakcije} other {# zakazanih transakcija}}",
+        "scheduledSplits": "{count, plural, one {# zakazane stavke podele} few {# zakazane stavke podele} other {# zakazanih stavki podele}}",
+        "securities": "{count, plural, one {# hartije od vrednosti} few {# hartije od vrednosti} other {# hartija od vrednosti}}",
+        "categoryTaxLines": "{count, plural, one {# stavke poreskog obrasca kategorije (stavka koja ne zahteva oznaku obuhvata sve transakcije)} few {# stavke poreskog obrasca kategorije (stavka koja ne zahteva oznaku obuhvata sve transakcije)} other {# stavki poreskog obrasca kategorije (stavka koja ne zahteva oznaku obuhvata sve transakcije)}}"
+      }
+    },
+    "toasts": {
+      "created": "Oznaka je uspešno kreirana",
+      "updated": "Oznaka je uspešno ažurirana",
+      "deleted": "Oznaka je uspešno obrisana",
+      "loadFailed": "Učitavanje oznaka nije uspelo",
+      "createFailed": "Kreiranje oznake nije uspelo",
+      "updateFailed": "Ažuriranje oznake nije uspelo",
+      "deleteFailed": "Brisanje oznake nije uspelo"
+    },
+    "eyebrow": "Oznake"
+  },
+  "list": {
+    "empty": {
+      "title": "Nijedna oznaka nije pronađena",
+      "body": "Nijedna oznaka ne odgovara trenutnoj pretrazi."
+    },
+    "header": {
+      "name": "Naziv",
+      "icon": "Ikona",
+      "count": "Broj",
+      "actions": "Radnje"
+    }
+  },
+  "form": {
+    "nameLabel": "Naziv oznake",
+    "colourLabel": "Boja",
+    "iconLabel": "Ikona",
+    "noColour": "Bez boje",
+    "submitCreate": "Kreiraj oznaku",
+    "submitUpdate": "Ažuriraj oznaku",
+    "colours": {
+      "red": "Crvena",
+      "orange": "Narandžasta",
+      "yellow": "Žuta",
+      "green": "Zelena",
+      "teal": "Tirkizna",
+      "blue": "Plava",
+      "purple": "Ljubičasta",
+      "pink": "Roze",
+      "grey": "Siva"
+    }
+  },
+  "validation": {
+    "nameRequired": "Naziv oznake je obavezan"
+  }
+}

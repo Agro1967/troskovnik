@@ -26,6 +26,8 @@ const AI_LANGUAGE_NAMES: Readonly<Record<string, string>> = {
   pt: "Portuguese",
   "pt-BR": "Brazilian Portuguese",
   ru: "Russian",
+  "sr-Latn": "Serbian (Latin script)",
+  "sr-Cyrl": "Serbian (Cyrillic script)",
   tr: "Turkish",
   uk: "Ukrainian",
   vi: "Vietnamese",

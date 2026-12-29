@@ -1,0 +1,21 @@
+{
+  "title": "Pristup u hitnim slučajevima",
+  "missingToken": "Nedostaje token za pristup u hitnim slučajevima.",
+  "previewError": "Ovaj link za pristup u hitnim slučajevima je nevažeći, istekao je ili je već iskorišćen.",
+  "linkInvalid": "Link više nije važeći.",
+  "backToSignIn": "Nazad na prijavu",
+  "ownerFallback": "vlasnik naloga",
+  "ownerFirstNameFallback": "vlasnik",
+  "intro": "Zdravo {contactName}, određen/a si kao kontakt za hitne slučajeve na Monize nalogu navedenom u imejlu koji te je doveo ovde.",
+  "introDetail": "Postavljanjem lozinke ovde prijavljuješ se kao vlasnik naloga i dobijaš potpun pristup nalogu. Postojeće sesije se opozivaju, a prethodni pristupni podaci se zamenjuju.",
+  "messageHeading": "Poruka od {name}",
+  "newPasswordLabel": "Nova lozinka",
+  "confirmPasswordLabel": "Potvrdi lozinku",
+  "submit": "Preuzmi pristup u hitnom slučaju",
+  "continueToDashboard": "Nastavi na kontrolnu tablu",
+  "toasts": {
+    "success": "Sada imaš pristup nalogu korisnika {name}.",
+    "failed": "Preuzimanje pristupa u hitnom slučaju nije uspelo. Link je možda istekao ili je već iskorišćen."
+  },
+  "passwordsNoMatch": "Lozinke se ne poklapaju"
+}

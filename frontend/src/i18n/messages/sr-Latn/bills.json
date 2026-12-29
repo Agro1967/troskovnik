@@ -1,0 +1,118 @@
+{
+  "page": {
+    "title": "Računi i uplate",
+    "subtitle": "Upravljaj ponavljajućim transakcijama i zakazanim plaćanjima",
+    "newButton": "+ Novi raspored",
+    "summaryActiveBills": "Aktivni računi za plaćanje",
+    "summaryActiveDeposits": "Aktivne uplate",
+    "summaryMonthlyNet": "Mesečni neto",
+    "summaryAmountUnavailable": "Nije dostupno",
+    "summaryNetRatesUnavailable": "Kursevi trenutno nisu dostupni, pa neto iznos nije moguće izračunati.",
+    "summaryNetMissingRates": "Nema kursa za {currencies} — dodaj ga u Valutama",
+    "summaryNetMissingRatesAndUnpriceable": "Nema kursa za {currencies}, a jedan ili više rasporeda nije moguće proceniti.",
+    "summaryNetUnpriceable": "Jedan ili više rasporeda nije moguće proceniti",
+    "summaryDueNow": "Dospeva sada",
+    "loadingText": "Učitavanje zakazanih transakcija...",
+    "chartUnavailable": "Grafikon je privremeno nedostupan",
+    "eyebrow": "Ponavljajuće"
+  },
+  "viewTabs": {
+    "filterLabel": "Vrsta rasporeda",
+    "filterAll": "Sve ({count})",
+    "filterBills": "Računi za plaćanje ({count})",
+    "filterDeposits": "Uplate ({count})",
+    "chipBills": "Računi za plaćanje",
+    "chipDeposits": "Uplate"
+  },
+  "form": {
+    "titleNew": "Nova zakazana transakcija",
+    "titleEdit": "Izmena zakazane transakcije"
+  },
+  "forecast": {
+    "title": "Prognoza novčanog toka",
+    "scheduledCount": "{count, plural, one {# zakazana transakcija} few {# zakazane transakcije} other {# zakazanih transakcija}} u prognozi",
+    "tooltipTransactions": "Transakcije:",
+    "tooltipMore": "+{count} više",
+    "noData": "Nema podataka za prikaz",
+    "noAccounts": "Nijedan račun nije pronađen",
+    "noScheduled": "Nema zakazanih transakcija",
+    "noMatchingAccount": "Izaberi račun sa zakazanim transakcijama",
+    "noUpcoming": "Nema predstojećih transakcija u ovom periodu - prikazano je trenutno stanje",
+    "summaryStarting": "Početno",
+    "summaryEnding": "Krajnje",
+    "summaryLowest": "Najniže",
+    "summaryMinBalance": "Min. stanje",
+    "spendableAccounts": "Računi za trošenje",
+    "spendableNote": "Zbir tvojih tekućih, štednih i gotovinskih računa",
+    "noSpendableAccounts": "Nemaš otvoren tekući, štedni ili gotovinski račun. Izaberi račune za prognozu.",
+    "belowZero": {
+      "label": "Računi koji idu ispod nule",
+      "show": "Prikaži prognozu za {account}",
+      "on": "<account></account> ide ispod nule dana {date}, na {amount}.",
+      "onAndLowest": "<account></account> ide ispod nule dana {date} i pada na {amount} dana {lowestDate}.",
+      "now": "<account></account> je ispod nule, na {amount}.",
+      "nowAndLowest": "<account></account> je ispod nule i pada na {amount} dana {lowestDate}.",
+      "unchecked": "<account></account> nije moguće proveriti: jedno plaćanje na njemu nema poznat iznos. Otvori njegovu prognozu da vidiš koje."
+    },
+    "accountsAriaLabel": "Računi za prognozu",
+    "totalOfAccounts": "Zbir računa",
+    "legendAriaLabel": "Linije prognoze",
+    "tooltipTransactionForAccount": "{name} ({account})",
+    "unavailableMissingRates": "Ova prognoza se ne može prikazati u valuti {displayCurrency}: nema kursa za {currencies}, a projektovano stanje se gradi na svakom prethodnom danu. Dodaj kurs ili izaberi račun u jednoj valuti.",
+    "untitledTransaction": "Transakcija",
+    "tooltipEstimated": "(procenjeno)",
+    "unavailableUnknownEstimates": "Ova prognoza još ne može da se prikaže: procenjeni iznos jednog računa za plaćanje u njoj nije poznat, a projektovano stanje se gradi na svakom prethodnom danu. Unesi iznos te pojave ili isključi Procenu na računu za plaćanje.",
+    "unknownEstimateItem": "{name}: {reason}",
+    "unavailableUnknownLoanPrincipal": "Ova prognoza još ne može da se prikaže: nije moguće izračunati koliki deo rate zajma u ovom periodu ide na zajam, a projektovano stanje se gradi na svakom prethodnom danu.",
+    "unknownLoanPrincipalItem": "{name}: {reason}",
+    "loanProjectionsFailed": "Ova prognoza se ne može prikazati: rate zajmova za {names} nije moguće učitati.",
+    "loanProjectionsRetry": "Pokušaj ponovo",
+    "unavailableCrossCurrencyCredits": "Ova prognoza još ne može da se prikaže: jedno plaćanje ide na račun u drugoj valuti, a iznos koji tamo stiže određuje se pri knjiženju plaćanja, pa se ne može unapred projektovati. Obuhvaćeno: {names}."
+  },
+  "calendar": {
+    "days": {
+      "sun": "Ned",
+      "mon": "Pon",
+      "tue": "Uto",
+      "wed": "Sre",
+      "thu": "Čet",
+      "fri": "Pet",
+      "sat": "Sub"
+    },
+    "more": "+{count} više"
+  },
+  "loadError": {
+    "title": "Učitavanje računa i uplata nije uspelo",
+    "description": "Tvoji rasporedi nisu promenjeni. Proveri vezu i pokušaj ponovo.",
+    "retry": "Pokušaj ponovo"
+  },
+  "toasts": {
+    "notFound": "Zakazano plaćanje nije pronađeno",
+    "loadFailed": "Učitavanje zakazanih transakcija nije uspelo"
+  },
+  "toolbar": {
+    "showing": "Prikazano <b>{shown}</b> od <b>{total}</b> računa i uplata",
+    "exportButton": "Izvezi",
+    "exportTitle": "Izvezi račune i uplate u CSV",
+    "exported": "{count, plural, one {Izvezen # raspored} few {Izvezena # rasporeda} other {Izvezeno # rasporeda}}"
+  },
+  "due": {
+    "title": "Kasni i uskoro dospeva",
+    "post": "Knjiži",
+    "postNamed": "Knjiži {name}",
+    "auto": "Knjiži se automatski",
+    "showMore": "Prikaži još {count}",
+    "showFewer": "Prikaži manje"
+  },
+  "outlook": {
+    "title": "Narednih četrnaest dana",
+    "stripLabel": "Zakazani računi i uplate u narednih četrnaest dana: priliv iznad linije, odliv ispod nje",
+    "today": "Danas",
+    "nextUpOn": "Sledeće, {date}",
+    "daysLabel": "Narednih četrnaest dana, jedna oznaka po danu"
+  },
+  "filters": {
+    "showResults": "Prikaži {count, plural, one {# račun ili uplatu} few {# računa i uplate} other {# računa i uplata}}",
+    "noMatch": "Nijedan račun ni uplata ne odgovara ovim filterima"
+  }
+}

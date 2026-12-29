@@ -1,0 +1,362 @@
+{
+  "page": {
+    "title": "Garancije",
+    "subtitle": "Šta si kupio, kada ističe pokriće i ko ga je prodao",
+    "newButton": "Dodaj garanciju",
+    "exportButton": "Izvezi CSV",
+    "importButton": "Uvezi CSV",
+    "loading": "Učitavanje garancija...",
+    "loadFailed": "Garancije nije moguće učitati.",
+    "retry": "Pokušaj ponovo",
+    "summary": {
+      "active": "Aktivne",
+      "expiring": "Uskoro ističu",
+      "expired": "Istekle",
+      "lifetime": "Doživotne",
+      "unavailable": "Nije učitano",
+      "expiringHint": "U narednih {days} dana"
+    },
+    "filters": {
+      "label": "Filtriraj po statusu",
+      "all": "Sve",
+      "expiring": "Ističu",
+      "active": "Aktivne",
+      "expired": "Istekle",
+      "lifetime": "Doživotne",
+      "counted": {
+        "all": "Sve ({count})",
+        "expiring": "Ističu ({count})",
+        "active": "Aktivne ({count})",
+        "expired": "Istekle ({count})",
+        "lifetime": "Doživotne ({count})"
+      }
+    },
+    "search": {
+      "label": "Pretraga garancija",
+      "placeholder": "Pretraži naziv, prodavca, model ili serijski broj"
+    },
+    "archivedToggle": "Prikaži arhivirane",
+    "transactionChip": {
+      "label": "Garancije za jednu transakciju",
+      "clear": "Prikaži sve garancije"
+    },
+    "pager": {
+      "itemName": "garancija",
+      "total": "{count, plural, one {{total} garancija} few {{total} garancije} other {{total} garancija}}"
+    },
+    "empty": {
+      "title": "Još nema garancija",
+      "description": "Dodaj garanciju da pratiš kada ističe njeno pokriće.",
+      "filteredTitle": "Nijedna garancija ne odgovara",
+      "filteredDescription": "Probaj drugi status ili obriši pretragu.",
+      "archivedTitle": "Nema arhiviranih garancija"
+    },
+    "modal": {
+      "newTitle": "Nova garancija",
+      "editTitle": "Izmena garancije"
+    },
+    "delete": {
+      "title": "Brisanje garancije",
+      "message": "Obrisati \"{name}\"? Zajedno sa njom brišu se i njeni zahtevi i dokumenti, a to se ne može poništiti."
+    },
+    "toasts": {
+      "created": "Garancija je dodata",
+      "updated": "Garancija je ažurirana",
+      "deleted": "Garancija je obrisana",
+      "archived": "Garancija je arhivirana",
+      "unarchived": "Garancija je vraćena",
+      "createFailed": "Garanciju nije moguće dodati",
+      "updateFailed": "Garanciju nije moguće ažurirati",
+      "deleteFailed": "Garanciju nije moguće obrisati",
+      "archiveFailed": "Garanciju nije moguće arhivirati",
+      "unarchiveFailed": "Garanciju nije moguće vratiti",
+      "prefillFailed": "Tu transakciju nije moguće učitati, pa garancija počinje prazna",
+      "exported": "{count, plural, one {Izvezena {shown} garancija} few {Izvezene {shown} garancije} other {Izvezeno {shown} garancija}}",
+      "exportFailed": "Garancije nije moguće izvesti"
+    },
+    "eyebrow": "Registar garancija"
+  },
+  "status": {
+    "lifetime": "Doživotna",
+    "active": "Aktivna",
+    "expiring": "Uskoro ističe",
+    "expired": "Istekla"
+  },
+  "daysLeft": {
+    "left": "{count, plural, one {Preostao {days} dan} few {Preostala {days} dana} other {Preostalo {days} dana}}",
+    "today": "Ističe danas",
+    "ago": "{count, plural, one {Isteklo pre {days} dan} few {Isteklo pre {days} dana} other {Isteklo pre {days} dana}}",
+    "leftYears": "Preostalo: {yearsCount, plural, one {{years} godina} few {{years} godine} other {{years} godina}}, {daysCount, plural, one {{days} dan} few {{days} dana} other {{days} dana}}",
+    "agoYears": "Isteklo pre {yearsCount, plural, one {{years} godinu} few {{years} godine} other {{years} godina}} i {daysCount, plural, one {{days} dan} few {{days} dana} other {{days} dana}}"
+  },
+  "kind": {
+    "manufacturer": "Proizvođač",
+    "extended": "Produžena",
+    "store": "Prodavnica",
+    "other": "Ostalo"
+  },
+  "list": {
+    "columns": {
+      "name": "Naziv",
+      "status": "Status",
+      "expiresOn": "Ističe",
+      "purchaseDate": "Kupljeno",
+      "price": "Cena",
+      "documents": "Dokumenti",
+      "claims": "Otvoreni zahtevi",
+      "actions": "Radnje"
+    },
+    "sortLabel": "Sortiraj po",
+    "lifetime": "Doživotna",
+    "noPrice": "Nema",
+    "actions": {
+      "archive": "Arhiviraj",
+      "unarchive": "Vrati iz arhive"
+    }
+  },
+  "form": {
+    "nameLabel": "Naziv",
+    "namePlaceholder": "Šta si kupio",
+    "vendorLabel": "Prodavac",
+    "vendorPlaceholder": "Izaberi ili upiši prodavca",
+    "modelLabel": "Broj modela",
+    "serialsLabel": "Serijski brojevi",
+    "serialLabel": "Serijski broj {index}",
+    "addSerial": "Dodaj serijski broj",
+    "removeSerial": "Ukloni serijski broj {index}",
+    "serialsLimit": "Najviše {max} serijskih brojeva",
+    "kindLabel": "Vrsta garancije",
+    "purchaseDateLabel": "Datum kupovine",
+    "expiry": {
+      "label": "Pokriće ističe",
+      "date": "Na datum",
+      "duration": "Posle određenog perioda",
+      "lifetime": "Nikad",
+      "expiresOnLabel": "Ističe",
+      "years": "Godine",
+      "months": "Meseci",
+      "days": "Dani",
+      "computed": "Ističe {date}",
+      "needsPurchaseDate": "Unesi datum kupovine da bi se izračunalo kada ističe",
+      "lifetimeHint": "Doživotna garancija nema datum isteka ni podsetnik"
+    },
+    "priceLabel": "Kupovna cena",
+    "productUrlLabel": "Stranica proizvoda",
+    "productUrlPlaceholder": "https://",
+    "notesLabel": "Beleške",
+    "submitCreate": "Dodaj garanciju",
+    "submitUpdate": "Sačuvaj izmene"
+  },
+  "validation": {
+    "nameRequired": "Unesi naziv",
+    "nameTooLong": "Koristi najviše 200 znakova",
+    "vendorTooLong": "Koristi najviše 200 znakova",
+    "modelTooLong": "Koristi najviše 100 znakova",
+    "serialTooLong": "Koristi najviše 100 znakova za svaki serijski broj",
+    "serialsTooMany": "Najviše 10 serijskih brojeva",
+    "purchaseDateRequired": "Unesi datum kupovine",
+    "expiresOnRequired": "Unesi datum isteka garancije",
+    "expiresBeforePurchase": "Garancija ne može isteći pre datuma kupovine",
+    "durationRequired": "Unesi trajanje duže od nule",
+    "priceNegative": "Cena ne može biti negativna",
+    "priceNeedsCurrency": "Izaberi valutu cene",
+    "urlInvalid": "Unesi veb-adresu koja počinje sa http:// ili https://",
+    "urlTooLong": "Koristi najviše 500 znakova",
+    "notesTooLong": "Koristi najviše 2000 znakova"
+  },
+  "detail": {
+    "back": "Nazad na garancije",
+    "loading": "Učitavanje garancije...",
+    "loadFailed": "Ovu garanciju nije moguće učitati.",
+    "notFound": "Ova garancija nije pronađena.",
+    "retry": "Pokušaj ponovo",
+    "archivedBadge": "Arhivirano",
+    "switcher": {
+      "trigger": "Promeni garanciju",
+      "placeholder": "Filtriraj garancije...",
+      "noMatches": "Nijedna garancija ne odgovara"
+    },
+    "summary": {
+      "expires": "Ističe",
+      "purchased": "Kupljeno",
+      "price": "Kupovna cena",
+      "openClaims": "Otvoreni zahtevi"
+    },
+    "card": {
+      "title": "Detalji",
+      "kind": "Vrsta garancije",
+      "vendor": "Prodavac",
+      "serialNumbers": "Serijski brojevi",
+      "model": "Broj modela",
+      "productUrl": "Stranica proizvoda",
+      "notes": "Beleške",
+      "none": "Nema",
+      "lifetime": "Doživotna"
+    },
+    "transaction": {
+      "title": "Kupovina",
+      "edit": "Izmeni kupovinu od {date}: {payee}, {amount}",
+      "viewInRegister": "Prikaži u registru",
+      "loadFailed": "Učitavanje kupovine nije uspelo",
+      "dateInAccount": "{date} · {account}",
+      "none": "Nema povezane transakcije",
+      "unreadable": "Kupovina je na računu koji ne možeš da vidiš.",
+      "noPayee": "Nema primaoca",
+      "link": "Poveži transakciju",
+      "change": "Promeni",
+      "unlink": "Prekini vezu"
+    },
+    "link": {
+      "title": "Povezivanje transakcije",
+      "changeTitle": "Promena povezane transakcije",
+      "help": "Izaberi kupovinu iz koje potiče ova garancija. Dokumenti garancije tada se prikazuju među prilozima te transakcije.",
+      "fromLabel": "Od",
+      "toLabel": "Do",
+      "searchPlaceholder": "Pretraži primaoce, opise i beleške",
+      "loading": "Učitavanje transakcija",
+      "loadFailed": "Transakcije nije moguće učitati.",
+      "empty": "Nema transakcija u ovom periodu. Proširi opseg ili potraži primaoca.",
+      "emptySearch": "Nijedna transakcija u ovom periodu ne odgovara pretrazi.",
+      "rangeReversed": "Datum Od je posle datuma Do.",
+      "rangeIncomplete": "Unesi oba datuma da bi se prikazale transakcije.",
+      "row": "{date} · {payee} · {amount}",
+      "linkRow": "Poveži kupovinu od {date}: {payee}, {amount}",
+      "linkButton": "Poveži",
+      "hasMore": "Prikazano je prvih {count}. Suzi datume ili pretragu da pronađeš onu koju tražiš.",
+      "failed": "Transakciju nije moguće povezati.",
+      "linked": "Transakcija je povezana"
+    },
+    "unlink": {
+      "title": "Prekid veze sa transakcijom",
+      "message": "Prekinuti vezu kupovine sa \"{name}\"? Garancija i transakcija ostaju; dokumenti garancije se više ne prikazuju među prilozima transakcije, a prilozi transakcije se više ne prikazuju među dokumentima garancije.",
+      "confirm": "Prekini vezu",
+      "done": "Veza sa transakcijom je prekinuta",
+      "failed": "Vezu sa transakcijom nije moguće prekinuti."
+    }
+  },
+  "documents": {
+    "title": "Dokumenti",
+    "empty": "Još nema dokumenata",
+    "emptyOwn": "Još nema sopstvenih dokumenata",
+    "fromLinkedPurchase": "Iz povezane kupovine",
+    "pendingHint": "Dokumenti će biti otpremljeni kada sačuvaš garanciju.",
+    "tooMany": "Najviše {max} dokumenata po garanciji",
+    "uploadFailedAfterCreate": "Garancija je dodata, ali {count, plural, one {ovaj dokument nije mogao da se otpremi} few {ova dokumenta nisu mogla da se otpreme} other {ovi dokumenti nisu mogli da se otpreme}}: {names}. Dodaj ponovo iz odeljka Dokumenti garancije.",
+    "kindFor": "Vrsta dokumenta za {name}",
+    "kindUpdateFailed": "Promena vrste dokumenta nije uspela",
+    "addExisting": "Dodaj postojeći",
+    "addExistingTitle": "Dodavanje postojećeg dokumenta",
+    "addExistingHelp": "Izaberi fajl koji si već otpremio uz transakciju ili drugu garanciju, pa izaberi Dodaj dokument. Kopija se dodaje ovoj garanciji, a original ostaje gde jeste. Prilozi povezane kupovine već se prikazuju među dokumentima ove garancije, pa nisu navedeni ovde.",
+    "addExistingSearch": "Pretraga po nazivu fajla, primaocu ili garanciji",
+    "addExistingListLabel": "Dokumenti koje možeš da dodaš",
+    "addExistingFromTransaction": "Transakcija: {payee}",
+    "addExistingFromTransactionUnknown": "Transakcija",
+    "addExistingFromWarranty": "Garancija: {name}",
+    "addExistingChosen": "Izabrano",
+    "addExistingSelected": "Izabrano: {name}",
+    "addExistingChooseHint": "Izaberi dokument sa liste.",
+    "addExistingLoading": "Učitavanje dokumenata...",
+    "addExistingLoadingMore": "Učitavanje još dokumenata...",
+    "addExistingLoadMore": "Učitaj još",
+    "addExistingRetry": "Pokušaj ponovo",
+    "addExistingKind": "Vrsta dokumenta na ovoj garanciji",
+    "addExistingNone": "Nemaš drugih dokumenata za dodavanje.",
+    "addExistingNoMatch": "Nijedan dokument ne odgovara pretrazi.",
+    "addExistingLoadFailed": "Dokumente nije moguće učitati. Pokušaj ponovo.",
+    "addExistingFailed": "Dodavanje dokumenta nije uspelo",
+    "addExistingSubmit": "Dodaj dokument",
+    "preview": "Pregled",
+    "kinds": {
+      "receipt": "Račun",
+      "manual": "Uputstvo",
+      "photo": "Fotografija",
+      "warranty": "Garancija",
+      "other": "Ostalo"
+    }
+  },
+  "claims": {
+    "title": "Zahtevi",
+    "add": "Dodaj zahtev",
+    "empty": "Još nema zahteva",
+    "loading": "Učitavanje zahteva...",
+    "loadFailed": "Zahteve nije moguće učitati.",
+    "retry": "Pokušaj ponovo",
+    "statuses": {
+      "open": "Otvoren",
+      "approved": "Odobren",
+      "denied": "Odbijen",
+      "resolved": "Rešen"
+    },
+    "claimedOn": "Podnet {date}",
+    "resolvedOnLine": "Zatvoren {date}",
+    "resolutionLine": "Rešenje: {text}",
+    "modal": {
+      "newTitle": "Novi zahtev",
+      "editTitle": "Izmena zahteva"
+    },
+    "form": {
+      "claimDateLabel": "Datum zahteva",
+      "statusLabel": "Status",
+      "descriptionLabel": "Opis",
+      "resolutionLabel": "Rešenje",
+      "resolvedOnLabel": "Zatvoren",
+      "resolvedOnHint": "Samo za rešen ili odbijen zahtev",
+      "submitCreate": "Dodaj zahtev",
+      "submitUpdate": "Sačuvaj izmene"
+    },
+    "validation": {
+      "claimDateRequired": "Unesi datum zahteva",
+      "resolvedOnBeforeClaim": "Zahtev ne može biti zatvoren pre nego što je podnet",
+      "textTooLong": "Koristi najviše 2000 znakova"
+    },
+    "delete": {
+      "title": "Brisanje zahteva",
+      "message": "Obrisati zahtev podnet {date}? Ovo se ne može poništiti."
+    },
+    "toasts": {
+      "created": "Zahtev je dodat",
+      "updated": "Zahtev je ažuriran",
+      "deleted": "Zahtev je obrisan",
+      "createFailed": "Zahtev nije moguće dodati",
+      "updateFailed": "Zahtev nije moguće ažurirati",
+      "deleteFailed": "Zahtev nije moguće obrisati"
+    }
+  },
+  "import": {
+    "title": "Uvoz garancija iz CSV-a",
+    "description": "CSV fajl sa Warracker kolonama, na primer izvezen iz Warrackera ili sa ove stranice. Pre čuvanja vidiš svaki red.",
+    "fileLabel": "CSV fajl",
+    "chooseFile": "Izaberi fajl",
+    "noFileChosen": "Fajl nije izabran",
+    "checking": "Provera fajla...",
+    "previewFailed": "Fajl nije moguće proveriti",
+    "summary": "{count, plural, one {{valid} od {total} red može da se uveze.} few {{valid} od {total} reda mogu da se uvezu.} other {{valid} od {total} redova može da se uveze.}}",
+    "invalidSummary": "{count, plural, one {{shown} red je neispravan i ne može da se uveze kako je napisan.} few {{shown} reda su neispravna i ne mogu da se uvezu kako su napisana.} other {{shown} redova je neispravno i ne može da se uveze kako je napisano.}}",
+    "skipInvalid": "Preskoči neispravne redove i uvezi ostale",
+    "nothingToImport": "Ispravi fajl i izaberi ga ponovo.",
+    "skippedColumns": "Kolone koje nisu uvezene:",
+    "columns": {
+      "line": "Red",
+      "name": "Naziv",
+      "expires": "Ističe",
+      "outcome": "Rezultat",
+      "problems": "Problemi"
+    },
+    "outcome": {
+      "valid": "Spremno",
+      "invalid": "Neispravno",
+      "created": "Uvezeno"
+    },
+    "unnamed": "(bez naziva)",
+    "noExpiry": "Nije postavljeno",
+    "lifetime": "Doživotna",
+    "errorItem": "Greška: {message}",
+    "warningItem": "Napomena: {message}",
+    "submit": "Uvezi",
+    "submitCount": "{count, plural, one {Uvezi {shown} garanciju} few {Uvezi {shown} garancije} other {Uvezi {shown} garancija}}",
+    "toasts": {
+      "imported": "{count, plural, one {Uvezena {shown} garancija} few {Uvezene {shown} garancije} other {Uvezeno {shown} garancija}}",
+      "failed": "Garancije nije moguće uvesti"
+    }
+  }
+}

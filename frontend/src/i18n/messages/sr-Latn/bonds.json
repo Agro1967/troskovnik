@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "history": "Istorija uslova: {program}"
+  },
+  "offer": {
+    "loading": "Učitavanje obveznica u prodaji...",
+    "loadFailed": "Obveznice u prodaji nisu mogle da se učitaju.",
+    "retry": "Pokušaj ponovo",
+    "empty": "Danas nijedna serija nije u prodaji.",
+    "asOf": "U prodaji na dan {date}. Svaki iznos važi za jednu obveznicu kupljenu danas i držanu do dospeća.",
+    "comparisonNote": "Godišnji prinos je uporedna vrednost za proizvode različitog trajanja, a ne obećanje zarade.",
+    "couponsNote": "Kuponi se ne reinvestiraju: kod obveznice koja isplaćuje kupone, vrednost na dospeću uključuje sve isplaćene kupone.",
+    "projected": "Projektovano",
+    "projectedTitle": "Ovaj iznos se zasniva na pretpostavljenoj vrednosti referentne stope, a ne samo na objavljenim stopama.",
+    "assumptions": {
+      "title": "Pretpostavke",
+      "intro": "Periodi koji još nisu počeli vrednuju se ovim referentnim vrednostima. Promeni jednu da vidiš kako utiče na svaki red.",
+      "label": "{benchmark} (%)",
+      "latest": "Poslednja objavljena vrednost: {value} ({observation})",
+      "reset": "Koristi poslednje objavljene vrednosti",
+      "updating": "Ažuriranje iznosa..."
+    },
+    "columns": {
+      "series": "Serija",
+      "saleWindow": "U prodaji",
+      "length": "Trajanje",
+      "firstPeriodRate": "Prvi period",
+      "rule": "Kamatna stopa",
+      "capitalization": "Kamata",
+      "redemption": "Prevremeni otkup",
+      "maturityValue": "Vrednost na dospeću",
+      "totalReturn": "Ukupan prinos",
+      "annualizedReturn": "Godišnji prinos",
+      "terms": "Uslovi"
+    },
+    "saleWindowValue": "{from} do {to}",
+    "lengthValue": "{months, plural, one {# mesec} few {# meseca} other {# meseci}}",
+    "lengthDaysValue": "{days, plural, one {# dan} few {# dana} other {# dana}}",
+    "rule": {
+      "fixed": "Fiksno {rate} godišnje",
+      "benchmark": "{benchmark} + {addend}",
+      "floor": "Donja granica referentne stope {floor}",
+      "daily": "Dnevno: {benchmark} + {addend}",
+      "discount": "Diskont u odnosu na nominalnu vrednost",
+      "fixedFor": "Prvih {years, plural, one {# godinu} few {# godine} other {# godina}}",
+      "composite": "Fiksno {fixedRate} u kombinaciji sa {benchmark}"
+    },
+    "capitalization": {
+      "NONE": "Isplaćuje se svakog perioda",
+      "COMPOUND_AT_PERIOD_END": "Kapitalizuje se na kraju svakog perioda"
+    },
+    "redemption": {
+      "none": "Samo na dospeću",
+      "onDemand": "Na zahtev",
+      "fee": "Naknada {amount} po obveznici",
+      "forfeit": "Kamata obračunata u tom periodu se gubi",
+      "afterMonths": "Posle {months, plural, one {# meseca} other {# meseci}}",
+      "forfeitLastMonths": "Gubi se kamata za poslednjih {months, plural, one {# mesec} few {# meseca} other {# meseci}} u roku od {years, plural, one {# godine} other {# godina}}"
+    },
+    "couponsNotReinvested": "Kuponi se ne reinvestiraju",
+    "perReferenceAmount": "Za kupljenih {amount}",
+    "rateNotAnnounced": "Kamatna stopa posle {years, plural, one {# godine} other {# godina}} još nije objavljena"
+  },
+  "history": {
+    "loading": "Učitavanje istorije...",
+    "loadFailed": "Istorija nije mogla da se učita.",
+    "retry": "Pokušaj ponovo",
+    "empty": "Još nije sačuvana nijedna serija ovog proizvoda.",
+    "coverage": "Katalog obuhvata period od {from} do {to}.",
+    "rateChartTitle": "Stopa prvog perioda i marža po mesecu prodaje",
+    "feeChartTitle": "Naknada za prevremeni otkup po mesecu prodaje",
+    "rate": "Stopa prvog perioda",
+    "rateChartNote": "Kod obveznica sa fiksnom stopom linija prikazuje godišnju stopu.",
+    "addend": "Marža ili raspon",
+    "fee": "Naknada za prevremeni otkup",
+    "gapsNote": "Mesec bez sačuvane serije je praznina na liniji, a nikad vrednost preuzeta iz susednih meseci.",
+    "missingTitle": "Meseci koji nedostaju u katalogu ({count})",
+    "noMissing": "Nijedan mesec ne nedostaje između prve i poslednje sačuvane serije.",
+    "tableTitle": "Sve sačuvane serije",
+    "groupCount": "{count} serija",
+    "unknownYear": "Datum prodaje nepoznat",
+    "columns": {
+      "series": "Serija",
+      "saleWindow": "U prodaji",
+      "rate": "Stopa prvog perioda ili godišnja stopa",
+      "addend": "Marža ili raspon",
+      "fee": "Naknada za prevremeni otkup",
+      "floor": "Donja granica prinosa",
+      "version": "Verzija uslova",
+      "source": "Izvor"
+    },
+    "floor": {
+      "ALL_PERIODS": "Svaki period",
+      "FIRST_PERIOD": "Samo prvi period"
+    },
+    "none": "Nema",
+    "held": "U posedu"
+  },
+  "refreshProgress": {
+    "label": "Osvežavanje podataka o obveznicama",
+    "offer": "Provera trenutne ponude…",
+    "series": "Preuzimanje serije {done} od {total}: {seriesCode}",
+    "historyComplete": "Istorija je potpuna",
+    "starting": "Pokretanje…"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "header": {
+    "viewTransactions": "Prikaži transakcije",
+    "reconcile": "Usaglasi",
+    "edit": "Izmeni račun",
+    "back": "Nazad na račune",
+    "switchAccount": "Pređi na drugi račun",
+    "switchFavourites": "Omiljeni",
+    "switchOtherAccounts": "Ostali računi",
+    "switchPlaceholder": "Filtriraj račune...",
+    "switchNoMatches": "Nijedan račun ne odgovara",
+    "jointBadge": "Zajednički",
+    "jointSharedBy": "Deli {owner}",
+    "jointSharedWith": "Deli se sa {count, plural, one {# osobom} few {# osobe} other {# osoba}}"
+  },
+  "loading": "Učitavanje podataka o računu...",
+  "error": {
+    "retry": "Pokušaj ponovo"
+  },
+  "recurring": {
+    "title": "Ponavljajući troškovi",
+    "subtitle": "Zakazani računi za plaćanje na ovom računu, plus mogući pretplatnički troškovi pronađeni u njegovim transakcijama",
+    "empty": "Na ovom računu nisu otkriveni ponavljajući troškovi",
+    "scheduledTitle": "Zakazano",
+    "detectedTitle": "Mogući ponavljajući troškovi",
+    "detectedSubtitle": "Pronađeno u istoriji transakcija, ali još nije zakazano",
+    "nextDue": "Sledeće dospeće: {date}",
+    "createBill": "Napravi obavezu",
+    "createBillAria": "Napravi zakazanu obavezu za primaoca {payee}",
+    "createTitle": "Nova zakazana obaveza",
+    "frequency": {
+      "weekly": "Nedeljno",
+      "biweekly": "Na svake 2 nedelje",
+      "monthly": "Mesečno",
+      "quarterly": "Kvartalno",
+      "yearly": "Godišnje",
+      "irregular": "Nepravilno"
+    }
+  },
+  "forecastUnavailable": {
+    "intro": "Projektovano stanje se ne prikazuje jer bar jedna predstojeća zakazana stavka još ne može da se izračuna. Projekcija ide iz dana u dan, pa bi jedan nepoznat iznos pokvario svaki sledeći dan.",
+    "requestFailed": "Projektovano stanje nije moglo da se učita. Ponovo učitaj stranicu da pokušaš opet.",
+    "reasonUnavailable": "Razlog nije prijavljen. Proveri kurseve za zakazane stavke u stranoj valuti.",
+    "missingRatePair": "{name}: nema dostupnog kursa od {from} do {to}, pa je nepoznat iznos koji će ova pojava knjižiti.",
+    "missingRate": "{name}: kurs po kom se ova pojava izvršava nije dostupan, pa je nepoznat iznos koji će knjižiti.",
+    "crossCurrencyTransfer": "{name}: prenos stiže sa računa u valuti {from}, a ovaj račun je u valuti {to}. Iznos koji ovde stiže određuje se pri knjiženju prenosa, pa ne može unapred da se projektuje.",
+    "unknownEstimate": "{name}: procenjeni iznos još ne može da se izračuna jer nema uplata na osnovu kojih bi se procenio. Unesi iznos ove pojave ili evidentiraj uplatu.",
+    "unknownEstimatePair": "{name}: uplata koju procena koristi je u valuti {from}, a nema dostupnog kursa od {from} do {to}, pa je procenjeni iznos nepoznat.",
+    "howToFix": "Da ispraviš nedostajući kurs: otvori Valute i osveži kurseve ili proveri da hartija od vrednosti i njen račun za poravnanje imaju valute koje očekuješ.",
+    "unknownLoanPrincipal": "{name}: još nije poznato koliki deo ove uplate ide na račun {account}, pa se stanje posle nje ne može projektovati."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "page": {
+    "title": "Рачуни и уплате",
+    "subtitle": "Управљај понављајућим трансакцијама и заказаним плаћањима",
+    "newButton": "+ Нови распоред",
+    "summaryActiveBills": "Активни рачуни за плаћање",
+    "summaryActiveDeposits": "Активне уплате",
+    "summaryMonthlyNet": "Месечни нето",
+    "summaryAmountUnavailable": "Није доступно",
+    "summaryNetRatesUnavailable": "Курсеви тренутно нису доступни, па нето износ није могуће израчунати.",
+    "summaryNetMissingRates": "Нема курса за {currencies} — додај га у Валутама",
+    "summaryNetMissingRatesAndUnpriceable": "Нема курса за {currencies}, а један или више распореда није могуће проценити.",
+    "summaryNetUnpriceable": "Један или више распореда није могуће проценити",
+    "summaryDueNow": "Доспева сада",
+    "loadingText": "Учитавање заказаних трансакција...",
+    "chartUnavailable": "Графикон је привремено недоступан",
+    "eyebrow": "Понављајуће"
+  },
+  "viewTabs": {
+    "filterLabel": "Врста распореда",
+    "filterAll": "Све ({count})",
+    "filterBills": "Рачуни за плаћање ({count})",
+    "filterDeposits": "Уплате ({count})",
+    "chipBills": "Рачуни за плаћање",
+    "chipDeposits": "Уплате"
+  },
+  "form": {
+    "titleNew": "Нова заказана трансакција",
+    "titleEdit": "Измена заказане трансакције"
+  },
+  "forecast": {
+    "title": "Прогноза новчаног тока",
+    "scheduledCount": "{count, plural, one {# заказана трансакција} few {# заказане трансакције} other {# заказаних трансакција}} у прогнози",
+    "tooltipTransactions": "Трансакције:",
+    "tooltipMore": "+{count} више",
+    "noData": "Нема података за приказ",
+    "noAccounts": "Ниједан рачун није пронађен",
+    "noScheduled": "Нема заказаних трансакција",
+    "noMatchingAccount": "Изабери рачун са заказаним трансакцијама",
+    "noUpcoming": "Нема предстојећих трансакција у овом периоду - приказано је тренутно стање",
+    "summaryStarting": "Почетно",
+    "summaryEnding": "Крајње",
+    "summaryLowest": "Најниже",
+    "summaryMinBalance": "Мин. стање",
+    "spendableAccounts": "Рачуни за трошење",
+    "spendableNote": "Збир твојих текућих, штедних и готовинских рачуна",
+    "noSpendableAccounts": "Немаш отворен текући, штедни или готовински рачун. Изабери рачуне за прогнозу.",
+    "belowZero": {
+      "label": "Рачуни који иду испод нуле",
+      "show": "Прикажи прогнозу за {account}",
+      "on": "<account></account> иде испод нуле дана {date}, на {amount}.",
+      "onAndLowest": "<account></account> иде испод нуле дана {date} и пада на {amount} дана {lowestDate}.",
+      "now": "<account></account> је испод нуле, на {amount}.",
+      "nowAndLowest": "<account></account> је испод нуле и пада на {amount} дана {lowestDate}.",
+      "unchecked": "<account></account> није могуће проверити: једно плаћање на њему нема познат износ. Отвори његову прогнозу да видиш које."
+    },
+    "accountsAriaLabel": "Рачуни за прогнозу",
+    "totalOfAccounts": "Збир рачуна",
+    "legendAriaLabel": "Линије прогнозе",
+    "tooltipTransactionForAccount": "{name} ({account})",
+    "unavailableMissingRates": "Ова прогноза се не може приказати у валути {displayCurrency}: нема курса за {currencies}, а пројектовано стање се гради на сваком претходном дану. Додај курс или изабери рачун у једној валути.",
+    "untitledTransaction": "Трансакција",
+    "tooltipEstimated": "(процењено)",
+    "unavailableUnknownEstimates": "Ова прогноза још не може да се прикаже: процењени износ једног рачуна за плаћање у њој није познат, а пројектовано стање се гради на сваком претходном дану. Унеси износ те појаве или искључи Процену на рачуну за плаћање.",
+    "unknownEstimateItem": "{name}: {reason}",
+    "unavailableUnknownLoanPrincipal": "Ова прогноза још не може да се прикаже: није могуће израчунати колики део рате зајма у овом периоду иде на зајам, а пројектовано стање се гради на сваком претходном дану.",
+    "unknownLoanPrincipalItem": "{name}: {reason}",
+    "loanProjectionsFailed": "Ова прогноза се не може приказати: рате зајмова за {names} није могуће учитати.",
+    "loanProjectionsRetry": "Покушај поново",
+    "unavailableCrossCurrencyCredits": "Ова прогноза још не може да се прикаже: једно плаћање иде на рачун у другој валути, а износ који тамо стиже одређује се при књижењу плаћања, па се не може унапред пројектовати. Обухваћено: {names}."
+  },
+  "calendar": {
+    "days": {
+      "sun": "Нед",
+      "mon": "Пон",
+      "tue": "Уто",
+      "wed": "Сре",
+      "thu": "Чет",
+      "fri": "Пет",
+      "sat": "Суб"
+    },
+    "more": "+{count} више"
+  },
+  "loadError": {
+    "title": "Учитавање рачуна и уплата није успело",
+    "description": "Твоји распореди нису промењени. Провери везу и покушај поново.",
+    "retry": "Покушај поново"
+  },
+  "toasts": {
+    "notFound": "Заказано плаћање није пронађено",
+    "loadFailed": "Учитавање заказаних трансакција није успело"
+  },
+  "toolbar": {
+    "showing": "Приказано <b>{shown}</b> од <b>{total}</b> рачуна и уплата",
+    "exportButton": "Извези",
+    "exportTitle": "Извези рачуне и уплате у CSV",
+    "exported": "{count, plural, one {Извезен # распоред} few {Извезена # распореда} other {Извезено # распореда}}"
+  },
+  "due": {
+    "title": "Касни и ускоро доспева",
+    "post": "Књижи",
+    "postNamed": "Књижи {name}",
+    "auto": "Књижи се аутоматски",
+    "showMore": "Прикажи још {count}",
+    "showFewer": "Прикажи мање"
+  },
+  "outlook": {
+    "title": "Наредних четрнаест дана",
+    "stripLabel": "Заказани рачуни и уплате у наредних четрнаест дана: прилив изнад линије, одлив испод ње",
+    "today": "Данас",
+    "nextUpOn": "Следеће, {date}",
+    "daysLabel": "Наредних четрнаест дана, једна ознака по дану"
+  },
+  "filters": {
+    "showResults": "Прикажи {count, plural, one {# рачун или уплату} few {# рачуна и уплате} other {# рачуна и уплата}}",
+    "noMatch": "Ниједан рачун ни уплата не одговара овим филтерима"
+  }
+}

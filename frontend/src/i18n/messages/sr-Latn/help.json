@@ -1,0 +1,81 @@
+{
+  "learnMore": "Saznaj više",
+  "howThisWorks": "Kako ovo funkcioniše",
+  "menu": {
+    "helpForPage": "Pomoć za ovu stranicu",
+    "search": "Pretraži pomoć",
+    "shortcuts": "Prečice na tastaturi",
+    "takeTour": "Pokreni obilazak",
+    "whatsNew": "Šta je novo",
+    "shellMenu": "Meni desktop aplikacije",
+    "reportIssue": "Prijavi problem",
+    "discussions": "Diskusije"
+  },
+  "shortcuts": {
+    "title": "Prečice na tastaturi",
+    "palette": "Paleta komandi",
+    "paletteKeys": "Ctrl/Cmd+K",
+    "search": "Pretraži pomoć",
+    "searchKeys": "?",
+    "undo": "Poništi poslednju izmenu",
+    "undoKeys": "Ctrl/Cmd+Z",
+    "redo": "Ponovi",
+    "redoKeys": "Ctrl/Cmd+Shift+Z ili Ctrl/Cmd+Y",
+    "closeDialog": "Zatvori otvoreni dijalog ili panel",
+    "closeDialogKeys": "Esc"
+  },
+  "panel": {
+    "title": "Pomoć",
+    "back": "Nazad",
+    "forward": "Napred",
+    "openOnline": "Otvori na monize.net",
+    "pin": "Zakači panel pomoći da ostane otvoren dok prelaziš sa stranice na stranicu",
+    "unpin": "Otkači panel pomoći",
+    "expand": "Proširi panel pomoći",
+    "collapse": "Smanji panel pomoći",
+    "resize": "Promeni veličinu panela pomoći",
+    "resizeValue": "{width} piksela",
+    "close": "Zatvori pomoć",
+    "englishOnly": "Ovaj vodič je na engleskom.",
+    "loading": "Učitavanje pomoći",
+    "toc": {
+      "toggle": "Na ovoj stranici",
+      "label": "Odeljci na ovoj stranici"
+    },
+    "error": {
+      "heading": "Pomoć nije mogla da se učita",
+      "body": "Vodič se nije učitao. Pokušaj ponovo ili pročitaj ovu stranicu na monize.net.",
+      "retry": "Pokušaj ponovo"
+    },
+    "search": "Pretraži vodič",
+    "tour": {
+      "prompt": "Ova stranica ima vođeni obilazak."
+    },
+    "version": "Vodič za Monize {version}",
+    "latestOnline": "Najnoviji vodič je na monize.net"
+  },
+  "search": {
+    "title": "Pretraži vodič",
+    "placeholder": "Pretraži vodič",
+    "ariaLabel": "Pretraži vodič",
+    "contextHeading": "Pomoć za ovaj ekran",
+    "noResults": "Nema rezultata za „{query}“",
+    "error": "Pretraga nije uspela. Pokušaj ponovo.",
+    "hint": {
+      "navigate": "za kretanje",
+      "select": "za izbor",
+      "close": "za zatvaranje"
+    }
+  },
+  "markdown": {
+    "screenshot": "Snimak ekrana",
+    "viewScreenshot": "Prikaži snimak ekrana na monize.net",
+    "callout": {
+      "note": "Napomena",
+      "tip": "Savet",
+      "important": "Važno",
+      "warning": "Upozorenje",
+      "caution": "Oprez"
+    }
+  }
+}

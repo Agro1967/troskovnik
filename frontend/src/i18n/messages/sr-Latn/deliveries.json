@@ -1,0 +1,146 @@
+{
+  "title": "Isporuka",
+  "none": "Ova kupovina se ne prati.",
+  "loadFailed": "Status isporuke nije mogao da se učita.",
+  "package": "Paket {number}",
+  "trackingNumber": "Broj za praćenje {number}",
+  "carrier": "Prevoznik {carrier}",
+  "noPayee": "—",
+  "status": {
+    "order_received": "Porudžbina primljena",
+    "ready_to_ship": "Spremno za slanje",
+    "picked_up": "Kod prevoznika",
+    "in_transit": "U transportu",
+    "out_for_delivery": "Na isporuci",
+    "delivered": "Isporučeno",
+    "ready_for_pickup": "Spremno za preuzimanje",
+    "collected": "Preuzeto",
+    "beingPrepared": "U pripremi"
+  },
+  "badge": {
+    "partial": "{delivered} od {count} primljeno",
+    "ariaLabel": "Isporuka: {label}"
+  },
+  "stepper": {
+    "reached": " (dostignuto)",
+    "notReached": " (nije dostignuto)"
+  },
+  "duration": {
+    "days": "{days}d {hours}h",
+    "hours": "{hours}h {minutes}m",
+    "minutes": "{minutes}m",
+    "lessThanMinute": "Manje od 1m"
+  },
+  "source": {
+    "email": "E-pošta",
+    "ai": "AI pročitao iz e-pošte",
+    "manual": "Dodato ručno"
+  },
+  "form": {
+    "status": "Status",
+    "occurredAt": "Datum i vreme",
+    "occurredAtHelp": "Ostavi datum i vreme prazno da se koristi trenutno.",
+    "trackingNumber": "Broj za praćenje (nije obavezno)",
+    "carrier": "Prevoznik (nije obavezno)",
+    "cancel": "Otkaži"
+  },
+  "actions": {
+    "track": "Prati isporuku",
+    "startTracking": "Počni praćenje",
+    "update": "Ažuriraj status",
+    "saveStatus": "Sačuvaj status",
+    "stop": "Prekini praćenje",
+    "markCollected": "Označi kao preuzeto",
+    "markCollectedFor": "Označi kao preuzeto: {payee}"
+  },
+  "events": {
+    "title": "Događaji isporuke",
+    "remove": "Ukloni događaj {status}",
+    "removeTitle": "Ukloni ovaj događaj",
+    "timeIn": "{duration} u statusu {status}"
+  },
+  "stopDialog": {
+    "title": "Prekinuti praćenje?",
+    "message": "Ovaj paket se više ne prati. Događaji pročitani iz e-pošte se odlažu, a događaji koje si dodao ručno se brišu.",
+    "confirm": "Prekini praćenje"
+  },
+  "toasts": {
+    "tracking": "Ova isporuka se prati",
+    "trackFailed": "Praćenje nije moglo da se pokrene",
+    "updated": "Status je ažuriran",
+    "updateFailed": "Status nije mogao da se ažurira",
+    "stopped": "Praćenje je prekinuto",
+    "stopFailed": "Praćenje nije moglo da se prekine",
+    "eventRemoved": "Događaj je uklonjen",
+    "eventRemoveFailed": "Događaj nije mogao da se ukloni"
+  },
+  "tab": {
+    "loadFailed": "Tvoje isporuke nisu mogle da se učitaju.",
+    "packages": {
+      "title": "Paketi",
+      "tabsLabel": "Trenutni ili prošli paketi",
+      "current": "Trenutni",
+      "past": "Prošli",
+      "emptyCurrent": "Nijedan paket nije na putu.",
+      "emptyPast": "Nema prošlih isporuka."
+    },
+    "empty": {
+      "title": "Još se ne prati nijedan paket",
+      "description": "Monize sam prati kupovinu čim joj odgovara e-poruka o slanju u tvom sandučetu. Zadrži broj porudžbine u polju Ref # transakcije da bi ga e-poruke pronašle."
+    },
+    "summary": {
+      "label": "Pregled isporuka",
+      "awaitingShipment": "Čeka slanje",
+      "inTransit": "U transportu",
+      "outForDelivery": "Na isporuci",
+      "readyForPickup": "Spremno za preuzimanje",
+      "deliveredRecently": "Primljeno, poslednjih {days} dana",
+      "needsAttention": "Traži pažnju",
+      "needsAttentionHint": "{stale} bez skorašnjeg ažuriranja, {unmatched} nepovezanih",
+      "needsAttentionUnknown": "Nepovezane e-poruke nisu mogle da se učitaju.",
+      "atLeast": "{count}+"
+    },
+    "statusChart": {
+      "title": "Paketi na putu po statusu",
+      "label": "Paketi na putu, po statusu",
+      "total": "Na putu",
+      "value": "{count, plural, one {# paket} few {# paketa} other {# paketa}} ({share})",
+      "empty": "Trenutno ništa nije na putu."
+    },
+    "timeChart": {
+      "title": "Prosečno vreme u svakom statusu",
+      "subtitle": "Za tvojih poslednjih {count, plural, one {# isporučeni paket} few {# isporučena paketa} other {# isporučenih paketa}}.",
+      "toDeliver": "Od porudžbine do vrata: {days} dana u proseku",
+      "days": "{days} dana",
+      "samples": "{count, plural, one {Izmereno na # paketu} few {Izmereno na # paketa} other {Izmereno na # paketa}}",
+      "empty": "Kad paket bude isporučen, ovde će se prikazati vreme provedeno u svakom statusu."
+    },
+    "totalTime": {
+      "delivered": "Isporučeno za {duration}",
+      "collected": "Preuzeto posle {duration}",
+      "waiting": "Čeka te {duration}",
+      "onTheWay": "Na putu {duration}"
+    },
+    "noRecentUpdate": "Nema skorašnjeg ažuriranja",
+    "openTransaction": "Otvori transakciju za {payee}",
+    "progressLabel": "Napredak paketa od {payee}",
+    "unmatched": {
+      "title": "Nepovezane e-poruke",
+      "description": "E-poruke o isporuci koje nisu mogle da se povežu sa kupovinom.",
+      "empty": "Nema nepovezanih e-poruka o isporuci.",
+      "loadFailed": "Nepovezane e-poruke nisu mogle da se učitaju.",
+      "from": "Od {sender}",
+      "reads": "Čita se kao {status}",
+      "chooseLabel": "Kupovina za povezivanje",
+      "choosePlaceholder": "Izaberi kupovinu",
+      "candidate": "{payee}, {date}, {amount}",
+      "noCandidates": "Nema verovatnih kupovina",
+      "link": "Poveži",
+      "dismiss": "Odbaci",
+      "linked": "E-poruka je povezana sa kupovinom",
+      "linkFailed": "E-poruka nije mogla da se poveže",
+      "dismissed": "E-poruka je odbačena",
+      "dismissFailed": "E-poruka nije mogla da se odbaci"
+    }
+  }
+}

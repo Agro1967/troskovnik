@@ -40,6 +40,7 @@
     "frankfurter": "[XX-Frankfurter (ECB)-XX]",
     "frankfurterV2": "[XX-Frankfurter (central banks)-XX]",
     "euroFixed": "[XX-Euro fixed rate-XX]",
+    "nbs": "[XX-National Bank of Serbia-XX]",
     "mnyImport": "[XX-Money import-XX]",
     "kmyImport": "[XX-KMyMoney import-XX]",
     "transaction": "[XX-Transaction-XX]",

@@ -1,0 +1,104 @@
+{
+  "title": "Prilozi",
+  "empty": "Još nema priloga",
+  "upload": "Dodaj prilog",
+  "download": "Preuzmi",
+  "delete": "Obriši",
+  "remove": "Ukloni",
+  "pendingHint": "Fajlovi će biti otpremljeni kada sačuvaš transakciju.",
+  "deleteConfirmTitle": "Obrisati prilog?",
+  "deleteConfirmMessage": "„{name}“ će biti trajno obrisan.",
+  "uploaded": "Prilog je dodat",
+  "deleted": "Prilog je obrisan",
+  "loadFailed": "Učitavanje priloga nije uspelo",
+  "retry": "Pokušaj ponovo",
+  "uploadFailed": "Otpremanje priloga nije uspelo",
+  "deleteFailed": "Brisanje priloga nije uspelo",
+  "tooLarge": "Fajl je prevelik (najviše {max})",
+  "unsupported": "Nepodržan tip fajla. Dozvoljeno: slike ili PDF",
+  "tooMany": "Najviše {max} priloga po transakciji",
+  "fromWarranty": "Iz garancije: {name}",
+  "fromLinkedWarranty": "Iz povezane garancije",
+  "scan": {
+    "button": "Skeniraj dokument",
+    "title": "Skeniraj dokument",
+    "description": "Poravnaj i očisti fotografiju dokumenta pre nego što je priložiš.",
+    "analysing": "Traži se dokument na fotografiji…",
+    "failed": "Dokument nije mogao da se skenira. Fotografiju i dalje možeš da priložiš onakvu kakva jeste.",
+    "viewEnhanced": "Poboljšano",
+    "viewOriginal": "Original",
+    "rotate": "Rotiraj",
+    "styleLabel": "Završna obrada",
+    "styles": {
+      "colour": "Boja",
+      "grayscale": "Sivi tonovi",
+      "blackAndWhite": "Crno-belo",
+      "none": "Bez poboljšanja"
+    },
+    "styleHints": {
+      "colour": "Ujednačava osvetljenje, pojačava kontrast i oštri tekst.",
+      "grayscale": "Isto čišćenje bez boje. Manji fajl, bez nijanse koju papir dobija pod veštačkim svetlom.",
+      "blackAndWhite": "Samo mastilo i papir. Najbolje za štampani tekst; spljoštiće fotografije i logotipe.",
+      "none": "Poravnato i opsečeno, a inače potpuno onako kako je snimljeno. Koristi ovo kada čišćenje kvari sadržaj."
+    },
+    "adjustments": {
+      "brightness": "Osvetljenost ({value})",
+      "contrast": "Kontrast ({value})"
+    },
+    "resetAdjustments": "Poništi osvetljenost i kontrast",
+    "adjustHint": "Prebaci na Original da bi prevukao uglove ako su ivice pogrešne.",
+    "updating": "Osvežava se pregled…",
+    "noDocumentFound": "Ivice dokumenta nisu pronađene, pa je korišćena cela fotografija. Prebaci na Original i prevuci uglove da ih sam postaviš.",
+    "previewEnhancedAlt": "Pregled poboljšanog skena",
+    "previewOriginalAlt": "Pregled originalne fotografije",
+    "useEnhanced": "Koristi poboljšano",
+    "keepOriginal": "Zadrži samo original",
+    "retake": "Snimi ponovo",
+    "cancel": "Otkaži",
+    "originalTooLarge": "Originalna fotografija je veća od {max}, pa će biti priložen samo poboljšani sken.",
+    "warnings": {
+      "blurry": "Fotografija je mutna. Ponovnim snimanjem dobija se oštriji sken.",
+      "edgesOutsideFrame": "Dokument dopire do ivice fotografije, pa je možda odsečena jedna strana. Snimi ponovo sa marginom oko cele stranice, tako da nijedna strana ne dodiruje ivicu.",
+      "lowResolution": "Sken je prilično mali, pa sitan tekst može biti teško čitljiv."
+    },
+    "corners": {
+      "label": "Uglovi dokumenta",
+      "topLeft": "Gornji levi ugao",
+      "topRight": "Gornji desni ugao",
+      "bottomRight": "Donji desni ugao",
+      "bottomLeft": "Donji levi ugao"
+    },
+    "originalKept": "original sačuvan"
+  },
+  "preview": {
+    "loading": "Učitava se pregled…",
+    "failed": "Pregled nije mogao da se učita. Fajl i dalje možeš da preuzmeš.",
+    "storeUnavailable": "Ovaj fajl je sačuvan u skladištu do kog ovaj server trenutno ne može da dopre, pa ne može da se pregleda ni preuzme. Ništa nije izgubljeno: zamoli administratora da vrati podešavanja skladišta priloga.",
+    "unsupported": "Ovaj tip fajla ne može da se pregleda. Fajl i dalje možeš da preuzmeš.",
+    "fit": "Prilagodi ekranu",
+    "actualSize": "Stvarna veličina",
+    "fitWidth": "Prilagodi širini",
+    "zoomIn": "Uvećaj",
+    "zoomOut": "Umanji",
+    "zoomLevel": "Nivo zumiranja",
+    "versionLabel": "Verzija",
+    "zoomLabel": "Zumiranje",
+    "pageCount": "{count, plural, one {# stranica} few {# stranice} other {# stranica}}",
+    "page": "Stranica {page} od {total}",
+    "open": "Pregledaj {name}"
+  },
+  "fromEmail": "Iz imejla: {subject}",
+  "account": {
+    "title": "Dokumenti",
+    "empty": "Još nema dokumenata",
+    "tooMany": "Najviše {max} dokumenata po računu",
+    "pendingHint": "Dokumenti će biti otpremljeni kada sačuvaš račun.",
+    "uploadFailedAfterCreate": "Račun je kreiran, ali {count, plural, one {ovaj dokument nije mogao} few {ova dokumenta nisu mogla} other {ovi dokumenti nisu mogli}} da se otpreme: {names}. Dodaj {count, plural, one {ga} other {ih}} iz odeljka Dokumenti na računu."
+  },
+  "statement": {
+    "title": "Fajlovi sa izvoda",
+    "empty": "Još nema fajlova sa izvoda",
+    "tooMany": "Najviše {max} fajlova po izvodu",
+    "pendingHint": "Fajlovi će biti otpremljeni kada sačuvaš izvod."
+  }
+}

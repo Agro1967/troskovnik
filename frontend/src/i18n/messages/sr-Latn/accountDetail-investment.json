@@ -1,0 +1,16 @@
+{
+  "openInInvestments": "Otvori u investicijama",
+  "income": {
+    "title": "Prihod od investicija",
+    "dividendsInterest": "Dividende i kamata",
+    "realizedGains": "Ostvarena dobit",
+    "ytd": "Od početka godine",
+    "realizedKnownPart": "Poznati deo: {amount}",
+    "realizedUnknownReason": "Ova dobit se ne može izračunati: pozicija sadrži akcije dodate bez troška, pa je nepoznato koliko su koštale prodate akcije. Otvori transakciju kojom su dodate i unesi njihovu cenu.",
+    "empty": "Ove godine nema prihoda od investicija"
+  },
+  "register": {
+    "deleteFailed": "Brisanje transakcije nije uspelo",
+    "loadFailed": "Učitavanje transakcije nije uspelo"
+  }
+}

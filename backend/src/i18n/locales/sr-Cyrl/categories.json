@@ -1,0 +1,441 @@
+{
+  "defaults": {
+    "automobile": {
+      "name": "Аутомобил",
+      "sub": {
+        "accessories": "Додатна опрема",
+        "carPayment": "Рата за аутомобил",
+        "cleaning": "Чишћење",
+        "congestionCharge": "Накнада за загушење",
+        "fines": "Казне",
+        "fuel": "Гориво",
+        "maintenance": "Одржавање",
+        "mot": "Технички преглед",
+        "parking": "Паркинг",
+        "parts": "Делови",
+        "registration": "Регистрација",
+        "roadTax": "Путарина и порез",
+        "tolls": "Путарине"
+      }
+    },
+    "bankFees": {
+      "name": "Банкарске накнаде",
+      "sub": {
+        "annualFee": "Годишња накнада",
+        "atm": "Банкомат",
+        "foreignTransaction": "Страна трансакција",
+        "nsf": "Недовољно средстава",
+        "other": "Остало",
+        "overdraft": "Прекорачење",
+        "serviceCharge": "Накнада за услугу",
+        "unpaidItemFee": "Накнада за неплаћену ставку"
+      }
+    },
+    "bills": {
+      "name": "Рачуни",
+      "sub": {
+        "electricity": "Струја",
+        "internet": "Интернет",
+        "mobilePhone": "Мобилни телефон",
+        "naturalGas": "Природни гас",
+        "streamingServices": "Стриминг услуге",
+        "telephone": "Телефон",
+        "television": "Телевизија",
+        "tvLicence": "ТВ претплата",
+        "wasteCollection": "Одвоз смећа",
+        "waterSewer": "Вода и канализација"
+      }
+    },
+    "business": {
+      "name": "Посао",
+      "sub": {
+        "airfare": "Авионске карте",
+        "carRental": "Изнајмљивање аутомобила",
+        "diningOut": "Јело у ресторану",
+        "fuel": "Гориво",
+        "lodging": "Смештај",
+        "mileage": "Километража",
+        "miscellaneous": "Разно",
+        "mobilePhone": "Мобилни телефон",
+        "officeSupplies": "Канцеларијски материјал",
+        "parking": "Паркинг",
+        "software": "Софтвер",
+        "transit": "Јавни превоз"
+      }
+    },
+    "cashWithdrawal": {
+      "name": "Подизање готовине",
+      "sub": {}
+    },
+    "charitableDonations": {
+      "name": "Хуманитарне донације",
+      "sub": {}
+    },
+    "childcare": {
+      "name": "Брига о деци",
+      "sub": {
+        "activities": "Активности",
+        "allowance": "Џепарац",
+        "babysitting": "Чување деце",
+        "clothing": "Одећа",
+        "daycare": "Вртић",
+        "schoolSupplies": "Школски прибор",
+        "sports": "Спорт",
+        "toysGames": "Играчке и игре"
+      }
+    },
+    "clothing": {
+      "name": "Одећа",
+      "sub": {
+        "accessories": "Додаци",
+        "clothes": "Гардероба",
+        "outerwear": "Јакне и капути",
+        "shoes": "Обућа"
+      }
+    },
+    "education": {
+      "name": "Образовање",
+      "sub": {
+        "529PlanContribution": "Уплата у план 529",
+        "books": "Књиге",
+        "fees": "Накнаде",
+        "supplies": "Прибор",
+        "tuition": "Школарина"
+      }
+    },
+    "food": {
+      "name": "Храна",
+      "sub": {
+        "alcohol": "Алкохол",
+        "cannabis": "Канабис",
+        "coffeeShops": "Кафићи",
+        "diningOut": "Јело у ресторану",
+        "groceries": "Намирнице",
+        "takeout": "Храна за понети"
+      }
+    },
+    "furnishings": {
+      "name": "Намештај и опрема",
+      "sub": {
+        "accessories": "Додаци",
+        "appliances": "Кућни апарати",
+        "bathroom": "Купатило",
+        "bedroom": "Спаваћа соба",
+        "decor": "Декорација",
+        "dishes": "Посуђе",
+        "kitchen": "Кухиња",
+        "livingRoom": "Дневна соба",
+        "office": "Канцеларија",
+        "outdoor": "Спољни простор"
+      }
+    },
+    "gifts": {
+      "name": "Поклони",
+      "sub": {
+        "anniversary": "Годишњица",
+        "birthday": "Рођендан",
+        "cards": "Честитке",
+        "flowers": "Цвеће",
+        "holiday": "Празници",
+        "respContribution": "Уплата у РЕСП",
+        "wedding": "Венчање"
+      }
+    },
+    "governmentFees": {
+      "name": "Државне таксе",
+      "sub": {
+        "licencesPermits": "Дозволе и лиценце",
+        "passport": "Пасош"
+      }
+    },
+    "healthcare": {
+      "name": "Здравство",
+      "sub": {
+        "copay": "Партиципација",
+        "counselling": "Саветовање",
+        "dental": "Стоматолог",
+        "eyecare": "Брига о виду",
+        "fitness": "Фитнес",
+        "healthSavingsAccount": "Здравствени штедни рачун",
+        "hospital": "Болница",
+        "medication": "Лекови",
+        "physician": "Лекар",
+        "physiotherapy": "Физиотерапија",
+        "supplies": "Потрепштине"
+      }
+    },
+    "housing": {
+      "name": "Становање",
+      "sub": {
+        "fees": "Накнаде",
+        "garden": "Башта",
+        "groundRent": "Закуп земљишта",
+        "homeImprovement": "Уређење дома",
+        "maintenance": "Одржавање",
+        "mortgageInterest": "Камата на хипотеку",
+        "mortgagePrincipal": "Главница хипотеке",
+        "rent": "Кирија",
+        "serviceCharge": "Накнада за услугу",
+        "supplies": "Потрепштине",
+        "tools": "Алат"
+      }
+    },
+    "insurance": {
+      "name": "Осигурање",
+      "sub": {
+        "automobile": "Аутомобил",
+        "disability": "Инвалидност",
+        "health": "Здравствено",
+        "home": "Домаћинство",
+        "life": "Животно",
+        "provincialHealthPremium": "Покрајинска здравствена премија",
+        "renter": "Осигурање станара",
+        "travel": "Путно"
+      }
+    },
+    "interestExpense": {
+      "name": "Расход од камате",
+      "sub": {}
+    },
+    "investmentIncome": {
+      "name": "Приход од инвестиција",
+      "sub": {
+        "capitalGains": "Капитални добици",
+        "dividends": "Дивиденде",
+        "interest": "Камата",
+        "respGrant": "РЕСП подстицај"
+      }
+    },
+    "leisure": {
+      "name": "Слободно време",
+      "sub": {
+        "booksMagazines": "Књиге и часописи",
+        "camping": "Камповање",
+        "concerts": "Концерти",
+        "culturalEvents": "Културна догађања",
+        "electronics": "Електроника",
+        "games": "Игре",
+        "hobbies": "Хобији",
+        "movies": "Филмови",
+        "music": "Музика",
+        "sportingEvents": "Спортски догађаји",
+        "sportingGoods": "Спортска опрема",
+        "sports": "Спорт"
+      }
+    },
+    "loan": {
+      "name": "Кредит",
+      "sub": {
+        "loanInterest": "Камата на кредит",
+        "loanPrincipal": "Главница кредита",
+        "studentLoanInterest": "Камата на студентски кредит",
+        "studentLoanPrincipal": "Главница студентског кредита",
+        "studentLoanRepayment": "Отплата студентског кредита"
+      }
+    },
+    "miscellaneous": {
+      "name": "Разно",
+      "sub": {
+        "other": "Остало",
+        "postage": "Поштарина"
+      }
+    },
+    "otherIncome": {
+      "name": "Остали приходи",
+      "sub": {
+        "businessReimbursement": "Надокнада пословних трошкова",
+        "canadaChildBenefit": "Канадски дечји додатак",
+        "cashback": "Повраћај новца (цасхбацк)",
+        "childBenefit": "Дечји додатак",
+        "creditCardReward": "Награда кредитне картице",
+        "freelance": "Хонорарни рад",
+        "giftsReceived": "Примљени поклони",
+        "gstHstCredit": "ГСТ/ХСТ кредит",
+        "rentalIncome": "Приход од издавања",
+        "stateTaxRefund": "Повраћај државног пореза",
+        "taxRefund": "Повраћај пореза"
+      }
+    },
+    "personalCare": {
+      "name": "Лична нега",
+      "sub": {
+        "cosmetics": "Козметика",
+        "dryCleaning": "Хемијско чишћење",
+        "haircut": "Фризер",
+        "laundry": "Прање веша",
+        "spa": "Спа",
+        "toiletries": "Тоалетне потрепштине"
+      }
+    },
+    "petCare": {
+      "name": "Кућни љубимци",
+      "sub": {
+        "food": "Храна",
+        "grooming": "Шишање и нега",
+        "supplies": "Потрепштине",
+        "veterinarian": "Ветеринар"
+      }
+    },
+    "professionalServices": {
+      "name": "Стручне услуге",
+      "sub": {
+        "accounting": "Рачуноводство",
+        "financialAdvice": "Финансијски савети",
+        "legal": "Правне услуге"
+      }
+    },
+    "retirementIncome": {
+      "name": "Пензијски приход",
+      "sub": {
+        "401KWithdrawal": "Исплата из 401(к)",
+        "annuity": "Ануитет",
+        "cppQppBenefits": "ЦПП/QПП накнаде",
+        "iraWithdrawal": "Исплата из ИРА",
+        "oasBenefits": "ОАС накнаде",
+        "pension": "Пензија",
+        "retirementAccountWithdrawal": "Исплата са пензионог рачуна",
+        "rrifWithdrawal": "Исплата из РРИФ",
+        "rrspWithdrawal": "Исплата из РРСП",
+        "socialSecurityBenefits": "Накнаде социјалног осигурања",
+        "statePension": "Државна пензија",
+        "workplacePension": "Пензија преко послодавца"
+      }
+    },
+    "taxes": {
+      "name": "Порези",
+      "sub": {
+        "councilTax": "Општински порез",
+        "cppQppContributions": "ЦПП/QПП доприноси",
+        "eiPremiums": "ЕИ премије",
+        "federalIncomeTax": "Савезни порез на доходак",
+        "gstHst": "ГСТ/ХСТ",
+        "incomeTax": "Порез на доходак",
+        "localIncomeTax": "Локални порез на доходак",
+        "medicareTax": "Медицаре порез",
+        "nationalInsurance": "Национално осигурање",
+        "other": "Остало",
+        "propertyTax": "Порез на имовину",
+        "provincialIncomeTax": "Покрајински порез на доходак",
+        "provincialSalesTax": "Покрајински порез на промет",
+        "salesTax": "Порез на промет",
+        "socialSecurityTax": "Порез за социјално осигурање",
+        "stateIncomeTax": "Државни порез на доходак",
+        "unionDues": "Синдикална чланарина",
+        "vat": "ПДВ"
+      }
+    },
+    "technology": {
+      "name": "Технологија",
+      "sub": {
+        "hardware": "Хардвер",
+        "software": "Софтвер",
+        "subscriptions": "Претплате",
+        "webHosting": "Веб хостинг"
+      }
+    },
+    "transportation": {
+      "name": "Превоз",
+      "sub": {
+        "bicycle": "Бицикл",
+        "publicTransit": "Јавни превоз",
+        "rideshare": "Заједничка вожња",
+        "taxi": "Такси"
+      }
+    },
+    "vacation": {
+      "name": "Одмор",
+      "sub": {
+        "activities": "Активности",
+        "airfare": "Авионске карте",
+        "carRental": "Изнајмљивање аутомобила",
+        "fuel": "Гориво",
+        "lodging": "Смештај",
+        "miscellaneous": "Разно",
+        "parking": "Паркинг"
+      }
+    },
+    "wagesSalary": {
+      "name": "Плате и зараде",
+      "sub": {
+        "bonus": "Бонус",
+        "commission": "Провизија",
+        "employerMatching": "Допринос послодавца",
+        "grossPay": "Бруто плата",
+        "netPay": "Нето плата",
+        "overtime": "Прековремени рад",
+        "stockOptions": "Акцијске опције",
+        "tips": "Бакшиши",
+        "vacationPay": "Накнада за одмор"
+      }
+    },
+    "transfers": {
+      "name": "Преноси",
+      "sub": {
+        "betweenOwnAccounts": "Између сопствених рачуна",
+        "cashWithdrawals": "Подизање готовине",
+        "creditCardPayments": "Отплате кредитних картица",
+        "investmentContributions": "Инвестиционе уплате",
+        "savingsContributions": "Уплате на штедњу"
+      }
+    }
+  },
+  "moneyGroups": {
+    "g0": "Медицински/стоматолошки трошкови",
+    "g1": "Порези на некретнине",
+    "g2": "Уплате државног пореза",
+    "g3": "Остале уплате пореза",
+    "g4": "Савезни порези",
+    "g6": "Медицаре порези",
+    "g7": "Порези за социјално осигурање",
+    "g8": "Одбитна камата",
+    "g9": "Камата на хипотеку",
+    "g10": "Хуманитарне донације",
+    "g11": "Ненадокнађени пословни трошкови",
+    "g12": "Исплате алиментације",
+    "g13": "Рачун за кабловску",
+    "g14": "Рачун за гас и струју",
+    "g15": "Рачун за смеће/рециклажу",
+    "g17": "Рачун за кирију",
+    "g18": "Рачун за телефон",
+    "g19": "Рачун за воду и канализацију",
+    "g20": "Осигурање аутомобила",
+    "g21": "Животно осигурање",
+    "g22": "Осигурање дома/станара",
+    "g24": "Трошкови бриге о деци",
+    "g25": "Остали расходи",
+    "g26": "Трошкови аутомобила",
+    "g27": "Банкарске накнаде",
+    "g28": "Подизање готовине",
+    "g29": "Трошкови одеће",
+    "g30": "Јело у ресторану",
+    "g31": "Образовање",
+    "g32": "Забава",
+    "g33": "Трошкови намирница",
+    "g34": "Трошкови домаћинства",
+    "g35": "Остали рачуни",
+    "g36": "Остала камата",
+    "g37": "Надокнађени пословни трошкови",
+    "g32768": "Приход од плате",
+    "g32769": "Камата и дивиденде",
+    "g32770": "Краткорочни капитални добици",
+    "g32771": "Дугорочни капитални добици",
+    "g32772": "Повраћај државног/локалног пореза",
+    "g32773": "Примљено издржавање за дете",
+    "g32774": "ИРА/пензијски приход",
+    "g32775": "Приход од издавања",
+    "g32776": "Накнада за незапосленост",
+    "g32777": "Приход од социјалног осигурања",
+    "g32778": "Остали приходи",
+    "g32779": "Допринос послодавца",
+    "g32780": "Примљени поклони",
+    "g32781": "Периодични приход",
+    "g32782": "Приход ослобођен пореза"
+  },
+  "moneyTaxLines": {
+    "neutralForm": "Пореске линије Мицрософт Монеy",
+    "neutralLine": "Линија {{number}}"
+  },
+  "reportLabels": {
+    "noGroup": "Без групе"
+  }
+}

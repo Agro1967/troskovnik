@@ -1,0 +1,1148 @@
+{
+  "payeeWidget": {
+    "totalSpent": "Укупно потрошено",
+    "income": "Приход",
+    "net": "Нето",
+    "transactions": "Трансакције",
+    "averageAmount": "Просечан износ",
+    "lastTransaction": "Последња трансакција",
+    "defaultCategory": "Подразумевана категорија",
+    "nextBill": "Следећи рачун",
+    "viewBills": "Прикажи у Рачуни и уплате",
+    "topCategories": "Најчешће категорије",
+    "uncategorized": "Без категорије",
+    "aliases": "Алијаси",
+    "recurring": "Понавља се: {cadence} · {amount}",
+    "recurringTooltip": "Откривено из поновљених наплата у изабраном периоду (или у последњих 12 месеци када филтер датума није постављен).",
+    "cadence": {
+      "weekly": "Недељно",
+      "biweekly": "На 2 недеље",
+      "monthly": "Месечно",
+      "quarterly": "Тромесечно",
+      "yearly": "Годишње"
+    },
+    "inactive": "Неактиван",
+    "noTransactions": "Нема трансакција у овом периоду",
+    "editAria": "Измени примаоца",
+    "detailsAria": "Прикажи детаље примаоца",
+    "collapseAria": "Сакриј информације о примаоцу",
+    "show": "Прикажи информације о примаоцу",
+    "amountUnavailable": "Нема курса"
+  },
+  "categoryWidget": {
+    "detailsAria": "Прикажи детаље категорије",
+    "totalSpent": "Укупно потрошено",
+    "totalEarned": "Укупно зарађено",
+    "income": "Приход",
+    "expense": "Расход",
+    "budgetThisMonth": "Буџет за овај месец",
+    "budgetThisMonthIncludedIn": "Буџет за овај месец, урачунат у {name}",
+    "budgetProgress": "{spent} од {budgeted}",
+    "transactions": "Трансакције",
+    "averageAmount": "Просечан износ",
+    "monthlyAverage": "Месечни просек",
+    "subcategories": "Поткатегорије",
+    "thisCategory": "Ова категорија",
+    "topPayees": "Најчешћи примаоци",
+    "noPayee": "Без примаоца",
+    "nextScheduled": "Следеће заказано",
+    "noTransactions": "Нема трансакција у овом периоду",
+    "editAria": "Измени категорију",
+    "collapseAria": "Сакриј информације о категорији",
+    "show": "Прикажи информације о категорији",
+    "amountUnavailable": "Нема курса",
+    "transfer": "Пренос",
+    "totalTransferred": "Укупно пренето"
+  },
+  "accountWidget": {
+    "currentBalance": "Тренутно стање",
+    "nextPayment": "Следећа уплата",
+    "viewBills": "Прикажи у Рачуни и уплате",
+    "viewDetailsAria": "Прикажи детаље рачуна",
+    "type": "Тип",
+    "accountNumber": "Број рачуна",
+    "currency": "Валута",
+    "creditLimit": "Кредитни лимит",
+    "interestRate": "Каматна стопа",
+    "currentPayment": "Тренутна уплата",
+    "currentPaymentTooltip": "Последња редовна рата, главница плус камата.",
+    "estPayoff": "Проц. отплата",
+    "estRemainingInterest": "Проц. преостала камата",
+    "estRemainingInterestTooltip": "Камата која тек треба да се плати ако се наставе тренутна уплата и стопа.",
+    "notAvailable": "Н/Д",
+    "paidOff": "Отплаћено",
+    "statementSettlement": "Дан обрачуна",
+    "statementSettlementTooltip": "Последњи дан циклуса наплате. Трансакције прокњижене тог дана или пре њега појављују се на текућем изводу.",
+    "statementDue": "Рок плаћања",
+    "closed": "Затворен",
+    "editAria": "Измени подешавања рачуна",
+    "reconcileAria": "Усагласи рачун",
+    "collapseAria": "Сакриј информације о рачуну",
+    "showAccountNumber": "Прикажи број рачуна",
+    "hideAccountNumber": "Сакриј број рачуна",
+    "show": "Прикажи информације о рачуну",
+    "nextInstallment": "Следећа рата",
+    "finalPayment": "Последња уплата",
+    "amountDueOn": "{amount}, доспева {date}"
+  },
+  "page": {
+    "title": "Трансакције",
+    "subtitle": "Управљај приходима и расходима",
+    "newButton": "+ Нова трансакција",
+    "backToReport": "Назад на извештај",
+    "editModal": {
+      "editTitle": "Измена трансакције",
+      "duplicateTitle": "Дуплирање трансакције",
+      "newTitle": "Нова трансакција",
+      "scheduleTitle": "Закажи као понављајућу",
+      "editPayeeTitle": "Измена примаоца",
+      "editCategoryTitle": "Измена категорије"
+    },
+    "loading": "Учитавају се трансакције...",
+    "totalCount": "{count, plural, one {# трансакција} few {# трансакције} other {# трансакција}}",
+    "bulkDelete": {
+      "title": "Обриши трансакције",
+      "message": "Да ли си сигуран/на да желиш да обришеш {count, plural, one {# трансакцију} few {# трансакције} other {# трансакција}}? Тиме се бришу и повезане супротне стране преноса. Ова радња не може да се поништи."
+    },
+    "toasts": {
+      "scheduledCreated": "Заказана трансакција је креирана",
+      "investmentLinked": "Ова трансакција је повезана са инвестицијом. Отвара се страница Инвестиције."
+    },
+    "dockedFormLabel": "Образац трансакције"
+  },
+  "list": {
+    "empty": {
+      "title": "Нема трансакција",
+      "body": "Почни креирањем нове трансакције."
+    },
+    "header": {
+      "date": "Датум",
+      "account": "Рачун",
+      "payee": "Прималац",
+      "category": "Категорија",
+      "description": "Опис",
+      "refNumber": "Бр. реф.",
+      "tags": "Ознаке",
+      "amount": "Износ",
+      "currency": "Валута",
+      "paidAmount": "Плаћени износ",
+      "feePaid": "Плаћена накнада",
+      "balance": "Стање",
+      "attachments": "Прилози",
+      "status": "Статус",
+      "statusHelp": "Неусаглашено, Потврђено или Усаглашено су кораци ка поклапању са банкарским изводом. Поништено отказује трансакцију, али чува њен запис; она више не мења стање рачуна.",
+      "actions": "Радње",
+      "payment": "Уплата",
+      "deposit": "Депозит",
+      "num": "Бр.",
+      "payeeDetails": "Прималац / Категорија / Белешка",
+      "statusShort": "П"
+    },
+    "sort": {
+      "balanceHiddenHint": "Сортирај по датуму да видиш текуће стање",
+      "stripLabel": "Сортирај по"
+    },
+    "dateDisplay": {
+      "toggleLabel": "Сакриј годину",
+      "toggleTitle": "Изостави годину из датума да би стало више имена примаоца"
+    },
+    "attachmentsCount": "{count, plural, one {# прилог} few {# прилога} other {# прилога}}",
+    "warrantiesCount": "{count, plural, one {# гаранција} few {# гаранције} other {# гаранција}}",
+    "today": "Данас",
+    "export": {
+      "button": "Извези",
+      "exporting": "Извози се...",
+      "title": "Извези трансакције у CSV",
+      "success": "{count, plural, one {Извезена # трансакција} few {Извезене # трансакције} other {Извезено # трансакција}}",
+      "noData": "Нема трансакција за извоз",
+      "error": "Извоз трансакција није успео"
+    },
+    "delete": {
+      "transferTitle": "Обриши пренос",
+      "splitLegTitle": "Уклони пренос из поделе",
+      "transactionTitle": "Обриши трансакцију",
+      "transferMessage": "Да ли си сигуран/на да желиш да обришеш овај пренос? Обе повезане трансакције ће бити обрисане.",
+      "splitLegMessage": "Овај пренос је један ред подељене трансакције {hasPayee, select, true {са примаоцем {payee} } other {}}од {date}. Брисањем се уклања само овај ред и поново се сабира подела. Подела и њени остали редови остају.",
+      "transactionMessage": "Да ли си сигуран/на да желиш да обришеш ову трансакцију? Ова радња не може да се поништи.",
+      "investmentTitle": "Обриши инвестициону трансакцију",
+      "investmentMessage": "Ово је готовинска страна инвестиционе трансакције. Њеним брисањем брише се и инвестициона трансакција, заједно са њеним утицајем на твоје позиције. Ова радња не може да се поништи.",
+      "success": "Трансакција је обрисана",
+      "transferSuccess": "Пренос је обрисан",
+      "error": "Брисање трансакције није успело",
+      "reconciledWarning": "Ова трансакција је усаглашена, па ће њено брисање утицати на завршено усаглашавање."
+    },
+    "status": {
+      "voidError": "Измени трансакцију да би променио/ла њен статус из Поништено",
+      "changed": "Статус је промењен у {status}",
+      "changedLockedUndo": "Статус је промењен у {status}. Усаглашене трансакције су закључане; притисни поново у року од {seconds} секунди да поништиш.",
+      "updateError": "Ажурирање статуса није успело",
+      "unreconciled": "Неусаглашено",
+      "cleared": "Потврђено",
+      "reconciled": "Усаглашено",
+      "void": "Поништено",
+      "clearedDense": "П",
+      "reconciledDense": "У",
+      "voidDense": "X",
+      "pendingDense": "○",
+      "pending": "На чекању",
+      "cycleTitle": "Кликни да мењаш статус",
+      "closedAccountTitle": "Овај рачун је затворен. Поново га отвори да промениш статус трансакције."
+    },
+    "row": {
+      "viewPayeeTitle": "Прикажи детаље: {name}",
+      "investmentLabel": "Инвестиција",
+      "linkedInvestmentTitle": "Прикажи у Инвестицијама",
+      "filterByDate": "Филтрирај по датуму „{date}“",
+      "filterByAccount": "Филтрирај по „{name}“",
+      "filterByPayee": "Филтрирај по „{name}“",
+      "filterByCategory": "Филтрирај по {name}",
+      "filterByTag": "Филтрирај по ознаци {name}",
+      "transfer": "Пренос",
+      "transferTitle": "{direction, select, to {Пренос на {name}} other {Пренос са {name}}}",
+      "split": "Подела",
+      "uncategorized": "Без категорије",
+      "splitMore": "+{count} још",
+      "filteredAmountTitle": "Филтрирани износ (цела трансакција: {amount})",
+      "viewButton": "Прикажи",
+      "editButton": "Измени",
+      "deleteButton": "Обриши",
+      "viewInAccountTitle": "Кликни да видиш у {name}",
+      "splitWithCount": "Подела ({count})",
+      "splitTooltipHeading": "{count, plural, one {# ред поделе} few {# реда поделе} other {# редова поделе}}",
+      "splitTooltipLine": "{label}: {amount}",
+      "splitTooltipLineMemo": "{label}: {amount} ({memo})",
+      "splitAmountUnknown": "износ непознат",
+      "overBudgetTitle": "Прекорачен буџет: искоришћено {percent} ({spent} / {budgeted})",
+      "approachingLimitTitle": "Приближава се граници: искоришћено {percent} (преостало {remaining})",
+      "overBudgetTitleIn": "{name} је прекорачио буџет: искоришћено {percent} ({spent} / {budgeted})",
+      "approachingLimitTitleIn": "{name} се приближава граници: искоришћено {percent} (преостало {remaining})"
+    },
+    "itemNamePlural": "трансакције",
+    "folio": {
+      "entriesShown": "{count, plural, one {Приказан # унос} few {Приказана # уноса} other {Приказано # уноса}}",
+      "legendCleared": "потврђено",
+      "legendReconciled": "усаглашено",
+      "markCleared": "п",
+      "markReconciled": "У"
+    },
+    "pebble": {
+      "inspectorLabel": "Изабрана трансакција",
+      "balanceAfter": "Стање после",
+      "splits": "Поделе",
+      "splitTags": "Ознаке поделе",
+      "transactionTags": "Ознаке трансакције",
+      "yesterday": "Јуче",
+      "transferLabel": "{direction, select, to {Пренос на: {name}} other {Пренос са: {name}}}"
+    },
+    "dayHeading": {
+      "closingBalance": "Стање на крају дана",
+      "continuedPrevious": "Наставља се на претходној страници",
+      "continuedNext": "Наставља се на следећој страници"
+    },
+    "scheduled": {
+      "badge": "Заказано",
+      "badgeTitle": "Пројектовано из Рачуна и уплата. Још није прокњижено.",
+      "overdue": "Касни",
+      "overdueTitle": "Требало је да доспе на овај датум, а није прокњижено нити прескочено. Пројектовано стање то рачуна сутра.",
+      "optionsTitle": "Промени ову заказану уплату"
+    },
+    "moneyView": {
+      "label": "Приказ регистра",
+      "topLineOnly": "Само горњи ред",
+      "allDetails": "Сви детаљи",
+      "transactionForm": "Образац трансакције",
+      "transactionFormHelp": "Уноси трансакције у обрасцу поред регистра, а не у самом регистру"
+    },
+    "noMatch": {
+      "title": "Нема трансакција које одговарају овим филтерима",
+      "body": "Да поново видиш трансакције:",
+      "remove": "Уклони {label}",
+      "removeSearch": "Обриши претрагу",
+      "clearAll": "Обриши све филтере",
+      "count": "{count, plural, one {# трансакција} few {# трансакције} other {# трансакција}}"
+    },
+    "loadError": {
+      "title": "Ове трансакције нису могле да се учитају",
+      "body": "Филтери су промењени, али сервер није одговорио одговарајућим редовима.",
+      "retry": "Покушај поново"
+    }
+  },
+  "row": {
+    "copyOptions": {
+      "title": "Опције копирања",
+      "duplicateTitle": "Дуплирај трансакцију",
+      "copy": "Копирај",
+      "duplicate": "Дуплирај",
+      "scheduleRecurring": "Закажи као понављајућу"
+    }
+  },
+  "actionSheet": {
+    "defaultTitle": "Трансакција",
+    "filterByDate": "Филтрирај по датуму „{date}“",
+    "filterByAccount": "Филтрирај по „{name}“",
+    "filterByPayee": "Филтрирај по „{name}“",
+    "filterByCategory": "Филтрирај по „{name}“",
+    "filterByTag": "Филтрирај по ознаци „{name}“",
+    "edit": "Измени",
+    "duplicate": "Дуплирај",
+    "goToLinked": "Иди на повезану трансакцију",
+    "goToRegister": "Иди на трансакцију у регистру",
+    "scheduleRecurring": "Закажи као понављајућу",
+    "delete": "Обриши"
+  },
+  "provisional": {
+    "label": "Процењени износ",
+    "tooltip": "Monize је проценио овај износ по историјском курсу када је увезао другу страну овог преноса са другог рачуна. Остаје процена док се не увезе фајл овог рачуна или док не потврдиш износ.",
+    "confirmAction": "Потврди износ",
+    "confirmActionTitle": "Задржи овај износ као стварно примљени или плаћени износ",
+    "confirmed": "Износ је потврђен",
+    "confirmFailed": "Потврда износа није успела"
+  },
+  "filter": {
+    "panel": {
+      "title": "Филтери",
+      "clear": "Обриши",
+      "hide": "Сакриј",
+      "show": "Прикажи филтере"
+    },
+    "accounts": {
+      "allCount": "Сви ({count})",
+      "activeCount": "Активни ({count})",
+      "closedCount": "Затворени ({count})"
+    },
+    "fields": {
+      "startDate": "Почетни датум",
+      "endDate": "Крајњи датум",
+      "search": "Претрага",
+      "tagKey": "Кључ ознаке",
+      "tagKeyOp": "Услов",
+      "tagKeyValue": "Вредност"
+    },
+    "hasAttachmentsOptions": {
+      "any": "Било који",
+      "yes": "Да",
+      "no": "Не"
+    },
+    "allPayeesExcept": "Сви примаоци осим {count}",
+    "onlyNoPayee": "Само трансакције без примаоца",
+    "placeholders": {
+      "search": "Претражи или пробај #10 или паyее:цостцо",
+      "tagKeyValue": "нпр. уса"
+    },
+    "tagKeyNone": "Било који (без филтера по кључу)",
+    "tagKeyOps": {
+      "hasValue": "Има вредност",
+      "noValue": "Нема вредност",
+      "contains": "Вредност садржи",
+      "notContains": "Вредност не садржи"
+    },
+    "chips": {
+      "notPayee": "Не: {name}",
+      "hasAttachments": "Има прилоге",
+      "noAttachments": "Нема прилога"
+    },
+    "bulkUpdate": "Групно ажурирање",
+    "cancelBulk": "Откажи групно",
+    "statusLabels": {
+      "unreconciled": "Неусаглашено",
+      "cleared": "Потврђено",
+      "reconciled": "Усаглашено",
+      "void": "Поништено"
+    },
+    "periods": {
+      "select": "Изабери период...",
+      "allDates": "Сви датуми",
+      "today": "Данас",
+      "yesterday": "Јуче",
+      "thisWeek": "Ове недеље",
+      "lastWeek": "Прошле недеље",
+      "last30Days": "Последњих 30 дана",
+      "monthToDate": "Од почетка месеца",
+      "lastMonth": "Прошли месец",
+      "last365Days": "Последњих 365 дана",
+      "yearToDate": "Од почетка године",
+      "lastYear": "Прошла година",
+      "custom": "Прилагођено"
+    },
+    "budgetFloat": {
+      "all": "Шта се рачуна у резерви буџета",
+      "row": "Шта се рачуна у резерви буџета: {name}",
+      "oneRow": "Једна категорија онога што се рачуна у резерви буџета"
+    },
+    "names": {
+      "report": "Извештај",
+      "accounts": "Рачуни",
+      "date": "Датум",
+      "amount": "Износ",
+      "category": "Категорија",
+      "payee": "Прималац",
+      "tags": "Ознаке",
+      "tagKey": "Кључ ознаке",
+      "status": "Статус",
+      "attachments": "Прилози",
+      "currency": "Валута",
+      "search": "Претрага"
+    },
+    "find": {
+      "accounts": "Пронађи рачун",
+      "category": "Пронађи категорију",
+      "payee": "Пронађи примаоца",
+      "tags": "Пронађи ознаку",
+      "currency": "Пронађи валуту"
+    },
+    "searchPlaceholder": "Претражи или упиши филтер",
+    "showResults": "Прикажи {count, plural, one {# трансакцију} few {# трансакције} other {# трансакција}}",
+    "showResultsUnknown": "Прикажи трансакције",
+    "accountRules": {
+      "status": "Прикажи рачуне",
+      "institution": "Институција",
+      "anyInstitution": "Било која",
+      "type": "Тип рачуна",
+      "anyType": "Било који",
+      "tax": "Порески третман",
+      "taxAny": "Било који",
+      "taxAdvantaged": "Порески повлашћени",
+      "taxable": "Опорезиви",
+      "active": "Активни",
+      "closed": "Затворени",
+      "mode": "Који рачуни",
+      "ticked": "Они које означим",
+      "everyMatch": "Сваки који одговара",
+      "everyMatchHint": "Рачун који касније отвориш придружује се сам ако одговара.",
+      "tickedHint": "Избори изнад само скраћују листу. О томе шта је укључено одлучују твоје ознаке.",
+      "nothingTicked": "Ништа није означено, па је укључен сваки који одговара.",
+      "included": "{count, plural, =0 {Ниједан рачун не одговара} one {Укључен # рачун} few {Укључена # рачуна} other {Укључено # рачуна}}",
+      "outside": "{count, plural, one {# означен рачун није на овој листи.} few {# означена рачуна нису на овој листи.} other {# означених рачуна није на овој листи.}}",
+      "untickOutside": "Уклони ознаку"
+    },
+    "amount": {
+      "direction": "Смер",
+      "any": "Било који",
+      "out": "Новац излази",
+      "in": "Новац улази",
+      "atLeast": "Најмање",
+      "atMost": "Највише",
+      "noLimit": "Без ограничења",
+      "hint": "Упиши износе без знака минус.",
+      "signedHint": "Овај опсег је дошао из линка и пореди износе са њиховим знаком. Промени га да пореди по величини."
+    },
+    "values": {
+      "dateRange": "{from} до {to}",
+      "dateFrom": "Од {date}",
+      "dateUntil": "До {date}",
+      "amountAtLeast": "{amount} или више",
+      "amountAtMost": "{amount} или мање",
+      "amountBetween": "{from} до {to}",
+      "amountDirection": "{direction}, {range}",
+      "tagKey": "{key}: {condition}",
+      "tagKeyTerm": "{key}: {condition} „{value}“",
+      "report": "{report}: {part}"
+    },
+    "suggestions": {
+      "payee": "Прималац",
+      "category": "Категорија",
+      "account": "Рачун",
+      "tag": "Ознака",
+      "status": "Статус",
+      "date": "Датум",
+      "amount": "Износ",
+      "attachments": "Прилози",
+      "currency": "Валута"
+    },
+    "calendarDates": "Календар приказује један месец одједном, па се филтер датума овде не користи."
+  },
+  "bulk": {
+    "review": {
+      "whole": "Односи се на целу трансакцију, укључујући скривене редове: {fields}.",
+      "category": "Категорија се мења само на редовима који одговарају.",
+      "tags": "Ознаке се мењају само на редовима који одговарају.",
+      "match": "У овом извештају",
+      "hidden": "Скривено у овом извештају",
+      "exclude": "Искључи трансакцију"
+    },
+    "banner": {
+      "selected": "{count, plural, one {Изабрана # трансакција} few {Изабране # трансакције} other {Изабрано # трансакција}}",
+      "selectAllMatching": "Изабери свих {count} трансакција које одговарају",
+      "allMatching": "(све трансакције које одговарају)",
+      "clearSelection": "Поништи избор",
+      "bulkUpdate": "Групно ажурирање"
+    },
+    "modal": {
+      "title": "Групно ажурирање трансакција",
+      "help": "Укључи поља која желиш да промениш.",
+      "submitLabel": "Ажурирај {count, plural, one {# трансакцију} few {# трансакције} other {# трансакција}}",
+      "payee": "Прималац",
+      "category": "Категорија",
+      "description": "Опис",
+      "status": "Статус",
+      "tags": "Ознаке",
+      "payeePlaceholder": "Изабери или упиши име примаоца...",
+      "categoryPlaceholder": "Изабери категорију...",
+      "descriptionPlaceholder": "Унеси опис (остави празно да обришеш)",
+      "tagsPlaceholder": "Изабери ознаке (остави празно да обришеш све)...",
+      "statusOptions": {
+        "pending": "На чекању",
+        "cleared": "Потврђено",
+        "void": "Поништено"
+      },
+      "notes": {
+        "transfer": "Код преноса се ажурира и њихова повезана супротна страна.",
+        "split": "Подељене трансакције: нова категорија се примењује на њихове редове поделе (само на редове који одговарају твом филтеру категорије када је активан). Редови преноса и инвестиција се не мењају.",
+        "splitTags": "Подељене трансакције: док филтер наводи само неке од њихових редова (филтер категорије, ознаке или извештаја, или претрага), ознаке иду на те редове, а подела задржава сопствене ознаке. Без таквог филтера, цела подела добија ознаке."
+      }
+    },
+    "toasts": {
+      "updated": "{count, plural, one {# трансакција је ажурирана} few {# трансакције су ажуриране} other {# трансакција је ажурирано}}",
+      "skipped": "{count, plural, one {# трансакција је прескочена} few {# трансакције су прескочене} other {# трансакција је прескочено}}",
+      "splitLines": "{count, plural, one {# ред поделе је прекатегорисан} few {# реда поделе су прекатегорисана} other {# редова поделе је прекатегорисано}}",
+      "updateFailed": "Трансакције нису могле да се ажурирају",
+      "deleteFailed": "Трансакције нису могле да се обришу",
+      "timedOut": "Ово траје дуже него што се очекивало и можда ће се ипак завршити. Поново учитај страницу за минут да видиш да ли јесте, пре него што покушаш поново."
+    }
+  },
+  "form": {
+    "modeTransaction": "Трансакција",
+    "modeSplit": "Подела",
+    "modeTransfer": "Пренос",
+    "transferBadge": "Пренос",
+    "isLinkedTransfer": "Ово је повезана трансакција преноса",
+    "fields": {
+      "account": "Рачун",
+      "date": "Датум",
+      "createDate": "Датум креирања",
+      "payee": "Прималац",
+      "category": "Категорија",
+      "amount": "Износ",
+      "totalAmount": "Укупан износ",
+      "referenceNumber": "Референтни број",
+      "description": "Опис",
+      "status": "Статус",
+      "tags": "Ознаке",
+      "fromAccount": "Са рачуна",
+      "toAccount": "На рачун",
+      "transferAmount": "Износ преноса",
+      "amountReceivedLabel": "Примљени износ",
+      "transferAmountInCurrency": "Износ преноса ({currency})",
+      "amountReceivedInCurrency": "Примљени износ ({currency})",
+      "payeeOptional": "Прималац (опционо)",
+      "categoryOptional": "Категорија (опционо)"
+    },
+    "fieldHelp": {
+      "referenceNumber": "Број поруџбине, чека или потврде. Овде чувај број поруџбине из продавнице: Рачуни из имејла помоћу њега повезују имејлове о испоруци са овом куповином, па се испорука пакета прати на овој трансакцији."
+    },
+    "placeholders": {
+      "selectAccount": "Изабери рачун...",
+      "selectDestinationAccount": "Изабери одредишни рачун...",
+      "selectOrTypePayee": "Изабери или упиши име примаоца...",
+      "selectOrCreateCategory": "Изабери или креирај категорију...",
+      "referenceNumber": "Број чека, број потврде...",
+      "optionalDescription": "Опциони опис...",
+      "selectTags": "Изабери ознаке...",
+      "selectTagValue": "Изабери...",
+      "createNewTag": "Креирај нову ознаку..."
+    },
+    "splitSection": {
+      "title": "Подели трансакцију",
+      "cancelSplit": "Откажи поделу"
+    },
+    "statusOptions": {
+      "unreconciled": "Неусаглашено",
+      "cleared": "Потврђено",
+      "reconciled": "Усаглашено",
+      "void": "Поништено"
+    },
+    "submitCreate": "Креирај: {mode}",
+    "submitCreateAndNew": "Креирај: {mode} и нову",
+    "submitCreateDescription": "Сачувај и затвори овај прозор.",
+    "submitCreateAndNewDescription": "Сачувај и почни нову, задржавајући рачун и датум.",
+    "submitOptions": "Изабери шта се дешава после креирања",
+    "submitUpdate": "Ажурирај: {mode}",
+    "submitConvert": "Претвори у: {mode}",
+    "unbalancedSplit": {
+      "title": "Недодељен износ поделе",
+      "message": "Износ трансакције је {total}, али редови поделе заједно износе {splitsTotal}. Остаје недодељено {remaining}.",
+      "question": "Шта треба да се деси са недодељених {remaining}?",
+      "returnToEditor": "Врати се и измени редове поделе",
+      "changeTotal": "Промени износ трансакције у {splitsTotal}",
+      "changeTotalUnavailableForeign": "Није доступно док је износ унет у другој валути. Уместо тога промени износ у тој валути.",
+      "changeTotalUnavailableZero": "Није доступно док редови поделе заједно износе нула.",
+      "distribute": "Распореди {remaining} на редове поделе сразмерно њиховим износима",
+      "distributeUnavailable": "Није доступно док је ред брокерска трансакција или пренос у другој валути.",
+      "confirm": "У реду"
+    },
+    "reconciledConfirm": {
+      "title": "Изменити усаглашену трансакцију?",
+      "message": "Ова трансакција је усаглашена. Промена њеног датума или износа утицаће на завршено усаглашавање. Да ли ипак желиш да сачуваш измене?",
+      "confirm": "Сачувај измене"
+    },
+    "counterpartConfirm": {
+      "title": "Претворити овај пренос?",
+      "message": "Друга страна овог преноса је већ потврђена или усаглашена. Претварањем у трансакцију уклања се тај унос са другог рачуна и мења стање које је проверавано према изводу. Да ли желиш да наставиш?",
+      "confirm": "Ипак претвори"
+    },
+    "modeLabel": {
+      "transfer": "Пренос",
+      "transaction": "Трансакција"
+    },
+    "transferAmountNote": "Износ мора бити позитиван за преносе",
+    "transferCandidates": {
+      "sharedWithYou": "Дељено са тобом",
+      "yourAccounts": "Твоји рачуни",
+      "optionLabel": "{name} ({currency}) — {owner}"
+    },
+    "crossOwnerLockedNote": "Друга страна овог преноса је на рачуну који се више не дели са тобом. Њен износ, датум и рачуни су закључани, али и даље можеш да мењаш детаље ове трансакције.",
+    "transferCategoryNote": "Опционо. Пренос се и даље неће рачунати као приход или расход. Категорија Пренос наводи га под том категоријом у месечној расподели по категоријама (нпр. месечне инвестиционе уплате); категорија Приход или Расход наставља да се рачуна као пре.",
+    "amountReceivedNote": "Износ примљен после конверзије валуте",
+    "splitTransaction": "Подели трансакцију",
+    "splitDisabledDuringTour": "Није доступно током вођене туре",
+    "newTagTitle": "Нова ознака",
+    "toasts": {
+      "transferCreated": "Пренос је креиран",
+      "transferUpdated": "Пренос је ажуриран",
+      "transactionCreated": "Трансакција је креирана",
+      "transactionUpdated": "Трансакција је ажурирана",
+      "attachmentsUploadFailed": "Трансакција је сачувана, али отпремање прилога није успело: {count}",
+      "saveFailed": "Чување трансакције није успело",
+      "loadFailed": "Учитавање података обрасца није успело",
+      "splitsNotEqual": "Збир подела ({splitTotal}) мора бити једнак износу трансакције ({txAmount})",
+      "destinationRequired": "Изабери одредишни рачун",
+      "sameAccount": "Изворни и одредишни рачун морају бити различити",
+      "negativeTransfer": "Износ преноса не сме бити негативан",
+      "convertedToTransfer": "Претворено у пренос",
+      "convertedToTransaction": "Претворено у трансакцију",
+      "payeeCreated": "Прималац „{name}“ је креиран",
+      "payeeCreateFailed": "Креирање примаоца није успело",
+      "payeeReactivated": "Прималац „{name}“ је поново активиран",
+      "payeeReactivateFailed": "Поновна активација примаоца није успела",
+      "categoryCreated": "Категорија „{name}“ је креирана",
+      "categoryCreateFailed": "Креирање категорије није успело",
+      "tagCreated": "Ознака „{name}“ је креирана",
+      "fxRateRequired": "Унеси курс или конвертовани износ пре чувања трансакције у страној валути.",
+      "fxTotalSignMismatch": "Конвертовани укупан износ мора имати исти знак као изворни износ и не може бити нула.",
+      "jointPayeeCreateNotGranted": "Власник рачуна ти није дао дозволу да креираш примаоце. Уместо тога изабери неког од његових постојећих прималаца.",
+      "jointReferenceDataNotOwners": "Дељени рачун користи примаоце и категорије свог власника. Поново изабери примаоца и категорију са листа приказаних за овај рачун.",
+      "jointMoveHasTags": "Ознаке су личне, па трансакција са ознакама не може да се премести на дељени рачун. Врати се на свој рачун, уклони ознаке и сачувај, па је онда премести."
+    },
+    "ariaHistory": "Прикажи недавне трансакције",
+    "ariaHistoryForPayee": "Прикажи недавне трансакције за овог примаоца",
+    "historyTitle": "Брзо попуњавање из недавне трансакције",
+    "currencyPicker": {
+      "label": "Валута уноса",
+      "ariaLabel": "Промени валуту уноса",
+      "title": "Унеси износ у",
+      "accountCurrency": "Валута рачуна ({code})",
+      "addCurrency": "Додај валуту...",
+      "optionLabel": "{symbol} - {name} ({code})",
+      "createFailed": "Додавање валуте није успело",
+      "reactivated": "Поново активирана валута {code}"
+    },
+    "fx": {
+      "totalInCurrency": "Укупно у {currency}",
+      "rateCaption": "1 {from} = {rate} {to} ({date})",
+      "noRateWarning": "Није пронађен курс за {from} у {to} на дан {date}. Унеси конвертовани износ ручно.",
+      "usingLatestRateHint": "Користи се најновији доступни курс (није од {date}).",
+      "displayToggle": {
+        "account": "Рачун",
+        "original": "Оригинал"
+      },
+      "feeCaption": "Укључује {percent}% накнаде за трансакцију у страној валути ({fee})."
+    },
+    "jointSplitDisabled": "Подељене трансакције на дељеном рачуну може да управља само власник",
+    "moreSections": "Више",
+    "warranties": {
+      "title": "Гаранције",
+      "add": "Додај гаранцију",
+      "expires": "Истиче {date}",
+      "loading": "Учитавају се гаранције",
+      "loadError": "Гаранције за ову трансакцију нису могле да се учитају.",
+      "empty": "Још нема гаранција",
+      "linkExisting": "Повежи постојећу",
+      "link": {
+        "title": "Повежи гаранцију",
+        "help": "Изабери гаранцију коју већ имаш да је повежеш са овом трансакцијом. Гаранција се повезује са једном куповином, па се она повезана негде другде премешта овде.",
+        "searchPlaceholder": "Претражи гаранције",
+        "loadFailed": "Гаранције нису могле да се учитају.",
+        "retry": "Покушај поново",
+        "empty": "Нема других гаранција за повезивање. Уместо тога додај једну.",
+        "emptySearch": "Ниједна гаранција не одговара претрази.",
+        "bought": "Купљено {date}",
+        "boughtFrom": "Купљено {date} од {vendor}",
+        "linkedElsewhere": "Повезано са другом куповином; повезивањем се премешта овде.",
+        "linkRow": "Повежи {name}",
+        "linkButton": "Повежи",
+        "hasMore": "Приказано је првих {count}. Претражи да пронађеш ону која ти треба.",
+        "failed": "Гаранција није могла да се повеже.",
+        "linked": "Гаранција је повезана",
+        "moveTitle": "Премести гаранцију",
+        "moveMessage": "„{name}“ је повезана са другом куповином. Повезати је уместо тога са овом трансакцијом? Друга куповина је више неће наводити.",
+        "moveConfirm": "Премести овде"
+      }
+    },
+    "conversionLockedNote": "Овај пренос припада подељеној трансакцији или рачуну другог власника, па овде може само да остане пренос. Промени га из поделе или га обриши и креирај унос који желиш.",
+    "modeGroupLabel": "Врста трансакције",
+    "entryHint": "Таб прелази кроз поља. Есц затвара.",
+    "money": {
+      "typeLabel": "Врста трансакције",
+      "withdrawal": "Исплата",
+      "deposit": "Уплата",
+      "transfer": "Пренос",
+      "newCaption": "Нова трансакција",
+      "editCaption": "Измена трансакције",
+      "payTo": "Исплати",
+      "receivedFrom": "Од",
+      "memo": "Белешка",
+      "enter": "Унеси",
+      "enterAndNew": "Унеси и нова",
+      "split": "Подела",
+      "splitCategory": "{count, plural, one {Подела (# ред)} few {Подела (# реда)} other {Подела (# редова)}}",
+      "splitDialogTitle": "Подела трансакције",
+      "splitDone": "У реду"
+    },
+    "inline": {
+      "number": "Број",
+      "transferAccount": "Пренос : {account}",
+      "more": "Више",
+      "moreTitle": "Отвори пун образац трансакције за овај унос"
+    }
+  },
+  "splitEditor": {
+    "header": "Детаљи поделе",
+    "headerTooltip": "Сваки ред може бити категорија, пренос на други рачун или брокерска трансакција као што је куповина акција. Редови морају да дају укупан износ трансакције; Распореди равномерно и Распореди сразмерно распореде преостало уместо тебе.",
+    "distributeProportionally": "Распореди сразмерно",
+    "distributeProportionallyTitle": "Распореди преостали износ сразмерно износу сваке поделе",
+    "distributeEvenly": "Распореди равномерно",
+    "addSplit": "Додај поделу",
+    "removeMinimum": "Потребне су најмање 2 поделе",
+    "removeSplit": "Уклони поделу",
+    "removeAndConvert": "Уклони поделу и претвори у обичну трансакцију",
+    "convertConfirm": {
+      "title": "Претворити у обичну трансакцију?",
+      "message": "Уклањањем ове поделе ово се враћа у обичну трансакцију са категоријом преостале поделе.",
+      "confirm": "Претвори"
+    },
+    "noUnassigned": "Нема недодељеног износа",
+    "addRemaining": "Додај преостало овој подели",
+    "total": "Укупно",
+    "balanced": "Усклађено",
+    "remaining": "Преостало: {symbol}{amount}",
+    "needAmount": "Потребно {symbol}{amount} (преостало: {symbol}{remaining})",
+    "setTotal": "Постави укупан износ на {symbol}{amount}",
+    "currencyToggle": {
+      "title": "Промени валуту у којој се износи поделе приказују и уређују",
+      "ariaAmountsIn": "Прикажи и уређуј износе поделе у валути {code}"
+    },
+    "splitLabel": "Подела {number}",
+    "accountForSplit": "Рачун за поделу {number}",
+    "transferCategoryForSplit": "Категорија за поделу {number}",
+    "transferCategoryPlaceholder": "Категорија (опционо)",
+    "columns": {
+      "type": "Тип",
+      "categoryAccount": "Категорија / Рачун",
+      "category": "Категорија",
+      "amount": "Износ",
+      "memo": "Белешка",
+      "tags": "Ознаке"
+    },
+    "splitTypes": {
+      "category": "Категорија",
+      "transfer": "Пренос",
+      "brokerage": "Брокерски"
+    },
+    "brokerageProblems": {
+      "account": "Подела {number}: изабери брокерски рачун на коме се тргује.",
+      "security": "Подела {number}: изабери хартију од вредности.",
+      "rate": "Подела {number}: унеси курс, да би се њене акције могле израчунати из износа.",
+      "shares": "Подела {number}: унеси количину или износ и цену по којој се могу купити акције.",
+      "gross": "Подела {number}: унеси бруто износ.",
+      "charges": "Подела {number}: унеси износ расхода као накнаду или порез."
+    },
+    "selectCategory": "Изабери категорију...",
+    "selectAccount": "Изабери рачун...",
+    "memoPlaceholder": "Опциона белешка",
+    "mobileMemoPlaceholder": "Белешка",
+    "tagsPlaceholder": "Ознаке..."
+  },
+  "recentPopover": {
+    "recentForPayee": "Недавно за {name}",
+    "recentTransactions": "Недавне трансакције",
+    "loading": "Учитава се...",
+    "noRecent": "Нема недавних трансакција.",
+    "noRecentForPayee": "Нема недавних трансакција за овог примаоца.",
+    "noPayee": "(без примаоца)",
+    "uncategorized": "(без категорије)"
+  },
+  "investmentSplit": {
+    "ariaAction": "Инвестициона радња",
+    "ariaSecurity": "Хартија од вредности",
+    "selectSecurity": "Изабери хартију од вредности...",
+    "selectBrokerage": "Изабери брокерски рачун...",
+    "optionalSecurity": "Хартија од вредности (опционо)",
+    "expensePlaceholder": "Износ расхода",
+    "quantityPlaceholder": "Количина",
+    "pricePlaceholder": "Цена",
+    "commissionPlaceholder": "Провизија",
+    "amountOnlyPlaceholder": "Износ",
+    "grossPlaceholder": "Бруто износ",
+    "ratePlaceholder": "{to} за 1 {from}",
+    "ariaRate": "Курс ({to} за 1 {from})",
+    "rateHint": "Количина, цена и провизија су у {from}; овај курс претвара готовински утицај у {to}.",
+    "rateHintCharges": "Количина, цена, накнаде и порези су у {from}; овај курс претвара готовински утицај у {to}.",
+    "rateUnresolved": "Курс {from} у {to} није доступан. Унеси га — готовински утицај не може да се израчуна без њега, а две валуте нису једнаке."
+  },
+  "charts": {
+    "balanceHistory": {
+      "title": "Историја стања",
+      "noData": "Нема података о стању",
+      "starting": "Почетно",
+      "current": "Тренутно",
+      "ending": "Крајње",
+      "lowest": "Најниже",
+      "minBalance": "Мин. стање",
+      "projected": "Пројектовано",
+      "range": "{start} – {end}"
+    },
+    "zeroBalances": {
+      "message": "Сви изабрани рачуни имају нулто стање, па нема графикона стања за приказ."
+    },
+    "monthlyTotals": {
+      "titleMonthly": "Месечни збирови",
+      "titleQuarterly": "Тромесечни збирови",
+      "titleYearly": "Годишњи збирови",
+      "noData": "Нема података о трансакцијама",
+      "monthlyAvg": "Месечни просек",
+      "quarterlyAvg": "Тромесечни просек",
+      "yearlyAvg": "Годишњи просек",
+      "total": "Укупно",
+      "transactions": "Трансакције",
+      "tooltip": "{count, plural, one {# трансакција} few {# трансакције} other {# трансакција}}",
+      "partialNote": "Неки износи немају курс и нису укључени у ове збирове.",
+      "quarterLabel": "Q{quarter} {year}",
+      "quarterTick": "Q{quarter} {year}",
+      "granularityLabel": "Величина групе",
+      "granularity": {
+        "auto": "Аутоматски",
+        "month": "Месец",
+        "quarter": "Тромесечје",
+        "year": "Година"
+      },
+      "granularityAutoTitle": "Аутоматски ({granularity})",
+      "granularityTitle": "Приказ: {label}"
+    },
+    "accountBalances": {
+      "title": "Стања рачуна",
+      "noData": "Нема података о стању рачуна",
+      "average": "Просек",
+      "total": "Укупно",
+      "accounts": "Рачуни",
+      "scaleLabel": "Скала Y осе",
+      "auto": "Аутоматски",
+      "linear": "Линеарна",
+      "log": "Логаритамска",
+      "autoTitle": "Аутоматски ({scale})",
+      "scaleTitle": "Скала: {label}"
+    },
+    "collapse": {
+      "hide": "Сакриј графикон",
+      "show": "Прикажи графикон",
+      "hidden": "Графикон је сакривен"
+    }
+  },
+  "toasts": {
+    "payeeUpdated": "Прималац је успешно ажуриран",
+    "deleted": "{count, plural, one {# трансакција је обрисана} few {# трансакције су обрисане} other {# трансакција је обрисано}}",
+    "noneToExport": "Нема трансакција за извоз",
+    "exported": "{count, plural, one {Извезена # трансакција} few {Извезене # трансакције} other {Извезено # трансакција}}",
+    "loadFormDataFailed": "Учитавање података обрасца није успело",
+    "loadFailed": "Учитавање трансакција није успело",
+    "loadPayeeFailed": "Учитавање детаља примаоца није успело",
+    "payeeUpdateFailed": "Ажурирање примаоца није успело",
+    "categoryUpdated": "Категорија је успешно ажурирана",
+    "categoryUpdateFailed": "Ажурирање категорије није успело",
+    "exportFailed": "Извоз трансакција није успео"
+  },
+  "validation": {
+    "dateRequired": "Датум је обавезан"
+  },
+  "tagKeyBreakdown": {
+    "title": "Потрошња по кључу {key}",
+    "other": "Остало",
+    "noData": "Нема означене потрошње за разврставање по овом кључу."
+  },
+  "searchSyntax": {
+    "open": "Синтакса претраге",
+    "title": "Синтакса претраге",
+    "fields": "Поља: паyее, мемо, цат, гроуп, таг, аццоунт, реф, амоунт, дате, статус, ис и хас. Изабери пример да га стави у поље за претрагу.",
+    "investmentFields": "Поља: сyмбол, ацтион, мемо, аццоунт, амоунт, qуантитy (qтy), прице, дате, статус и хас (феес, таxес, цхаргес, мемо). Изабери пример да га стави у поље за претрагу.",
+    "examples": {
+      "allWords": "Свака реч се поклапа негде",
+      "phrase": "Тачно ова фраза",
+      "exclude": "Изостави све што одговара рефунд",
+      "fieldContains": "Прималац садржи цостцо",
+      "fieldExact": "Прималац је тачно Цостцо",
+      "groupContains": "Група категорија садржи фиxед цостс; назив са размацима стави под наводнике",
+      "noGroup": "Категорија без групе",
+      "groupAnyOf": "Група категорија је тачно Хоме или Травел; наведене називе спој са |",
+      "reference": "Чек или референтни број тачно 10",
+      "wildcard": "Референца почиње са 10",
+      "amountOver": "Износ преко 100",
+      "amountRange": "Износ од 50 до 100",
+      "datePeriod": "Било који дан у марту 2026.",
+      "isSplit": "Подељене трансакције",
+      "hasAttachment": "Има прилог",
+      "hasWarranty": "Има гаранцију"
+    },
+    "investmentExamples": {
+      "anywhere": "Симбол, назив хартије од вредности, радња или белешка садржи аппле",
+      "hasFees": "Има накнаду",
+      "hasTaxes": "Има порез",
+      "noCharges": "Нема накнада ни пореза",
+      "symbol": "Симбол или назив хартије од вредности садржи аапл",
+      "action": "Било које реинвестирање",
+      "quantity": "100 акција или више",
+      "priceRange": "Цена од 10 до 20",
+      "amountOver": "Укупно преко 1000",
+      "datePeriod": "Било који дан у марту 2026.",
+      "memo": "Белешка садржи yеар енд"
+    }
+  },
+  "searchInterpretation": {
+    "label": "Претрага:",
+    "negated": "не {phrase}",
+    "malformed": "{raw} (није разумљиво, претражено као текст)",
+    "empty": "{raw} (празно, занемарено)",
+    "status": "Статус је {value}",
+    "any": "„{value}“ било где",
+    "listItem": "„{value}“",
+    "anyOf": {
+      "contains": "{field} садржи {values}",
+      "exact": "{field} је {values}"
+    },
+    "fields": {
+      "payee": "Прималац",
+      "memo": "Белешка",
+      "cat": "Категорија",
+      "group": "Група категорија",
+      "tag": "Ознака",
+      "account": "Рачун",
+      "ref": "Референца",
+      "amount": "Износ",
+      "date": "Датум",
+      "status": "Статус",
+      "is": "Тип",
+      "has": "Има",
+      "symbol": "Симбол",
+      "action": "Радња",
+      "quantity": "Количина",
+      "price": "Цена"
+    },
+    "ops": {
+      "contains": "{field} садржи „{value}“",
+      "exact": "{field} је „{value}“",
+      "glob": "{field} одговара „{value}“",
+      "eq": "{field} је {value}",
+      "gt": "{field} преко {value}",
+      "gte": "{field} {value} или више",
+      "lt": "{field} испод {value}",
+      "lte": "{field} {value} или мање",
+      "between": "{field} од {value} до {valueTo}"
+    },
+    "enum": {
+      "is": {
+        "transfer": "Преноси",
+        "split": "Подељене трансакције",
+        "uncategorized": "Без категорије",
+        "provisional": "Процењени износи"
+      },
+      "has": {
+        "attachment": "Има прилог",
+        "warranty": "Има гаранцију",
+        "ref": "Има референтни број",
+        "memo": "Има белешку",
+        "tag": "Има ознаку",
+        "fees": "Има накнаде",
+        "taxes": "Има порезе",
+        "charges": "Има накнаде или порезе"
+      }
+    }
+  },
+  "quickAdd": {
+    "button": "Брзи унос",
+    "title": "Брзи унос",
+    "description": "Упиши шта си потрошио/ла, примио/ла или пренео/ла, на пример 84.37 Лоблаwс намирнице. Изабери било који део очитавања да га промениш.",
+    "inputLabel": "Унос",
+    "placeholder": "нпр. 84.37 Лоблаwс намирнице",
+    "readAs": "Очитано као",
+    "memoLabel": "Опис:",
+    "reading": "Очитава се унос...",
+    "readFailed": "Очитавање уноса није успело",
+    "tooLong": "Овај ред је предугачак за очитавање. Скрати га да наставиш.",
+    "tryAgain": "Покушај поново",
+    "pinRefused": {
+      "title": "Нешто што си изабрао/ла више није доступно",
+      "description": "Рачун, прималац или категорија изабрани на чипу су у међувремену затворени или обрисани. Поништи измене да поново очиташ унос.",
+      "clearChanges": "Поништи измене"
+    },
+    "fullForm": "Пун образац",
+    "save": "Сачувај",
+    "saveAndNew": "Сачувај и нови",
+    "saveAndNewDescription": "Сачувај и очисти ред за следећи унос.",
+    "cannotSave": "Овај унос не може да се сачува какав јесте. Користи Пун образац да га довршиш.",
+    "kinds": {
+      "payment": "Исплата",
+      "deposit": "Уплата",
+      "transfer": "Пренос"
+    },
+    "fields": {
+      "kind": "Тип"
+    },
+    "chipName": {
+      "typed": "{field}: {value}",
+      "guessed": "{field}: {value}, погођено",
+      "assumed": "{field}: {value}, није уписано",
+      "missing": "{field}: недостаје",
+      "matches": "{field}: {value}, {count, plural, one {# поклапање} few {# поклапања} other {# поклапања}}",
+      "new": "{field}: {value}, нови прималац"
+    },
+    "need": {
+      "missing": "Недостаје",
+      "matches": "{count, plural, one {# поклапање} few {# поклапања} other {# поклапања}}",
+      "new": "Ново"
+    },
+    "cleared": {
+      "payee": "Без примаоца",
+      "category": "Без категорије"
+    },
+    "editor": {
+      "alternatives": "Друга поклапања",
+      "done": "Готово",
+      "categoryPlaceholder": "Изабери категорију..."
+    },
+    "balance": {
+      "after": "{account}: сада {current}, после чувања {after}",
+      "movesOn": "{account}: сада {current}. Стање се мења {date}.",
+      "current": "{account}: сада {current}",
+      "nowLabel": "Сада",
+      "afterLabel": "После чувања",
+      "movesOnNote": "Мења се {date}"
+    },
+    "blockers": {
+      "missingAmount": "Упиши износ.",
+      "zeroAmount": "Износ не може бити нула.",
+      "amountPrecision": "Износ има више децимала него што валута рачуна дозвољава.",
+      "missingAccount": "Изабери рачун.",
+      "ambiguousAccount": "Више од једног рачуна одговара. Изабери један.",
+      "missingToAccount": "Изабери рачун на који новац иде.",
+      "sameAccount": "Пренос захтева два различита рачуна.",
+      "amountTooLarge": "Износ је већи него што трансакција може да садржи.",
+      "foreignCurrency": "Износ је у валути која није валута рачуна. Користи Пун образац да га унесеш.",
+      "crossCurrencyTransfer": "Два рачуна воде различите валуте. За овај пренос користи Пун образац.",
+      "unknown": "Овај унос не може овде да се сачува. Користи Пун образац да га довршиш."
+    },
+    "assumedNote": "Поље са испрекиданом ивицом није уписано. Попуњено је уместо тебе, па га провери.",
+    "hints": {
+      "enter": "Ентер чува",
+      "shiftEnter": "Схифт Ентер чува и почиње нови унос",
+      "tab": "Таб прелази кроз поља",
+      "esc": "Есц затвара"
+    }
+  },
+  "deleted": {
+    "title": "Обрисане трансакције",
+    "subtitle": "Евиденција трансакција које си обрисао/ла. Само за читање.",
+    "columns": {
+      "date": "Датум",
+      "account": "Рачун",
+      "payee": "Прималац",
+      "category": "Категорија",
+      "amount": "Износ",
+      "deletedAt": "Обрисано",
+      "deletedBy": "Обрисао/ла",
+      "via": "Путем",
+      "status": "Статус"
+    },
+    "filters": {
+      "searchPlaceholder": "Претражи по примаоцу, категорији или опису...",
+      "account": "Рачун",
+      "allAccounts": "Сви рачуни",
+      "from": "Обрисано од",
+      "to": "Обрисано до",
+      "showReplaced": "Прикажи редове замењене изменама"
+    },
+    "by": {
+      "self": "Ја",
+      "delegate": "Делегат",
+      "other": "Други корисник"
+    },
+    "via": {
+      "app": "Апликација",
+      "api": "API",
+      "mcp": "МЦП",
+      "assistant": "AI асистент",
+      "import": "Увоз",
+      "bank_sync": "Синхронизација са банком",
+      "system": "Систем"
+    },
+    "unknown": "Непознато",
+    "accountDeleted": "Обрисан рачун",
+    "restoredAt": "Враћено {date}",
+    "replaced": "Замењено изменом",
+    "deletedCaption": "Обрисано {date}, обрисао/ла {by}, путем: {via}",
+    "forbiddenTitle": "Није доступно",
+    "forbiddenBody": "Само власник рачуна може да види обрисане трансакције. Врати се на своје податке да их видиш.",
+    "loadFailedTitle": "Учитавање обрисаних трансакција није успело",
+    "loadFailedBody": "Провери везу и покушај поново.",
+    "tryAgain": "Покушај поново",
+    "loading": "Учитавају се обрисане трансакције...",
+    "emptyTitle": "Нема обрисаних трансакција",
+    "emptyBody": "Трансакције које обришеш појављују се овде.",
+    "itemName": "обрисане трансакције",
+    "count": "{count, plural, one {# обрисана трансакција} few {# обрисане трансакције} other {# обрисаних трансакција}}",
+    "filteredEmptyTitle": "Ниједна обрисана трансакција не одговара овим филтерима",
+    "filteredEmptyBody": "Промени или обриши филтере да видиш више.",
+    "dateRangeHint": "Обрисано од не сме бити касније од Обрисано до.",
+    "accountsFailed": "Рачуни нису могли да се учитају.",
+    "accountCategoryCaption": "{account} · {category}",
+    "amountWithCode": "{amount} {code}",
+    "viewLink": "Прикажи обрисане трансакције"
+  },
+  "unsplitCashLeg": {
+    "title": "Уклони поделу готовинске трансакције",
+    "question": "Готовинска страна ове инвестиционе трансакције је подељена на редове, па се инвестициона трансакција не може мењати ни брисати док се подела не уклони. Уклонити ове редове? Износ остаје износ инвестиционе трансакције.",
+    "account": "Рачун",
+    "date": "Датум",
+    "payee": "Прималац",
+    "amount": "Износ",
+    "amountUnchanged": "{amount} (непромењено)",
+    "linesRemoved": "Уклоњени редови",
+    "categoryLine": "{category}: {amount}",
+    "transferLine": "Пренос са рачуном {account}: {amount}",
+    "lineWithMemo": "{line} ({memo})",
+    "uncategorized": "Без категорије",
+    "transferNote": "Трансакција на другом рачуну која одговара реду преноса брише се заједно са њим.",
+    "reconciledNote": "Ова трансакција је усаглашена. Уклањање поделе мења завршено усаглашавање.",
+    "cancel": "Откажи",
+    "close": "Затвори",
+    "confirm": "Уклони поделу",
+    "loadFailed": "Учитавање редова поделе није успело",
+    "success": "Подела готовинске трансакције је уклоњена. Понови своју измену.",
+    "failed": "Уклањање поделе готовинске трансакције није успело",
+    "changedSincePreview": "Ова трансакција се променила након што су приказани њени редови, па ништа није уклоњено. Прегледај редове какви су сада и поново изабери Уклони поделу.",
+    "otherAccount": "други рачун",
+    "progress": "Готовинска трансакција {current} од {total}",
+    "reconciledLegNote": "Трансакција на рачуну {account} која иде уз ред преноса је усаглашена. Њено брисање мења тамо завршено усаглашавање."
+  },
+  "unknownAccount": "Непознато",
+  "scheduledActions": {
+    "title": "Заказано: {name}",
+    "intro": "Ово је појављивање заказане ставке од {date} у Рачуни и уплате. Још није прокњижено.",
+    "overdueIntro": "Ово појављивање је требало да доспе {date} и још није прокњижено нити прескочено.",
+    "occurrence": "Промени само ово појављивање",
+    "occurrenceHint": "Мења само појављивање од {date}, исто као измена једног појављивања у Рачуни и уплате.",
+    "schedule": "Промени цео распоред",
+    "scheduleHint": "Мења сам распоред, а тиме и свако будуће појављивање.",
+    "post": "Прокњижи сада",
+    "skip": "Прескочи ово појављивање",
+    "notOwn": "Овај распоред припада власнику рачуна. Само он може да га мења, са своје странице Рачуни и уплате.",
+    "loadFailed": "Заказана уплата није могла да се отвори. Покушај поново."
+  }
+}

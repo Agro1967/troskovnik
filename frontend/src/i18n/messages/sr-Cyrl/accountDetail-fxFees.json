@@ -1,0 +1,38 @@
+{
+  "title": "Накнаде за трансакције у страној валути",
+  "currencyFilter": {
+    "label": "Валуте",
+    "placeholder": "Све валуте"
+  },
+  "chart": {
+    "title": "Накнаде током времена",
+    "noData": "Још нема трансакција у страној валути",
+    "monthlyAvg": "Месечни просек",
+    "quarterlyAvg": "Квартални просек",
+    "yearlyAvg": "Годишњи просек",
+    "total": "Укупне накнаде",
+    "transactions": "Трансакције",
+    "tooltip": "{count, plural, one {# трансакција} few {# трансакције} other {# трансакција}}",
+    "quarterLabel": "Q{quarter} {year}",
+    "quarterTick": "Q{quarter} {year}",
+    "granularityLabel": "Величина интервала",
+    "granularity": {
+      "auto": "Аутоматски",
+      "month": "Месец",
+      "quarter": "Квартал",
+      "year": "Година"
+    },
+    "granularityAutoTitle": "Аутоматски ({granularity})",
+    "granularityTitle": "Приказ: {label}"
+  },
+  "list": {
+    "title": "Трансакције у страној валути",
+    "editTitle": "Измена трансакције",
+    "investmentLinked": "Ова трансакција је повезана са инвестицијом. Отвара се уређивач инвестиције.",
+    "export": {
+      "success": "Извезено: {count, plural, one {# трансакција} few {# трансакције} other {# трансакција}}",
+      "none": "Нема трансакција за извоз",
+      "failed": "Извоз трансакција није успео"
+    }
+  }
+}

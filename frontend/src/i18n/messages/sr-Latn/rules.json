@@ -1,0 +1,631 @@
+{
+  "page": {
+    "title": "Pravila",
+    "subtitle": "Automatski popunjavaj oznake, kategorije i primaoce kada se transakcija napravi ili uveze",
+    "createButton": "Napravi pravilo",
+    "loading": "Učitavanje pravila...",
+    "totalCount": "{count, plural, one {# pravilo} few {# pravila} other {# pravila}}",
+    "eyebrow": "Automatizacija"
+  },
+  "empty": {
+    "title": "Još nema pravila",
+    "body": "Pravilo prati nove i uvezene transakcije i popunjava oznake, kategorije ili primaoce kada se njegovi uslovi poklope. Napravi prvo pravilo da počneš.",
+    "createButton": "Napravi prvo pravilo"
+  },
+  "error": {
+    "title": "Pravila nisu mogla da se učitaju",
+    "body": "Ništa se ne prikazuje jer zahtev nije uspeo, a ne zato što nemaš pravila. Proveri vezu i pokušaj ponovo.",
+    "retry": "Pokušaj ponovo"
+  },
+  "list": {
+    "header": {
+      "order": "Redosled",
+      "enabled": "Uključeno",
+      "name": "Pravilo",
+      "summary": "Rezime",
+      "actions": "Radnje"
+    },
+    "summary": "{trigger, select, create {Pri pravljenju} import {Pri uvozu} both {Pri pravljenju ili uvozu} other {Bez okidača}} · {conditions, plural, =0 {Bez uslova} one {# uslov} few {# uslova} other {# uslova}} · {actions, plural, =0 {Bez radnji} one {# radnja} few {# radnje} other {# radnji}}",
+    "enabledLabel": "Uključi {name}"
+  },
+  "actions": {
+    "moveUp": "Pomeri gore",
+    "moveDown": "Pomeri dole",
+    "run": "Pokreni na postojećim transakcijama",
+    "runInvalid": "Popravi pravilo pre pokretanja"
+  },
+  "invalid": {
+    "badge": "Neispravno",
+    "tooltip": "Preskače se dok se ne popravi: {reasons}.",
+    "reasons": {
+      "referenceMissing": "oznaka, primalac, kategorija ili račun koji koristi više ne postoji",
+      "noActions": "nema radnji",
+      "tooLarge": "uslovi su preveliki",
+      "duplicateAction": "ponavlja radnju koja je dozvoljena samo jednom",
+      "unreadable": "sačuvana definicija ne može da se pročita",
+      "other": "definicija nije ispravna"
+    }
+  },
+  "duplicate": {
+    "name": "{name} (kopija)"
+  },
+  "delete": {
+    "title": "Brisanje pravila",
+    "message": "Da li si siguran da želiš da obrišeš „{name}“? Ova radnja se ne može poništiti."
+  },
+  "toasts": {
+    "enabled": "Pravilo je uključeno",
+    "disabled": "Pravilo je isključeno",
+    "toggleFailed": "Promena pravila nije uspela",
+    "deleted": "Pravilo je obrisano",
+    "deleteFailed": "Brisanje pravila nije uspelo",
+    "duplicated": "Pravilo je duplirano. Kopija je isključena dok je ne uključiš",
+    "duplicateFailed": "Dupliranje pravila nije uspelo",
+    "reorderFailed": "Promena redosleda pravila nije uspela",
+    "listChanged": "Spisak pravila je promenjen na drugom mestu i ponovo je učitan. Pokušaj ponovo",
+    "loadFailed": "Učitavanje pravila nije uspelo"
+  },
+  "editor": {
+    "page": {
+      "newTitle": "Novo pravilo",
+      "editTitle": "Izmena pravila",
+      "subtitle": "Izaberi kada se pravilo pokreće, koje transakcije obuhvata i šta menja",
+      "backToRules": "Nazad na pravila",
+      "loading": "Učitavanje pravila..."
+    },
+    "name": {
+      "label": "Naziv",
+      "placeholder": "Na primer, Označi kafiće"
+    },
+    "enabled": {
+      "label": "Pravilo je uključeno"
+    },
+    "sections": {
+      "when": "Kada",
+      "if": "Ako",
+      "then": "Onda"
+    },
+    "when": {
+      "description": "Izaberi kada pravilo posmatra transakciju",
+      "created": "Transakcija se pravi",
+      "imported": "Transakcija se uvozi",
+      "atLeastOne": "Ostavi izabranu bar jednu opciju",
+      "stopProcessing": "Zaustavi obradu ostalih pravila",
+      "stopProcessingHelp": "Kada se ovo pravilo poklopi sa transakcijom, pravila posle njega na spisku se preskaču za tu transakciju.",
+      "window": {
+        "title": "Aktivno između",
+        "help": "Pravilo se primenjuje samo na transakcije sa datumom u ovom opsegu, kada se prave ili uvoze i kada se pravilo testira ili pokreće. Ostavi datum praznim za bez ograničenja.",
+        "from": "Prvi datum",
+        "to": "Poslednji datum",
+        "backwards": "Poslednji datum ne sme biti pre prvog",
+        "noLimit": "bez ograničenja",
+        "words": "Samo za transakcije sa datumom od {from} do {to}"
+      }
+    },
+    "if": {
+      "description": "Radnje se pokreću samo za transakcije koje se poklapaju",
+      "everyTransaction": "Još nema uslova, pa se ovo pravilo primenjuje na svaku transakciju."
+    },
+    "then": {
+      "description": "Radnje se izvršavaju ovim redom",
+      "empty": "Još nema radnji. Dodaj bar jednu.",
+      "limit": "Pravilo može imati najviše {max} radnji."
+    },
+    "group": {
+      "matchAll": "Svi od ovih",
+      "matchAny": "Bilo koji od ovih",
+      "matchLabel": "Poklapanje",
+      "not": "Negiraj grupu",
+      "notHelp": "Negirana grupa se poklapa kada se njeni uslovi ne poklapaju.",
+      "title": "Grupa",
+      "addCondition": "+ Dodaj uslov",
+      "addGroup": "+ Dodaj grupu",
+      "depthLimit": "Grupe mogu biti ugnežđene najviše {max} nivoa.",
+      "sizeLimit": "Dostignuto je ograničenje broja uslova.",
+      "empty": "Ova grupa je prazna."
+    },
+    "condition": {
+      "title": "Uslov",
+      "field": "Polje",
+      "operator": "Operator",
+      "value": "Vrednost"
+    },
+    "fields": {
+      "accountId": "Račun",
+      "fromAccountId": "Sa računa (prenosi)",
+      "toAccountId": "Na račun (prenosi)",
+      "type": "Vrsta",
+      "payeeId": "Primalac",
+      "payeeText": "Tekst primaoca kako je primljen",
+      "categoryId": "Kategorija",
+      "description": "Opis",
+      "amount": "Iznos (sa znakom)",
+      "absAmount": "Iznos (bez znaka)",
+      "currencyCode": "Valuta",
+      "tagIds": "Oznake",
+      "hasSplits": "Ima podele",
+      "referenceNumber": "Poziv na broj",
+      "dayOfMonth": "Dan u mesecu",
+      "weekday": "Dan u nedelji",
+      "status": "Status",
+      "hasAttachment": "Ima prilog",
+      "date": "Datum"
+    },
+    "operators": {
+      "eq": "je",
+      "neq": "nije",
+      "in": "je bilo koji od",
+      "notIn": "nije nijedan od",
+      "isEmpty": "je prazno",
+      "contains": "sadrži",
+      "startsWith": "počinje sa",
+      "matches": "poklapa se sa obrascem",
+      "lt": "je manje od",
+      "lte": "je najviše",
+      "gt": "je veće od",
+      "gte": "je najmanje",
+      "between": "je između",
+      "hasAny": "ima bilo koju od",
+      "hasAll": "ima sve od",
+      "hasNone": "nema nijednu od",
+      "inSubtree": "je u ili ispod"
+    },
+    "types": {
+      "EXPENSE": "Rashod",
+      "INCOME": "Prihod",
+      "TRANSFER": "Prenos"
+    },
+    "value": {
+      "account": "Izaberi račun",
+      "accounts": "Izaberi račune",
+      "payee": "Izaberi primaoca",
+      "payees": "Izaberi primaoce",
+      "category": "Izaberi kategoriju",
+      "categories": "Izaberi kategorije",
+      "tags": "Izaberi oznake",
+      "currency": "Izaberi valutu",
+      "currencies": "Izaberi valute",
+      "types": "Izaberi vrste",
+      "matchesHint": "Koristi * za bilo koji tekst, na primer *kafa*. Obrazac bez * poklapa se samo sa celim tekstom. Koristi {capture} da zadržiš tekst na tom mestu za radnje ovog pravila, na primer {example}. Naziv čine mala slova i cifre, a obrazac može da zadrži najviše {max} tekstova.",
+      "amount": "Iznos",
+      "from": "Od",
+      "to": "Do",
+      "yes": "Da",
+      "no": "Ne",
+      "days": "Izaberi dane",
+      "weekdays": "Izaberi dane u nedelji",
+      "statuses": "Izaberi statuse"
+    },
+    "action": {
+      "title": "Radnja",
+      "type": "Vrsta radnje",
+      "tags": "Oznake",
+      "category": "Kategorija",
+      "payee": "Primalac",
+      "instruction": "Uputstvo za pregled",
+      "instructionPlaceholder": "Na primer, podeli ovu kupovinu prema računu",
+      "instructionHelp": "Pravilo samo traži pregled. Osoba odobrava svaku izmenu pre nego što se izvrši.",
+      "onlyIfEmpty": "Samo ako je prazno",
+      "onlyIfEmptyHelp": "Kada je uključeno, pravilo popunjava kategoriju ili primaoca samo ako ih transakcija nema. Ne zamenjuje one koje je ručno postavio korisnik ili podrazumevana kategorija primaoca. Isključi da bi se zamenili.",
+      "add": "+ Dodaj radnju",
+      "reviewInbox": "Pogledaj sanduče za pregled",
+      "payeeTemplate": "Naziv primaoca",
+      "descriptionTemplate": "Tekst opisa",
+      "templateHelp": "Običan tekst. Svaka oznaka mesta u zagradama zamenjuje se tekstom iz transakcije. Izaberi oznaku mesta ispod da je umetneš.",
+      "joinHelp": "Tekst se spaja sa trenutnim opisom tačno onako kako je napisan, pa uključi razmak ili separator koji želiš.",
+      "placeholders": "Oznake mesta",
+      "placeholdersHelp": "{payeeText} je tekst primaoca kako je primljen. {description} je opis onakav kakav je kada se ova radnja izvrši. Ostale oznake mesta su zahvati navedeni u obrascima ovog pravila.",
+      "insertPlaceholder": "Umetni {name}",
+      "unknownPlaceholders": "Pravilo ih ne definiše: {names}. Izaberi oznaku mesta sa spiska ili je zahvati u obrascu iznad.",
+      "invalidPlaceholders": "Nije ispravna oznaka mesta: {names}. Naziv čine mala slova i cifre.",
+      "createIfMissing": "Napravi primaoca ako ne postoji",
+      "createIfMissingHelp": "Kada je uključeno, a nijedan primalac se ne poklapa sa nazivom (po nazivu, alijasu ili bliskom poklapanju), pravi se novi primalac sa tim nazivom. Primalac koji je pravilo napravilo ostaje ako poništiš pokretanje.",
+      "onlyIfEmptyDescriptionHelp": "Kada je uključeno, pravilo upisuje opis samo ako ga transakcija nema. Isključi da se upisuje svaki put.",
+      "mode": "Režim opisa",
+      "modes": {
+        "replace": "Zameni opis",
+        "append": "Dodaj posle opisa",
+        "prepend": "Dodaj pre opisa"
+      },
+      "convertHelp": "Poklopljeni prihod ili rashod postaje jedna strana prenosa. Druga strana se pravi na računu koji izabereš, a on mora imati istu valutu.",
+      "direction": "Smer",
+      "directionTo": "Rashod: novac ide na drugi račun",
+      "directionFrom": "Prihod: novac dolazi sa drugog računa",
+      "clearCategory": "Obriši kategoriju",
+      "clearCategoryHelp": "Isključi da zadržiš kategoriju koju transakcija već ima, na obe strane prenosa.",
+      "convertCategory": "Kategorija za prenos (neobavezno)",
+      "splitPayee": "Primalac transakcije (neobavezno)",
+      "splitHint": "Svaki deo uzima fiksan iznos, procenat transakcije, iznos iz zahvata u obrascima iznad ili ostatak. Delovi moraju činiti iznos transakcije, inače pravilo ne dira transakciju.",
+      "splitNoCaptures": "Da uzmeš iznos iz teksta transakcije, stavi naziv u zagrade u obrazac iznad, na primer PRINCIPAL: {example}, i ovde ga izaberi kao iznos.",
+      "partAmountPlaceholder": "Izaberi iznos...",
+      "partFixed": "Fiksan iznos",
+      "partPercent": "Procenat transakcije",
+      "partFixedValue": "Fiksan iznos",
+      "partPercentValue": "Procenat",
+      "partPercentSuffix": "%",
+      "partRest": "Ostatak",
+      "partAccount": "Račun",
+      "partPayee": "Primalac druge strane (neobavezno)",
+      "partsLimit": "Podela može imati najviše {max} delova.",
+      "guideTitle": "Kako ovo da koristiš",
+      "splitGuideHow": "U „Ako“ dodaj uslov na tekst primaoca ili opis sa operatorom „poklapa se sa obrascem“ i stavi nazive u vitičaste zagrade tamo gde su iznosi, na primer {first}. Svaki naziv postaje iznos koji možeš da izabereš za deo, ili izaberi „Ostatak“. Delovi moraju činiti iznos transakcije, inače pravilo ostavlja transakciju nepromenjenom. Deo može biti kategorija ili prenos na drugi račun (prenos pomera stanje tog računa).",
+      "splitGuideExampleTitle": "Primer: rata kredita",
+      "splitGuideBank": "Tekst banke: PRINCIPAL: 1200,50 INTEREST: 300,25 PENALTY: 0,00",
+      "splitGuidePattern": "Obrazac: *PRINCIPAL: {first} INTEREST: {second} PENALTY*",
+      "splitGuidePart1": "Deo 1: {first} kao prenos na račun kredita",
+      "splitGuidePart2": "Deo 2: {second} kao kategorija „Krediti: Kamata“",
+      "splitGuideResult": "Rezultat za -1500,75: -1200,50 preneto na račun kredita i -300,25 rashoda za kamatu.",
+      "splitGuideFixedTitle": "Bez iznosa u tekstu",
+      "splitGuideFixed": "Izaberi „Fiksan iznos“ ili „Procenat transakcije“ za deo i ukucaj broj, a „Ostatak“ za deo koji uzima ono što je preostalo. Procenti moraju činiti tačno 100% kada je svaki deo procenat; inače moraju činiti manje od 100% i jedan deo mora uzeti ostatak. Na primer, za -150.00: 100.00 kao Osiguranje, 30.00 kao Naknade i ostatak, -20.00, kao Ostalo.",
+      "splitGuideTip": "Savet: postavi početni datum pod „Aktivno između“ da starije usaglašene transakcije ne budu izmenjene i koristi panel Test pre čuvanja.",
+      "convertGuide": "Rashod postaje prenos na račun koji izabereš, a prihod postaje prenos sa njega. Menja se samo stanje drugog računa. Savet: koristi „Aktivno između“ da starije transakcije ne budu izmenjene.",
+      "splitGuideName1": "principal",
+      "splitGuideName2": "interest",
+      "loanGuide": "Koristi ovo za bankovno zaduženje kojim se jednim iznosom plaća rata hipoteke ili kredita. U „Ako“ poklopi zaduženje po računu, tekstu primaoca ili opisu. Transakcija postaje podeljena: glavnica se prenosi na račun kredita, a kamata ide u kategoriju kamate, oba obračunata za ratu koju plaća. Savet: isključi automatsko knjiženje na zakazanoj uplati kredita da rata ne bude plaćena dvaput i koristi panel Test pre čuvanja.",
+      "loan": {
+        "help": "Poklopljeno zaduženje plaća sledeću ratu kredita koja dospeva blizu njegovog datuma. Monize izračunava glavnicu i kamatu za tu ratu; nikada ne kucaš iznos.",
+        "account": "Račun kredita",
+        "accountPlaceholder": "Izaberi hipoteku ili kredit...",
+        "noLoans": "Nemaš otvoren račun hipoteke ili kredita za poravnanje.",
+        "window": "Opseg datuma dospeća",
+        "windowHelp": "Koliko od datuma dospeća banka sme da naplati uplatu. Zaduženje do ovoliko dana pre ili posle datuma dospeća rate plaća tu ratu; ono van opsega se ne dira.",
+        "daysBefore": "Dana pre datuma dospeća",
+        "daysAfter": "Dana posle datuma dospeća",
+        "excess": "Zaduženje veće od rate",
+        "excessPolicies": {
+          "extra_principal": "Razliku plati kao dodatnu glavnicu",
+          "refuse": "Ne diraj transakciju"
+        },
+        "shortfall": "Zaduženje manje od rate",
+        "shortfallPolicies": {
+          "refuse": "Ne diraj transakciju",
+          "interest_first": "Prvo plati kamatu, ostatak kao glavnicu"
+        },
+        "policyNote": "Razliku od nekoliko para apsorbuje stavka kamate.",
+        "policyHelp": "Banke zaokružuju svaki deo posebno, pa se zaduženje u okviru 5 najmanjih jedinica valute (0,05 za većinu valuta) tretira kao tačno, a razliku preuzima stavka kamate. Veća razlika sledi dva izbora iznad.",
+        "interestCategory": "Kategorija kamate (neobavezno)",
+        "interestCategoryPlaceholder": "Sopstvena kategorija kamate kredita",
+        "autoPostTitle": "Zakazana uplata kredita se knjiži sama",
+        "autoPostBody": "Automatsko knjiženje je uključeno za zakazanu uplatu ovog kredita, pa bi ona i bankovno zaduženje koje ovo pravilo poravnava platili istu ratu. Isključi automatsko knjiženje na zakazanoj uplati.",
+        "autoPostBodyOccurrence": "Predstojeća rata zakazane uplate ovog kredita podešena je da se knjiži sama, pa bi ona i bankovno zaduženje koje ovo pravilo poravnava mogli da je plate oboje. Isključi automatsko knjiženje za tu ratu u Izmeni pojavu."
+      }
+    },
+    "actionTypes": {
+      "add_tags": "Dodaj oznake",
+      "remove_tags": "Ukloni oznake",
+      "set_category": "Postavi kategoriju",
+      "set_payee": "Postavi primaoca",
+      "request_ai_review": "Zatraži AI pregled",
+      "set_payee_from_text": "Postavi primaoca iz teksta",
+      "set_description": "Postavi opis",
+      "convert_to_transfer": "Pretvori u prenos",
+      "split": "Podeli transakciju",
+      "settle_loan_installment": "Poravnaj ratu kredita"
+    },
+    "save": {
+      "button": "Sačuvaj pravilo",
+      "createdToast": "Pravilo je napravljeno",
+      "savedToast": "Pravilo je sačuvano",
+      "failedToast": "Čuvanje pravila nije uspelo",
+      "summary": "Pravilo nije sačuvano. Ispravi stavke označene ispod i pokušaj ponovo."
+    },
+    "loadError": {
+      "title": "Pravilo nije moglo da se učita",
+      "body": "Ništa se ne prikazuje jer zahtev nije uspeo, a ne zato što je pravilo prazno. Proveri vezu i pokušaj ponovo.",
+      "lookupsBody": "Spiskovi računa, primalaca, kategorija, oznaka i valuta nisu mogli da se učitaju, pa pravilo ne može bezbedno da se prikaže. Proveri vezu i pokušaj ponovo.",
+      "notFound": "Ovo pravilo više ne postoji. Možda je obrisano.",
+      "retry": "Pokušaj ponovo"
+    },
+    "invalid": {
+      "title": "Ovo pravilo ne može da se pokrene",
+      "repaired": "Neki delovi sačuvane definicije nisu mogli da se pročitaju i uklonjeni su ili resetovani ovde. Pregledaj pravilo pre čuvanja."
+    },
+    "conflict": {
+      "title": "Ovo pravilo je promenjeno na drugom mestu",
+      "body": "Ponovo ga učitaj da vidiš najnoviju verziju. Tvoje nesačuvane izmene biće izgubljene.",
+      "reload": "Učitaj ponovo"
+    },
+    "errors": {
+      "codes": {
+        "INVALID_SHAPE": "Ovaj deo nije u obliku koji uređivač razume.",
+        "UNKNOWN_KEY": "Ovaj deo ima podešavanje koje ne postoji.",
+        "UNKNOWN_FIELD": "Izaberi polje.",
+        "UNKNOWN_ACTION": "Izaberi radnju.",
+        "OPERATOR_NOT_ALLOWED": "Ovo polje ne dozvoljava taj operator.",
+        "VALUE_REQUIRED": "Unesi ili izaberi vrednost.",
+        "VALUE_NOT_ALLOWED": "Ovaj operator ne prima vrednost.",
+        "VALUE_TYPE": "Vrednost je pogrešne vrste za ovo polje.",
+        "VALUE_OUT_OF_RANGE": "Vrednost je van opsega.",
+        "VALUE_TOO_LONG": "Tekst je predugačak.",
+        "VALUE_EMPTY": "Unesi neki tekst.",
+        "INVALID_UUID": "Izaberi stavku sa spiska.",
+        "INVALID_ENUM": "Izaberi jednu od navedenih vrednosti.",
+        "INVALID_CURRENCY": "Izaberi valutu.",
+        "ARRAY_EMPTY": "Izaberi bar jednu stavku.",
+        "ARRAY_TOO_LARGE": "Izabrano je previše stavki.",
+        "RANGE_ORDER": "Prva vrednost ne sme biti veća od druge.",
+        "MAX_DEPTH": "Grupe su preduboko ugnežđene. Ograničenje je {maxDepth} nivoa.",
+        "MAX_LEAVES": "Ima previše uslova. Ograničenje je {maxLeaves}.",
+        "MAX_NODES": "Ima previše uslova i grupa. Ograničenje je {maxNodes}.",
+        "NO_ACTIONS": "Dodaj bar jednu radnju.",
+        "TOO_MANY_ACTIONS": "Ima previše radnji. Ograničenje je {maxActions}.",
+        "DUPLICATE_ACTION": "Pravilo može imati samo jedan AI pregled, jedan prenos, podelu ili poravnanje kredita i jedan deo podele koji uzima ostatak.",
+        "CONFLICTING_ACTIONS": "Radnja prenosa, podele ili poravnanja kredita ne može se kombinovati sa „Postavi kategoriju“, a svaki deo podele ima ili kategoriju ili račun.",
+        "INVALID_CAPTURE": "Naziv zahvata mora biti od malih slova i cifara, da počinje slovom i da ima do 20 znakova.",
+        "TOO_MANY_CAPTURES": "Obrazac može imati najviše 5 zahvata.",
+        "DUPLICATE_CAPTURE": "Svaki naziv zahvata može se koristiti jednom u pravilu.",
+        "UNKNOWN_CAPTURE": "Ovde se koristi zahvat koji nijedan uslov ovog pravila ne definiše.",
+        "LOOKS_LIKE_REGEX": "Regularni izrazi nisu podržani: | \\ i kratke zagrade klasa kao [xy] porede se kao obični znakovi, pa se obrazac napisan kao regex nikad ne poklapa sa onim što je zamišljeno. Da se poklopi jedan od više tekstova, dodaj grupu „Bilo koji od ovih“ i u nju stavi po jedan uslov za svaki tekst.",
+        "PATTERN_WITHOUT_WILDCARD": "Bez * ovaj obrazac mora biti jednak celom tekstu. Koristi operator „je“ za ceo tekst, „sadrži“ za deo teksta ili stavi * oko teksta, na primer *kafa*.",
+        "SPLIT_PERCENT_TOTAL": "Procenti moraju činiti tačno 100% kada je svaki deo procenat. Inače moraju činiti manje od 100% i jedan deo mora uzeti ostatak.",
+        "REFERENCE_NOT_FOUND": "Stavka izabrana ovde više ne postoji. Izaberi drugu.",
+        "NAME_REQUIRED": "Unesi naziv pravila.",
+        "UNKNOWN": "Ovaj deo nije ispravan."
+      }
+    },
+    "run": {
+      "button": "Pokreni na postojećim transakcijama",
+      "saveFirst": "Sačuvaj izmene da pokreneš sačuvano pravilo."
+    },
+    "expression": {
+      "modeLabel": "Prikaz uslova",
+      "visual": "Vizuelno",
+      "expression": "Izraz",
+      "label": "Izraz uslova",
+      "help": "Napiši uslove kao tekst. Koristi && za sve ove, || za bilo koji od ovih i !( ... ) za negaciju. Stavke navodi po nazivu: account(\"Name\"), payee(\"Name\"), category(\"Parent: Child\") i tag(\"Name\"). Donja crta _ označava vrednost koju još nisi izabrao. matchesGlob koristi * kao džoker. Podržana je samo sintaksa ponuđena u predlozima.",
+      "blocked": "Ispravi izraz da se vratiš na Vizuelno ili da sačuvaš.",
+      "errorAt": "Red {line}, kolona {column}: {message}",
+      "suggestions": "Predlozi",
+      "errors": {
+        "tooLong": "Izraz je predugačak. Ograničenje je {max} znakova.",
+        "unexpectedChar": "Znak {char} nije podržan.",
+        "unterminatedString": "Ovaj tekst nema završni navodnik.",
+        "invalidEscape": "Ova escape sekvenca nije podržana.",
+        "badNumber": "Ovo nije ispravan broj.",
+        "expectedExpression": "Ovde se očekuje uslov.",
+        "expectedField": "Ovde se očekuje naziv polja.",
+        "expectedOperator": "Posle polja se očekuje operator ili metoda.",
+        "expectedValue": "Ovde se očekuje vrednost.",
+        "expectedSymbol": "Ovde se očekuje {symbol}.",
+        "unexpectedToken": "Neočekivano {token}.",
+        "unsupported": "Ovaj deo nije podržan. Koristi samo sintaksu ponuđenu u predlozima.",
+        "unknownField": "Nepoznato polje {name}.",
+        "unknownFunction": "Nepoznata funkcija ili metoda {name}.",
+        "operatorNotAllowed": "Polje {field} ne može da se koristi sa {operator}.",
+        "wrongValueType": "{expected, select, text {Očekuje se tekst pod navodnicima.} number {Očekuje se broj.} boolean {Očekuje se true ili false.} list {Očekuje se lista u uglastim zagradama.} account {Očekuje se račun, na primer account(\"Name\").} payee {Očekuje se primalac, na primer payee(\"Name\").} category {Očekuje se kategorija, na primer category(\"Parent: Child\").} tag {Očekuje se oznaka, na primer tag(\"Name\").} other {Vrednost je pogrešne vrste.}}",
+        "invalidEnum": "Koristi jedno od: {values}.",
+        "invalidCurrency": "Koristi troslovni kôd valute pod navodnicima, na primer \"CAD\".",
+        "valueTooLong": "Tekst je predugačak. Ograničenje je {max} znakova.",
+        "listTooLong": "Lista je predugačka. Ograničenje je {max} stavki.",
+        "unknownEntity": "{kind, select, account {Nijedan račun se ne zove {name}.} payee {Nijedan primalac se ne zove {name}.} category {Nijedna kategorija se ne zove {name}.} tag {Nijedna oznaka se ne zove {name}.} other {Nijedna stavka se ne zove {name}.}}",
+        "ambiguousEntity": "{count} stavki se zove {name}. Dodaj broj one koju misliš, na primer {example}.",
+        "entityOrdinal": "Broj za {name} mora biti od 1 do {count}.",
+        "maxDepth": "Grupe su preduboko ugnežđene. Ograničenje je {max} nivoa.",
+        "maxLeaves": "Ima previše uslova. Ograničenje je {max}.",
+        "maxNodes": "Ima previše uslova i grupa. Ograničenje je {max}.",
+        "tooNested": "Previše ugnežđenih zagrada."
+      }
+    }
+  },
+  "test": {
+    "title": "Test",
+    "description": "Isprobaj pravilo na postojećim transakcijama. Ništa se ne menja.",
+    "button": "Testiraj pravilo",
+    "again": "Testiraj ponovo",
+    "incomplete": "Dovrši uslove i radnje iznad da testiraš pravilo.",
+    "idle": "Izaberi na kojim transakcijama da isprobaš pravilo, pa izaberi Testiraj pravilo.",
+    "running": "Testiranje pravila...",
+    "failed": "Test nije mogao da se završi. {message}",
+    "stale": "Pravilo ili filteri su se promenili od ovog rezultata. Testiraj ponovo da vidiš aktuelan rezultat."
+  },
+  "match": {
+    "button": "Testiraj pravilo",
+    "buttonLabel": "Testiraj uslove pravila",
+    "incomplete": "Dovrši uslove iznad da vidiš koje transakcije se poklapaju.",
+    "windowBackwards": "Aktivni datumi se završavaju pre nego što počnu, pa nijedna transakcija ne može da se poklopi.",
+    "summary": "{count, plural, =0 {Nema transakcija koje se poklapaju} one {# transakcija se poklapa} few {# transakcije se poklapaju} other {# transakcija se poklapa}}",
+    "summaryPending": "Transakcije koje se poklapaju",
+    "running": "Traženje transakcija koje se poklapaju...",
+    "failed": "Transakcije koje se poklapaju nisu mogle da se učitaju. {message}",
+    "empty": "Nijedna postojeća transakcija ne poklapa se sa ovim uslovima.",
+    "truncated": "Provereno je samo najnovijih {scanned, number} transakcija.",
+    "stale": "Uslovi su se promenili od ovog testa. Ponovo izaberi Testiraj pravilo da vidiš aktuelna poklapanja."
+  },
+  "run": {
+    "title": "Pokreni „{name}“ na postojećim transakcijama",
+    "description": "Pregledaj šta bi pravilo promenilo, pa potvrdi. Pokretanje možeš da poništiš iz istorije radnji.",
+    "previewButton": "Pregled",
+    "confirmButton": "Potvrdi i pokreni",
+    "idle": "Izaberi račune i datume, pa izaberi Pregled. Ništa se ne menja dok ne potvrdiš.",
+    "loadingPreview": "Učitavanje pregleda...",
+    "previewFailed": "Pregled nije mogao da se učita, pa ništa ne može da se pokrene. {message}",
+    "stale": "Filteri su se promenili od ovog pregleda. Ponovo pregledaj pre pokretanja.",
+    "accountsLoading": "Učitavanje računa...",
+    "accountsFailed": "Tvoji računi nisu mogli da se učitaju, pa filteri nisu dostupni.",
+    "retry": "Pokušaj ponovo",
+    "summary": "{matched, plural, one {Promenila bi se # transakcija} few {Promenile bi se # transakcije} other {Promenilo bi se # transakcija}} od {scanned, plural, one {# pregledane transakcije} other {# pregledanih transakcija}}.",
+    "matchesNone": "Ovo pravilo se ne poklapa ni sa jednom od pregledanih transakcija ({scanned}). Proveri uslove pre čuvanja. Obrazac bez * poklapa se samo sa celim tekstom.",
+    "noChange": "{matched} od {scanned} pregledanih transakcija poklapa se sa uslovima pravila, ali ništa se ne bi promenilo (na primer, već imaju vrednost, a uključeno je samo-ako-je-prazno). Ovo nije greška.",
+    "aiReview": "{count, plural, one {# transakcija bi bila stavljena u red za AI pregled} few {# transakcije bi bile stavljene u red za AI pregled} other {# transakcija bi bilo stavljeno u red za AI pregled}}. Zahtev se pravi kada potvrdiš.",
+    "truncated": "Poklopilo se više transakcija nego što ograničenje dozvoljava. Uključene su samo najnovije. Povećaj ograničenje ili suzi datume da uključiš ostale.",
+    "truncatedOldest": "Poklopilo se više transakcija nego što ograničenje dozvoljava. Uključene su samo najstarije, jer ovo pravilo poravnava rate kredita redom po datumu. Pokreni ga ponovo posle ovog pokretanja da uključiš ostale.",
+    "noMatches": {
+      "title": "Nijedna transakcija se ne bi promenila",
+      "body": "Nijedna od pregledanih transakcija ne poklapa se sa pravilom ili pravilo na njima ne bi ništa promenilo."
+    },
+    "table": {
+      "date": "Datum",
+      "payee": "Primalac",
+      "amount": "Iznos",
+      "change": "Planirana izmena",
+      "noPayee": "Bez primaoca"
+    },
+    "skipped": {
+      "title": "{count, plural, one {# transakcija se ne dira} few {# transakcije se ne diraju} other {# transakcija se ne dira}}",
+      "line": "{count, plural, one {# transakcija} few {# transakcije} other {# transakcija}}: {reason}",
+      "missing": "Nedostaje na kreditu: {inputs}."
+    },
+    "skipReasons": {
+      "reconciled_locked": "usaglašena je i zaključana",
+      "transfer_category_on_category_row": "nije prenos, a kategorija Prenos ide samo na prenos",
+      "split_category": "podeljena je, pa kategorija pripada delovima",
+      "cross_owner_transfer_payee": "to je prenos drugom vlasniku, čijeg primaoca ovo pravilo ne sme da menja",
+      "empty_render": "tekst radnje je za nju ispao prazan",
+      "payee_not_found": "nijedan primalac nema naziv koji je pravilo sastavilo, a pravilo ga ne pravi",
+      "other": "pravilo ne može da je promeni",
+      "row_is_transfer_leg": "već je prenos",
+      "row_has_splits": "već je podeljena",
+      "row_is_void": "poništena je",
+      "zero_amount": "iznos je nula",
+      "transfer_direction_mismatch": "prenos ide pogrešnim smerom za nju: rashod ide na račun, prihod dolazi sa računa",
+      "transfer_same_account": "račun prenosa je račun same transakcije",
+      "transfer_account_unavailable": "račun prenosa nije dostupan (obrisan je ili nije tvoj)",
+      "transfer_currency_mismatch": "račun prenosa koristi drugu valutu",
+      "split_amount_unparseable": "iznos u njenom tekstu nije mogao da se pročita kao broj",
+      "split_amount_precision": "iznos ima više decimalnih mesta nego što njegova valuta nosi",
+      "split_sum_mismatch": "delovi ne daju njen iznos",
+      "split_too_few_parts": "posle izbacivanja nultih iznosa ostaje manje od dva dela",
+      "row_from_scheduled_posting": "proknjižena je iz zakazane uplate kredita, koja je ratu već platila",
+      "row_is_income": "to je prihod, a ratu plaća samo zaduženje",
+      "loan_account_unavailable": "račun kredita nije dostupan (obrisan je, zatvoren je, nije tvoj ili nije hipoteka ili kredit)",
+      "loan_interest_booked_separately": "kredit knjiži kamatu kao zasebne transakcije, pa je uplata ne može nositi",
+      "loan_not_configured": "kreditu nedostaje ono što je potrebno za obračun rate",
+      "no_installment_in_window": "nijedna rata kredita ne dospeva u opsegu oko njenog datuma",
+      "occurrence_already_posted": "rata koja dospeva u opsegu već je plaćena",
+      "loan_debt_retired": "kredit je već otplaćen",
+      "installment_amount_excess": "veća je od rate, a pravilo ne dira veća zaduženja",
+      "installment_amount_shortfall": "manja je od rate, a pravilo ne dira manja zaduženja"
+    },
+    "change": {
+      "category": "Kategorija: {before} → {after}",
+      "payee": "Primalac: {before} → {after}",
+      "payeeNew": "Primalac: {before} → {name} (nov)",
+      "tagsAdded": "Dodate oznake: {tags}",
+      "tagsRemoved": "Uklonjene oznake: {tags}",
+      "none": "nema",
+      "unknown": "obrisana stavka",
+      "payeeCreated": "{done, select, yes {Napravljen je novi primalac: {name}} other {Biće napravljen novi primalac: {name}}}",
+      "description": "Opis: {before} → {after}",
+      "descriptionSet": "Postavi opis na {value}",
+      "transfer": "{done, select, yes {Postala je prenos sa {account}} other {Postaje prenos sa {account}}}",
+      "split": "{done, select, yes {Podeljena je na {count, plural, one {# deo} few {# dela} other {# delova}}} other {Biće podeljena na {count, plural, one {# deo} few {# dela} other {# delova}}}}",
+      "splitPart": "Deo {number}: {amount} {target}",
+      "splitPartMemo": ", beleška „{memo}“",
+      "splitToTransfer": "na {account}",
+      "splitToTransferPayee": "na {account}, primalac {payee}",
+      "splitToCategory": "kao {category}",
+      "splitUncategorised": "bez kategorije",
+      "loanSettlement": "{done, select, yes {Poravnata je} other {Poravnava se}} rata {number} kredita {account}, dospeva {dueDate}: glavnica {principal}, kamata {interest}{hasExtra, select, yes {, dodatna glavnica {extra}} other {}}. Dug pre: {debtBefore}"
+    },
+    "filters": {
+      "accounts": "Računi",
+      "allAccounts": "Svi računi",
+      "startDate": "Od",
+      "endDate": "Do",
+      "backwards": "Početni datum ne sme biti posle krajnjeg.",
+      "limit": "Najnovije transakcije za pregled",
+      "help": "Pregledaju se samo najnovije transakcije u opsegu, do {max}."
+    },
+    "errors": {
+      "PREVIEW_CHANGED": "Transakcije ili pravilo su se promenili od pregleda. Pregledaj novi pregled i pokreni ponovo.",
+      "PREVIEW_CHANGED_TARGET_ACCOUNT": "Račun na koji ovo pravilo prenosi novac zatvoren je ili uklonjen od pregleda. Pregledaj novi pregled i pokreni ponovo.",
+      "RUN_TOO_LARGE": "Ovo pokretanje menja previše transakcija da bi moglo da se poništi u jednom koraku. Suzi račune ili datume i pokušaj ponovo.",
+      "INVALID_RULE": "Ovo pravilo nije ispravno, pa ne može da se pokrene. Prvo ga otvori i popravi.",
+      "DATE_RANGE_INVALID": "Početni datum ne sme biti posle krajnjeg.",
+      "draftInvalid": "Pravilo je nepotpuno ili neispravno. Proveri uslove i radnje iznad.",
+      "testFailed": "Nešto je pošlo naopako pri testiranju pravila.",
+      "previewFailed": "Nešto je pošlo naopako pri učitavanju pregleda.",
+      "runFailed": "Pokretanje nije moglo da se završi. Proveri istoriju radnji pre nego što pokušaš ponovo."
+    },
+    "toast": {
+      "done": "{count, plural, =0 {Nijedna transakcija nije promenjena} one {Promenjena je # transakcija} few {Promenjene su # transakcije} other {Promenjeno je # transakcija}}. Možeš da poništiš ovo iz istorije radnji.",
+      "changedNoUndo": "{count, plural, one {Promenjena je # transakcija} few {Promenjene su # transakcije} other {Promenjeno je # transakcija}}.",
+      "aiReviewsQueued": "{count, plural, one {# transakcija je stavljena u red za AI pregled} few {# transakcije su stavljene u red za AI pregled} other {# transakcija je stavljeno u red za AI pregled}}.",
+      "aiReviewsAlreadyQueued": "{count, plural, one {# transakcija već ima otvoren zahtev za AI pregled, pa ništa novo nije stavljeno u red} few {# transakcije već imaju otvoren zahtev za AI pregled, pa ništa novo nije stavljeno u red} other {# transakcija već ima otvoren zahtev za AI pregled, pa ništa novo nije stavljeno u red}}.",
+      "noChanges": "Nijedna transakcija nije promenjena."
+    },
+    "done": {
+      "summary": "{count, plural, =0 {Nijedna transakcija nije promenjena.} one {Promenjena je # transakcija.} few {Promenjene su # transakcije.} other {Promenjeno je # transakcija.}}",
+      "aiReviewsQueued": "{count, plural, one {# transakcija je stavljena u red za AI pregled.} few {# transakcije su stavljene u red za AI pregled.} other {# transakcija je stavljeno u red za AI pregled.}}",
+      "aiReviewsAlreadyQueued": "{count, plural, one {# transakcija već ima otvoren zahtev za AI pregled, pa nije ponovo stavljena u red.} few {# transakcije već imaju otvoren zahtev za AI pregled, pa nisu ponovo stavljene u red.} other {# transakcija već ima otvoren zahtev za AI pregled, pa nije ponovo stavljeno u red.}}",
+      "undo": "Možeš da poništiš pokretanje iz istorije radnji."
+    },
+    "missingInputs": {
+      "scheduledPayment": "zakazana uplata",
+      "managedTemplate": "uplata podeljena na glavnicu i kamatu",
+      "scheduleCalendar": "raspored uplata",
+      "interestCategory": "kategorija kamate",
+      "amortizationMonths": "period amortizacije",
+      "paymentStartDate": "datum prve uplate",
+      "paymentFrequency": "učestalost uplata",
+      "originalPrincipal": "prvobitna glavnica",
+      "rate": "kamatna stopa za taj datum",
+      "payment": "iznos uplate",
+      "other": "podešavanje kredita"
+    }
+  },
+  "applications": {
+    "title": "Istorija",
+    "description": "Najnovije transakcije koje je ovo pravilo promenilo, najnovije prve.",
+    "loading": "Učitavanje istorije...",
+    "error": {
+      "title": "Istorija nije mogla da se učita",
+      "body": "Ništa se ne prikazuje jer zahtev nije uspeo, a ne zato što pravilo nije pokrenuto. Proveri vezu i pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "empty": {
+      "title": "Ovo pravilo još ništa nije promenilo",
+      "body": "Kada promeni transakciju, izmena se navodi ovde."
+    },
+    "source": {
+      "create": "Napravljeno",
+      "import": "Uvezeno",
+      "manual": "Ručno pokretanje",
+      "other": "Ostalo"
+    },
+    "table": {
+      "date": "Datum",
+      "payee": "Primalac",
+      "amount": "Iznos",
+      "source": "Izvor",
+      "change": "Izmena",
+      "appliedAt": "Primenjeno",
+      "open": "Otvori transakciju",
+      "noPayee": "Bez primaoca",
+      "view": "Prikaži"
+    }
+  },
+  "words": {
+    "everyTransaction": "Svaka transakcija",
+    "group": {
+      "all": "Svi od ovih:",
+      "any": "Bilo koji od ovih:",
+      "notAll": "Ne svi od ovih:",
+      "notAny": "Nijedan od ovih:"
+    },
+    "leaf": "{field} {operator} {value}",
+    "leafNoValue": "{field} {operator}",
+    "range": "{from} i {to}",
+    "text": "\"{value}\"",
+    "unknownCondition": "Uslov koji ova verzija ne može da prikaže",
+    "unknownAction": "Radnja koju ova verzija ne može da prikaže",
+    "action": {
+      "add_tags": "Dodaj oznake: {tags}",
+      "remove_tags": "Ukloni oznake: {tags}",
+      "set_category": "Postavi kategoriju na {name}{onlyIfEmpty, select, yes { (samo ako je prazno)} other {}}",
+      "set_payee": "Postavi primaoca na {name}{onlyIfEmpty, select, yes { (samo ako je prazno)} other {}}",
+      "request_ai_review": "Zatraži AI pregled: {instruction}",
+      "set_payee_from_text": "Postavi primaoca iz teksta: \"{template}\"{createIfMissing, select, yes { (pravi se ako ne postoji)} other {}}{onlyIfEmpty, select, yes { (samo ako je prazno)} other {}}",
+      "set_description": "Postavi opis ({mode, select, append {dodaj posle} prepend {dodaj pre} other {zameni}}): \"{template}\"{onlyIfEmpty, select, yes { (samo ako je prazno)} other {}}",
+      "convert_to_transfer": "Pretvori u prenos {direction, select, from {sa} other {na}} {account}",
+      "split": "Podeli na: {parts}",
+      "settle_loan_installment": "Poravnaj ratu kredita {account} koju plaća zaduženje do {before, plural, one {# dan} few {# dana} other {# dana}} pre ili {after, plural, one {# dan} few {# dana} other {# dana}} posle datuma dospeća; veće zaduženje {excess, select, refuse {se ne dira} other {plaća dodatnu glavnicu}}, manje {shortfall, select, interest_first {prvo plaća kamatu} other {se ne dira}}"
+    },
+    "splitPart": {
+      "transfer": "{amount} na {account}",
+      "category": "{amount} kao {category}",
+      "plain": "{amount}",
+      "rest": "ostatak"
+    }
+  }
+}

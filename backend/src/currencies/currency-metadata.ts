@@ -31,6 +31,7 @@ export const CURRENCY_METADATA: Record<string, CurrencyMetadata> = {
   TWD: { name: "New Taiwan Dollar", symbol: "NT$", decimalPlaces: 2 },
   DKK: { name: "Danish Krone", symbol: "kr", decimalPlaces: 2 },
   PLN: { name: "Polish Zloty", symbol: "zł", decimalPlaces: 2 },
+  RSD: { name: "Serbian Dinar", symbol: "din.", decimalPlaces: 2 },
   THB: { name: "Thai Baht", symbol: "฿", decimalPlaces: 2 },
   IDR: { name: "Indonesian Rupiah", symbol: "Rp", decimalPlaces: 0 },
   HUF: { name: "Hungarian Forint", symbol: "Ft", decimalPlaces: 2 },

@@ -1,0 +1,1046 @@
+{
+  "controls": {
+    "next": "Dalje",
+    "back": "Nazad",
+    "done": "Gotovo",
+    "endTour": "Završi obilazak",
+    "tryIt": "Probaj — obilazak se nastavlja čim to uradiš",
+    "skipStep": "Preskoči ovaj korak",
+    "move": "Pomeri ovu karticu — prevuci je ili pomeraj strelicama",
+    "readGuide": "Pročitaj ceo vodič",
+    "stepCounter": "{current} od {total}",
+    "skippedTitle": "Obilazak je završen",
+    "skippedBody": "Neki koraci su preskočeni jer njihov ekran ili kontrola nisu bili dostupni. Obilazak možeš ponoviti bilo kada iz Podešavanja."
+  },
+  "offer": {
+    "heading": "Brzi obilazak",
+    "subheading": "Kratki obilasci novina u ovoj verziji. Ovaj dijalog se sklanja dok obilazak traje i vraća se kada se završi.",
+    "showMe": "Prikaži mi",
+    "viewed": "Pregledano",
+    "introTitle": "Novi si ovde? Prođi uvodni obilazak",
+    "introSubtitle": "Kratak obilazak osnova."
+  },
+  "areas": {
+    "intro": "Početak rada",
+    "transactions": "Transakcije",
+    "accounts": "Računi",
+    "budgets": "Budžeti",
+    "reports": "Izveštaji",
+    "investments": "Investicije",
+    "settings": "Podešavanja"
+  },
+  "gettingStarted": {
+    "takeTour": "Pokreni obilazak",
+    "retakeTour": "Ponovi obilazak",
+    "takeGettingStartedTour": "Pokreni obilazak Početak rada",
+    "retakeGettingStartedTour": "Ponovi obilazak Početak rada",
+    "allTours": "Pogledaj sve obilaske u Podešavanjima"
+  },
+  "settings": {
+    "title": "Vođeni obilasci",
+    "description": "Prođi kroz funkcije aplikacije korak po korak.",
+    "backLink": "Nazad na Podešavanja",
+    "pageTitle": "Vođeni obilasci",
+    "pageSubtitle": "Svi obilasci koje Monize nudi, na jednom mestu. Pokreni bilo koji u bilo koje vreme — obilazak možeš napustiti tasterom Escape i nastaviti odavde.",
+    "meta": "{steps} · {status}",
+    "metaWithRelease": "{steps} · {release} · {status}",
+    "stepCount": "{count, plural, one {# korak} few {# koraka} other {# koraka}}",
+    "releaseLabel": "Dodato u verziji {version}",
+    "requirementsLoading": "Provera da li možeš da pokreneš ovaj obilazak…",
+    "requires": {
+      "transactionEntry": "Prvo dodaj račun — ovaj obilazak prolazi kroz evidentiranje transakcije.",
+      "securitiesExist": "Prvo dodaj hartiju od vrednosti — ovaj obilazak otvara jednu sa tvog spiska hartija od vrednosti.",
+      "ownerView": "Prvo se vrati na svoje podatke. Ovaj obilazak obuhvata funkcije koje nisu dostupne dok radiš u ime nekog drugog."
+    },
+    "start": "Pokreni",
+    "restart": "Ponovi",
+    "statusNotViewed": "Nije pregledano",
+    "statusDismissed": "Napušteno pre kraja",
+    "resetHeading": "Počni iznova",
+    "resetDescription": "Obriši sve zabeležene obilaske da bi se ponovo nudili sa kontrolne table i nakon ažuriranja.",
+    "reset": "Resetuj napredak obilazaka",
+    "resetSuccess": "Napredak obilazaka je resetovan.",
+    "resetError": "Nije moguće resetovati napredak obilazaka. Pokušaj ponovo."
+  },
+  "intro": {
+    "basics": {
+      "title": "Uvod u Monize",
+      "steps": {
+        "welcome": {
+          "title": "Dobro došao u Monize",
+          "body": "Ovaj kratki obilazak te vodi kroz osnove aplikacije. Možeš ga napustiti bilo kada pritiskom na **Escape** ili **Završi obilazak**."
+        },
+        "dashboard": {
+          "title": "Tvoja kontrolna tabla",
+          "body": "Ovo je tvoja kontrolna tabla. Izaberi zupčanik **Prilagodi** pored pozdrava da je urediš: pomeraj ili uklanjaj vidžete na mestu, izaberi **Dodaj vidžet** za više, a **Gotovo** da zadržiš raspored."
+        },
+        "tools": {
+          "title": "Meni Alati",
+          "body": "U meniju **Alati** upravljaš osnovnim elementima svojih finansija — primaocima, kategorijama, valutama, oznakama i drugim."
+        },
+        "accounts": {
+          "title": "Tvoji računi",
+          "body": "Ovde istaknutim dugmetom dodaj svoje bankovne račune, kreditne kartice, kredite i investicione račune. Svako stanje i svaka transakcija pripadaju nekom računu."
+        },
+        "openAccountDetail": {
+          "title": "Otvori detaljan prikaz računa",
+          "body": "Svaki račun ima stranicu prilagođenu svom tipu. Izaberi **Detalji** — ikonu oka u redu računa — da je otvoriš. Na telefonu pritisni i zadrži račun pa izaberi **Detalji**."
+        },
+        "accountDetailView": {
+          "title": "Prikaz prilagođen ovom računu",
+          "body": "Ova stranica se menja prema tipu računa, pa bankovni račun, kreditna kartica, kredit, investicioni račun ili imovina prikazuju iznose i alate koji im odgovaraju. Vrati se bilo kada preko **Detalji** na spisku računa."
+        },
+        "transactions": {
+          "title": "Transakcije",
+          "body": "Ovo je tvoj registar transakcija — svaka uplata i isplata sa tvojih računa nalazi se ovde, spremna za pretragu i filtriranje."
+        },
+        "createTransaction": {
+          "title": "Evidentiraj transakciju",
+          "body": "Dodaj prihod ili potrošnju dugmetom **Nova transakcija**. Slobodno otvori obrazac."
+        },
+        "fields": {
+          "title": "Primalac i kategorija",
+          "body": "Za svaku transakciju biraš primaoca i dodeljuješ kategoriju. Kategorije pokreću tvoje budžete i izveštaje; iznos sledi posle."
+        },
+        "splits": {
+          "title": "Podeli transakciju",
+          "body": "Jedna kupovina obuhvata više kategorija? Koristi **Podeli** da jednu transakciju raspodeliš na kategorije — recimo namirnice i potrepštine za domaćinstvo iz iste prodavnice."
+        },
+        "currencyField": {
+          "title": "Iznos i valuta",
+          "body": "Ovde unesi koliko je transakcija koštala. Plaćeno u drugoj valuti? Podesi valutu unosa pored iznosa i upiši iznos kako je naplaćen — Monize ga preračunava u valutu računa umesto tebe."
+        },
+        "closeForm": {
+          "title": "Zatvori obrazac da nastaviš",
+          "body": "Zatvori obrazac transakcije dugmetom **Otkaži** ili ga sačuvaj drugim dugmetom i obilazak će se nastaviti."
+        },
+        "bills": {
+          "title": "Obaveze i uplate",
+          "body": "Zakaži ponavljajuće obaveze i uplate da bi predstojeća plaćanja bila prognozirana i da ništa ne promakne."
+        },
+        "investments": {
+          "title": "Investicije",
+          "body": "Prati svoje pozicije, cene i prinose na investicionim računima."
+        },
+        "budgets": {
+          "title": "Planiraj budžetima",
+          "body": "Budžeti ti omogućavaju da postaviš mesečne ciljeve po kategoriji i pratiš kako ih ostvaruješ."
+        },
+        "reports": {
+          "title": "Razumi svoj novac",
+          "body": "Izveštaji pretvaraju tvoje transakcije u grafikone — potrošnja po kategorijama, neto vrednost tokom vremena i drugo."
+        },
+        "finish": {
+          "title": "Sve je spremno",
+          "body": "To je obilazak. Možeš ga ponoviti bilo kada u odeljku **Vođeni obilasci** u **Podešavanjima**."
+        }
+      }
+    },
+    "gettingTheMost": {
+      "title": "Izvuci maksimum iz Monize",
+      "steps": {
+        "welcome": {
+          "title": "Izvuci maksimum iz Monize",
+          "body": "Ovaj obilazak te vodi do funkcija i prečica koje se lako previde, a štede mnogo vremena, i omogućava da svaku isprobaš. Ništa što upišeš se ne čuva dok to sam ne sačuvaš. Gde savet ima više sadržaja, veza otvara njegov vodič ili poseban obilazak. Praćenjem veze obilazak se završava, a možeš ga ponoviti iz **Podešavanja > Vođeni obilasci**."
+        },
+        "payeeLookup": {
+          "title": "Automatsko popunjavanje podataka o primaocu",
+          "body": "**Pretraga primaoca** pronalazi veb-sajt, adresu i broj telefona primaoca, pa ih ne moraš unositi. Ovde je uključuješ: izaberi **Podesi** ispod Google Places, unesi sopstveni Google Places API ključ i uključi **Koristi Google Places za pretragu primaoca**. Besplatni nivo Google-a dozvoljava **1.000 pretraga mesečno**, a Monize se podrazumevano zaustavlja na toj granici, pa ostaješ u okviru besplatnog limita. I AI provajder može odgovarati na pretrage, a može pronaći i adresu e-pošte.",
+          "links": {
+            "setup": "Podesi Google Places"
+          }
+        },
+        "emailReceipts": {
+          "title": "Neka potvrde o kupovini upišu detalje",
+          "body": "Ovo su **Potvrde iz e-pošte**. Kada povežeš poštansko sanduče, Monize čita tvoje e-poruke sa potvrdama porudžbina, povezuje svaku sa transakcijom kojom je plaćena i predlaže stavke, svaku sa kategorijom. Kartica **Isporuke** koristi iste e-poruke da prati šta je još na putu. Otvori kartice da pogledaš.",
+          "links": {
+            "receiptsTour": "Pokreni obilazak Potvrda iz e-pošte",
+            "deliveriesTour": "Pokreni obilazak Isporuke paketa"
+          }
+        },
+        "openPayee": {
+          "title": "Kratki kodovi za primaoce i kategorije",
+          "body": "Primalac ili kategorija mogu imati **skraćenicu**, kratak kod koji ih bira dok kucaš. Klikni **Novi primalac** da vidiš gde idu kodovi primaoca."
+        },
+        "payeeAbbreviations": {
+          "title": "Skraćenice primaoca",
+          "body": "Ovde upiši kratke kodove primaoca, do deset, odvojene zapetama: na primer **hd** za Home Depot. Upiši jedan u polje Primalac neke transakcije i taj primalac se prikazuje prvi, pa ga **Enter** bira. U Brzom dodavanju, **84.37 hd** je 84,37 USD kod Home Depot-a. Probaj jedan sada; ništa se ne čuva dok ne sačuvaš primaoca.",
+          "links": {
+            "guide": "Pročitaj o skraćenicama"
+          }
+        },
+        "closePayee": {
+          "title": "Zatvori obrazac da nastaviš",
+          "body": "Zatvori obrazac primaoca dugmetom **Otkaži** ili sačuvaj primaoca i obilazak će se nastaviti."
+        },
+        "openCategory": {
+          "title": "I kategorije imaju kod",
+          "body": "Klikni **Nova kategorija** da vidiš gde ide skraćenica kategorije."
+        },
+        "categoryAbbreviation": {
+          "title": "Skraćenica kategorije",
+          "body": "Kategorija ima jedan kratak kod, na primer **na** za Namirnice. Upiši ga u polje Kategorija neke transakcije i ta kategorija se prikazuje prva. Svaki kod označava jednog primaoca ili jednu kategoriju, nikad oba."
+        },
+        "closeCategory": {
+          "title": "Zatvori obrazac da nastaviš",
+          "body": "Zatvori obrazac kategorije dugmetom **Otkaži** ili sačuvaj kategoriju i obilazak će se nastaviti."
+        },
+        "openTransaction": {
+          "title": "Probaj u transakciji",
+          "body": "Sledeći saveti odnose se na unos transakcija. Klikni **Nova transakcija** da otvoriš obrazac. Možeš ga zatvoriti bez čuvanja."
+        },
+        "typedDates": {
+          "title": "Upiši datum onako kako ga izgovaraš",
+          "body": "Ne moraš da upisuješ datum u svom formatu datuma. Izaberi polje **Datum**, upiši **5. apr** i pritisni **Tab**: datum se menja u tvoj format kad napustiš polje. Radi i **apr 5**. Godina koja nedostaje uzima se iz datuma već upisanog u polju, a ako je polje prazno, iz današnjeg datuma.",
+          "fallbackBody": "Ne moraš da upisuješ datum u svom formatu datuma. Upiši **5. apr** ili **apr 5** u bilo koje polje za datum i on se menja u tvoj format kad napustiš polje. Godina koja nedostaje, ili mesec koji nedostaje kada upišeš samo dan, uzima se iz datuma već upisanog u polju, a ako je polje prazno, iz današnjeg datuma."
+        },
+        "dateKeys": {
+          "title": "Jedan taster za uobičajene datume",
+          "body": "Ponovo izaberi polje **Datum** i pritisni **T** za danas. Zatim probaj **M** ili **H** za prvi ili poslednji dan meseca, i **Y** ili **R** za prvi ili poslednji dan godine. **+** i **-** pomeraju za jedan dan, a **Page Up** i **Page Down** za jedan mesec.",
+          "fallbackBody": "U polju za datum pritisni **T** za danas, **M** ili **H** za prvi ili poslednji dan meseca, i **Y** ili **R** za prvi ili poslednji dan godine. **+** i **-** pomeraju za jedan dan, a **Page Up** i **Page Down** za jedan mesec.",
+          "links": {
+            "guide": "Pogledaj sve prečice za datum"
+          }
+        },
+        "fasterEntry": {
+          "title": "Popuni transakciju iz istorije",
+          "body": "**Dugme sa satom** pored polja Primalac prikazuje tvoje nedavne transakcije. Izaberi jednu da kopiraš njenog primaoca, kategoriju, iznos i oznake. Kada izabereš primaoca, popunjava se njegova uobičajena kategorija. **Dugme kalkulatora** pored polja Iznos, odmah ispod, izračunava zbir umesto tebe: probaj **12.50+8.25**.",
+          "fallbackBody": "U novoj transakciji, **dugme sa satom** pored polja Primalac prikazuje tvoje nedavne transakcije. Izaberi jednu da kopiraš njenog primaoca, kategoriju, iznos i oznake. Kada izabereš primaoca, popunjava se njegova uobičajena kategorija. **Dugme kalkulatora** pored polja Iznos izračunava zbir umesto tebe, na primer **12.50+8.25**."
+        },
+        "closeTransaction": {
+          "title": "Zatvori obrazac da nastaviš",
+          "body": "Zatvori obrazac transakcije dugmetom **Otkaži** ili ga sačuvaj i obilazak će se nastaviti."
+        },
+        "openQuickAdd": {
+          "title": "Evidentiraj transakciju u jednom redu",
+          "body": "Klikni **Brzo dodavanje** da ga otvoriš. Na uskom ekranu umesto toga dodirni **+**."
+        },
+        "quickAddLine": {
+          "title": "Upiši onako kako bi izgovorio",
+          "body": "Upiši red poput **12.50 kafa juče**. Brzo dodavanje čita iznos, primaoca i datum, pogađa račun i kategoriju iz tvoje istorije i prikazuje šta je našlo u vidu čipova ispod reda.",
+          "links": {
+            "tour": "Pokreni obilazak Brzog dodavanja"
+          }
+        },
+        "closeQuickAdd": {
+          "title": "Proveri, pa sačuvaj ili otkaži",
+          "body": "Klikni čip da ga promeniš. **Sačuvaj** evidentira transakciju, a **Otkaži** zatvara Brzo dodavanje bez čuvanja."
+        },
+        "rules": {
+          "title": "Neka pravila razvrstavaju umesto tebe",
+          "body": "Ovo je **Alati > Pravila**. **Pravilo** popunjava kategoriju, primaoca, opis ili oznake svake transakcije koju napraviš ili uvezeš, a koja ispunjava njegove uslove. Izaberi **Napravi pravilo** da ga kreiraš, testiraš na postojećim transakcijama i pokreneš nad njima.",
+          "links": {
+            "guide": "Pročitaj o pravilima"
+          }
+        },
+        "openHistory": {
+          "title": "Poništi grešku",
+          "body": "Pritisni **Ctrl+Z** (**Cmd+Z** na Mac-u) da poništiš poslednju izmenu i **Ctrl+Shift+Z** da je ponoviš. Klikni **dugme sa satom** da vidiš nedavne izmene."
+        },
+        "history": {
+          "title": "Tvoje nedavne izmene",
+          "body": "Tvoje izmene su navedene ovde, od najnovije. **Poništi** i **Ponovi** idu unazad i unapred kroz njih, kao i tasteri.",
+          "links": {
+            "guide": "Pročitaj o poništavanju i ponavljanju"
+          }
+        },
+        "openSearch": {
+          "title": "Pronađi bilo šta sa bilo kog mesta",
+          "body": "Klikni **Traži ili idi na** u zaglavlju da otvoriš paletu komandi. Na računaru je otvara **Ctrl+K** (**Cmd+K** na Mac-u) sa bilo koje stranice."
+        },
+        "searchBox": {
+          "title": "Upiši šta tražiš",
+          "body": "Probaj primaoca, račun, izveštaj poput **Neto vrednost** ili podešavanje poput **Valute**. Rezultati se menjaju dok kucaš, a pretražuju se i tvoje transakcije i ovaj vodič.",
+          "links": {
+            "guide": "Pročitaj o paleti komandi"
+          }
+        },
+        "closeSearch": {
+          "title": "Zatvori paletu",
+          "body": "Klikni **esc** da je za sada zatvoriš. Van ovog obilaska isto radi taster **Esc**."
+        },
+        "done": {
+          "title": "Sve je spremno",
+          "body": "To je sve. Ponovi ovaj ili bilo koji drugi obilazak iz odeljka **Vođeni obilasci** ovde u Podešavanjima. Meni **Pomoć** u svako doba otvara ceo vodič."
+        }
+      }
+    }
+  },
+  "release": {
+    "v1_13_0": {
+      "foreignCurrency": {
+        "title": "Transakcije u stranoj valuti",
+        "steps": {
+          "welcome": {
+            "title": "Prati potrošnju u drugim valutama",
+            "body": "Kupio si nešto u inostranstvu? Ovaj obilazak podešava naknadu za strane transakcije na računu, evidentira kupovinu u valuti u kojoj ti je naplaćena i pokazuje gde se ti troškovi pojavljuju. Možeš ga napustiti bilo kada pomoću **Escape** ili **Završi obilazak**."
+          },
+          "openAccountEdit": {
+            "title": "Počni od računa",
+            "body": "Naknade za strane transakcije pripadaju računu. Izaberi račun kojim plaćaš u inostranstvu — kreditnu ili debitnu karticu ili ono sa čega plaća telefon — i izaberi **Izmeni** iz radnji u njegovom redu, ili na mobilnom dugo pritisni red, da otvoriš njegova podešavanja."
+          },
+          "fxFeePercent": {
+            "title": "Podesi naknadu za konverziju",
+            "body": "Ovde unesi naknadu računa za strane transakcije kao procenat — recimo 2,5. Monize je ugrađuje u preračunati iznos svake strane kupovine, pa se naknada beleži umesto tebe."
+          },
+          "closeAccountForm": {
+            "title": "Sačuvaj i zatvori",
+            "body": "Ovim dugmadima završavaš: **Ažuriraj račun** čuva naknadu, **Otkaži** zatvara bez čuvanja. U oba slučaja obilazak se nastavlja."
+          },
+          "newTransaction": {
+            "title": "Evidentiraj stranu kupovinu",
+            "body": "Sada evidentiraj kupovinu koju si tim računom obavio u drugoj valuti. Otvori **Nova transakcija** i izaberi ga kao račun."
+          },
+          "chooseAccount": {
+            "title": "Proveri račun i datum",
+            "body": "Naknada za konverziju pripada računu, pa proveri da je **Račun** upravo onaj na kome si je podesio — ako nije, promeni ga ovde. Podesi i **Datum** na dan kupovine: kurs se traži za taj datum."
+          },
+          "enterDetails": {
+            "title": "Unesi detalje",
+            "body": "Popuni primaoca i kategoriju kao kod svake druge transakcije. Deo sa stranom valutom sledi posle."
+          },
+          "entryCurrency": {
+            "title": "Izaberi valutu u kojoj si platio",
+            "body": "Otvori ovo i izaberi valutu u kojoj ti je naplaćeno. Na spisku je samo tvoja valuta? Izaberi **Dodaj valutu...** na dnu da dodaš novu — odmah se izabere umesto tebe."
+          },
+          "enterAmount": {
+            "title": "Unesi naplaćeni iznos",
+            "body": "Upiši ukupan iznos tačno kako se vidi na izvodu. Monize traži **kurs** za datum transakcije, prikazuje preračunati ukupan iznos pored i ugrađuje **naknadu za strane transakcije** koju si podesio na računu — opis ispod navodi oba. Banka je drugačije zaokružila? Izmeni kurs ili preračunati ukupan iznos da se poklopi do pare."
+          },
+          "closeTransactionForm": {
+            "title": "Zatvori obrazac",
+            "body": "Isto i ovde: sačuvaj transakciju dugmetom za potvrdu ili je zatvori dugmetom **Otkaži** i obilazak se nastavlja."
+          },
+          "openAccountDetail": {
+            "title": "Nazad na račun",
+            "body": "Otvori stranicu Detalji tog računa — izaberi **Detalji** iz radnji u njegovom redu — da vidiš kako je strana aktivnost sažeta."
+          },
+          "fxSection": {
+            "title": "Tvoj odeljak sa stranom valutom",
+            "body": "Računi sa stranom aktivnošću dobijaju ovaj odeljak: plaćene naknade po valuti, grafikon tokom vremena i odgovarajuće transakcije, sa izvozom u CSV i PNG. Pojavljuje se čim račun dobije stranu kupovinu.",
+            "fallbackBody": "Ovaj račun još nema aktivnost u stranoj valuti, pa odeljka nema na njegovoj stranici. Evidentiraj kupovinu u drugoj valuti na njemu i odeljak se pojavljuje: plaćene naknade po valuti, grafikon tokom vremena i izvozi u CSV i PNG."
+          },
+          "report": {
+            "title": "Izveštaj o naknadama za stranu valutu",
+            "body": "Ovaj izveštaj prikuplja strane kupovine sa svih tvojih računa i valuta na jednom mestu, pa možeš videti koliko zaista koštaju kartice „bez naknade za stranu valutu“. Otvori ga bilo kada iz **Izveštaji**.",
+            "fallbackBody": "Izveštaj **Naknade za stranu valutu** prikuplja strane kupovine sa svih tvojih računa i valuta na jednom mestu. Trenutno nije na ekranu — pretraga ili filter kategorije mogu da ga sakriju — ali ćeš ga naći u **Izveštaji**."
+          },
+          "finish": {
+            "title": "To je strana valuta u Monize",
+            "body": "Podesi naknadu jednom, unosi kupovine kako su naplaćene i naknade se prate same. Ovaj obilazak možeš ponoviti bilo kada u odeljku **Vođeni obilasci** u **Podešavanjima**."
+          }
+        }
+      },
+      "settings": {
+        "title": "Pregled novina",
+        "steps": {
+          "whatsNewToggle": {
+            "title": "Istaknuto iz verzije",
+            "body": "Ovaj prekidač određuje da li se sažetak novina automatski prikazuje nakon ažuriranja."
+          },
+          "appVersion": {
+            "title": "Ponovo pročitaj beleške",
+            "body": "Klikni **oznaku verzije** na dnu **Podešavanja** bilo kada da ponovo otvoriš beleške o izdanju."
+          },
+          "done": {
+            "title": "To je sve",
+            "body": "Ove novine možeš ponovo pregledati bilo kada odavde u Podešavanjima."
+          }
+        }
+      }
+    },
+    "v1_14_0": {
+      "securityDetail": {
+        "title": "Stranica hartije od vrednosti",
+        "steps": {
+          "welcome": {
+            "title": "Svaka hartija od vrednosti na jednoj stranici",
+            "body": "Hartije od vrednosti su ranije imale tri odvojena dijaloga. Sada postoji stranica po hartiji koja sve objedinjuje: šta držiš, šta se sa njom dešavalo i sve što Monize zna o njoj. Evo kratke verzije."
+          },
+          "openDetail": {
+            "title": "Otvori hartiju od vrednosti",
+            "body": "Klikni bilo koju hartiju na spisku: ceo red otvara njenu stranicu. Dugi pritisak ili desni klik umesto toga otvara radnje tog reda."
+          },
+          "summary": {
+            "title": "Tvoja pozicija na prvi pogled",
+            "body": "Tržišna vrednost, nabavna osnovica, nerealizovani dobitak, količina u posedu i računi na kojima se drži. Iznosi su u sopstvenoj valuti hartije — onoj u kojoj se kotira njena cena — a tržišna vrednost navodi po kom zaključnom kursu je određena.",
+            "fallbackBody": "Ovaj red obično prikazuje tvoju poziciju. Više ne držiš ovu hartiju od vrednosti, pa stranica umesto toga prikazuje šta si na njoj ostvario. Otvori onu koju još držiš da vidiš iznose."
+          },
+          "chart": {
+            "title": "Tri načina da čitaš istoriju",
+            "body": "Prebacuj između **cene**, **vrednosti tvoje pozicije** i **prinosa** u izabranom periodu. Kupovine i prodaje su označene na svakoj seriji. Dugmad desno određuju koliko unazad se ide, a **strelice** pored njih pomeraju taj period kroz raniju istoriju sa istim zumom — izaberi 1G i vraćaj se po godinu dana umesto da prelaziš na 5G."
+          },
+          "keyInfo": {
+            "title": "Šta je instrument",
+            "body": "Pored grafikona: tip hartije, berza, valuta, provajder kotacija koji Monize koristi i poslednja zabeležena cena. Ispod, kartica **Raspodela** prikazuje od čega se fond sastoji — prebacuj između raspodele po sektorima, zemljama i klasama imovine."
+          },
+          "tabs": {
+            "title": "Detalji ispod",
+            "body": "**Pregled** sadrži opis, sopstvene prinose hartije, tvoj ukupan prinos na poziciju i tvoje pozicije po računima. **Transakcije** i **Istorija cena** su tabele koje su ranije držali stari dijalozi. **Dokumenti** su mesto za prospekt ili godišnji izveštaj, a **Vesti** donose nedavne naslove koji pominju simbol."
+          },
+          "finish": {
+            "title": "To je obilazak",
+            "body": "Svaka veza koja je vodila na stare dijaloge sada vodi ovde — vidžeti cena na kontrolnoj tabli otvaraju ovu stranicu na kartici Istorija cena. To je prava stranica, pa je možeš dodati u obeleživače i vratiti joj se."
+          }
+        }
+      },
+      "gemStrategy": {
+        "title": "GEM: pravila koja biraju jednu investiciju po periodu",
+        "steps": {
+          "welcome": {
+            "title": "Upoznaj GEM strategiju",
+            "body": "Jednom mesečno ili kvartalno, GEM poredi kako su se kretala tri tržišta akcija i jedna sigurna imovina, pa imenuje jedan instrument koji treba držati do sledeće provere. Kada akcije nisu dovoljno uspešne, imenuje sigurnu imovinu."
+          },
+          "findReport": {
+            "title": "Pronađi GEM u Izveštajima",
+            "body": "Ovde otvori izveštaj **GEM strategija**. Nalazi se u kategoriji **Investicije**. Izveštaj je dostupan čak i kada u Monize još nemaš investicione instrumente ni posredničke pozicije.",
+            "fallbackBody": "Kartica izveštaja trenutno nije vidljiva, obično zbog filtera. Izaberi **Dalje** i obilazak će direktno otvoriti GEM izveštaj. Kasnije ga možeš naći u **Izveštaji** u kategoriji **Investicije**."
+          },
+          "page": {
+            "title": "Jedan izveštaj, četiri pitanja",
+            "body": "Pri vrhu, **scenario** je sačuvan skup GEM izbora, a ne trgovina, transakcija ili posrednički račun. Stranica odgovara na četiri pitanja: Šta strategija sada bira? Zašto? Da li se portfolio na izabranim računima poklapa? Šta bi trebalo promeniti? GEM obično ukazuje na jedan instrument do sledeće mesečne ili kvartalne procene."
+          },
+          "summary": {
+            "title": "Četiri kartice na prvi pogled",
+            "body": "**Trenutni signal** je instrument koji biraju pravila. **Tvoj portfolio** poredi taj cilj sa onim što je zabeleženo na računima strategije. **Za prenos** procenjuje vrednost koja će možda morati da se promeni. **Imovina strategije** prikazuje koji instrument ispunjava koju ulogu. Informacije koje nedostaju prikazuju se kao nedostajuće, nikad kao nula."
+          },
+          "action": {
+            "title": "Predlog, a ne automatski nalog",
+            "body": "Grafikon poredi dodeljene instrumente. **Šta da radim?** pretvara signal u moguću operaciju prodaje i kupovine i procenjuje porez i proviziju kada ima dovoljno podataka. Monize nikad ne šalje nalog tvom posredniku. Nakon prave trgovine preko posrednika, evidentiraj transakcije u Monize; zatim koristi **Označi kao izvršeno** samo kao belešku da si izvršio signal."
+          },
+          "reasoning": {
+            "title": "Zašto je GEM ovo izabrao?",
+            "body": "Ovde „momentum“ jednostavno znači kako su se cene menjale u izabranom prošlom periodu. GEM prvo proverava da li je instrument američkih akcija nadmašio benchmark bez rizika koji služi kao merilo. Ako jeste, GEM bira najjači među instrumentima za SAD, razvijena tržišta van SAD i tržišta u razvoju. Ako nije, GEM bira sigurnu imovinu. **Zašto ovaj signal?** i istorija signala prikazuju odluku, a ne samo konačnu oznaku."
+          },
+          "tabs": {
+            "title": "Nazad na Pregled da vidiš rezultat",
+            "body": "Izaberi **Pregled** da vidiš šta konfiguracija proizvodi. Vredi znati i ostale kartice: **Signali** prikazuju ranije odluke, **Moj portfolio** objašnjava šta je zabeleženo na izabranim računima, a **Backtest** pokazuje kako bi se pravila ponašala na dostupnim istorijskim cenama; to je model, a ne prognoza ni obećanje."
+          },
+          "openSettings": {
+            "title": "Otvori podešavanja scenarija",
+            "body": "Izaberi **Izmeni podešavanja** i podesićemo strategiju pre nego što išta pročitamo iz nje. Prazna konfiguracija daje prazan izveštaj, pa je ovo korisno mesto za početak. Ništa na ovom ekranu ne kupuje instrument niti išta menja kod tvog posrednika."
+          },
+          "accounts": {
+            "title": "Izaberi račune za poređenje",
+            "body": "**Računi strategije** su investicioni računi koji pripadaju ovom GEM scenariju. Za poređenje portfolija i procenu iznosa za prenos koriste se samo pozicije i gotovina zabeleženi na tim računima. Još nemaš investicioni račun? Ostavi spisak praznim. GEM i dalje može izračunati signal, ali ga ne može uporediti sa tvojim stvarnim portfolijom."
+          },
+          "timingAndCosts": {
+            "title": "Izaberi koliko unazad GEM gleda",
+            "body": "**Učestalost procene** određuje da li GEM donosi novu odluku mesečno ili kvartalno. **Prozor momentuma (meseci)** je jednostavno broj prošlih meseci čije se cene porede; podrazumevano je 12. **Poreska stopa (%)** i **Provizija po trgovini** su opcioni i utiču samo na procene troškova; ne menjaju signal. Ostavi ih praznim ako ih ne znaš."
+          },
+          "addInstruments": {
+            "title": "Još nema instrumenata? Počni ovde",
+            "body": "GEM treba instrument u svakoj ulozi pre nego što išta može da odluči. Kada je neka uloga prazna, ova kartica **Uloge i instrumenti** nudi prečicu koja dodaje primere ETF-ova. Prvo koristi **Listinzi za dodavanje** da izabereš region kojim tvoj posrednik zaista može da trguje: **Amerike** ili **Evropa (UCITS)**. Dugme za dodavanje odmah pravi zapise instrumenata u Monize, pre nego što sačuvaš GEM konfiguraciju; ne kupuje ništa. Popunjava samo prazne uloge i može ponovo iskoristiti odgovarajući instrument koji već imaš na spisku. Proveri svaki simbol, berzu i valutu. Ovi primeri nisu preporuka. Ako se prečica ne prikazuje, uloge su već popunjene i možeš ih pregledati ispod.",
+            "fallbackBody": "Obrazac podešavanja nije učitan, pa obilazak ne može da pokaže na karticu uloga. Nijedno podešavanje nije promenjeno. Koristi kontrolu za ponovni pokušaj na stranici ili ponovi obilazak kasnije iz **Vođeni obilasci** u **Podešavanjima**."
+          },
+          "roles": {
+            "title": "Pet uloga, jedan cilj",
+            "body": "Ovih pet birača je ono što je prečica popunila, a što inače podešavaš ručno. Tri uloge akcija predstavljaju SAD (**S&P 500**), **Razvijena tržišta bez SAD** i **Tržišta u razvoju**. **Sigurna imovina** je ono što bi GEM držao kada akcije ne prođu test sigurnosti. **Benchmark bez rizika** je samo merilo za taj test i može ostati prazan; tada se sigurna imovina koristi za oba posla. To je pet poslova u proračunu, a ne pet investicija koje GEM očekuje da držiš istovremeno. Njegov cilj je jedan instrument u datom trenutku."
+          },
+          "save": {
+            "title": "Proveri pre čuvanja",
+            "body": "Proveri spisak računa, svaki listing i valute, pa **Sačuvaj konfiguraciju** da sačuvaš scenario i ponovo izračunaš izveštaj iz dostupne istorije cena. Čuvanje daje sledećim koracima nešto da prikažu. I dalje ne izvršava trgovinu, a ne moraš da sačuvaš da bi završio ovaj obilazak. Ako cene nedostaju ili su prestare, Monize prikazuje da signal nije dostupan umesto da pogađa."
+          },
+          "finish": {
+            "title": "Vrati se pri sledećoj proceni",
+            "body": "GEM donosi jednu odluku po periodu, a datum sledeće je na vrhu izveštaja. Do tada nema šta da se radi. Kada stigne, proveri da li se signal promenio; ako jeste, obavi trgovine preko posrednika i evidentiraj ih u Monize da se poređenje portfolija i dalje slaže. Ovaj obilazak možeš ponoviti bilo kada iz **Vođeni obilasci** u **Podešavanjima**."
+          }
+        }
+      }
+    },
+    "v1_16_0": {
+      "notifications": {
+        "title": "Obaveštenja",
+        "steps": {
+          "welcome": {
+            "title": "Monize sada može da ti javi",
+            "body": "Obaveza koja dospeva, budžet koji je prekoračen, stanje koje pređe granicu koju si postavio, rezervna kopija koja nije uspela. Ovaj obilazak pokazuje gde ta obaveštenja stižu i kako biraš koja ti stižu e-poštom ili na telefon."
+          },
+          "bell": {
+            "title": "Zvonce je evidencija",
+            "body": "Svako obaveštenje koje Monize pokrene upisuje se ovde, bez obzira šta još uključiš ili isključiš. E-pošta i push su kopije koje se šalju dalje; ovaj spisak je original, a broj na zvoncu broji šta još nisi pročitao."
+          },
+          "panel": {
+            "title": "Šta obaveštenje sadrži",
+            "body": "Svako kaže šta se desilo i vodi na stranicu koja to prikazuje — obavezu, budžet, račun. **Označi sve kao pročitano** briše brojač bez uklanjanja ičega. Obaveštenje na koje želiš da te podsete ima radnju **Podseti me**: još jednom posle odlaganja ili ponavljano dok ga ne zaustaviš, a možeš ga zaustaviti i iz samog obaveštenja kada stigne na telefon."
+          },
+          "filters": {
+            "title": "Suzi spisak, pa deluj",
+            "body": "Gornji red filtrira po ozbiljnosti, a donji razdvaja **Finansijska** od **Sistemskih** — rezervne kopije, isporuka pošte i drugo na šta može da utiče samo administrator. **Obriši sve** prati filter koji je prikazan i obuhvata svako poklapanje, ne samo one na ekranu, pa možeš obrisati niz rešenih sistemskih upozorenja a ostale ostaviti."
+          },
+          "settings": {
+            "title": "Gde se odlučuje o isporuci",
+            "body": "**Podešavanja → Obaveštenja** sadrži ostatak ovog obilaska. Vrh kartice je prekidač e-pošte i nedeljni pregled budžeta; ispod je mreža koja odlučuje o svemu ostalom, pa tvoji push uređaji."
+          },
+          "matrix": {
+            "title": "Jedan red po vrsti, jedna kolona po kanalu",
+            "body": "Za svaki tip obaveštenja biraš da li stiže kao **e-pošta izveštaja**, **e-pošta upozorenja**, **push** ili preko **UnifiedPush** do distributera koji sam vodiš. Nema kolone za zvonce jer zvonce uvek dobija red. **Pauza** je poslednja kolona: preskoči e-poštu i push kada je nešto iz iste grupe već poslato u tom razdoblju — stavka na zvoncu se i dalje upisuje. Svaki prekidač se čuva čim ga prebaciš."
+          },
+          "push": {
+            "title": "Tvoji uređaji",
+            "body": "Registruj pregledač ovde i Monize ga može dosegnuti dok je aplikacija zatvorena. Sam potpisuje svoje poruke, pa nema Google ili Apple naloga u sredini. Svaki uređaj se može posebno testirati i ukloniti, a uređaj koji postane nedostupan kaže zašto. Na iPhone-u ovo radi kada se Monize doda na početni ekran; ako administrator nije uključio push za ovu instancu, ovaj blok to navodi."
+          },
+          "portfolio": {
+            "title": "Kretanje investicija",
+            "body": "Jednom dnevno, kada se tvoji investicioni računi pomere za više od iznosa koji ovde postaviš. Meri kretanje tržišta i dividende — novac koji uplatiš ili podigneš nije pomeranje."
+          },
+          "finish": {
+            "title": "Još jedno mesto za pregled",
+            "body": "Upozorenja o stanju nalaze se na samom računu: izmeni bilo koji račun i postavi **Obavesti ispod** ili **Obavesti iznad**. Aktiviraju se kada stanje *pređe* granicu, pa te obavesti jednom, a ne posle svake uplate koja ga drži tamo. Ovaj obilazak možeš ponoviti bilo kada iz Podešavanja."
+          }
+        }
+      },
+      "reportTagBreakdown": {
+        "title": "Raščlani izveštaj po oznaci",
+        "steps": {
+          "welcome": {
+            "title": "Gledaj izveštaje po oznaci, ne samo po kategoriji",
+            "body": "Prihodi i rashodi i Novčani tok sada se mogu podeliti po vrednosti oznake koju izabereš — recimo potrošnja domaćinstva naspram sporednog posla — i prikazati prenose između njih bez ikakvog računanja prenosa kao prihoda."
+          },
+          "breakdown": {
+            "title": "Raščlani po ključu oznake",
+            "body": "Ovde izaberi ključ oznake, na primer **scope**, i izveštaj se deli na po jedan odeljak za svaku vrednost sa kojom si ga koristio, plus odeljak **Bez oznake** za sve ostalo.",
+            "fallbackBody": "Ova kontrola se pojavljuje kada označiš transakciju oznakom **ključ:vrednost**, poput **scope:household**. Dodaj jednu i Raščlani po ključu oznake pojavljuje se ovde."
+          },
+          "buckets": {
+            "title": "Zbirovi po vrednosti, a prenosi odvojeno",
+            "body": "Izbor ključa otvara karticu po vrednosti plus **Bez oznake**, svaku sa sopstvenim prihodima i rashodima. Novac prebačen između računa prikazuje se kao **Označeni prilivi** i **Označeni odlivi** — vidljivo, ali se nikad ne računa kao prihod."
+          },
+          "finish": {
+            "title": "To je raščlanjivanje po oznakama",
+            "body": "Označi transakcije parom ključ:vrednost poput scope:household gde god želiš ovaj prikaz, a ovaj obilazak ponovi bilo kada iz Podešavanja."
+          }
+        }
+      }
+    },
+    "v1_17_0": {
+      "transactionRules": {
+        "title": "Pravila za transakcije",
+        "steps": {
+          "welcome": {
+            "title": "Pravila koja sređuju tvoje transakcije",
+            "body": "Kada se transakcija kreira ili uveze i poklapa se sa uslovima koje postaviš, pravilo može postaviti njenu kategoriju ili primaoca, dodati oznake, prepisati njen opis ili tražiti od AI-ja da je pregleda. Pravilo nikad ne menja iznos, račun ni datum."
+          },
+          "tools": {
+            "title": "Pravila su u meniju Alati",
+            "body": "Otvori **Alati** da nađeš **Pravila**. Sledeći korak prikazuje meni."
+          },
+          "rulesLink": {
+            "title": "Otvori Pravila",
+            "body": "Izaberi **Pravila**. Tu su sva tvoja pravila i odatle pravaš novo."
+          },
+          "list": {
+            "title": "Tvoja pravila, redom",
+            "body": "Svaki red je jedno pravilo, sa prekidačem za uključivanje i isključivanje i radnjama za pomeranje, pokretanje, dupliranje ili brisanje. Pravila se proveravaju odozgo nadole, pa je redosled bitan kada dva menjaju istu stvar. Dok nema pravila, ova kartica objašnjava šta je pravilo."
+          },
+          "create": {
+            "title": "Napravi pravilo",
+            "body": "**Napravi pravilo** otvara uređivač sa praznim pravilom. Ništa se ne čuva dok ne izabereš **Sačuvaj pravilo**."
+          },
+          "when": {
+            "title": "Kada: koje transakcije posmatra",
+            "body": "Izaberi da li pravilo posmatra transakciju kada je **kreirana**, kada je **uvezena** ili oboje. **Zaustavi obradu drugih pravila** preskače pravila ispod ovog za svaku transakciju koju poklopi."
+          },
+          "if": {
+            "title": "Ako: koje transakcije se poklapaju",
+            "body": "Sastavi uslove od polja kao što su primalac, opis, iznos i kategorija. Prekidač **Vizuelno** i **Izraz** prikazuje iste uslove kao kartice ili kao jedan red teksta. U obrascu, * označava bilo koji tekst, a '{name}' zadržava tekst na tom mestu da ga radnja može ponovo upotrebiti."
+          },
+          "then": {
+            "title": "Onda: šta menja",
+            "body": "Radnje se izvršavaju redosledom kojim su navedene. Pravilo može postaviti kategoriju ili primaoca, dodati ili ukloniti oznake, postaviti opis ili tražiti od AI-ja da pregleda transakciju. Nema radnje za iznos, račun ili datum."
+          },
+          "test": {
+            "title": "Testiraj, pokreni i poništi",
+            "body": "**Testiraj pravilo** isprobava nacrt na tvojim postojećim transakcijama i prikazuje šta bi promenio. Ništa se ne menja. Kada je pravilo sačuvano, **Pokreni nad postojećim transakcijama** prikazuje pregled i primenjuje ga na ono što već imaš, a to pokretanje možeš poništiti iz istorije radnji."
+          },
+          "reviews": {
+            "title": "Sanduče za AI pregled",
+            "body": "Pravilo sa **Zatraži AI pregled** ne menja transakciju. Umesto toga je stavlja ovde. Asistent predlaže izmenu, a ništa se ne upisuje dok je ne odobriš. Zahtev možeš i odbaciti. Nalazi se pod **AI** kao **Sanduče za AI pregled**."
+          }
+        }
+      }
+    },
+    "v1_20_0": {
+      "warranties": {
+        "title": "Garancije",
+        "steps": {
+          "welcome": {
+            "title": "Prati svoje garancije",
+            "body": "Garancija beleži šta si kupio, kada pokrivenost ističe i ko je prodavac, sa računom, uputstvom i eventualnim reklamacijama. Može se povezati sa kupovinom u registru. Garancija nikad ne menja stanje, izveštaj ili zbir. Ovaj obilazak prikazuje načine da je dodaš i gde se kasnije pojavljuje."
+          },
+          "warrantiesLink": {
+            "title": "Garancije su u meniju Alati",
+            "body": "Otvori **Alati** i izaberi **Garancije** da vidiš sve svoje garancije."
+          },
+          "overview": {
+            "title": "Pokrivenost na prvi pogled",
+            "body": "Ove kartice broje tvoje garancije koje su **Uskoro ističu**, **Aktivne**, **Istekle** i **Doživotne**. Izaberi karticu da filtriraš spisak ispod. Možeš i da pretražuješ, sortiraš i prikažeš arhivirane garancije. Izaberi garanciju sa spiska da otvoriš njenu stranicu, sa dokumentima, reklamacijama i kupovinom sa kojom je povezana."
+          },
+          "addWarranty": {
+            "title": "Način 1: dodaj ovde",
+            "body": "**Dodaj garanciju** otvara prazan obrazac. Unesi proizvod, prodavca i datum kupovine, pa kada pokrivenost ističe: **Na datum**, **Nakon trajanja** ili **Nikad** za doživotnu garanciju. Pre čuvanja možeš priložiti račun ili uputstvo."
+          },
+          "importCsv": {
+            "title": "Način 2: uvezi CSV fajl",
+            "body": "**Uvezi CSV** čita fajl sa kolonama Warracker-a, na primer izvoz iz Warracker-a ili sa ove stranice. Pre nego što se išta sačuva vidiš svaki red i eventualne probleme."
+          },
+          "inRegister": {
+            "title": "Garancije u registru",
+            "body": "Transakcija sa garancijom prikazuje štit u registru. Pretraži **has:warranty** da nađeš sve takve transakcije."
+          },
+          "newTransaction": {
+            "title": "Način 3: dok evidentiraš kupovinu",
+            "body": "Izaberi **+ Nova transakcija** da otvoriš obrazac."
+          },
+          "warrantiesLine": {
+            "title": "Red Garancije",
+            "body": "**Dodaj garanciju** ovde prvo čuva novu transakciju, pa otvara obrazac garancije popunjen iz nje. Kada kasnije izmeniš transakciju, ovaj red navodi njene garancije, a svaka otvara svoju stranicu.",
+            "fallbackBody": "Red Garancije se ne prikazuje za zajednički račun, jer je garancija lična. Izaberi jedan od svojih računa i obrazac prikazuje red **Garancije** iznad dugmadi. **Dodaj garanciju** tamo prvo čuva novu transakciju, pa otvara obrazac garancije popunjen iz nje. Kada kasnije izmeniš transakciju, red navodi njene garancije."
+          },
+          "closeForm": {
+            "title": "Zatvori obrazac",
+            "body": "Izaberi **Otkaži** da zatvoriš bez čuvanja ili sačuvaj transakciju ako si uneo pravu."
+          },
+          "dashboardWidget": {
+            "title": "Vidi šta ističe na kontrolnoj tabli",
+            "body": "Izaberi **Prilagodi**, zatim **Dodaj vidžet**, odaberi **Garancije koje uskoro ističu** i izaberi **Gotovo**. Navodi sledeće garancije koje ističu, a njegov naslov otvara stranicu Garancije."
+          },
+          "reminders": {
+            "title": "Podsetnici pre isteka pokrivenosti",
+            "body": "Monize te podseća 30 dana i 7 dana pre isteka garancije, kao i na sam dan. Podsetnici stižu ovde, a možeš ih odložiti ili iz njih otvoriti garanciju. Izaberi kako ti stižu u **Podešavanjima**, u **Obaveštenjima**, kao **Podsetnici za garancije**."
+          }
+        }
+      },
+      "payrollDeductions": {
+        "title": "Odbici od plate",
+        "steps": {
+          "welcome": {
+            "title": "Zaustavi odbitke na godišnjem maksimumu",
+            "body": "Neki odbici od plate, kao penzijski doprinos ili osiguranje zaposlenih, prestaju kada se prikupi godišnji maksimum i ponovo počinju sledeće godine. Pravilo odbitka od plate saopštava Monize taj maksimum, pa plata prestaje da obračunava odbitak kada se dostigne. **Pre početka ti je potrebna zakazana obaveza za platu:** tvoja plata podešena kao zakazana uplata, sa odbicima kao posebnim stavkama."
+          },
+          "payrollBill": {
+            "title": "Prvo podesi svoju platu",
+            "body": "Ako već nisi, izaberi **+ Novi raspored** i napravi platu kao uplatu. Podeli je na stavku za bruto platu i po jednu negativnu stavku za svaki odbitak, svaku sa sopstvenom kategorijom. Ako se odbitak trenutno ne obračunava jer je ovogodišnji maksimum već dostignut, ipak dodaj stavku podele za njega, kao rashod nulte vrednosti, da pravilo može da ga ograniči i da ponovo počne nakon resetovanja. Pravila može nositi samo aktivna uplata koja uplaćuje više nego što oduzima, a ograničiti se mogu samo njene stavke odbitaka."
+          },
+          "taxesLink": {
+            "title": "Odbici od plate su pod Porezi",
+            "body": "Otvori **Alati** i izaberi **Porezi** da nađeš poreske alate."
+          },
+          "taxesCard": {
+            "title": "Otvori Odbitke od plate",
+            "body": "Izaberi ovu karticu da otvoriš pravila odbitaka od plate."
+          },
+          "newRule": {
+            "title": "Napravi pravila za platu",
+            "body": "**+ Novo pravilo** otvara obrazac. Izaberi svoju zakazanu obavezu za platu, pa godišnji maksimum za svaku kategoriju odbitka koju želiš da ograničiš. Dodaj datum resetovanja, obično 1. januar. Ako obaveza nema stavke odbitaka, obrazac traži da ih prvo dodaš obavezi."
+          },
+          "rulesList": {
+            "title": "Tvoja pravila",
+            "body": "Svako pravilo prikazuje svoju obavezu, kategoriju, godišnji maksimum, datum resetovanja i šta svaka plata odbija. Izmeni pravilo da promeniš maksimum ili ga obriši da plata ponovo obračunava punu stavku. Brisanje pravila nikad ne menja knjiženu transakciju."
+          },
+          "periodTables": {
+            "title": "Šta je prikupljeno",
+            "body": "Kada imaš pravilo, **Prikaži od početka godine** navodi šta je svaka kategorija prikupila u ovom periodu i preostali prostor do maksimuma. **Prikaži prethodne periode** navodi šta je prikupila ranijih godina."
+          },
+          "forecast": {
+            "title": "Primenjuje se kada se plata knjiži",
+            "body": "Kada se plata knjiži, svaka ograničena stavka se smanjuje na preostali prostor do maksimuma, do nule, i ponovo počinje nakon datuma resetovanja. Prognoza novčanog toka ovde i na kontrolnoj tabli prikazuje isto unapred, pa vidiš kako ti neto plata raste kada se maksimum dostigne."
+          },
+          "reminders": {
+            "title": "Podsetnik pre svakog resetovanja",
+            "body": "Dva meseca pre resetovanja pravila, Monize te ovde pita da potvrdiš sledeći godišnji maksimum. Ako ne uradiš ništa, pravilo zadržava maksimum i resetuje se na svoj datum. Izaberi kako ti podsetnici stižu u **Podešavanjima**, u **Obaveštenjima**, kao **Obaveze i zakazano**."
+          }
+        }
+      },
+      "sharedExpenses": {
+        "title": "Zajednički troškovi",
+        "steps": {
+          "welcome": {
+            "title": "Podeli put, drži stanja jasnim",
+            "body": "Vidi kako se prate grupne kupovine i otplate. Ovaj obilazak ne pravi zapise umesto tebe."
+          },
+          "tools": {
+            "title": "Otvori Zajedničke troškove",
+            "body": "Pronađi **Zajednički troškovi** u **Alati**. Na telefonu koristi navigacioni meni."
+          },
+          "newGroup": {
+            "title": "Počni od svoje grupe",
+            "body": "**Nova grupa** spaja naziv putovanja, ljude i valutu poravnanja. Ljudima ne trebaju Monize nalozi. Svaka kupovina može uključiti različite članove."
+          },
+          "chooseGroup": {
+            "title": "Istraži grupu",
+            "body": "Otvori grupu da nastaviš. Ako je još nemaš, koristi **Preskoči ovaj korak** i napravi je nakon obilaska."
+          },
+          "expenses": {
+            "title": "Ko je platio, a ko je imao korist?",
+            "body": "Sa pravom izmene koristi **Dodaj trošak** da izabereš platioca i korisnike. **Podeli između** podržava jednake delove, tačne iznose, procente i nulte udele."
+          },
+          "balances": {
+            "title": "Proveri stanja i poravnaj",
+            "body": "**Stanja** prikazuje ko kome duguje i predložene otplate. Evidentiraj otplatu nakon što novac promeni vlasnika. **Fajlovi** i **Aktivnost** čuvaju račune i istoriju."
+          },
+          "done": {
+            "title": "Spreman za sledeće putovanje",
+            "body": "Zajednički unosi ostaju odvojeni od ličnih transakcija. Ponovi ovaj obilazak bilo kada iz **Podešavanja**, pod **Vođeni obilasci**."
+          }
+        }
+      }
+    },
+    "v1_21_0": {
+      "commandPalette": {
+        "title": "Paleta komandi",
+        "steps": {
+          "welcome": {
+            "title": "Pronađi bilo šta iz jednog polja",
+            "body": "Paleta komandi odjednom pretražuje tvoje račune, primaoce, kategorije, obaveze, hartije od vrednosti, izveštaje, podešavanja, transakcije i korisnički vodič, sa bilo kog ekrana. Radi sa tastature, pa je ovaj obilazak za računar."
+          },
+          "openPalette": {
+            "title": "Otvori paletu",
+            "body": "Pritisni **Ctrl+K** (**Cmd+K** na Mac-u). Obilazak se nastavlja čim se paleta otvori."
+          },
+          "searchBox": {
+            "title": "Upiši šta tražiš",
+            "body": "Probaj primaoca, račun, izveštaj poput **Neto vrednost** ili podešavanje poput **Valute**. Rezultati se menjaju dok kucaš, a pretražuju se i transakcije i odeljci vodiča."
+          },
+          "results": {
+            "title": "Kreći se i otvaraj",
+            "body": "Koristi strelice **Gore** i **Dole** za kretanje i **Enter** da otvoriš rezultat. **Tab** skače na radnje, a **Ctrl+Enter** (**Cmd+Enter** na Mac-u) pokreće novu transakciju za primaoca koji se najbolje poklapa."
+          },
+          "closePalette": {
+            "title": "Zatvori paletu",
+            "body": "Klikni **esc** da je za sada zatvoriš. Van ovog obilaska isto radi taster **Esc**."
+          },
+          "done": {
+            "title": "Jedna prečica koju vredi zapamtiti",
+            "body": "Pritisni **Ctrl+K** kad god želiš negde da skočiš. Preko otvorenog dijaloga umesto toga pretražuje vodič. Na telefonu koristi pretragu u zaglavlju. Ponovi ovaj obilazak bilo kada iz **Podešavanja**, pod **Vođeni obilasci**."
+          }
+        }
+      },
+      "inAppHelp": {
+        "title": "Pomoć u aplikaciji",
+        "steps": {
+          "welcome": {
+            "title": "Korisnički vodič, pored tvog posla",
+            "body": "Monize korisnički vodič se sada otvara unutar aplikacije, pored stranice na kojoj si, sa snimcima ekrana u tvojoj temi. Dolazi uz tvoj Monize, pa radi i bez mreže. Ovaj obilazak pokazuje gde ga naći."
+          },
+          "pageHelp": {
+            "title": "Otvori pomoć za ovu stranicu",
+            "body": "Klikni **?** pored naslova stranice. Vodič se otvara na odeljku o ovoj stranici."
+          },
+          "panel": {
+            "title": "Čitaj uz stranicu",
+            "body": "Panel ostaje pored stranice na kojoj si bio. **Na ovoj stranici** navodi odeljke, a veze ka drugim stranicama vodiča otvaraju se ovde. Na računaru prevuci levu ivicu panela da ga proširiš ili suziš."
+          },
+          "panelControls": {
+            "title": "Kontrole panela",
+            "body": "Idi **Nazad** i **Napred** kroz stranice koje si otvarao, **Pretraži** vodič, **Zakači** panel da ostane otvoren na drugim stranicama ili otvori stranicu na monize.net. Klikni **Zatvori** (**X**) da nastaviš."
+          },
+          "helpMenu": {
+            "title": "Meni Pomoć",
+            "body": "**?** u zaglavlju sadrži pomoć za trenutnu stranicu, pretragu vodiča, prečice na tastaturi, obilazak za ovu stranicu i Novine. Možeš i pritisnuti **?** bilo gde gde ne kucaš da pretražiš vodič."
+          },
+          "learnMore": {
+            "title": "Saznaj više, gde ti treba",
+            "body": "Potraži **Saznaj više** u oblačićima, na praznim ekranima i pored nekih poruka o grešci. Svaki otvara odeljak vodiča koji to objašnjava."
+          },
+          "done": {
+            "title": "Pitaj svojim rečima",
+            "body": "AI asistent može odgovarati i na pitanja „kako da...“ iz vodiča i reći ti koje je odeljke koristio. Ponovi ovaj obilazak bilo kada iz **Podešavanja**, pod **Vođeni obilasci**."
+          }
+        }
+      },
+      "dashboardEdit": {
+        "title": "Uređivanje kontrolne table",
+        "steps": {
+          "welcome": {
+            "title": "Uredi kontrolnu tablu na mestu",
+            "body": "Sada vidžete pomeraš, menjaš im veličinu, dodaješ ih i uklanjaš direktno na kontrolnoj tabli, a ništa se ne čuva dok ne kažeš. Ovaj obilazak prolazi kroz režim izmene."
+          },
+          "enterEdit": {
+            "title": "Uđi u režim izmene",
+            "body": "Klikni zupčanik pored pozdrava. Obilazak se nastavlja čim se režim izmene otvori."
+          },
+          "editBar": {
+            "title": "Traka izmene",
+            "body": "**Dodaj vidžet** navodi vidžete koji nisu na tvojoj kontrolnoj tabli. **Podešavanja zaglavlja** biraju šta prikazuje glavni deo na vrhu, a **Vrati na podrazumevano** vraća standardni raspored."
+          },
+          "arrange": {
+            "title": "Pomeri, promeni veličinu i ukloni",
+            "body": "Prevuci vidžet za ručku (šest tačaka) ili koristi njegove strelice. Na širokom ekranu **Širina** i **Visina** menjaju veličinu, ili prevuci donji desni ugao. **X** ga uklanja, a isprekidana pločica **Dodaj vidžet** dodaje jedan. Slobodno probaj."
+          },
+          "finish": {
+            "title": "Zadrži ili vrati",
+            "body": "Klikni **Gotovo** da sačuvaš raspored ili **Otkaži** da ga vratiš kako je bio. Tvoj raspored se sinhronizuje na svim uređajima."
+          },
+          "done": {
+            "title": "Prilagodi po svom",
+            "body": "Tražiš nešto novo za dodavanje? Vidžet **Zanimljivosti** prikazuje dnevnu činjenicu o tvom novcu. Ponovi ovaj obilazak bilo kada iz **Podešavanja**, pod **Vođeni obilasci**."
+          }
+        }
+      }
+    },
+    "v1_23_0": {
+      "taxReporting": {
+        "title": "Poreski izveštaji",
+        "steps": {
+          "welcome": {
+            "title": "Poreski izveštaji, podešeni po tvom",
+            "body": "Reci Monize koje kategorije idu u tvoje poreze, na koji obrazac i stavku ide svaka, i koji su računi poreski podstaknuti. Izveštaj **Poreski rezime** sve to sabira za tvoju poresku godinu. Ovaj obilazak pokazuje gde se nalazi svako podešavanje."
+          },
+          "taxFormsCard": {
+            "title": "Poreski obrasci i stavke",
+            "body": "Pod **Alati**, **Porezi**, ova kartica sadrži poreske obrasce u koje prijavljuješ. Monize ne dolazi ni sa jednim obrascem, pa dodaješ one koje podnosiš."
+          },
+          "formsAndLines": {
+            "title": "Obrasci i njihove stavke",
+            "body": "Dodaj obrazac levo, kao što je **T1 General** ili **Schedule A**, pa ga izaberi da desno dodaš njegove stavke, sa brojem stavke ako obrazac ima jedan. Svaki obrazac i stavka prikazuju koliko kategorija ih koristi. Brisanje nikad ne briše kategoriju; kategorija samo gubi vezu."
+          },
+          "suggest": {
+            "title": "Dobar start",
+            "body": "**Predloži poreske kategorije** navodi kategorije rashoda čiji nazivi izgledaju poreski povezani, kao što su medicinski troškovi ili dobrotvorne donacije, a još nisu u poreskim izveštajima. Ništa se ne menja dok ne označiš one koje želiš i izabereš **Uključi**."
+          },
+          "openCategory": {
+            "title": "Otvori kategoriju",
+            "body": "Klikni **+ Nova kategorija** ili izaberi **Izmeni** na postojećoj kategoriji. Obilazak se nastavlja čim se obrazac otvori."
+          },
+          "categoryTax": {
+            "title": "Odeljak Porez",
+            "body": "Označi **Uključi u poreske izveštaje**, pa izaberi **Poreski tretman**: oporezivi ili neoporezivi prihod, odbitno, kredit, plaćen porez ili informativno. Odbitna kategorija ili kategorija kredita može da potražuje samo deo svog iznosa preko **Procenat**. Klikni **Dodaj stavku poreskog obrasca** za svaku stavku obrasca u kojoj se kategorija prijavljuje, zatim izaberi **Poreski obrazac** i **Stavka obrasca** u tom redu (obe možeš napraviti odmah ovde), a **Kopija obrasca** koristi da odvojiš zasebne kopije, na primer po jednu za svaku iznajmljenu nekretninu. Na nadređenoj kategoriji, **Primeni na potkategorije** kopira ova podešavanja naniže."
+          },
+          "closeCategory": {
+            "title": "Sačuvaj ili otkaži",
+            "body": "Klikni **Kreiraj kategoriju** ili **Ažuriraj kategoriju** da zadržiš izmene ili **Otkaži** da kategoriju ostaviš kakva je bila."
+          },
+          "openAccount": {
+            "title": "Označi svoje poreski podstaknute račune",
+            "body": "Izaberi **Izmeni** na penzijskom ili štednom računu kao što je RRSP, IRA ili HSA. Prekidač se pojavljuje na računima koji drže novac, a ne na kreditnim karticama ili kreditima. Obilazak se nastavlja čim bude na ekranu."
+          },
+          "taxAdvantaged": {
+            "title": "Poreski podstaknut",
+            "body": "Uključi ovo za račune koji imaju poreski tretman. Odbitni prenos ili prenos sa kreditom, kao što je uplata u RRSP, računa se samo kada novac ide **na** jedan od ovih računa, pa se povlačenje nikad ne računa kao odbitak."
+          },
+          "closeAccount": {
+            "title": "Sačuvaj ili otkaži",
+            "body": "Klikni **Ažuriraj račun** da zadržiš izmenu ili **Otkaži** da račun ostaviš kakav je bio."
+          },
+          "taxYearStart": {
+            "title": "Kada počinje tvoja poreska godina",
+            "body": "Ostavi **1. januar** za kalendarsku poresku godinu ili izaberi drugi datum početka, kao što je 6. april za britansku poresku godinu. Poreski rezime prati ovaj datum."
+          },
+          "summaryToolbar": {
+            "title": "Poreski rezime",
+            "body": "U **Izveštaji**, **Poreski rezime** obuhvata jednu poresku godinu odjednom. Ovde izaberi godinu i izvezi je kao CSV ili PDF da je predaš svom poreskom savetniku."
+          },
+          "summaryBody": {
+            "title": "Šta izveštaj prikazuje",
+            "body": "Zbirovi po tretmanu su na vrhu. Ispod njih, svaki odeljak grupiše tvoje kategorije po poreskom obrascu i stavci, sa **Ukupno**, **Potraživi** iznos nakon eventualnog procenta i brojem transakcija sa priloženim **računom**. Klikni stavku ili kategoriju da vidiš njene transakcije, ili broj računa da nađeš one kojima račun još nedostaje."
+          },
+          "done": {
+            "title": "Spreman za poresku sezonu",
+            "body": "Poreski rezime je samo za informaciju, pa ga proveri prema službenim obrascima. Ponovi ovaj obilazak bilo kada iz **Podešavanja**, pod **Vođeni obilasci**."
+          }
+        }
+      }
+    },
+    "v1_24_0": {
+      "retirementAccounts": {
+        "title": "Penzijski računi",
+        "steps": {
+          "welcome": {
+            "title": "Prati svoje penzijske uplate",
+            "body": "RRSP, TFSA ili 401(k) ograničavaju koliko možeš uplatiti svake godine, često sa rokom koji pada nakon kraja godine. Penzijski plan u Monize čita transakcije koje već evidentiraš i prikazuje koliko je uplaćeno i koliko prostora je ostalo. Ovaj obilazak pokazuje kako ga podesiti."
+          },
+          "retirementCard": {
+            "title": "Penzijski računi",
+            "body": "Pod **Alati**, **Porezi**, ova kartica otvara tvoje planove. Svaki plan je jedan RRSP, TFSA ili drugi tip računa za jednu osobu."
+          },
+          "openPlan": {
+            "title": "Otvori novi plan",
+            "body": "Klikni **+ Novi plan**. Ako već imaš planove, obrazac možeš zatvoriti bez čuvanja. Obilazak se nastavlja čim se obrazac otvori."
+          },
+          "accounts": {
+            "title": "Računi",
+            "body": "Dodaj račune na koje stižu tvoje uplate, sa datumima ako račun pripada planu samo neko vreme. Naziv i **Valuta** iznad određuju kako se plan zove i u kojoj su valuti njegova ograničenja. Prenosi između dva računa istog plana se nikad ne računaju."
+          },
+          "deadline": {
+            "title": "Rok za uplatu",
+            "body": "Poslednji dan kada se uplata računa za poresku godinu, kao što je 1. mart za RRSP. Sledeći dan počinje prozor naredne godine. Godina sa drugačijim rokom dobija sopstveni kada uneseš iznose za tu godinu."
+          },
+          "limits": {
+            "title": "Ograničenja",
+            "body": "Imenuj godišnji maksimum, kao što je **Granica odbitka RRSP**, i izaberi kako se prostor računa: iznos svake godine je ceo prostor, ili se neiskorišćeni prostor prenosi. Iznos za svaku godinu unosiš na stranici nakon čuvanja."
+          },
+          "kinds": {
+            "title": "Vrste uplata",
+            "body": "Reci Monize koje transakcije su uplate: kategorija, primalac, prenosi u plan ili kombinacija. Dodaj drugu vrstu da, na primer, uplate poslodavca držiš odvojeno od svojih. **Poreski tretman** stavlja vrstu na stavku u **Poreskom rezimeu**."
+          },
+          "closePlan": {
+            "title": "Sačuvaj ili otkaži",
+            "body": "Klikni **Sačuvaj** da napraviš plan ili **Otkaži** da odeš bez njega. Obilazak se nastavlja čim se obrazac zatvori."
+          },
+          "planCards": {
+            "title": "Kartice tvojih planova",
+            "body": "Svaki plan dobija karticu za tekuću godinu plana: traku za svako ograničenje sa onim što je iskorišćeno i što je ostalo, i uplate po vrsti sa vezom ka registru. Trougao upozorenja znači da nešto treba pogledati. Klikni **Unesi iznose** da dodaš ograničenje za godinu, a **Prikaži druge godine** da uporediš prošle godine."
+          },
+          "taxSummary": {
+            "title": "U Poreskom rezimeu",
+            "body": "Vrsta sa poreskim tretmanom ovde se prikazuje kao red **Penzijski plan** na svojoj poreskoj stavci, računat u sopstvenom prozoru plana. Uplata u RRSP u februaru završava u rezimeu prethodne godine."
+          },
+          "done": {
+            "title": "Spremno",
+            "body": "Napravi plan kad budeš spreman i unesi ograničenje za svaku godinu kad ga znaš. Vodič obuhvata kumulativni prostor, uplate poslodavca i drugo."
+          }
+        }
+      },
+      "packageDeliveries": {
+        "title": "Isporuke paketa",
+        "steps": {
+          "welcome": {
+            "title": "Prati svoje pakete",
+            "body": "Monize može da pokaže gde su stvari koje si kupio. Čita e-poruke o slanju koje stižu u tvoje sanduče **Potvrde iz e-pošte**, kao „vaša porudžbina je poslata“ ili „isporučeno“, povezuje svaku sa kupovinom kojoj pripada i prati paket do tvojih vrata. Isporuka nikad ne pomera novac niti menja transakciju. Ovaj obilazak pokazuje gde se sve nalazi."
+          },
+          "dashboardWidget": {
+            "title": "Isporuke na kontrolnoj tabli",
+            "body": "Izaberi **Prilagodi**, zatim **Dodaj vidžet**, odaberi **Isporuke** i izaberi **Gotovo**. Vidžet navodi porudžbine spremne za preuzimanje i pakete na putu, pa one koje si nedavno primio, a njegov naslov otvara karticu Isporuke."
+          },
+          "tab": {
+            "title": "Kartica Isporuke",
+            "body": "Svaki praćeni paket je na kartici **Isporuke** u **Alati**, **Potvrde iz e-pošte**. Monize nalazi kupovinu za e-poruku po broju za praćenje koji već zna, po računu povezanom sa transakcijom, po broju porudžbine u polju **Ref. br.** transakcije ili po veb-sajtu prodavnice kod primaoca."
+          },
+          "summary": {
+            "title": "Gde su tvoji paketi",
+            "body": "Pločice broje pakete koji čekaju slanje, u tranzitu, na isporuci, spremne za preuzimanje i primljene u poslednjih 30 dana. **Zahteva pažnju** sabira pakete bez skorašnjeg ažuriranja i e-poruke koje se ni sa čim nisu poklopile. Ispod njih, krofna prikazuje pakete na putu po statusu, a grafikon pokazuje koliko su tvoji isporučeni paketi proveli u svakom statusu.",
+            "fallbackBody": "Još ništa nije praćeno. Kada Monize poklopi e-poruku o slanju sa kupovinom, pločice ovde broje tvoje pakete koji čekaju slanje, u tranzitu, na isporuci, spremne za preuzimanje i nedavno primljene, a **Zahteva pažnju** broji one bez skorašnjeg ažuriranja i e-poruke koje se ni sa čim nisu poklopile. Ispod njih, krofna prikazuje pakete na putu po statusu, a grafikon pokazuje koliko je trajao svaki status."
+          },
+          "packages": {
+            "title": "Tvoji paketi",
+            "body": "**Trenutni** navodi pakete na putu, prvo porudžbine spremne za preuzimanje, a **Prošli** one koje si primio zajedno sa onima bez nove e-poruke 30 dana. Svaka kartica prikazuje kupovinu, trakaste korake od primljene porudžbine do isporuke ili preuzimanja i e-poruke iza svakog koraka. Kada preuzmeš porudžbinu, izaberi **Označi kao preuzeto** na njenoj kartici. Klikni primaoca da otvoriš transakciju. Dok ništa nije praćeno, ovaj odeljak to kaže."
+          },
+          "unmatched": {
+            "title": "E-poruke bez poklapanja",
+            "body": "E-poruka o isporuci iz koje je Monize pročitao status, ali je nije mogao povezati sa kupovinom, čeka ovde. Izaberi kupovinu kojoj pripada i klikni **Poveži**, ili klikni **Odbaci** ako e-poruka nije ni o čemu tvom."
+          },
+          "newTransaction": {
+            "title": "Broj porudžbine je ključ",
+            "body": "Najsigurniji način da e-poruka o slanju nađe svoju kupovinu je broj porudžbine prodavnice na transakciji. Izaberi **+ Nova transakcija** da vidiš gde ide."
+          },
+          "referenceNumber": {
+            "title": "Referentni broj",
+            "body": "Upiši broj porudžbine prodavnice u **Referentni broj** (**Ref. br.**). Kada e-poruka o slanju pominje taj broj, Monize povezuje paket sa ovom kupovinom. Potrebna su najmanje četiri znaka. Čitač potvrda ga popunjava kada može, a **?** pored oznake objašnjava ga u svako doba."
+          },
+          "closeForm": {
+            "title": "Zatvori obrazac",
+            "body": "Izaberi **Otkaži** da zatvoriš bez čuvanja ili sačuvaj transakciju ako si uneo pravu. Kada sačuvana kupovina ima paket, njen obrazac se otvara sa odeljkom **Isporuka** na vrhu: trakasti koraci za svaki paket i događaji iza njega, sa **Ažuriraj status** i **Prestani sa praćenjem**."
+          },
+          "done": {
+            "title": "Spremno",
+            "body": "Poveži svoje sanduče pod **Potvrde iz e-pošte** ako već nisi i čuvaj brojeve porudžbina u **Ref. br.** Monize radi ostalo kako stižu e-poruke o slanju. Vodič obuhvata kako radi poklapanje, porudžbine sa više paketa i drugo."
+          }
+        }
+      }
+    }
+  },
+  "emailReceipts": {
+    "basics": {
+      "title": "Potvrde iz e-pošte",
+      "steps": {
+        "welcome": {
+          "title": "Zašto čitati potvrde iz e-pošte",
+          "body": "Bankovna transakcija ti kaže koliko si platio i kada. Ne kaže šta si kupio. E-poruka sa potvrdom porudžbine kaže. Monize čita te e-poruke, nalazi transakciju koju je svaka platila i predlaže opis, primaoca i podelu po stavkama, sa kategorijom za svaku stavku. Svaki predlog odobravaš pre nego što izmeni transakciju."
+        },
+        "aiRequired": {
+          "title": "U praksi ti treba AI provajder",
+          "body": "Monize čita e-poruku pomoću **profila**: skupa obrazaca za jedan domen pošiljaoca, na primer jednu prodavnicu. Profil možeš napisati ručno, ali svaki obrazac mora da se poklopi sa tačnim redovima e-poruka te prodavnice, pa ga u praksi piše AI. AI piše profil jednom, iz nekoliko primera e-poruka. Nakon što ga odobriš, profil čita svaku novu e-poruku te prodavnice bez AI-ja."
+        },
+        "aiProviders": {
+          "title": "Prvo podesi AI provajdera",
+          "body": "Dodaj provajdera ovde i testiraj vezu. Bez provajdera, čarobnjak za profile ne može napisati profil, a e-poruke iz prodavnice bez profila ostaju nepročitane."
+        },
+        "tabs": {
+          "title": "Četiri kartice, redom kojim ih koristiš",
+          "body": "**Pregled** prikazuje šta je Monize pročitao. U **Sanduče** poveži sanduče koje sadrži samo potvrde porudžbina. Monize ga samo čita: nikad ne premešta, ne označava niti briše poruke. **Profili** sadrži jedan profil za svaku prodavnicu. **E-poruke** navodi svaku e-poruku i njeno stanje."
+        },
+        "uncovered": {
+          "title": "Prodavnice bez profila",
+          "body": "Ovo polje navodi domene pošiljalaca koje nijedan profil još ne može da čita. Izaberi jedan da pokreneš čarobnjak. Izaberi do pet njegovih e-poruka i svaku upari sa bankovnom transakcijom koju je platila. AI piše profil i testira ga na tim parovima. Zatim vidiš pregled za sve e-poruke te prodavnice i prihvataš profil ili tražiš izmenu kratkom beleškom.",
+          "fallbackBody": "Još nemaš e-poruka iz prodavnice bez profila. Nakon što povežeš sanduče, svaki domen pošiljaoca se ovde pojavljuje kao oznaka, na primer **shop.example (12)**: domen i broj njegovih e-poruka. Izaberi oznaku da pokreneš čarobnjak. Izaberi do pet njegovih e-poruka i svaku upari sa bankovnom transakcijom koju je platila. AI piše profil i testira ga na tim parovima. Zatim vidiš pregled za sve e-poruke te prodavnice i prihvataš profil ili tražiš izmenu kratkom beleškom."
+        },
+        "profiles": {
+          "title": "Tvoji profili",
+          "body": "Svaki red je jedan profil, odobren ili nacrt. **Napravi novi profil ručno** otvara uređivač za ručno napisan profil. Koristi ga da ispraviš sitan detalj u nacrtu iz AI-ja. Kada odobriš profil, Monize odmah čita e-poruke sa njegovog domena.",
+          "fallbackBody": "Još nemaš profile. Svaki profil koji prihvatiš pojavljuje se ovde kao jedan red, na primer **Shop Example**, domen **shop.example**, status **Odobren**. **Napravi novi profil ručno** otvara uređivač za ručno napisan profil. Koristi ga samo da ispraviš sitan detalj u nacrtu iz AI-ja. Kada odobriš profil, Monize odmah čita e-poruke sa njegovog domena."
+        },
+        "reviews": {
+          "title": "Odobri predloge",
+          "body": "Svaka e-poruka koja se poklopi sa transakcijom postaje predlog u **Sandučetu za AI pregled**, u meniju **AI**. Predlog prikazuje, na primer, stavke porudžbine sa kategorijom za svaku stavku. Ništa se u tvojim transakcijama ne menja dok tamo ne odobriš predlog."
+        }
+      }
+    }
+  },
+  "deletedTransactions": {
+    "basics": {
+      "title": "Obrisane transakcije",
+      "steps": {
+        "welcome": {
+          "title": "Evidencija onoga što brišeš",
+          "body": "Monize čuva evidenciju svake transakcije koju obrišeš. Evidencija je samo za čitanje. Prikazuje šta je obrisano, kada, ko je obrisao i kako."
+        },
+        "link": {
+          "title": "Otvori evidenciju",
+          "body": "Evidencija je na dnu panela **Istorija radnji**, koji otvara dugme sa satom u zaglavlju. Izaberi **Obrisane transakcije** da je otvoriš."
+        },
+        "filters": {
+          "title": "Pronađi obrisanu transakciju",
+          "body": "Pretraži po primaocu, kategoriji ili opisu. Možeš filtrirati i po računu i po datumima kada je transakcija obrisana."
+        },
+        "replaced": {
+          "title": "Izmene su podrazumevano skrivene",
+          "body": "Izmena može zameniti transakciju novom. Stara je skrivena. Uključi **Prikaži redove zamenjene izmenama** da vidiš te redove."
+        },
+        "table": {
+          "title": "Pročitaj svaki red",
+          "body": "Svaki red prikazuje transakciju, kada je obrisana, ko ju je obrisao (ti, delegat ili drugi korisnik) i kako (aplikacija, API, uvoz i drugo). **Vraćeno** znači da si transakciju vratio pomoću Poništi."
+        },
+        "done": {
+          "title": "Šta nije evidentirano",
+          "body": "Dve stvari nisu evidentirane: resetovanje **Obriši podatke** i vraćanje rezervne kopije. Transakciju sa ovog spiska još ne možeš vratiti. Da vratiš skorašnje brisanje, koristi **Poništi**."
+        }
+      }
+    }
+  },
+  "quickAdd": {
+    "basics": {
+      "title": "Brzo dodavanje",
+      "steps": {
+        "welcome": {
+          "title": "Evidentiraj transakciju u jednom redu",
+          "body": "Brzo dodavanje pretvara red poput **84.37 Loblaws namirnice** u transakciju. Upiši šta si potrošio, primio ili premestio, proveri šta je Brzo dodavanje pročitalo i sačuvaj."
+        },
+        "open": {
+          "title": "Otvori Brzo dodavanje",
+          "body": "Izaberi **Brzo dodavanje**. Na telefonu ili tabletu umesto toga dodirni dugme **+**."
+        },
+        "type": {
+          "title": "Upiši red",
+          "body": "Upiši iznos i koliko god još želiš, bilo kojim redom: primaoca, kategoriju, račun ili datum poput **juče**. Probaj **12.50 kafa juče** ili **500 tekući na štednju** za prenos."
+        },
+        "chips": {
+          "title": "Proveri šta je Brzo dodavanje pročitalo",
+          "body": "Svaki čip je jedan deo unosa. Pun čip je ono što si upisao, čip sa obrisom i ćilibarskom tačkom je nagađanje iz tvoje istorije, a isprekidan čip je podrazumevana vrednost kao što je današnji datum. Čip sa ćilibarskim okvirom traži da izabereš. Izaberi bilo koji čip da ga promeniš."
+        },
+        "save": {
+          "title": "Sačuvaj ili završi u punom obrascu",
+          "body": "Kartica prikazuje stanje računa sada i nakon čuvanja. **Sačuvaj** (ili Enter) evidentira unos, a **Sačuvaj i novo** (Shift+Enter) briše red za sledeći. Kada se obilazak završi, **Pun obrazac** otvara obrazac Nova transakcija sa svime popunjenim, za podelu ili iznos u drugoj valuti. Sačuvaj unos ili izaberi **Otkaži** ako si samo isprobavao i obilazak će se nastaviti."
+        },
+        "plusButton": {
+          "title": "Izaberi šta otvara dugme +",
+          "body": "Na telefonu ili tabletu dugme **+** na stranici Transakcije otvara Brzo dodavanje ili obrazac Nova transakcija. Ovde izaberi koje. Brzo dodavanje je podrazumevano, a tvoj izbor se čuva čim ga izabereš."
+        },
+        "done": {
+          "title": "Brzo dodavanje sa bilo kog mesta",
+          "body": "Možeš i da upišeš red sa iznosom u paletu komandi i izabereš **Brzo dodavanje**. Monize otvara stranicu Transakcije sa Brzim dodavanjem koje čita tvoj red."
+        }
+      }
+    }
+  }
+}

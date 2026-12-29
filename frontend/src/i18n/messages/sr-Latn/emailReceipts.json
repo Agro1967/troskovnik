@@ -1,0 +1,1554 @@
+{
+  "settingsPage": {
+    "redirecting": "Otvaranje stranice Potvrde iz e-pošte...",
+    "redirectLink": "Idi na podešavanja poštanskog sandučeta"
+  },
+  "page": {
+    "title": "Potvrde iz e-pošte",
+    "subtitle": "Čitaj potvrde porudžbina iz poštanskog sandučeta i pretvaraj ih u transakcije po stavkama: šta je povezano, šta je bilo sa svakom porukom i šta čeka tebe",
+    "eyebrow": "Prijemno sanduče potvrda"
+  },
+  "mailbox": {
+    "heading": "Poštansko sanduče",
+    "description": "Potvrde porudžbina čitaju se iz namenskog poštanskog sandučeta preko IMAP-a. Monize ga samo čita: nikada ne menja, ne premešta niti briše poruke.",
+    "loading": "Učitavanje poštanskog sandučeta",
+    "dedicatedWarning": "Koristi namensko poštansko sanduče. Čita se svaka poruka u fascikli, pa u njoj treba da budu samo potvrde porudžbina.",
+    "encryptionUnavailable": "Ovaj server ne može da šifruje tajne, pa se lozinka ili veza poštanskog sandučeta ne mogu sačuvati. Zamoli administratora da podesi šifrovanje.",
+    "error": {
+      "title": "Poštansko sanduče nije moglo da se učita",
+      "body": "Zahtev nije uspeo, pa se još ništa ne zna o tvom poštanskom sandučetu. Pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "oauth": {
+      "heading": "Poveži nalog",
+      "explanation": "Google i Microsoft 365 obično odbijaju običnu lozinku. Umesto toga se prijavi preko provajdera: daješ Monize-u pristup poštanskom sandučetu, a lozinku nikada ne kucaš ovde.",
+      "connect": {
+        "google": "Poveži preko Googlea",
+        "microsoft": "Poveži preko Microsofta"
+      },
+      "providerNames": {
+        "google": "Google",
+        "microsoft": "Microsoft 365"
+      },
+      "providersUnavailable": "Nije moglo da se proveri da li je prijava preko Googlea ili Microsofta dostupna. Ručni obrazac u nastavku i dalje radi.",
+      "startFailed": "Prijava nije mogla da se pokrene",
+      "badAuthorizationUrl": "Server je vratio adresu za prijavu koja nije bezbedna veb stranica, pa nije otvorena.",
+      "connectedAs": "Povezano sa {provider} kao {username}.",
+      "notConnected": "Veza sa {provider} nije aktivna, pa se poštansko sanduče ne čita. Poveži ponovo da nastaviš.",
+      "reconnect": "Poveži ponovo",
+      "disconnect": "Prekini vezu",
+      "disconnectDialog": {
+        "title": "Prekinuti vezu sa poštanskim sandučetom?",
+        "message": "Monize će obrisati sačuvani pristup za {provider} i prestati da čita poštansko sanduče. Već sačuvane poruke ostaju."
+      },
+      "disconnected": "Veza sa poštanskim sandučetom je prekinuta",
+      "disconnectFailed": "Veza sa poštanskim sandučetom nije mogla da se prekine",
+      "revokeNote": "Prekid veze ne uklanja dozvolu koju si dao. Da je povučeš, ukloni Monize na stranici dozvola za {provider}.",
+      "revokeLink": {
+        "google": "Otvori dozvole Google naloga",
+        "microsoft": "Otvori dozvole Microsoft aplikacija"
+      },
+      "saveButton": "Sačuvaj podešavanja",
+      "saved": "Podešavanja poštanskog sandučeta su sačuvana",
+      "saveFailed": "Podešavanja poštanskog sandučeta nisu mogla da se sačuvaju"
+    },
+    "form": {
+      "intro": "Ili unesi podatke bilo kog IMAP poštanskog sandučeta. Većini provajdera treba lozinka za aplikaciju, a ne lozinka naloga.",
+      "hostLabel": "IMAP server",
+      "portLabel": "Port",
+      "securityLabel": "Bezbednost veze",
+      "securityOptions": {
+        "tls": "TLS (obično port 993)",
+        "starttls": "STARTTLS (obično port 143)"
+      },
+      "usernameLabel": "Korisničko ime",
+      "passwordLabel": "Lozinka",
+      "passwordStoredPlaceholder": "Lozinka je sačuvana. Ukucaj novu da je zameniš.",
+      "passwordRequiredHelp": "Obavezna za novo poštansko sanduče ili kad se promeni server ili korisničko ime.",
+      "passwordKeepHelp": "Ostavi prazno da zadržiš sačuvanu lozinku. Nikada se ne prikazuje ponovo.",
+      "saveButton": "Sačuvaj poštansko sanduče",
+      "saved": "Poštansko sanduče je sačuvano",
+      "saveFailed": "Poštansko sanduče nije moglo da se sačuva",
+      "test": {
+        "button": "Testiraj vezu",
+        "ok": "{count, plural, one {Veza radi. Fascikla sadrži # poruku.} few {Veza radi. Fascikla sadrži # poruke.} other {Veza radi. Fascikla sadrži # poruka.}}",
+        "error": "Veza nije uspela: {error}",
+        "failed": "Veza nije mogla da se testira"
+      }
+    },
+    "settings": {
+      "folderLabel": "Fascikla",
+      "folderHelp": "Fascikla koja se čita. Otvara se samo za čitanje.",
+      "enabledLabel": "Automatski čitaj poštansko sanduče",
+      "enabledHelp": "Kontroliše samo automatsko čitanje: kada je uključeno, Monize čita poštansko sanduče na svakih 15 minuta. Isključivanje ne prekida vezu sa sandučetom, a Proveri sada ga čita bez obzira na to da li je ovo uključeno.",
+      "aiModeLabel": "AI režim",
+      "aiModeHelp": "Da li provera sme da koristi AI provajdera koga si podesio za potvrde. Prepoznaj pomoću AI i Pripremi profil pomoću AI traže od asistenta u ćaskanju bez obzira na režim, a AI odgovor je uvek predlog ili nacrt koji ti odobravaš.",
+      "aiModes": {
+        "off": "Isključeno",
+        "on_demand": "Na zahtev",
+        "automatic": "Automatski"
+      },
+      "aiModeDescriptions": {
+        "off": "Provera nikada ne poziva AI za potvrde.",
+        "on_demand": "Provera nikada ne poziva AI. Asistenta pitaš sam preko Prepoznaj pomoću AI ili Pripremi profil pomoću AI.",
+        "automatic": "Provera pita AI za poklopljenu potvrdu koji nijedan odobreni profil nije mogao potpuno da pročita i sastavlja nacrt profila za pošiljaoca koji ga nema."
+      },
+      "autoApplyLabel": "Automatski primenjuj predloge",
+      "autoApplyHelp": "Podrazumevano isključeno. Predlog čije je kategorije stavki izabrao AI uvek čeka tvoje odobrenje. Predlog se primenjuje bez pitanja samo kad važi sve ovo: odobreni profil je pročitao celu poruku, transakcija je pronađena po broju porudžbine ili referenci, ili po tačnom iznosu i primaocu, sa jednim kandidatom, i predlog se slaže do pare. Potvrda trgovanja knjiži se bez pitanja samo kad je njen profil za trgovanje odobren, pročitao je celu trgovinu, cena se slaže sa brojem hartija i ukupnim iznosom (gotovinska dividenda koja navodi samo svoj iznos nema šta da se proveri) i tvoja knjiga već ne sadrži odgovarajuću trgovinu. Sve ostalo čeka tvoje odobrenje.",
+      "profileLimitLabel": "Računaj predloge profila u dnevno AI ograničenje",
+      "profileLimitHelp": "Podrazumevano uključeno: izmena koju profil predlaže iz poruke računa se u dnevno ograničenje izmena koje predlaže AI, kao i svaki drugi AI predlog. Isključi kada bi velika serija sačuvanih poruka inače potrošila ograničenje. Izuzeti su samo predlozi iz profila; svaki predlog i dalje čeka tvoje odobrenje.",
+      "attachPdfsLabel": "Priloži PDF potvrde transakciji posle odobrenja",
+      "attachPdfsHelp": "Podrazumevano uključeno: kada odobriš predlog za poruku, PDF-ovi koje nosi (faktura, potvrda porudžbine) ponovo se čitaju iz poštanskog sandučeta i prilažu transakciji. Prilažu se samo poruke pročitane dok je ovo uključeno; isključivanje ne prilaže ništa novo."
+    },
+    "status": {
+      "lastPolled": "Poslednja provera",
+      "lastSuccess": "Poslednja uspešna provera",
+      "never": "Nikad",
+      "lastError": "Poslednja greška: {error}",
+      "lastErrorAt": "Poslednja greška ({at}): {error}",
+      "pollNow": "Proveri sada",
+      "pollResult": "Provera završena: {fetched, plural, one {sačuvana # poruka} few {sačuvane # poruke} other {sačuvano # poruka}}, preskočeno {skipped}, obrađeno {processed}.",
+      "pollResultLink": "Prikaži sačuvane poruke",
+      "pollFailed": "Provera nije uspela",
+      "deleteButton": "Obriši poštansko sanduče",
+      "deleteDialog": {
+        "title": "Obrisati poštansko sanduče?",
+        "message": "Podešavanja poštanskog sandučeta i sve sačuvane poruke biće obrisani, a otvoreni zahtevi za pregled iz njih odbačeni. Poruke u samom poštanskom sandučetu se ne diraju."
+      },
+      "deleted": "Poštansko sanduče je obrisano",
+      "deleteFailed": "Poštansko sanduče nije moglo da se obriše"
+    },
+    "import": {
+      "title": "Uvezi arhivirane poruke",
+      "description": "Datoteka čuva pošiljaoca i datum kupovine u prodavnici, za razliku od prosleđene poruke. Otpremi izvezene poruke da pročitaš stare potvrde porudžbina.",
+      "fileLabel": "Datoteke poruka (.eml, .mbox, .msg ili .zip)",
+      "chooseFiles": "Izaberi datoteke",
+      "noFileChosen": "Nijedna datoteka nije izabrana",
+      "selected": "Izabrano: {count}",
+      "button": "Uvezi",
+      "preparing": "Priprema datoteka...",
+      "sending": "Slanje dela {current} od {total}",
+      "processing": "Obrada poruka: {done} od {total}",
+      "cancel": "Otkaži",
+      "tooLargeTotal": "Izabrane datoteke zajedno su veće od {max}. Uvezi ih u manjim grupama.",
+      "failed": "Uvoz nije uspeo",
+      "result": {
+        "heading": "Rezultat uvoza",
+        "file": "{name}: sačuvano {stored}, duplikata {duplicates}, preskočeno {skipped}",
+        "summary": "{processed, plural, one {Obrađena # poruka na čekanju.} few {Obrađene # poruke na čekanju.} other {Obrađeno # poruka na čekanju.}}",
+        "pendingLeft": "{count, plural, one {# poruka još čeka obradu. Monize je obrađuje pri sledećem čitanju poštanskog sandučeta.} few {# poruke još čekaju obradu. Monize ih obrađuje pri sledećem čitanju poštanskog sandučeta.} other {# poruka još čeka obradu. Monize ih obrađuje pri sledećem čitanju poštanskog sandučeta.}}",
+        "processFailed": "{count, plural, one {# poruka nije mogla da se obradi.} few {# poruke nisu mogle da se obrade.} other {# poruka nije moglo da se obradi.}}",
+        "processingStopped": "Obrada uvezenih poruka je zaustavljena. Poruke su sačuvane. Monize ih obrađuje pri sledećem čitanju poštanskog sandučeta.",
+        "truncated": "Poruke koje nisu pročitane jer uvoz ima ograničenje: {count}. Uvezi ih ponovo u drugom pokretanju.",
+        "oversized": "{name}: poruke veće od {max} nisu poslate: {count}.",
+        "stopped": "Uvoz je zaustavljen posle {done} od {total} delova. Već uvezene poruke su sačuvane. Uvezi iste datoteke ponovo da nastaviš. Već uvezene poruke ne čuvaju se dvaput.",
+        "cancelled": "Uvoz je otkazan posle {done} od {total} delova. Već uvezene poruke su sačuvane.",
+        "errors": {
+          "unsupported_format": "{name}: ovaj format nije podržan. Podržani formati su .eml, .mbox, .msg i .zip.",
+          "invalid_archive": "{name}: ZIP datoteka je oštećena ili ne može da se pročita.",
+          "archive_too_large": "{name}: ZIP datoteka se raspakuje na više od ograničenja uvoza. Raspakuj je i otpremi .mbox datoteku iz nje.",
+          "empty": "{name}: datoteka ne sadrži nijednu poruku."
+        },
+        "ignored": "{name}: preskočeno drugih datoteka u arhivi: {count}."
+      },
+      "guide": {
+        "toggle": "Kako da izvezeš poruke od svog provajdera",
+        "gmailLabel": {
+          "title": "Gmail: sve poruke sa oznakom",
+          "step1": "Otvori takeout.google.com i izaberi Poništi izbor svega.",
+          "step2": "Izaberi Mail i izaberi Uključeni su svi podaci pošte.",
+          "step3": "Izaberi samo svoju oznaku i napravi izvoz.",
+          "step4": "Otpremi preuzetu .zip datoteku onakvu kakva je, ma koliko velika. Ne moraš da je raspakuješ."
+        },
+        "gmailOne": {
+          "title": "Gmail: jedna poruka",
+          "step1": "Otvori poruku.",
+          "step2": "Izaberi Više, pa Preuzmi poruku.",
+          "step3": "Otpremi .eml datoteku."
+        },
+        "imap": {
+          "title": "Ostali provajderi: Outlook.com, Yahoo, Onet, WP, Interia, o2, iCloud, Zoho",
+          "step1": "Dodaj poštansko sanduče u Thunderbird preko IMAP-a i instaliraj dodatak ImportExportTools NG.",
+          "step2": "Izaberi poruke ili fasciklu i klikni desnim tasterom.",
+          "step3": "Izaberi ImportExportTools NG, pa izvezi kao EML ili kao mbox.",
+          "step4": "Otpremi datoteke."
+        },
+        "outlook": {
+          "title": "Outlook za računar",
+          "body": "Izaberi poruke i prevuci ih u fasciklu na disku. Outlook piše .msg datoteke. Otpremi ih, nekoliko odjednom ili spakovane u jednu .zip datoteku."
+        },
+        "apple": {
+          "title": "Apple Mail",
+          "step1": "Izaberi Mailbox, pa Export Mailbox. Apple Mail piše fasciklu.",
+          "step2": "Otpremi datoteku pod imenom mbox unutar fascikle ili prevuci poruke u Finder da dobiješ .eml datoteke."
+        },
+        "tip": "Savet: prosleđivanje poruka skriptom gubi pošiljaoca i datum prodavnice. Uvoz datoteka ih čuva."
+      }
+    }
+  },
+  "parsers": {
+    "heading": "Profili",
+    "description": "Profil čita potvrde porudžbina jednog pošiljaoca pomoću obrazaca koje ti napišeš ili pregledaš i kaže kako se pronalazi bankovna transakcija. Kada se odobri, radi bez AI.",
+    "newButton": "Ručno napravi novi profil",
+    "loading": "Učitavanje profila",
+    "error": {
+      "title": "Profili nisu mogli da se učitaju",
+      "body": "Zahtev nije uspeo. Pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "empty": {
+      "title": "Još nema profila",
+      "body": "Napravi jedan za pošiljaoca potvrda porudžbina ili sastavi nacrt iz sačuvane poruke na stranici Potvrde iz e-pošte."
+    },
+    "columns": {
+      "name": "Profil",
+      "status": "Status",
+      "type": "Vrsta",
+      "payee": "Primalac",
+      "actions": "Radnje"
+    },
+    "status": {
+      "draft": "Nacrt",
+      "approved": "Odobren"
+    },
+    "source": {
+      "manual": "Napisao ti",
+      "ai": "Nacrt sastavio AI"
+    },
+    "invalid": "Neispravan",
+    "noPayee": "Bez primaoca",
+    "payeeUnknown": "Primalac nije pronađen",
+    "payeeUnavailable": "Lista primalaca nije dostupna",
+    "actions": {
+      "approve": "Odobri",
+      "viewJson": "Prikaži JSON"
+    },
+    "toasts": {
+      "approved": "Profil je odobren",
+      "approveFailed": "Profil nije mogao da se odobri",
+      "changedElsewhere": "Ovaj profil je izmenjen na drugom mestu. Lista je ponovo učitana.",
+      "deleted": "Profil je obrisan",
+      "deleteFailed": "Profil nije mogao da se obriše",
+      "emailsIgnored": "{count, plural, one {# poruka zanemarena} few {# poruke zanemarene} other {# poruka zanemareno}}",
+      "emailsDeleted": "{count, plural, one {# poruka obrisana} few {# poruke obrisane} other {# poruka obrisano}}",
+      "bulkFailed": "Nije moglo da se završi sa porukama ovog profila. One koje su već obrađene ostaju takve."
+    },
+    "bulk": {
+      "ignoreTitle": "Zanemariti poruke ovog profila?",
+      "ignoreMessage": "{count, plural, one {# poruka} few {# poruke} other {# poruka}} koje čita {name} biće zanemareno: ne predlažu ništa, a njihovi otvoreni predlozi se zatvaraju.{kept, plural, =0 {} one { # poruka koja je već primenjena ili nije mogla da se pročita ostaje kakva jeste.} few { # poruke koje su već primenjene ili nisu mogle da se pročitaju ostaju kakve jesu.} other { # poruka koje su već primenjene ili nisu mogle da se pročitaju ostaje kakvo jeste.}}",
+      "ignoreConfirm": "Zanemari poruke",
+      "deleteTitle": "Obrisati poruke ovog profila?",
+      "deleteMessage": "{count, plural, one {# poruka} few {# poruke} other {# poruka}} koje čita {name} biće obrisano, zajedno sa otvorenim predlozima. Ovo se ne može poništiti.{kept, plural, =0 {} one { # poruka čiji je predlog već primenjen ostaje.} few { # poruke čiji su predlozi već primenjeni ostaju.} other { # poruka čiji su predlozi već primenjeni ostaje.}}",
+      "deleteConfirm": "Obriši poruke"
+    },
+    "deleteDialog": {
+      "title": "Obrisati profil?",
+      "message": "Profil {name} biće obrisan. Poruke koje je već pročitao zadržavaju svoje rezultate."
+    },
+    "jsonDialog": {
+      "title": "Definicija profila {name}",
+      "help": "Definicija profila onakva kakva je sačuvana. Odeljak o poklapanju prikazuje podešavanja na snazi, uključujući podrazumevana. Ovde je samo za čitanje; koristi Izmeni da je promeniš.",
+      "contentLabel": "JSON definicije",
+      "copy": "Kopiraj",
+      "copied": "JSON je kopiran",
+      "copyFailed": "JSON nije mogao da se kopira"
+    },
+    "processOffer": {
+      "title": "Obraditi sačuvane poruke sada?",
+      "message": "Obraditi sada {count, plural, one {# sačuvanu poruku} few {# sačuvane poruke} other {# sačuvanih poruka}} sa: {domains}? Svaka se ponovo čita ovim profilom; ono što predloži čeka u sandučetu za pregled, osim ako je automatska primena uključena.",
+      "confirm": "Obradi sada",
+      "later": "Ne sada"
+    },
+    "reparse": "Ponovo pročitaj poruke ({count})",
+    "kindTrade": "Brokerska trgovina",
+    "kindOrder": "Potvrda porudžbine",
+    "discardIgnore": "Zanemaruje svoje poruke",
+    "discardDelete": "Briše svoje poruke"
+  },
+  "editor": {
+    "createTitle": "Novi profil",
+    "editTitle": "Izmena profila",
+    "loading": "Učitavanje primalaca, kategorija, računa i valuta",
+    "lookupsError": {
+      "title": "Primaoci, kategorije, računi ili valute nisu mogli da se učitaju",
+      "body": "Biraci ih traže, pa uređivač još ne može da se otvori. Pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "draftNote": "Ovaj profil je nacrt. Ništa ne čita dok ga ne odobriš.",
+    "draftAiNote": "AI je sastavio ovaj profil iz tvojih primera poruka. Testiraj ga na svakoj od njih i proveri svaki obrazac, pa ga odobri sa liste. Ništa ne čita dok to ne uradiš.",
+    "identityHeading": "Koje poruke čita",
+    "nameLabel": "Naziv",
+    "payeeLabel": "Primalac",
+    "payeePlaceholder": "Bez primaoca",
+    "domainsLabel": "Domeni pošiljaoca",
+    "domainsHelp": "Po jedan u redu, najviše {max}. Poddomen navedenog domena se takođe poklapa.",
+    "subjectLabel": "Naslov sadrži",
+    "subjectHelp": "Opciono, po jedan u redu, najviše {max}. Naslov mora sadržati bar jedan od njih, bez obzira na veličinu slova.",
+    "saveButton": "Sačuvaj profil",
+    "created": "Profil je napravljen",
+    "updated": "Profil je sačuvan",
+    "saveFailed": "Profil nije mogao da se sačuva",
+    "conflict": "Ovaj profil je izmenjen na drugom mestu otkako si ga otvorio. Ponovo ga učitaj da vidiš trenutnu verziju. Tvoje izmene ovde nisu sačuvane.",
+    "conflictReload": "Ponovo učitaj profil",
+    "required": {
+      "heading": "Profil još ne može da se sačuva. Prvo ispravi ovo:",
+      "item": "{field}: {problem}",
+      "nameMissing": "Unesi naziv profila.",
+      "domainsMissing": "Unesi bar jedan domen pošiljaoca, kao što je shop.example.com.",
+      "domainsInvalid": "Nije naziv domena: {values}. Unesi domene kao što je shop.example.com, po jedan u redu.",
+      "domainsTooMany": "Unesi najviše {max} domena pošiljaoca.",
+      "subjectTooMany": "Unesi najviše {max} reči naslova.",
+      "subjectTooLong": "Svaka reč naslova može imati najviše {max} znakova.",
+      "server": "Server je odbio ovo polje. Razlog je ispod obrasca."
+    },
+    "patterns": {
+      "sourceLabel": "Izvor redova",
+      "sourceHint": "Koji prikaz poruke se poredi sa obrascima ispod. Tekst je tekstualni deo poruke, jedan red za svaki prelom reda. HTML čita HTML deo: svaki blok i svaka ćelija tabele postaje poseban red, pa naziv proizvoda koji tekst deli na više redova ostaje čitav. Prikaz redova poruke tačno pokazuje šta daje svaki izvor.",
+      "sourceOptions": {
+        "text": "Tekst",
+        "html": "HTML"
+      },
+      "globHelp": "Svaki obrazac se poredi sa jednim celim redom poruke, bez obzira na veličinu slova. Koristi {star} za bilo koji tekst, a naziv u vitičastim zagradama, kao što je {capture}, da zahvatiš vrednost. Svako polje prima do {max} obrazaca, po jedan u redu. Da poklopiš uzastopne redove, spoji po jedan obrazac po redu pomoću {lineBreak}, na primer {example}.",
+      "orderIdLabel": "Obrasci za broj porudžbine",
+      "orderIdHint": "Mora zahvatiti {capture}. Primer: Broj porudžbine: {capture}",
+      "totalLabel": "Obrasci za ukupan iznos",
+      "amountHint": "Mora zahvatiti {capture}. Primer: Ukupno za porudžbinu {capture}",
+      "shippingLabel": "Obrasci za dostavu",
+      "discountLabel": "Obrasci za popust",
+      "feesLabel": "Obrasci za naknade",
+      "itemsHeading": "Stavke",
+      "startAfterLabel": "Stavke počinju posle",
+      "startAfterHint": "Opciono. Stavke se čitaju od reda posle prvog reda koji sadrži ovaj tekst.",
+      "stopAtLabel": "Stavke se završavaju na",
+      "stopAtHint": "Opciono. Stavke se završavaju pre prvog reda koji sadrži ovaj tekst.",
+      "itemPatternsLabel": "Obrasci za stavke",
+      "itemPatternsHint": "Mora zahvatiti {name} i ili {amount} (ukupan iznos reda) ili {price} (jediničnu cenu, opciono sa {qty}), nikad oba. Primer: {name} x {qty} {price}"
+    },
+    "categories": {
+      "heading": "Kategorije",
+      "help": "Ukucaj naziv kategorije i izaberi je sa liste. Naziv se čuva u profilu, a kategorija mora postojati kad se profil sačuva.",
+      "categoryPlaceholder": "Bez kategorije",
+      "defaultLabel": "Podrazumevana kategorija",
+      "defaultHelp": "Koristi se za stavke koje ne dobiju drugu kategoriju.",
+      "shippingLabel": "Kategorija dostave",
+      "shippingHelp": "Kategorija reda dostave.",
+      "feesLabel": "Kategorija naknada",
+      "feesHelp": "Kategorija reda naknada.",
+      "unknownCategory": "Ne postoji kategorija pod nazivom {name}. Izaberi jednu sa liste ili je prvo napravi.",
+      "rulesInJson": "Pravila kategorija po nazivu stavke su napredna opcija: dodaj ih u definiciju profila u JSON režimu."
+    },
+    "mode": {
+      "label": "Režim uređivanja",
+      "form": "Obrazac",
+      "json": "JSON",
+      "formUnavailable": "Ova definicija koristi nešto što obrazac ne može da prikaže: označene unose, stavke u više redova ili ključeve za koje nema polja. Izmeni je kao JSON.",
+      "jsonInvalid": "JSON još nije ispravan, pa obrazac ne može da se prikaže. Prvo ga ispravi."
+    },
+    "json": {
+      "label": "Definicija profila (JSON)",
+      "help": "Ista definicija koju gradi obrazac. Server je proverava pri čuvanju, a test ispod je čita onakvu kakva je sada.",
+      "parseError": "Ovo nije ispravan JSON ili nije JSON objekat. Ispravi ga da bi mogao da sačuvaš ili testiraš profil."
+    },
+    "matching": {
+      "heading": "Poklapanje",
+      "help": "Kako se pronalazi bankovna transakcija koju je poruka platila. Strategije se probaju redom; prva koja ostavi tačno jednu transakciju odlučuje, više njih je nejasno, a nijedna prosleđuje sledećoj.",
+      "instruction": "Najbolji je referentni broj uzet iz opisa bankovne operacije. Ako ga nema, koriste se datum i iznos. Podrazumevano se strategije probaju ovim redom: referenca (kad profil ima obrasce za referencu), broj porudžbine, iznos i primalac, iznos i datum.",
+      "referenceLabel": "Obrasci za referencu",
+      "referenceHint": "Identifikator koji prodavnica ili platni prolaz upisuje u bankovnu operaciju, kao što je tekst izvoda ili naslov prenosa. Mora zahvatiti {capture}.",
+      "strategiesLabel": "Strategije, redom kojim se probaju",
+      "strategiesHelp": "Broj porudžbine i referenca traže vrednost u opisu, primaocu ili referentnom broju transakcije. Iznos i primalac traži iznos plus signal primaoca. Iznos i datum traži samo iznos, unutar vremenskog opsega. Bar jedna mora ostati uključena.",
+      "strategyPosition": "{position}. {name}",
+      "moveUp": "Pomeri {name} ranije",
+      "moveDown": "Pomeri {name} kasnije",
+      "strategies": {
+        "reference": "Referenca",
+        "orderId": "Broj porudžbine",
+        "amount_payee": "Iznos i primalac",
+        "amount_date": "Iznos i datum"
+      },
+      "referenceNeeded": "Strategija reference je uključena, ali nema obrazaca za referencu, pa neće naći ništa.",
+      "referenceInLabel": "Traži referencu i broj porudžbine u",
+      "referenceInHint": "Vrednosti kraće od 4 znaka se nikada ne traže.",
+      "referenceIn": {
+        "description": "Opis",
+        "payee": "Naziv primaoca",
+        "referenceNumber": "Referentni broj"
+      },
+      "daysBeforeLabel": "Dana pre kupovine",
+      "daysAfterLabel": "Dana posle kupovine",
+      "daysHint": "Vremenski opseg oko datuma kupovine. Podrazumevano {default}, najviše {max}.",
+      "toleranceLabel": "Tolerancija iznosa",
+      "toleranceHint": "Koliko bankovni iznos sme da se razlikuje od ukupnog iznosa u poruci. Podrazumevano 0, najviše {max}."
+    },
+    "proposal": {
+      "heading": "Predlog",
+      "tagLabel": "Dodaj oznaku transakcijama koje ovaj profil kategoriše",
+      "tagHelp": "Oznaka se pravi ako nemaš nijednu pod tim nazivom. Prikazuje se na predlogu, a ništa se ne upisuje dok ga ne odobriš.",
+      "tagNameLabel": "Naziv oznake",
+      "aiCategoriesLabel": "Pusti AI da izabere kategoriju stavki koje nijedno pravilo ne pokriva",
+      "aiCategoriesHelp": "Kada stavka ne odgovara nijednom pravilu kategorije i nema podrazumevane kategorije, AI se pita za njenu kategoriju sa tvoje liste kategorija. Izbor je na predlogu označen kao AI-jev. Kad je ovo isključeno, AI se nikada ne pita."
+    },
+    "kind": {
+      "label": "Vrsta profila",
+      "receipt": "Potvrda porudžbine",
+      "trade": "Brokerska trgovina",
+      "receiptHelp": "Čita potvrdu porudžbine i pronalazi bankovnu transakciju kojom je plaćena.",
+      "tradeHelp": "Čita potvrdu brokerske trgovine i predlaže investicionu transakciju koju prijavljuje: kupovinu, prodaju, gotovinsku dividendu ili reinvestiranu dividendu."
+    },
+    "trade": {
+      "guardsHeading": "Koje poruke pošiljaoca čita",
+      "guardsHelp": "Opciono. Svaki obrazac se poredi sa jednim celim redom poruke, po jedan obrazac u redu.",
+      "guards": {
+        "requireLine": "Obavezni redovi",
+        "requireLineHint": "Profil čita poruku samo kad je jedan od ovih redova u njoj; inače se probava sledeći profil za pošiljaoca.",
+        "skipIfLine": "Redovi koji preskaču poruku",
+        "skipIfLineHint": "Poruka sa jednim od ovih redova se odlaže, kao što je otkazana porudžbina.",
+        "waitIfLine": "Redovi koji zadržavaju poruku",
+        "waitIfLineHint": "Poruka sa jednim od ovih redova se zadržava i čita ponovo kasnije, kao što je delimično izvršenje."
+      },
+      "fieldsHeading": "Trgovina",
+      "fieldsHelp": "Radnja, hartija od vrednosti i ukupan iznos ili cena su obavezni, kao i broj hartija osim za gotovinsku dividendu. Radnja se čita iz teksta: Dividend ili Distribution je gotovinska dividenda, Reinvest ili DRIP reinvestirana dividenda, inače Buy ili Sell. Svako polje prima obrasce po jedan u redu, koji se probaju redom.",
+      "fields": {
+        "tradeAction": "Obrasci za radnju",
+        "tradeSymbol": "Obrasci za hartiju od vrednosti",
+        "tradeQuantity": "Obrasci za broj hartija",
+        "tradeTotal": "Obrasci za ukupan iznos trgovine",
+        "tradePrice": "Obrasci za cenu po hartiji",
+        "tradeCommission": "Obrasci za proviziju",
+        "tradeDate": "Obrasci za datum trgovine",
+        "tradeAccount": "Obrasci za račun"
+      },
+      "fieldHint": "Mora zahvatiti {capture}. Primer: {example}",
+      "amountsHelp": "Ukupan iznos je izvršeni iznos, uključujući proviziju za kupovinu ili reinvestiranu dividendu; za gotovinsku dividendu to je isplaćeni iznos. Cena (za dividendu, iznos po hartiji) je unakrsna provera, a sa brojem hartija daje ukupan iznos kad ga poruka ne navodi. Iznos koji navodi svoju valutu (US$, C$, USD, €) takođe određuje valutu trgovine.",
+      "rulesHeading": "Pravila računa",
+      "rulesHelp": "Na koji račun se trgovina knjiži. Pravila se probaju redom prema tekstu računa koji čitaju Obrasci za račun, i važi prvo koje se primeni; {star} je bilo koji tekst. Pravilo sa valutom važi samo za trgovinu u toj valuti, pa su dva računa koje broker štampa na isti način, na primer CAD i USD RRSP oba prikazana kao RRSP, dva pravila sa istim tekstom i različitim valutama. Kada poruka ne štampa tekst računa, može se primeniti samo pravilo čiji je tekst {star}. Podrazumevani račun uzima ostatak.",
+      "currencyOrder": "Valuta trgovine se uzima, redom: iz samog iznosa kada je navodi (US$, C$, USD, €), zatim iz prve oznake valute ispod koja se poklapa sa redom poruke, pa iz valute tvoje hartije od vrednosti. Pravilo sa valutom nikad ne pogađa: kad ništa od ova tri ne određuje valutu, poruka čeka tebe umesto da bude proknjižena na bilo koji račun.",
+      "ruleMatchLabel": "Tekst računa za pravilo {rule}",
+      "ruleMatchPlaceholder": "Tekst računa, kao što je RRSP",
+      "ruleCurrencyLabel": "Valuta pravila {rule}",
+      "ruleAccountLabel": "Račun pravila {rule}",
+      "ruleIgnoreOption": "Zanemari ovu poruku",
+      "ruleIgnoreNeedsForwarder": "Pravilo {rule} zanemaruje poruke, pa mu treba adresa u polju Prosledio. Bez nje bi zanemarilo svačiju kopiju.",
+      "ruleForwardedByLabel": "Prosledio, pravilo {rule} (opciono)",
+      "ruleForwardedByPlaceholder": "Prosledio (opciona adresa e-pošte)",
+      "ruleForwardedByRequiredLabel": "Prosledio, pravilo {rule}",
+      "ruleForwardedByRequiredPlaceholder": "Prosledio (adresa e-pošte)",
+      "forwarderHelp": "Prosledio je za poštansko sanduče koje prima poruke koje mu drugi automatski prosleđuju sa svojih naloga e-pošte. Pravilo sa adresom važi samo za poruku koju je prosledila baš ta adresa; bez adrese važi za svaku poruku. Kada bilo koje pravilo ima adresu, podrazumevani račun se nikad ne koristi, jer bi to bilo nagađanje između dve osobe. Izaberi Zanemari ovu poruku u pravilu da odbaciš drugu kopiju trgovine koju primaju dve osobe; pravilo za zanemarivanje traži adresu osobe čija se kopija odbacuje.",
+      "ruleMoveUp": "Pomeri pravilo {rule} ranije",
+      "ruleMoveDown": "Pomeri pravilo {rule} kasnije",
+      "ruleRemove": "Ukloni pravilo {rule}",
+      "ruleAdd": "Dodaj pravilo računa",
+      "rulesMax": "Najviše {max} pravila.",
+      "rulesWithoutAccountText": "Nema Obrazaca za račun, pa se pravila probaju prema praznom tekstu: može se primeniti samo pravilo čiji je tekst {star}.",
+      "anyCurrency": "Bilo koja valuta",
+      "baseCurrency": "{code} (tvoja osnovna valuta)",
+      "currencyPlaceholder": "Izaberi valutu",
+      "accountPlaceholder": "Izaberi račun",
+      "accountOption": "{name} ({currency})",
+      "accountNotTradableOption": "{name} (nije otvoren brokerski račun)",
+      "accountUnknownOption": "Račun koji nije na tvojoj listi",
+      "accountNotTradable": "Trgovina ne može da se proknjiži na ovaj račun: zatvoren je, gotovinski je ili nije investicioni račun.",
+      "accountUnknown": "Ovaj račun nije na tvojoj listi: možda je obrisan. Izaberi drugi.",
+      "defaultAccountLabel": "Podrazumevani račun",
+      "defaultAccountNone": "Bez podrazumevanog računa",
+      "defaultAccountHint": "Koristi se samo za poruku koja ne štampa tekst računa ili kad nema pravila. Nikad se ne koristi kad pravilo ima adresu u polju Prosledio. Bez podrazumevanog računa, poruka koja ne može da se smesti čeka tebe.",
+      "defaultAccountUnused": "Ovaj podrazumevani račun se nikad ne koristi, jer pravilo ima adresu u polju Prosledio. Izaberi bez podrazumevanog računa ili ukloni adrese.",
+      "markersHeading": "Oznake valute",
+      "markersHelp": "Tekst koji navodi valutu trgovine kad njeni iznosi to ne rade, kao što je red koji kaže da su iznosi u američkim dolarima pored golog $. Svaka oznaka se poredi sa svakim redom poruke ({star} je bilo koji tekst), a prva oznaka, redom, koja se poklopi određuje valutu. Oznake se koriste samo kada iznos ne navodi valutu.",
+      "markerMatchLabel": "Tekst oznake {marker}",
+      "markerMatchPlaceholder": "Na primer *U.S. dollars*",
+      "markerCurrencyLabel": "Valuta oznake {marker}",
+      "markerMoveUp": "Pomeri oznaku {marker} ranije",
+      "markerMoveDown": "Pomeri oznaku {marker} kasnije",
+      "markerRemove": "Ukloni oznaku {marker}",
+      "markerAdd": "Dodaj oznaku valute",
+      "markersMax": "Najviše {max} oznaka."
+    },
+    "discard": {
+      "label": "Poruke koje se poklapaju",
+      "read": "Čitaj ih",
+      "ignore": "Zanemari ih",
+      "delete": "Obriši ih",
+      "readHelp": "Profil čita svaku poruku koja mu odgovara pomoću obrazaca ispod.",
+      "ignoreHelp": "Svaka poruka koja odgovara ovom profilu zanemaruje se čim stigne: ne predlaže ništa. Za pošiljaoce čiju poštu nikad ne želiš da obrađuješ.",
+      "deleteHelp": "Svaka poruka koja odgovara ovom profilu briše se iz Monize-a čim stigne (ostaje u tvom poštanskom sandučetu). Obrisana poruka ne može da se vrati.",
+      "noReading": "Ovaj profil ne čita ništa, pa mu ne trebaju obrasci, kategorije ni poklapanje. Domeni pošiljaoca i reči naslova gore određuju koje poruke prihvata."
+    },
+    "preview": {
+      "label": "Pregled poruke",
+      "show": "Prikaži poruku",
+      "hide": "Sakrij poruku",
+      "heading": "Poruka dok pišeš profil",
+      "help": "Izaberi sačuvanu poruku. Ono što svaki obrazac čita označava se u njoj dok kucaš: polje koje uređuješ narandžasto, ostala plavo. Ništa se ne upisuje.",
+      "from": "Od",
+      "subject": "Naslov",
+      "viewLabel": "Prikaži poruku kao",
+      "viewHtml": "HTML",
+      "viewText": "Tekst",
+      "reading": "Ponovno čitanje poruke...",
+      "upToDate": "Ažurno",
+      "upToDateUnfinished": "Ažurno. Delovi profila koji još nisu gotovi nisu označeni.",
+      "legend": {
+        "label": "Šta je profil pročitao. Izaberi jednu stavku da je pronađeš u poruci.",
+        "items": "{count, plural, one {# stavka} few {# stavke} other {# stavki}}",
+        "section": "Odeljak stavki",
+        "fees": "Naknade"
+      },
+      "refused": "Oznake su iz ranije verzije profila: server ne može da pročita profil onakav kakav je sada.",
+      "failed": "Poruka nije mogla ponovo da se pročita, pa su oznake iz ranije verzije profila.",
+      "refusedFirst": "Server ne može da pročita profil onakav kakav je sada, pa još ništa nije označeno.",
+      "failedFirst": "Poruka nije mogla da se pročita profilom, pa još ništa nije označeno.",
+      "emailFailed": "Ova poruka nije mogla da se učita.",
+      "frameTitle": "Poruka sa označenim onim što profil čita",
+      "missingLines": "{count, plural, one {Red {lines} je označen} few {Redovi {lines} su označeni} other {Redovi {lines} su označeni}} samo u prikazu Tekst: HTML ove poruke {count, plural, one {ga ne sadrži} other {ih ne sadrži}}.",
+      "noLines": "Ova poruka nema redova za čitanje.",
+      "noHtmlLines": "Ovaj profil čita HTML deo, a ova poruka ga nema.",
+      "linesLabel": "Redovi koje profil čita, numerisani"
+    },
+    "invalidDialog": {
+      "title": "Ovaj profil još ne može da se sačuva",
+      "body": "Nešto što profilu treba nedostaje ili nije ispravno. Navedeno je ispod obrasca. Ono što gotovi delovi čitaju i dalje je označeno u poruci.",
+      "show": "Prikaži šta treba ispraviti"
+    }
+  },
+  "problems": {
+    "heading": "Definicija profila nije ispravna:",
+    "item": "{where}: {problem}",
+    "paths": {
+      "definition": "Definicija",
+      "line": "{field}, red {line}",
+      "rule": "Pravilo kategorije {rule}, {part}",
+      "entryPart": "{field}, unos {line}, {part}",
+      "skipLine": "Red za preskakanje {line}",
+      "recordStep": "Korak zapisa {step}",
+      "recordStepPart": "Korak zapisa {step}, {part}",
+      "recordAlternative": "Korak zapisa {step}, alternativa {alternative}",
+      "accountRule": "Pravilo računa {rule}",
+      "accountRulePart": "Pravilo računa {rule}, {part}",
+      "currencyMarker": "Oznaka valute {marker}",
+      "currencyMarkerPart": "Oznaka valute {marker}, {part}"
+    },
+    "fields": {
+      "orderId": "Obrasci za broj porudžbine",
+      "total": "Obrasci za ukupan iznos",
+      "shipping": "Obrasci za dostavu",
+      "discount": "Obrasci za popust",
+      "itemPatterns": "Obrasci za stavke",
+      "startAfter": "Stavke počinju posle",
+      "stopAt": "Stavke se završavaju na",
+      "items": "Stavke",
+      "categoryRules": "Pravila kategorija",
+      "rulePattern": "obrazac",
+      "ruleCategory": "kategorija",
+      "defaultCategory": "Podrazumevana kategorija",
+      "shippingCategory": "Kategorija dostave",
+      "feesCategory": "Kategorija naknada",
+      "balanceTolerance": "Tolerancija salda",
+      "fees": "Obrasci za naknade",
+      "skipLines": "Redovi za preskakanje",
+      "record": "Zapis",
+      "label": "oznaka",
+      "value": "vrednost",
+      "within": "unutar",
+      "line": "red",
+      "optional": "opciono",
+      "paid": "Obrasci za plaćeno",
+      "payee": "Obrasci za trgovca",
+      "requireLine": "Obavezni redovi",
+      "skipIfLine": "Redovi koji preskaču poruku",
+      "waitIfLine": "Redovi koji zadržavaju poruku",
+      "source": "Izvor redova",
+      "single": "Jedna stavka",
+      "singleName": "Naziv jedne stavke",
+      "joinWrapped": "Spoji prelomljene redove",
+      "ruleField": "polje",
+      "reference": "Obrasci za referencu",
+      "match": "Odeljak poklapanja",
+      "matchBy": "Strategije poklapanja",
+      "matchReferenceIn": "Polja u kojima se traži referenca",
+      "matchDaysBefore": "Dana pre kupovine",
+      "matchDaysAfter": "Dana posle kupovine",
+      "matchTolerance": "Tolerancija iznosa",
+      "tag": "Oznaka",
+      "aiCategories": "AI kategorije",
+      "trade": "Odeljak trgovine",
+      "tradeAction": "Obrasci za radnju",
+      "tradeSymbol": "Obrasci za hartiju od vrednosti",
+      "tradeQuantity": "Obrasci za broj hartija",
+      "tradeTotal": "Obrasci za ukupan iznos trgovine",
+      "tradePrice": "Obrasci za cenu po hartiji",
+      "tradeCommission": "Obrasci za proviziju",
+      "tradeDate": "Obrasci za datum trgovine",
+      "tradeAccount": "Obrasci za račun",
+      "accountRules": "Pravila računa",
+      "currencyMarkers": "Oznake valute",
+      "defaultAccount": "Podrazumevani račun",
+      "ruleAccount": "račun",
+      "ruleCurrency": "valuta",
+      "ruleForwardedBy": "prosledio",
+      "ruleIgnore": "zanemari",
+      "role": "Uloga profila",
+      "link": "Odeljak veze",
+      "linkDaysBefore": "Dana pre otplate",
+      "linkFromDomains": "Domeni pošiljaoca poruka o kupovini",
+      "linkKey": "Obrasci za ključ veze"
+    },
+    "codes": {
+      "not_object": "nije ispravna definicija",
+      "unknown_key": "nije nešto što profil može da ima",
+      "unsupported_version": "je verzija koju ovaj server ne čita (koristi verziju 2)",
+      "invalid_type": "ima pogrešnu vrstu vrednosti",
+      "empty": "ne sme biti prazno",
+      "too_many": "ima previše unosa (najviše {max})",
+      "too_long": "je predugačko (najviše {max} znakova)",
+      "control_character": "sadrži kontrolni znak",
+      "malformed_capture": "ima zahvat u vitičastim zagradama koji nije ispravan",
+      "too_many_captures": "ima previše zahvata",
+      "duplicate_capture": "dvaput koristi isti naziv zahvata",
+      "capture_not_allowed": "koristi naziv zahvata koji ovo polje ne prihvata",
+      "capture_missing": "nema zahvat koji ovom polju treba",
+      "capture_conflict": "zahvata i ukupan iznos reda i jediničnu cenu. Koristi jedno od to dvoje.",
+      "invalid_uuid": "nije ispravna kategorija",
+      "out_of_range": "mora biti ceo broj od 1 do {max}",
+      "items_patterns_and_record": "ima i obrasce i zapis. Koristi jedno od to dvoje.",
+      "items_shape_missing": "treba ili obrasce ili zapis",
+      "skip_lines_need_record": "može da se koristi samo zajedno sa zapisom",
+      "record_name_missing": "mora zahvatiti {capture} u jednom od svojih koraka",
+      "items_single_conflict": "ima jednu stavku pored obrazaca ili zapisa. Koristi jedno od to dvoje.",
+      "join_wrapped_needs_patterns": "radi samo sa obrascima za stavke",
+      "invalid_value": "ima vrednost koju ovo polje ne prihvata",
+      "duplicate_entry": "dvaput navodi isti unos",
+      "reference_field_missing": "traži obrasce za referencu (strategija reference je uključena)",
+      "out_of_range_days": "mora biti ceo broj od 0 do {max}",
+      "out_of_range_tolerance": "mora biti iznos od 0,00 do {max}",
+      "trade_conflict": "ne može da bude u profilu brokerske trgovine, koji čita samo trgovinu",
+      "trade_amount_missing": "traži obrasce za ukupan iznos ili cenu (bar jedno od to dvoje)",
+      "trade_account_missing": "traži podrazumevani račun ili pravila računa",
+      "invalid_currency": "nije troslovna oznaka valute, kao što je USD",
+      "invalid_email": "nije adresa e-pošte, kao što je name@example.com",
+      "account_with_ignore": "navodi račun i takođe zanemaruje poruku. Koristi jedno od to dvoje.",
+      "ignore_needs_forwarder": "traži adresu e-pošte, jer bi pravilo koje zanemaruje poruke bez nje zanemarilo svačiju kopiju",
+      "too_many_lines": "se proteže na previše redova (najviše {max})",
+      "line_break_not_allowed": "poredi se sa jednim tekstom (nazivom stavke, trgovcem ili računom), pa ne može da se proteže na više redova",
+      "invalid_uuid_account": "nije ispravan račun",
+      "role_invalid": "mora biti standalone, component ili settlement",
+      "link_key_requires_component": "može da se koristi samo kad je uloga component",
+      "link_key_missing": "je potrebno kad je uloga component",
+      "link_capture_requires_settlement": "koristi zahvat veze ili rate, koji prihvata samo settlement profil",
+      "link_requires_settlement": "može da se koristi samo kad je uloga settlement",
+      "link_domain_invalid": "nije ispravan domen pošiljaoca (najviše {max} domena)",
+      "link_days_invalid": "mora biti ceo broj od 0 do {max}",
+      "role_trade_conflict": "ne može biti component ili settlement u profilu brokerske trgovine, koji čita samo trgovinu"
+    }
+  },
+  "test": {
+    "heading": "Test na sačuvanoj poruci",
+    "help": "Čita poruku izabranu u pregledu profilom kakav je sada, sačuvanim ili ne, i prikazuje šta bi bilo pronađeno i koju bi transakciju poklopilo. Ništa se ne upisuje.",
+    "loadFailed": "Sačuvane poruke nisu mogle da se učitaju, pa još nema na čemu da se testira.",
+    "noReceipts": "Još nema sačuvanih poruka. Prvo proveri poštansko sanduče.",
+    "receiptLabel": "Poruka",
+    "choosePlaceholder": "Izaberi poruku",
+    "receiptOption": "{subject} od {sender} ({date})",
+    "button": "Testiraj",
+    "failed": "Test nije uspeo",
+    "forwardedBy": "Automatski prosledio {address}.",
+    "noForwarder": "Na ovoj poruci nije pronađen automatski prosleđivač, pa se pravilo sa adresom u polju „Prosledio“ ne može poklopiti sa njom. Mogući uzroci: poruka je sačuvana pre ove funkcije, prosleđena je ručno, prosleđena je preko više osoba ili njeno zaglavlje drugačije piše adresu poštanskog sandučeta.",
+    "matchHeading": "Poklapanje transakcije",
+    "matched": "Povezala bi transakciju od {date} na iznos {amount} ({payee}), pronađenu po: {how}.",
+    "matchKinds": {
+      "order_id": "broju porudžbine",
+      "amount_payee": "iznosu i primaocu",
+      "amount_only": "iznosu",
+      "manual": "tvom izboru",
+      "reference": "referenci",
+      "amount_date": "iznosu i datumu"
+    },
+    "noPayee": "bez primaoca",
+    "ambiguous": "{count, plural, one {# transakcija odgovara} few {# transakcije odgovaraju} other {# transakcija odgovara}} podjednako dobro, pa nijedna neće biti povezana dok ne izabereš.",
+    "unmatched": "Nijedna transakcija se ne poklapa, od {count, plural, one {# kandidata} few {# kandidata} other {# kandidata}}.",
+    "jsonInvalid": "JSON nije ispravan, pa još nema šta da se testira.",
+    "component": {
+      "heading": "Poruka o kupovini (komponenta): ključ veze {linkKey}",
+      "noLinkKey": "Poruka o kupovini (komponenta): nije pročitan nijedan ključ veze, pa je nijedna poruka o otplati ne može pronaći.",
+      "noneWaiting": "Nijedna poruka o otplati ne čeka ovaj ključ veze.",
+      "waiting": "{count, plural, one {# poruka o otplati čeka} few {# poruke o otplati čekaju} other {# poruka o otplati čeka}} ovaj ključ veze:",
+      "settlement": "{subject} ({date})"
+    },
+    "outcome": {
+      "not_applicable": "Ovaj profil ne bi pročitao ovu poruku: nijedan njen obavezan red nije u njoj, pa bi se probao sledeći profil za pošiljaoca.",
+      "skip_line": "Ovaj profil bi odložio ovu poruku: u njoj je red po kom preskače.",
+      "wait_line": "Ovaj profil bi zadržao ovu poruku: red kaže da porudžbina nije konačna, pa se čita ponovo kasnije.",
+      "discard_ignore": "Ovaj profil bi zanemario ovu poruku: zanemaruje svaku poruku koja mu odgovara.",
+      "discard_delete": "Ovaj profil bi obrisao ovu poruku: briše svaku poruku koja mu odgovara.",
+      "no_html": "Ovaj profil čita HTML deo poruke, a ova poruka ga nema, pa bi bila označena kao nečitljiva (bez HTML-a)."
+    },
+    "matchedBy": {
+      "heading": "Poklopljeno po",
+      "none": "Iz ove poruke nije pročitana nijedna vrednost.",
+      "fields": {
+        "orderId": "Broj porudžbine",
+        "total": "Ukupno",
+        "paid": "Plaćeno",
+        "shipping": "Dostava",
+        "discount": "Popust",
+        "payee": "Trgovac",
+        "requireLine": "Obavezni red",
+        "skipIfLine": "Red za preskakanje",
+        "waitIfLine": "Red za čekanje",
+        "reference": "Referenca",
+        "linkKey": "Ključ veze",
+        "action": "Radnja",
+        "symbol": "Hartija od vrednosti",
+        "quantity": "Broj hartija",
+        "price": "Cena",
+        "commission": "Provizija",
+        "date": "Datum",
+        "account": "Račun",
+        "currency": "Oznaka valute"
+      },
+      "entryLine": "unos {entry} ({pattern}), red {line}: {text}",
+      "entrySubject": "unos {entry} ({pattern}), naslov: {text}",
+      "entryLines": "unos {entry} ({pattern}), redovi {first} do {last}:",
+      "blockLine": "red {line}: {text}",
+      "labelled": "unos {entry}, oznaka {label} u redu {labelLine} ({labelText}), vrednost {pattern} u redu {line}: {text}",
+      "item": "Stavka {number}",
+      "itemLine": "{pattern}, red {line}: {text}"
+    },
+    "trace": {
+      "heading": "Šta je poredilac pogledao",
+      "window": "Transakcije od {from} do {to} ({before} dana pre, {after} dana posle kupovine): {considered, plural, one {razmotrena # } few {razmotrene #} other {razmotreno #}}.",
+      "tolerance": "Iznos može da se razlikuje za {amount}.",
+      "attempt": "{position}. {name}",
+      "kept": "{count, plural, =0 {nije zadržana nijedna} one {zadržana # transakcija} few {zadržane # transakcije} other {zadržano # transakcija}}",
+      "decided": "Odlučeno",
+      "transaction": "{date}, {amount}, {payee}",
+      "noPayee": "bez primaoca",
+      "strategies": {
+        "reference": "Referenca",
+        "orderId": "Broj porudžbine",
+        "amount_payee": "Iznos i primalac",
+        "amount_date": "Iznos i datum"
+      }
+    },
+    "testing": "Testiranje: {subject} od {sender} ({date})",
+    "chooseInPreview": "Izaberi poruku u pregledu da na njoj testiraš profil."
+  },
+  "parsed": {
+    "notFound": "Nije pronađeno",
+    "noCategory": "Bez kategorije",
+    "unknownCategory": "Nepoznata kategorija",
+    "categoryUnavailable": "Kategorije nisu učitane",
+    "noItems": "Nijedna stavka nije pročitana.",
+    "orderId": "Broj porudžbine",
+    "total": "Ukupno",
+    "shipping": "Dostava",
+    "discount": "Popust",
+    "columns": {
+      "item": "Stavka",
+      "qty": "Kol.",
+      "amount": "Iznos",
+      "category": "Kategorija"
+    },
+    "complete": "Pročitano u celosti",
+    "incomplete": "Nije pročitano u celosti",
+    "reasons": {
+      "no_total": "Poruka ne navodi ukupan iznos.",
+      "no_items": "Nijedna stavka nije pronađena.",
+      "items_unbalanced": "Stavke se ne sabiraju u ukupan iznos.",
+      "items_uncategorized": "Neke stavke nemaju kategoriju.",
+      "shipping_uncategorized": "Red dostave nema kategoriju.",
+      "item_amount_missing": "Stavka nema iznos, a poruka nema jedinstven ukupan iznos koji bi joj dodelila."
+    },
+    "readByAi": "Pročitao AI",
+    "readFromStructuredData": "Pročitano iz strukturiranih podataka",
+    "paid": "Plaćeno",
+    "payee": "Trgovac",
+    "reference": "Referenca",
+    "categoryByAi": "AI",
+    "linkKey": "Ključ veze",
+    "kinds": {
+      "shipping": "Dostava",
+      "fee": "Naknada",
+      "discount": "Popust"
+    },
+    "parts": {
+      "heading": "Delovi",
+      "part": "Deo",
+      "link": "Veza",
+      "outcome": "Rezultat",
+      "noLink": "Bez veze",
+      "component": "Poruka o kupovini: {subject} ({date}).",
+      "componentProfile": "Profil: {name}.",
+      "componentNet": "Ukupno za kupovinu: {amount}.",
+      "taken": "Već iskorišćeno: {amount}."
+    },
+    "linkOutcomes": {
+      "no_link": "Deo nema vezu, pa ostaje jedan red.",
+      "not_found": "Za ovu vezu nije pronađena poruka o kupovini, pa deo ostaje jedan red.",
+      "component_incomplete": "Poruka o kupovini nije pročitana u celosti, pa deo ostaje jedan red.",
+      "component_used": "Druge otplate su već iskoristile celu kupovinu, pa deo ostaje jedan red.",
+      "joined": "Zamenjeno redovima poruke o kupovini.",
+      "scaled": "Zamenjeno redovima poruke o kupovini, srazmerno ovom delu.",
+      "amount_exceeds": "Deo je veći od onoga što je ostalo od kupovine, pa ostaje jedan red."
+    }
+  },
+  "state": {
+    "pending": "Čeka čitanje",
+    "skipped": "Preskočeno",
+    "no_parser": "Nema profila",
+    "parse_failed": "Nije moglo da se pročita",
+    "unmatched": "Transakcija nije pronađena",
+    "ambiguous": "Odgovara više transakcija",
+    "review_conflict": "Drugi zahtev je otvoren",
+    "ignored": "Zanemareno",
+    "proposed": "Čeka odobrenje",
+    "applied": "Primenjeno",
+    "dismissed": "Odbačeno",
+    "expired": "Isteklo",
+    "pending_ai": "Čeka AI",
+    "request_missing": "Zahtev nedostaje",
+    "component": "Čeka svoju otplatu",
+    "tracking": "Praćenje"
+  },
+  "receipts": {
+    "loading": "Učitavanje poruka",
+    "links": {
+      "reviewInbox": "Otvori AI sanduče za pregled",
+      "settings": "Podešavanja poštanskog sandučeta"
+    },
+    "filter": {
+      "label": "Filtriraj po stanju",
+      "option": "{label} ({count})",
+      "all": "Sve",
+      "pending": "Čeka čitanje",
+      "skipped": "Preskočeno",
+      "no_parser": "Nema profila",
+      "parse_failed": "Nije moglo da se pročita",
+      "unmatched": "Transakcija nije pronađena",
+      "ambiguous": "Odgovara više transakcija",
+      "review_conflict": "Drugi zahtev je otvoren",
+      "review": "U pregledu",
+      "ignored": "Zanemareno",
+      "component": "Čeka otplatu"
+    },
+    "search": {
+      "label": "Pretraži poruke",
+      "placeholder": "Pretraži po naslovu, pošiljaocu ili sadržaju...",
+      "in": "Pretraži u",
+      "fields": {
+        "all": "Sva polja",
+        "subject": "Naslov",
+        "sender": "Pošiljalac",
+        "body": "Sadržaj"
+      },
+      "from": "Od datuma",
+      "to": "Do datuma",
+      "rangeBackwards": "Krajnji datum je pre početnog. Opseg datuma nije primenjen.",
+      "clear": "Obriši pretragu"
+    },
+    "domainFilter": {
+      "label": "Domen pošiljaoca",
+      "all": "Svi pošiljaoci",
+      "option": "{domain} ({count})",
+      "unknown": "Brojevi poruka po pošiljaocu nisu mogli da se učitaju.",
+      "help": "Prikazane su poruke sa domena {domain} i njegovih poddomena. Izaberi nekoliko njih da sastaviš jedan profil za pošiljaoca.",
+      "waitingForAi": "Čeka AI"
+    },
+    "columns": {
+      "select": "Izaberi",
+      "date": "Datum",
+      "email": "Poruka",
+      "transaction": "Transakcija",
+      "state": "Stanje",
+      "actions": "Radnje"
+    },
+    "transactionSummary": "{date}, {amount}, {payee}",
+    "noPayee": "bez primaoca",
+    "noTransaction": "Još nijedna",
+    "error": {
+      "title": "Poruke nisu mogle da se učitaju",
+      "body": "Zahtev nije uspeo, pa se još ništa ne zna o tvojim porukama. Pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "empty": {
+      "title": "Nema poruka",
+      "body": "Potvrde porudžbina pojavljuju se ovde čim se poštansko sanduče pročita.",
+      "filteredTitle": "Nema poruka u ovom stanju",
+      "filteredBody": "Izaberi drugo stanje da vidiš ostale.",
+      "searchTitle": "Nijedna poruka ne odgovara pretrazi",
+      "searchBody": "Promeni reči ili datume ili obriši pretragu da vidiš sve poruke.",
+      "noMailboxBody": "Još nije povezano nijedno poštansko sanduče. Poveži jedno da počneš da čitaš potvrde porudžbina.",
+      "connectButton": "Poveži poštansko sanduče"
+    },
+    "actions": {
+      "view": "Prikaži",
+      "reprocess": "Obradi ponovo",
+      "link": "Izaberi transakciju",
+      "recognizeAi": "Prepoznaj pomoću AI",
+      "recognizeTradeAi": "Prepoznaj kao trgovinu pomoću AI",
+      "approve": "Odobri",
+      "draftParser": "Pripremi profil pomoću AI",
+      "createParser": "Napravi profil",
+      "ignore": "Zanemari",
+      "reviewTrade": "Pregledaj u sandučetu"
+    },
+    "toasts": {
+      "approved": "Predlog je odobren",
+      "approveFailed": "Predlog nije mogao da se odobri",
+      "reprocessed": "Poruka je ponovo obrađena",
+      "reprocessedTracking": "Poruka je ponovo obrađena: poklopljena sa transakcijom, sada se prati njena isporuka",
+      "reprocessFailed": "Poruka nije mogla ponovo da se obradi",
+      "ignored": "Poruka je zanemarena",
+      "ignoreFailed": "Poruka nije mogla da se zanemari",
+      "deleted": "Poruka je obrisana",
+      "deleteFailed": "Poruka nije mogla da se obriše"
+    },
+    "ignoreDialog": {
+      "title": "Zanemariti ovu poruku?",
+      "message": "Poruka {subject} neće predlagati ništa, a njen otvoreni zahtev za pregled biće odbačen.",
+      "confirm": "Zanemari"
+    },
+    "deleteDialog": {
+      "title": "Obrisati ovu poruku?",
+      "message": "Sačuvana poruka {subject} biće obrisana, a njen otvoreni zahtev za pregled odbačen. Poruka u poštanskom sandučetu se ne dira, a kasnija provera je neće ponovo preuzeti."
+    },
+    "selection": {
+      "label": "Izabrane poruke",
+      "select": "Izaberi {subject}",
+      "selectAll": "Izaberi sve poruke na ovoj listi",
+      "count": "{count, plural, one {# poruka izabrana} few {# poruke izabrane} other {# poruka izabrano}}",
+      "draftButton": "Pripremi profil pomoću AI ({count})",
+      "clear": "Poništi izbor",
+      "deleteButton": "Obriši ({count})",
+      "ignoreButton": "Zanemari ({count})",
+      "pageSelected": "Svih {count} na ovoj stranici je izabrano.",
+      "selectAllMatching": "Izaberi svih {total} koje odgovaraju ovom filteru.",
+      "allMatchingSelected": "Svih {total} poruka koje odgovaraju ovom filteru je izabrano.",
+      "hiddenSelected": "{hidden, plural, one {# od izabranih poruka nije prikazana na ovoj listi.} few {# od izabranih poruka nisu prikazane na ovoj listi.} other {# od izabranih poruka nije prikazano na ovoj listi.}}",
+      "reprocessButton": "Obradi ponovo ({count})",
+      "restoreButton": "Vrati zanemarene ({count})",
+      "restoreButtonAll": "Vrati zanemarene",
+      "approveButton": "Odobri predloge ({count})",
+      "approveButtonAll": "Odobri predloge",
+      "progress": "Obrađeno {processed}, preostalo {remaining}",
+      "progressStarting": "Pokretanje",
+      "stop": "Zaustavi",
+      "narrowedSelected": "Izabrano je {total} poruka: svaka koja odgovara ovom filteru, osim onih izuzetih ispod.",
+      "deselect": {
+        "label": "Poništi izbor po",
+        "state": "Stanje: {state}",
+        "sender": "Pošiljalac: {domain}",
+        "before": "Primljeno pre određenog dana",
+        "after": "Primljeno posle određenog dana",
+        "beforeLabel": "Poništi izbor poruka primljenih pre",
+        "afterLabel": "Poništi izbor poruka primljenih posle",
+        "apply": "Poništi izbor",
+        "cancel": "Otkaži"
+      },
+      "exclusion": {
+        "label": "Izuzeto iz izbora",
+        "state": "Nije u stanju {state}",
+        "sender": "Nije od {domain}",
+        "from": "Primljeno na dan {date} ili posle",
+        "to": "Primljeno na dan {date} ili pre",
+        "remove": "Vrati: {label}"
+      },
+      "draftBlocked": {
+        "skipped": "Poruka koja nije mogla da se pročita nema tekst iz kog bi se pripremio profil. Ukloni je iz izbora da koristiš ovo.",
+        "allMatching": "Profil se priprema iz poruka koje sam izabereš, najviše {max}. Poništi ovaj izbor i izaberi do {max} poruka.",
+        "mixedKinds": "Izabrane poruke mešaju potvrde trgovine i poruke o porudžbinama. Profil čita jednu vrstu, pa izaberi samo potvrde trgovine ili samo poruke o porudžbinama.",
+        "tooManyPerDomain": "Može se koristiti najviše {perDomain} poruka od jednog pošiljaoca. Izaberi {perDomain} ili manje poruka od svakog pošiljaoca ({domains}).",
+        "tooManyDomains": "Zajedno se može koristiti najviše {maxDomains} pošiljalaca ({domains}). Izaberi poruke od {maxDomains} pošiljalaca ili manje.",
+        "tradeOneDomain": "Profil trgovine čita poruke jednog pošiljaoca ({domains}). Izaberi potvrde trgovine od jednog pošiljaoca."
+      }
+    },
+    "pager": {
+      "itemName": "poruka",
+      "total": "{count, plural, one {# poruka} few {# poruke} other {# poruka}}",
+      "page": "Stranica {page}"
+    },
+    "draft": {
+      "failed": "Sastavljanje profila nije moglo da se pokrene",
+      "queued": "U redu čekanja: zahtev čeka u AI sandučetu za pregled na agenta. Nijedan asistent trenutno nije dostupan da odgovori.",
+      "handoffFailed": "Zahtev je u redu čekanja, ali poruke nisu mogle da se otvore u ćaskanju. Čeka u AI sandučetu za pregled na agenta.",
+      "inboxLink": "Otvori AI sanduče za pregled",
+      "opened": "Ćaskanje je otvoreno sa priloženim porukama. Pročitaj poruku i pritisni Pošalji.",
+      "chatPrompt": "Napravi profil potvrde iz e-pošte za {count, plural, one {ovu poruku o porudžbini} few {ove # poruke o porudžbini} other {ovih # poruka o porudžbini}} od {domain}. Preuzmi zahtev AI pregleda {requestId}, testiraj svoj profil na svakoj priloženoj poruci alatom email_receipt_parsers, ispravljaj ga dok se svaka ne pročita u celosti, pa ga sačuvaj kao nacrt za zahtev {requestId}.",
+      "mixedKinds": "Izabrane poruke mešaju potvrde trgovine i poruke o porudžbinama. Profil čita jednu vrstu, pa izaberi samo potvrde trgovine ili samo poruke o porudžbinama.",
+      "chatPromptTrade": "Napravi profil trgovine za {count, plural, one {ovu poruku sa potvrdom trgovine} few {ove # poruke sa potvrdom trgovine} other {ovih # poruka sa potvrdom trgovine}} od {domain}. Preuzmi zahtev AI pregleda {requestId}, testiraj svoj profil na svakoj priloženoj poruci alatom email_receipt_parsers, ispravljaj ga dok svaka ne pročita celu trgovinu, pa ga sačuvaj kao nacrt za zahtev {requestId}."
+    },
+    "tradeBadge": "Trgovina",
+    "bulkDialog": {
+      "delete": {
+        "title": "Obrisati poruke?",
+        "message": "{count, plural, one {Obrisati # poruku} few {Obrisati # poruke} other {Obrisati # poruka}}{scope, select, both { od {domain} u stanju {status}} domain { od {domain}} status { u stanju {status}} other {}}? Ovo se ne može poništiti. Da zadržiš poruke i spriječiš da išta predlažu, umesto toga izaberi Zanemari. Poruke povezane sa transakcijom se zadržavaju."
+      },
+      "ignore": {
+        "title": "Zanemariti poruke?",
+        "message": "{count, plural, one {Zanemariti # poruku} few {Zanemariti # poruke} other {Zanemariti # poruka}}{scope, select, both { od {domain} u stanju {status}} domain { od {domain}} status { u stanju {status}} other {}}? Neće predlagati ništa, a njihovi otvoreni zahtevi za pregled biće odbačeni. Poruke povezane sa transakcijom ostaju kakve jesu.",
+        "confirm": "Zanemari"
+      },
+      "countChanged": "Broj poruka koje odgovaraju sada je {count}. Ništa nije promenjeno. Proveri broj i potvrdi ponovo.",
+      "approve": {
+        "title": "Odobriti predloge?",
+        "message": "{count, plural, one {Odobriti # predlog} few {Odobriti # predloga} other {Odobriti # predloga}}? Svaki se primenjuje kao što to radi dugme Potvrdi u AI sandučetu za pregled.",
+        "trades": "{count, plural, one {# poruka o trgovini je izostavljena. Odobri je na njenoj kartici u AI sandučetu za pregled.} few {# poruke o trgovini su izostavljene. Odobri ih na njihovim karticama u AI sandučetu za pregled.} other {# poruka o trgovini je izostavljeno. Odobri ih na njihovim karticama u AI sandučetu za pregled.}}",
+        "confirm": "Odobri"
+      },
+      "searchNote": "Uključene su samo poruke koje odgovaraju pretrazi.",
+      "narrowedNote": "Poruke izuzete iz izbora se ne dodiruju."
+    },
+    "bulk": {
+      "result": {
+        "deleted": "{count, plural, one {# poruka obrisana.} few {# poruke obrisane.} other {# poruka obrisano.}}",
+        "ignored": "{count, plural, one {# poruka zanemarena.} few {# poruke zanemarene.} other {# poruka zanemareno.}}",
+        "unchanged": "{count, plural, one {# poruka je već bila zanemarena.} few {# poruke su već bile zanemarene.} other {# poruka je već bilo zanemareno.}}",
+        "notIgnorable": "{count, plural, one {# poruka nije mogla da se zanemari: nije mogla da se pročita ili je njen predlog već primenjen.} few {# poruke nisu mogle da se zanemare: nisu mogle da se pročitaju ili su njihovi predlozi već primenjeni.} other {# poruka nije moglo da se zanemari: nisu mogle da se pročitaju ili su njihovi predlozi već primenjeni.}}",
+        "skippedLinked": "{count, plural, one {# poruka povezana sa transakcijom je zadržana.} few {# poruke povezane sa transakcijom su zadržane.} other {# poruka povezanih sa transakcijom je zadržano.}}",
+        "reprocessed": "{count, plural, one {# poruka ponovo obrađena.} few {# poruke ponovo obrađene.} other {# poruka ponovo obrađeno.}}",
+        "restored": "{count, plural, one {# zanemarena poruka ponovo pročitana.} few {# zanemarene poruke ponovo pročitane.} other {# zanemarenih poruka ponovo pročitano.}}",
+        "reprocessFailed": "{count, plural, one {# poruka nije uspela.} few {# poruke nisu uspele.} other {# poruka nije uspelo.}}",
+        "stopped": "Zaustavljeno. {count, plural, one {# poruka je ostala neobrađena.} few {# poruke su ostale neobrađene.} other {# poruka je ostalo neobrađeno.}}",
+        "approved": "{count, plural, one {# predlog odobren.} few {# predloga odobrena.} other {# predloga odobreno.}}",
+        "approveFailed": "{count, plural, one {# predlog nije mogao da se odobri.} few {# predloga nisu mogla da se odobre.} other {# predloga nije moglo da se odobri.}}"
+      },
+      "deleteFailed": "Poruke nisu mogle da se obrišu",
+      "ignoreFailed": "Poruke nisu mogle da se zanemare",
+      "noneLeft": "Nijedna poruka više ne odgovara. Ništa nije promenjeno.",
+      "reprocessFailed": "Poruke nisu mogle ponovo da se obrade",
+      "approveFailed": "Predlozi nisu mogli da se odobre",
+      "noApprovable": "Nijedan predlog u ovom izboru ne može da se odobri.",
+      "narrowFailed": "Poruke nisu mogle da se izbroje. Promena nije primenjena."
+    },
+    "linkedDraftDialog": {
+      "title": "Sastaviti povezane profile?",
+      "message": "Izabrao si poruke od više pošiljalaca: {domains}. Koristi ovo samo kada su činjenice jedne bankovne transakcije raspoređene u porukama više pošiljalaca, na primer prodavnice i njenog provajdera odloženog plaćanja ili prodavnice i platnog prolaza. Za nacrte profila nepovezanih prodavnica otkaži i sastavljaj jedan domen po jedan. Zahtev prima najviše {perDomain} poruka po pošiljaocu i najviše {maxDomains} pošiljalaca.",
+      "domainEntry": "{domain} ({count, plural, one {# poruka} few {# poruke} other {# poruka}})",
+      "confirm": "Sastavi povezane profile"
+    }
+  },
+  "detail": {
+    "title": "Potvrda iz e-pošte",
+    "loading": "Učitavanje poruke",
+    "error": {
+      "title": "Poruka nije mogla da se učita",
+      "body": "Zahtev nije uspeo. Pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "from": "Od",
+    "received": "Primljeno",
+    "forwardedBy": "Prosledio",
+    "originalSent": "Poslala prodavnica",
+    "subject": "Naslov",
+    "state": "Stanje",
+    "parser": "Profil",
+    "noParser": "Nema",
+    "structuredSource": "Strukturirani podaci",
+    "matchedBy": "Poklopljeno po",
+    "matchKinds": {
+      "order_id": "Broj porudžbine",
+      "amount_payee": "Iznos i primalac",
+      "amount_only": "Iznos",
+      "manual": "Tvoj izbor",
+      "reference": "Referenca",
+      "amount_date": "Iznos i datum"
+    },
+    "transaction": "Transakcija",
+    "transactionSummary": "{date}, {amount}, {payee}",
+    "noPayee": "bez primaoca",
+    "viewTransaction": "Prikaži transakciju",
+    "noTransaction": "Još nijedna",
+    "reasons": {
+      "too_large": "Poruka je veća od ograničenja veličine, pa je sačuvana bez čitanja.",
+      "undecodable": "Poruka nije mogla da se dekodira, pa je sačuvana bez čitanja.",
+      "draft_failed": "AI nije mogao da sastavi profil za ovog pošiljaoca.",
+      "parser_invalid": "Profil za ovog pošiljaoca nije ispravan. Izmeni ga u podešavanjima profila.",
+      "no_total": "Profil nije pronašao ukupan iznos u ovoj poruci.",
+      "no_items": "Profil nije pronašao nijednu stavku.",
+      "items_unbalanced": "Stavke se ne sabiraju u ukupan iznos.",
+      "items_uncategorized": "Neke stavke nemaju kategoriju.",
+      "shipping_uncategorized": "Red dostave nema kategoriju.",
+      "amount_differs": "Pročitani ukupan iznos se razlikuje od iznosa transakcije, pa se predlaže samo opis.",
+      "proposal_fallback": "Predlog po stavkama je odbijen, pa se predlaže samo opis.",
+      "nothing_to_propose": "Poruka ne dodaje ništa ovoj transakciji.",
+      "proposal_refused": "Predlog je odbijen, pa ništa nije predloženo.",
+      "skip_line": "Pronađen je red po kom ovaj profil preskače, pa je poruka zanemarena.",
+      "wait_line": "Red kaže da porudžbina još nije konačna, pa će poruka biti ponovo pročitana kasnije.",
+      "profile_ignore": "Profil ove poruke zanemaruje svaku poruku koja mu odgovara.",
+      "no_html": "Ovaj profil čita HTML deo poruke, a ova poruka ga nema.",
+      "schema_org": "Profil nije bio potreban: porudžbina je pročitana iz strukturiranih podataka (schema.org) u poruci.",
+      "item_amount_missing": "Stavka nema iznos, a poruka nema jedinstven ukupan iznos koji bi joj dodelila.",
+      "trade_no_action": "Profil u ovoj poruci nije pronašao kupovinu, prodaju, dividendu ni reinvestiranje.",
+      "trade_no_symbol": "Profil u ovoj poruci nije pronašao hartiju od vrednosti.",
+      "trade_no_quantity": "Profil u ovoj poruci nije pronašao broj hartija, koji treba kupovini, prodaji ili reinvestiranoj dividendi.",
+      "trade_no_amount": "Profil u ovoj poruci nije pronašao ni ukupan iznos ni cenu.",
+      "trade_no_account": "Profil nije mogao da utvrdi za koji račun je ova trgovina.",
+      "trade_exists": "Tvoji računi već sadrže ovu trgovinu, pa ništa nije predloženo.",
+      "trade_linked": "Povezano sa transakcijom koju prijavljuje, pa ništa nije predloženo.",
+      "trade_no_currency": "Profil nije mogao da utvrdi u kojoj valuti je ova trgovina, pa nije mogao da izabere njen račun.",
+      "trade_rule_ignored": "Pravilo računa zanemaruje ovu poruku, pa ništa nije predloženo.",
+      "awaiting_settlement": "Poruka o kupovini je sačuvana. Čeka poruku o otplati koja je plaća.",
+      "settled": "Poruka o kupovini je sačuvana. Poruke o otplati spojene sa njom plaćaju ceo njen iznos.",
+      "instalment": "Poruka o kupovini je sačuvana. Otplate su platile deo; ostatak tek treba platiti.",
+      "partially_linked": "Neki delovi ove otplate još nemaju poruku o kupovini. Prikazani su kao po jedan red.",
+      "enriched_by_other": "Poklopljenu transakciju je već obogatila druga poruka. Otvori je i koristi Poveži da zameniš to obogaćivanje ili zanemari ovu poruku.",
+      "no_link_key": "Ova poruka o kupovini nema ključ veze, pa je nijedna otplata ne može pronaći."
+    },
+    "reasonUnknown": "Razlog: {reason}",
+    "requestNote": "Zahtev za pregled ({state}): {note}",
+    "parsedHeading": "Šta je profil pročitao",
+    "tradeHeading": "Trgovina pročitana iz poruke",
+    "tradeCandidatesHeading": "Postojeće transakcije koje bi mogle biti ova trgovina",
+    "tradeCandidatesHelp": "Ove investicione transakcije mogu biti trgovina koju ova poruka prijavljuje. Poveži onu koja jeste: ne pravi se nova transakcija, a zakazani račun ili uplata koju plaća označava se kao plaćena.",
+    "notParsed": "Iz ove poruke još ništa nije pročitano.",
+    "candidatesHeading": "Transakcije koje odgovaraju",
+    "candidatesHelp": "Više transakcija podjednako dobro odgovara ovoj poruci. Izaberi onu koju je platila.",
+    "linkButton": "Poveži sa ovom transakcijom",
+    "linked": "Poruka je povezana sa transakcijom",
+    "linkFailed": "Poruka nije mogla da se poveže",
+    "bodyHeading": "Poruka",
+    "textLabel": "Tekst poruke",
+    "noText": "Poruka nema teksta.",
+    "bodyView": {
+      "label": "Prikaži poruku kao",
+      "html": "HTML",
+      "text": "Tekst",
+      "lines": "Redovi"
+    },
+    "remoteImagesNote": "Udaljene slike se ne učitavaju.",
+    "htmlFrameTitle": "Poruka onako kako ju je formatirao pošiljalac",
+    "structured": {
+      "heading": "Strukturirani podaci (schema.org)",
+      "help": "Porudžbina ili faktura koju poruka nosi kao oznake za klijente e-pošte. Čita se samo kada nijedan profil ne odgovara ili profil ne nađe ukupan iznos.",
+      "found": "Pronađeno",
+      "notFound": "Nije pronađeno",
+      "notFoundHelp": "Poruka ne nosi oznake porudžbine ili ne navodi ni ukupan iznos ni stavke.",
+      "seller": "Prodavac",
+      "currency": "Valuta",
+      "orderDate": "Datum porudžbine",
+      "unitPrice": "Jedinična cena"
+    },
+    "lines": {
+      "help": "Redovi sa kojima se porede obrasci profila, numerisani kao što ih numeriše lista „Poklopljeno po“ u testu.",
+      "sourceLabel": "Izvor redova",
+      "sources": {
+        "text": "Tekst",
+        "html": "HTML"
+      },
+      "noHtml": "Ova poruka nema HTML deo, pa je profil koji čita HTML ne može pročitati.",
+      "capped": "Čita se samo prvih {max} redova.",
+      "empty": "Nema redova.",
+      "listLabel": "Numerisani redovi poruke"
+    },
+    "linkedReceipts": {
+      "componentsHeading": "Povezane poruke o kupovini",
+      "component": "Deo {part}: {subject} ({date})",
+      "settlementsHeading": "Plaćeno preko",
+      "settlement": "{subject} ({date}), deo {amount}",
+      "enrichedBy": "Već obogaćeno porukom: {subject}",
+      "openButton": "Otvori",
+      "open": "Otvori poruku {subject}"
+    },
+    "tradeTransactionSummary": "{action, select, BUY {Kupljeno {quantity} {symbol} za {total} dana {date}.} SELL {Prodato {quantity} {symbol} za {total} dana {date}.} DIVIDEND {Dividenda od {symbol} u iznosu {total} dana {date}.} REINVEST {Dividenda reinvestirana u {quantity} {symbol} za {total} dana {date}.} other {{quantity} {symbol} za {total} dana {date}.}}",
+    "noTradeTransaction": "Još nijedna: trgovina se knjiži kad odobriš njen predlog ili se povezuje sa onom koja je već u tvojoj knjizi.",
+    "candidateShares": "{quantity} hartija",
+    "tradeNoCandidates": "Nijedna investiciona transakcija ovog računa, radnje i hartije od vrednosti u roku od nedelju dana od dana trgovine nije slobodna za povezivanje. Ako si trgovinu uneo sam, proveri njen račun i datum; u suprotnom odobri predlog u sandučetu za pregled.",
+    "aiTradeHeading": "Trgovina koju predlaže AI agent",
+    "aiTradeReader": "Nema: AI agent je čita kao trgovinu",
+    "noAiTradeTransaction": "Još nijedna: trgovina se knjiži kad odobriš predlog AI agenta.",
+    "tradeProposalHeading": "Šta bi njen predlog proknjižio",
+    "pdfs": {
+      "heading": "PDF prilozi",
+      "beforeApproval": "{count, plural, one {Ova poruka nosi # PDF. Prilaže se transakciji kad odobriš predlog.} few {Ova poruka nosi # PDF-a. Prilažu se transakciji kad odobriš predlog.} other {Ova poruka nosi # PDF-ova. Prilažu se transakciji kad odobriš predlog.}}",
+      "waiting": "{count, plural, one {Čeka poštansko sanduče: PDF poruke se prilaže transakciji pri sledećoj proveri poštanskog sandučeta.} few {Čeka poštansko sanduče: # PDF-a poruke se prilažu transakciji pri sledećoj proveri poštanskog sandučeta.} other {Čeka poštansko sanduče: # PDF-ova poruke se prilaže transakciji pri sledećoj proveri poštanskog sandučeta.}}",
+      "switchedOff": "Prilaganje PDF-ova je isključeno za ovo poštansko sanduče, pa se PDF-ovi poruke ne prilažu. Uključi Priloži PDF potvrde transakciji posle odobrenja na kartici Poštansko sanduče da bi se prilagali.",
+      "attached": "{count, plural, one {PDF poruke je priložen transakciji.} few {# PDF-a poruke su priložena transakciji.} other {# PDF-ova poruke je priloženo transakciji.}}",
+      "reasons": {
+        "attachment_cap": "Nije priložen svaki PDF: transakcija već ima onoliko priloga koliko može. Ukloni jedan od njenih priloga, pa ponovo pritisni Priloži.",
+        "part_rejected": "Nije priložen svaki PDF: datoteka je bila veća od 10 MB, nije bila PDF ili se više nije poklapala sa porukom kakva je prvobitno pročitana. Preuzmi je iz poruke i priloži transakciji ručno.",
+        "message_gone": "Poruke više nema u fascikli poštanskog sandučeta (obrisana je ili premeštena), pa PDF-ovi nisu mogli ponovo da se pročitaju. Vrati je u fasciklu i ponovo pritisni Priloži ili, ako je imaš drugde ili pošiljalac može da je pošalje ponovo, priloži njene PDF-ove transakciji ručno.",
+        "mailbox_unreachable": "Poštansko sanduče nije bilo dostupno posle nekoliko pokušaja, pa PDF-ovi nisu priloženi. Proveri vezu poštanskog sandučeta, pa ponovo pritisni Priloži."
+      },
+      "statusFallback": {
+        "partial": "Nije priložen svaki PDF.",
+        "unavailable": "PDF-ovi nisu mogli ponovo da se pročitaju iz poštanskog sandučeta.",
+        "failed": "PDF-ovi nisu mogli da se prilože."
+      },
+      "attachAgain": "Priloži ponovo",
+      "attachRan": "Poštansko sanduče je ponovo pročitano; ova poruka prikazuje ishod.",
+      "attachBusy": "Poštansko sanduče se upravo proverava; PDF-ovi se prilažu kad se provera završi.",
+      "attachFailed": "PDF-ovi nisu mogli ponovo da se prilože."
+    }
+  },
+  "picker": {
+    "heading": "Izaberi transakciju",
+    "help": "Nijedna transakcija nije automatski poklopljena. Ovo su tvoje transakcije u opsegu datuma ispod, koji počinje kao dani oko kupovine. Izaberi onu koju je platila ili promeni datume da potražiš dalje.",
+    "fromLabel": "Od",
+    "toLabel": "Do",
+    "searchPlaceholder": "Pretraži po primaocu, opisu ili iznosu...",
+    "loading": "Učitavanje transakcija",
+    "error": "Transakcije nisu mogle da se učitaju.",
+    "retry": "Pokušaj ponovo",
+    "empty": "Nemaš transakcija u ovom periodu koje mogu da se povežu. Možeš da proširiš datume iznad da potražiš dalje.",
+    "emptySearch": "Nijedna transakcija u ovom periodu ne odgovara pretrazi. Možeš da proširiš datume iznad.",
+    "rangeReversed": "Datum Od je posle datuma Do.",
+    "rangeIncomplete": "Unesi oba datuma da izlistaš transakcije.",
+    "row": "{date}, {amount}, {payee}",
+    "noPayee": "bez primaoca",
+    "linkButton": "Poveži",
+    "hasMore": "Prikazano je samo prvih {count}. Koristi pretragu da suziš listu.",
+    "ai": {
+      "heading": "Izaberi transakciju za AI",
+      "help": "Ovo su tvoje transakcije u opsegu datuma ispod, koji počinje kao dani oko kupovine. Izaberi onu koju AI treba da podeli po proizvodima iz poruke ili promeni datume da potražiš dalje.",
+      "linkButton": "Koristi ovu transakciju"
+    },
+    "sample": {
+      "heading": "Izaberi transakciju koju je ova poruka platila",
+      "help": "Ovo su tvoje transakcije u opsegu datuma ispod, koji počinje kao dani oko kupovine. Izbor se čuva u čarobnjaku i koristi za proveru profila; ništa se ne povezuje sa porukom. Promeni datume da potražiš dalje.",
+      "linkButton": "Koristi ovu transakciju"
+    }
+  },
+  "callback": {
+    "title": "Povezivanje poštanskog sandučeta",
+    "connecting": "Završavanje povezivanja",
+    "toasts": {
+      "connected": "Poštansko sanduče je povezano"
+    },
+    "success": {
+      "title": "Poštansko sanduče je povezano",
+      "body": "Povezano kao {username}. Povratak na podešavanja."
+    },
+    "providerError": {
+      "title": "Prijava nije završena",
+      "withDescription": "Provajder je prijavio: {error}. {description}",
+      "withoutDescription": "Provajder je prijavio: {error}."
+    },
+    "missingParameters": {
+      "title": "Ova stranica je otvorena bez rezultata prijave",
+      "body": "Počni ponovo iz podešavanja potvrda iz e-pošte i koristi jedno od dugmadi Poveži."
+    },
+    "failed": {
+      "title": "Poštansko sanduče nije moglo da se poveže",
+      "fallback": "Server je odbio vezu. Počni ponovo iz podešavanja potvrda iz e-pošte."
+    },
+    "backLink": "Nazad na podešavanja potvrda iz e-pošte"
+  },
+  "recognize": {
+    "title": "Prepoznaj pomoću AI",
+    "tradeTitle": "Prepoznaj kao trgovinu pomoću AI",
+    "tradeMessage": "AI će pročitati ovu poruku kao potvrdu brokerske trgovine i predložiti investicionu transakciju koju prijavljuje (račun, kupovina, prodaja, gotovinska dividenda ili reinvestirana dividenda, hartija od vrednosti, broj hartija i ukupan iznos). Ništa se ne čuva dok ne odobriš.",
+    "tradeConfirm": "Prepoznaj kao trgovinu",
+    "transactionSummary": "{date}, {amount}, {payee}",
+    "noPayee": "bez primaoca",
+    "confirmMessage": "Ova poruka je povezana sa transakcijom {summary}. AI će pročitati poruku i predložiti kako da se ova transakcija podeli po proizvodima. Nastaviti sa ovom transakcijom?",
+    "confirm": "Prepoznaj pomoću AI",
+    "chooseOther": "Izaberi drugu transakciju",
+    "candidatesHeading": "Koju je transakciju poruka platila?",
+    "candidatesHelp": "Više transakcija odgovara ovoj poruci. Izaberi onu koju AI treba da koristi ili potraži drugu.",
+    "candidatesLoading": "Učitavanje transakcija koje odgovaraju",
+    "candidatesError": "Transakcije koje odgovaraju nisu mogle da se učitaju.",
+    "retry": "Pokušaj ponovo",
+    "useButton": "Koristi ovu transakciju",
+    "searchOther": "Pretraži druge transakcije",
+    "back": "Nazad",
+    "failed": "Prepoznavanje nije moglo da se pokrene",
+    "queued": "U redu čekanja: nijedan AI asistent trenutno nije dostupan da odgovori, pa zahtev čeka u AI sandučetu za pregled na agenta (na primer preko MCP-a).",
+    "handoffFailed": "Zahtev je u redu čekanja, ali poruka nije mogla da se otvori u ćaskanju. Čeka u AI sandučetu za pregled na agenta (na primer preko MCP-a).",
+    "inboxLink": "Otvori AI sanduče za pregled",
+    "opened": "Ćaskanje je otvoreno sa priloženom porukom. Pročitaj poruku i pritisni Pošalji.",
+    "chatPrompt": "Prepoznaj proizvode, količine i cene u priloženoj poruci o porudžbini i podeli moju transakciju od {date} ({payee}, {amount}) po proizvodima, sa kategorijom za svaki. Preuzmi zahtev AI pregleda {requestId} i podnesi svoj predlog za njega.",
+    "tradeChatPrompt": "Prepoznaj trgovinu u priloženoj poruci sa brokerskom potvrdom: račun, da li je kupovina, prodaja, gotovinska dividenda ili reinvestirana dividenda, oznaku hartije, broj hartija (gotovinska dividenda možda ga ne navodi), izvršeni ukupan iznos i datum. Preuzmi zahtev AI pregleda {requestId} i podnesi trgovinu za njega.",
+    "tradeDetachesTransaction": "Pročitana kao trgovina, ova poruka više ne stoji iza transakcije {summary}: trgovina pravi sopstvenu investicionu transakciju."
+  },
+  "hub": {
+    "tabs": {
+      "ariaLabel": "Odeljci potvrda iz e-pošte",
+      "overview": "Pregled",
+      "emails": "Poruke",
+      "profiles": "Profili",
+      "mailbox": "Poštansko sanduče",
+      "deliveries": "Isporuke"
+    },
+    "demoRestricted": {
+      "heading": "Ograničeno u demo režimu",
+      "body": "Povezivanje poštanskog sandučeta i pisanje profila onemogućeni su u demo režimu."
+    }
+  },
+  "process": {
+    "retryFailed": "Ponovi neuspele poruke ({count})",
+    "starting": "Pokretanje...",
+    "progress": "{processed, plural, one {# poruka obrađena} few {# poruke obrađene} other {# poruka obrađeno}}, preostalo {remaining}.",
+    "cancel": "Otkaži",
+    "cancelling": "Otkazivanje...",
+    "summary": "{count, plural, one {# poruka obrađena.} few {# poruke obrađene.} other {# poruka obrađeno.}}",
+    "cancelledSummary": "Otkazano posle {count, plural, one {# poruke.} few {# poruke.} other {# poruka.}}",
+    "outcomes": "Završile su kao: {outcomes}.",
+    "passedOver": "{count, plural, one {# poruka je izazvala grešku i preskočena je.} few {# poruke su izazvale grešku i preskočene su.} other {# poruka je izazvalo grešku i preskočeno je.}}",
+    "failed": "Obrada je zaustavljena jer zahtev nije uspeo.",
+    "failedWithReason": "Obrada je zaustavljena: {reason}",
+    "outcome": "{count} {state}",
+    "deletedOutcome": "{count} obrisano",
+    "close": "Zatvori"
+  },
+  "overview": {
+    "loading": "Učitavanje pregleda...",
+    "error": {
+      "title": "Pregled nije mogao da se učita",
+      "body": "Zahtev nije uspeo, pa se ništa ovde ne sme smatrati praznim. Pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "emailCount": "{count, plural, one {{formatted} poruka} few {{formatted} poruke} other {{formatted} poruka}}",
+    "mailbox": {
+      "title": "Poštansko sanduče",
+      "none": "Još nije povezano nijedno poštansko sanduče.",
+      "connect": "Poveži poštansko sanduče",
+      "manage": "Otvori podešavanja poštanskog sandučeta",
+      "state": {
+        "notConnected": "Nije povezano",
+        "failing": "Poslednja provera nije uspela",
+        "off": "Provera je isključena",
+        "polling": "Provera radi"
+      },
+      "auth": {
+        "password": "Prijava lozinkom",
+        "oauth2": "Prijava preko provajdera"
+      },
+      "lastSuccess": "Poslednja uspešna provera {when}",
+      "neverPolled": "Još nije uspešno proveravano.",
+      "lastError": "Poslednja greška: {error}"
+    },
+    "emails": {
+      "title": "Sačuvane poruke",
+      "open": "Otvori poruke"
+    },
+    "processable": {
+      "title": "Mogu ponovo da se obrade",
+      "help": "Poruke koje čekaju čitanje ili još nemaju rezultat koji novi profil ili transakcija još mogu da promene."
+    },
+    "proposals": {
+      "title": "Predlozi na čekanju",
+      "review": "Pregledaj predloge",
+      "open": "Otvori sanduče za pregled"
+    },
+    "profiles": {
+      "title": "Odobreni profili",
+      "drafts": "{count, plural, one {{formatted} nacrt čeka tvoje odobrenje} few {{formatted} nacrta čekaju tvoje odobrenje} other {{formatted} nacrta čeka tvoje odobrenje}}.",
+      "manage": "Otvori profile"
+    },
+    "status": {
+      "title": "Poruke po statusu",
+      "total": "Sačuvano",
+      "tooltip": "{count} ({share} sačuvanih poruka)",
+      "none": "Još nema sačuvanih poruka.",
+      "noneBody": "Poruke se pojavljuju ovde čim se poštansko sanduče pročita ili se uvezu arhivirane poruke."
+    },
+    "uncovered": {
+      "title": "Pošiljaoci bez profila",
+      "help": "Ovi pošiljaoci su poslali poruke koje nijedan profil ne čita. Napravi profil za jednog: čarobnjak na kartici Profili vodi te kroz to.",
+      "none": "Svaki pošiljalac sačuvanih poruka pokriven je profilom.",
+      "create": "Napravi profil",
+      "createFor": "Napravi profil za {domain}"
+    }
+  },
+  "wizard": {
+    "heading": "Počni sa potvrdama iz e-pošte",
+    "intro": "Četiri koraka od ničega do tvog prvog predloga.",
+    "done": "(gotovo)",
+    "steps": {
+      "mailbox": {
+        "title": "Poveži poštansko sanduče",
+        "body": "Koristi namensko poštansko sanduče koje prima tvoje potvrde porudžbina. Monize ga samo čita.",
+        "action": "Poveži poštansko sanduče"
+      },
+      "emails": {
+        "title": "Preuzmi poruke",
+        "body": "Poruke se čitaju kad se poštansko sanduče proveri. Proveri ga iz podešavanja poštanskog sandučeta da vidiš prve.",
+        "action": "Otvori poruke"
+      },
+      "profile": {
+        "title": "Napravi profil za pošiljaoca",
+        "body": "Profil govori Monize-u kako da čita potvrde porudžbina jednog pošiljaoca. Napiši ga ili sastavi nacrt iz sačuvane poruke.",
+        "action": "Otvori profile"
+      },
+      "review": {
+        "title": "Pregledaj predloge",
+        "body": "Svaka poruka postaje predlog na transakciji. Ništa se ne menja dok ne odobriš.",
+        "action": "Otvori sanduče za pregled"
+      }
+    }
+  },
+  "profileWizard": {
+    "heading": "Napravi profil za {domain}",
+    "stepsLabel": "Koraci čarobnjaka",
+    "stepName": "{number}. {name}",
+    "steps": {
+      "samples": "Uzorci",
+      "generate": "Generisanje",
+      "preview": "Pregled i prihvatanje"
+    },
+    "cancel": "Otkaži",
+    "existingDraft": "Ovaj domen već ima nacrt profila.",
+    "useExistingDraft": "Počni od pregleda sa nacrtom",
+    "uncovered": {
+      "heading": "Napravi profil za domen",
+      "help": "Domeni pošiljalaca sa sačuvanim porukama i bez odobrenog profila. Izaberi jedan da pokreneš čarobnjak.",
+      "loading": "Učitavanje domena pošiljalaca",
+      "error": "Domeni pošiljalaca nisu mogli da se učitaju.",
+      "retry": "Pokušaj ponovo",
+      "none": "Svaki pošiljalac sačuvanih poruka pokriven je profilom."
+    },
+    "samples": {
+      "loading": "Učitavanje poruka",
+      "error": "Poruke nisu mogle da se učitaju.",
+      "retry": "Pokušaj ponovo",
+      "empty": {
+        "title": "Nema poruka sa ovog domena",
+        "body": "Nijedna sačuvana poruka nema pošiljaoca na domenu {domain}."
+      },
+      "help": "Klikni na poruku da je pročitaš i izaberi transakciju koju je platila. Zatim označi do {max} poruka iz kojih se piše profil; poruka može da se označi tek kad ima transakciju.",
+      "tradeToggle": "Ove poruke su potvrde brokerske trgovine (prave investicionu transakciju, pa se ne uparuje bankovna transakcija)",
+      "tradeHelp": "Klikni na poruku da je pročitaš, pa označi do {max} potvrda trgovine iz kojih se piše profil. Ne mora se birati nijedna transakcija.",
+      "columns": {
+        "select": "Koristi",
+        "date": "Datum",
+        "email": "Poruka",
+        "transaction": "Transakcija"
+      },
+      "select": "Koristi poruku {subject} kao uzorak",
+      "needsTransaction": "Prvo izaberi transakciju za ovu poruku.",
+      "limitReached": "Najviše {max} uzoraka. Skini oznaku sa jednog da izabereš drugi.",
+      "noTransaction": "Nijedna nije izabrana",
+      "tradeNoTransaction": "Nije potrebno za potvrdu trgovine",
+      "selectedCount": "Označeno {count} od {max} uzoraka",
+      "continue": "Nastavi do asistenta",
+      "emailLoading": "Učitavanje poruke",
+      "emailError": "Poruka nije mogla da se učita.",
+      "dialogTitle": "Poruka i transakcija: {subject}",
+      "emailHeading": "Poruka"
+    },
+    "generate": {
+      "help": "Asistent čita ove poruke i transakcije koje su platile i piše nacrt profila za {domain}. Ništa još nije odobreno.",
+      "reviseHelp": "Reci asistentu šta da promeni. On ažurira isti nacrt iz ovih poruka i transakcija.",
+      "tradeHelp": "Asistent čita ove potvrde trgovine i piše nacrt profila za {domain} koji predlaže investicionu transakciju koju svaka prijavljuje. Ništa još nije odobreno.",
+      "tradeSample": "Potvrda trgovine",
+      "feedbackLabel": "Tražene izmene",
+      "feedbackPlaceholder": "Na primer: ukupan iznos je red koji kaže Plaćeni iznos, a ne međuzbir.",
+      "send": "Pošalji AI",
+      "sendFeedback": "Pošalji belešku AI",
+      "retry": "Pošalji AI ponovo",
+      "back": "Nazad",
+      "running": "Asistent piše profil...",
+      "runningHint": "Ovo može potrajati minut. Ostavi ovu stranicu otvorenom.",
+      "noDraft": "Asistent nije sačuvao nacrt.",
+      "tryAgain": "Možeš da pošalješ ponovo ili da se vratiš i promeniš uzorke.",
+      "failed": "Asistent nije bio dostupan.",
+      "sendFailed": "Zahtev nije mogao da se pošalje."
+    },
+    "waiting": {
+      "heading": "Čeka se tvoj AI agent",
+      "body": "Poslato u AI sanduče. Tvoj agent će pripremiti profil kad se poveže; možeš ovo da zatvoriš i vratiš se.",
+      "working": "Tvoj agent je preuzeo zahtev i radi na njemu.",
+      "polling": "Dok je ova stranica otvorena, proverava se svakih {seconds} sekundi.",
+      "checkFailed": "Zahtev nije mogao da se proveri. Uskoro će se probati ponovo.",
+      "ended": "Zahtev je zatvoren bez novog nacrta (odbačen je ili je istekao). Možeš da počneš iznova.",
+      "inboxLink": "Otvori AI sanduče",
+      "checkNow": "Proveri sada",
+      "startOver": "Počni iznova"
+    },
+    "preview": {
+      "loading": "Čitanje poruka pomoću nacrta...",
+      "error": "Pregled nije mogao da se pokrene.",
+      "retry": "Pokušaj ponovo",
+      "assistantSaid": "Asistent kaže",
+      "help": "Ovo bi nacrt uradio sa porukama ovog domena. Ništa nije sačuvano ni povezano.",
+      "selectedHeading": "Izabrane poruke",
+      "othersHeading": "Ostale poruke sa ovog domena",
+      "othersCapped": "Prikazano je najnovijih {shown} od {total} ostalih poruka.",
+      "columns": {
+        "email": "Poruka",
+        "expected": "Očekivana transakcija",
+        "parsed": "Pročitao nacrt",
+        "agrees": "Slaže se",
+        "outcome": "Ishod",
+        "matched": "Poklopljena transakcija"
+      },
+      "nothingRead": "Ništa nije moglo da se pročita",
+      "notStated": "nije navedeno",
+      "parsedDate": "Datum: {date}",
+      "parsedTotal": "Ukupno: {total}",
+      "parsedLines": "{count, plural, one {# red} few {# reda} other {# redova}}",
+      "parsedTrade": "{action, select, BUY {Kupuje {quantity} hartija {symbol}} SELL {Prodaje {quantity} hartija {symbol}} DIVIDEND {Isplaćuje dividendu od {symbol}} REINVEST {Reinvestira dividendu u {quantity} hartija {symbol}} other {Trguje: {symbol}}}",
+      "tradeInconsistent": "Cena se ne slaže sa ukupnim iznosom, pa se neće primeniti automatski",
+      "noExpectation": "Nema",
+      "noMatch": "Nema transakcije",
+      "agreesYes": "Da",
+      "agreesNo": "Ne",
+      "agreesUnknown": "Nije provereno",
+      "nothingToShow": "Nacrt nema poruka za prikaz.",
+      "backToSamples": "Nazad na uzorke",
+      "backToAi": "Nazad na AI",
+      "accept": "Prihvati i obradi",
+      "approved": "Profil je odobren",
+      "changedElsewhere": "Profil je izmenjen na drugom mestu. Ponovo učitaj pregled.",
+      "approveFailed": "Profil nije mogao da se odobri.",
+      "approvedProcessing": "Profil je odobren. Sačuvane poruke sa domena {domain} čitaju se njime.",
+      "done": "Gotovo",
+      "outcomes": {
+        "matched": "Poklopljena transakcija",
+        "ambiguous": "Poklapa se više transakcija",
+        "unmatched": "Nijedna transakcija se nije poklopila",
+        "parse_failed": "Nije moglo da se pročita",
+        "not_applicable": "Ovaj profil ne čita",
+        "skip_line": "Preskočeno (pronađen red za preskakanje)",
+        "wait_line": "Na čekanju (porudžbina nije konačna)",
+        "discard_ignore": "Zanemaruje ovaj profil",
+        "discard_delete": "Briše ovaj profil",
+        "no_html": "Nema HTML dela",
+        "trade": "Predlaže trgovinu",
+        "trade_exists": "Već u tvojoj knjizi",
+        "trade_rule_ignored": "Zanemareno pravilom računa",
+        "component": "Poruka o kupovini (čeka otplatu)"
+      },
+      "parsedTradeAccount": "Račun: {account}",
+      "accountWithCurrency": "{name} ({currency})",
+      "accountUnknown": "nepoznat",
+      "parsedTradeNoAccount": "Za ovu trgovinu nije pronađen račun",
+      "parsedTradeCurrency": "Valuta: {currency}"
+    }
+  },
+  "trade": {
+    "summary": "{action, select, BUY {Kupovina {quantity} hartija {symbol} za {total}, datum {date}.} SELL {Prodaja {quantity} hartija {symbol} za {total}, datum {date}.} DIVIDEND {Dividenda od {symbol} u iznosu {total}, datum {date}.} REINVEST {Reinvestiranje dividende u {quantity} hartija {symbol} za {total}, datum {date}.} other {{symbol} za {total}, datum {date}.}}",
+    "account": "Račun naveden u poruci: {account}",
+    "priceMismatch": "Prosečna cena se ne slaže sa brojem hartija i ukupnim iznosom, pa se ova trgovina neće primeniti automatski.",
+    "dividendMismatch": "Iznos po hartiji se ne slaže sa brojem hartija i ukupnim iznosom, pa se ova dividenda neće primeniti automatski.",
+    "dividendShares": "Isplaćeno na {quantity} hartija",
+    "dividendPerShare": "Iznos po hartiji u poruci: {price}",
+    "incomplete": "Profil nije mogao da pročita potpunu trgovinu iz ove poruke.",
+    "totalFromPrice": "ukupan iznos koji proizlazi iz cene",
+    "dateUnknown": "dan kad je poruka stigla",
+    "price": "Prosečna cena u poruci: {price} po hartiji",
+    "proposalSecurity": "Hartija od vrednosti: {name}",
+    "proposalAccount": "Račun: {account}",
+    "proposalPrice": "Cena: {price} po hartiji",
+    "proposalDividendPerShare": "Iznos po hartiji: {price}",
+    "proposalCommission": "Provizija: {commission}",
+    "proposalGross": "Bruto dividenda, pre provizija i poreza: {amount}",
+    "proposalFee": "Provizija: {amount}",
+    "proposalTax": "Porez: {amount}",
+    "proposalChargeDetail": "{kind, select, TAX {Porez} other {Provizija}}: {amount} ({detail})",
+    "proposalReview": "Ništa se ne knjiži dok ne odobriš.",
+    "proposalReviewLink": "Pregledaj u sandučetu",
+    "aiWaiting": "AI agent još nije predložio trgovinu. Njegov predlog se pojavljuje ovde i u sandučetu za pregled.",
+    "aiBooked": "Proknjiženo iz predloga AI agenta: pogledaj transakciju iznad.",
+    "aiNoProposal": "Nijedan predlog AI agenta ne čeka za ovu poruku.",
+    "currencyFrom": "Valuta: {currency}, {source, select, amount {navedena iznosom} marker {iz oznake valute profila} other {iz tvoje hartije od vrednosti}}",
+    "bookTo": "Knjiži na: {account}",
+    "bookToNotTradable": "Knjiži na {account}, što nije otvoren brokerski račun, pa trgovina ne može da se proknjiži tamo.",
+    "bookToUnknown": "Knjiži na račun koji nije na tvojoj listi, pa trgovina ne može da se proknjiži tamo."
+  },
+  "linkedHint": {
+    "emails": "Jedna bankovna transakcija opisana porukama više pošiljalaca (na primer prodavnice i njenog provajdera odloženog plaćanja)? Izaberi zajedno do {max} poruka od svakog od tih pošiljalaca i sastavi povezane profile.",
+    "profiles": "Čarobnjak ispod sastavlja profil za jednog pošiljaoca. Jedna bankovna transakcija opisana porukama više pošiljalaca (na primer prodavnice i njenog provajdera odloženog plaćanja)? Izaberi do {max} poruka od svakog od tih pošiljalaca na kartici Poruke i sastavi povezane profile.",
+    "openEmails": "Otvori karticu Poruke"
+  }
+}

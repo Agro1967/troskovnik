@@ -1,0 +1,362 @@
+{
+  "page": {
+    "title": "Гаранције",
+    "subtitle": "Шта си купио, када истиче покриће и ко га је продао",
+    "newButton": "Додај гаранцију",
+    "exportButton": "Извези CSV",
+    "importButton": "Увези CSV",
+    "loading": "Учитавање гаранција...",
+    "loadFailed": "Гаранције није могуће учитати.",
+    "retry": "Покушај поново",
+    "summary": {
+      "active": "Активне",
+      "expiring": "Ускоро истичу",
+      "expired": "Истекле",
+      "lifetime": "Доживотне",
+      "unavailable": "Није учитано",
+      "expiringHint": "У наредних {days} дана"
+    },
+    "filters": {
+      "label": "Филтрирај по статусу",
+      "all": "Све",
+      "expiring": "Истичу",
+      "active": "Активне",
+      "expired": "Истекле",
+      "lifetime": "Доживотне",
+      "counted": {
+        "all": "Све ({count})",
+        "expiring": "Истичу ({count})",
+        "active": "Активне ({count})",
+        "expired": "Истекле ({count})",
+        "lifetime": "Доживотне ({count})"
+      }
+    },
+    "search": {
+      "label": "Претрага гаранција",
+      "placeholder": "Претражи назив, продавца, модел или серијски број"
+    },
+    "archivedToggle": "Прикажи архивиране",
+    "transactionChip": {
+      "label": "Гаранције за једну трансакцију",
+      "clear": "Прикажи све гаранције"
+    },
+    "pager": {
+      "itemName": "гаранција",
+      "total": "{count, plural, one {{total} гаранција} few {{total} гаранције} other {{total} гаранција}}"
+    },
+    "empty": {
+      "title": "Још нема гаранција",
+      "description": "Додај гаранцију да пратиш када истиче њено покриће.",
+      "filteredTitle": "Ниједна гаранција не одговара",
+      "filteredDescription": "Пробај други статус или обриши претрагу.",
+      "archivedTitle": "Нема архивираних гаранција"
+    },
+    "modal": {
+      "newTitle": "Нова гаранција",
+      "editTitle": "Измена гаранције"
+    },
+    "delete": {
+      "title": "Брисање гаранције",
+      "message": "Обрисати \"{name}\"? Заједно са њом бришу се и њени захтеви и документи, а то се не може поништити."
+    },
+    "toasts": {
+      "created": "Гаранција је додата",
+      "updated": "Гаранција је ажурирана",
+      "deleted": "Гаранција је обрисана",
+      "archived": "Гаранција је архивирана",
+      "unarchived": "Гаранција је враћена",
+      "createFailed": "Гаранцију није могуће додати",
+      "updateFailed": "Гаранцију није могуће ажурирати",
+      "deleteFailed": "Гаранцију није могуће обрисати",
+      "archiveFailed": "Гаранцију није могуће архивирати",
+      "unarchiveFailed": "Гаранцију није могуће вратити",
+      "prefillFailed": "Ту трансакцију није могуће учитати, па гаранција почиње празна",
+      "exported": "{count, plural, one {Извезена {shown} гаранција} few {Извезене {shown} гаранције} other {Извезено {shown} гаранција}}",
+      "exportFailed": "Гаранције није могуће извести"
+    },
+    "eyebrow": "Регистар гаранција"
+  },
+  "status": {
+    "lifetime": "Доживотна",
+    "active": "Активна",
+    "expiring": "Ускоро истиче",
+    "expired": "Истекла"
+  },
+  "daysLeft": {
+    "left": "{count, plural, one {Преостао {days} дан} few {Преостала {days} дана} other {Преостало {days} дана}}",
+    "today": "Истиче данас",
+    "ago": "{count, plural, one {Истекло пре {days} дан} few {Истекло пре {days} дана} other {Истекло пре {days} дана}}",
+    "leftYears": "Преостало: {yearsCount, plural, one {{years} година} few {{years} године} other {{years} година}}, {daysCount, plural, one {{days} дан} few {{days} дана} other {{days} дана}}",
+    "agoYears": "Истекло пре {yearsCount, plural, one {{years} годину} few {{years} године} other {{years} година}} и {daysCount, plural, one {{days} дан} few {{days} дана} other {{days} дана}}"
+  },
+  "kind": {
+    "manufacturer": "Произвођач",
+    "extended": "Продужена",
+    "store": "Продавница",
+    "other": "Остало"
+  },
+  "list": {
+    "columns": {
+      "name": "Назив",
+      "status": "Статус",
+      "expiresOn": "Истиче",
+      "purchaseDate": "Купљено",
+      "price": "Цена",
+      "documents": "Документи",
+      "claims": "Отворени захтеви",
+      "actions": "Радње"
+    },
+    "sortLabel": "Сортирај по",
+    "lifetime": "Доживотна",
+    "noPrice": "Нема",
+    "actions": {
+      "archive": "Архивирај",
+      "unarchive": "Врати из архиве"
+    }
+  },
+  "form": {
+    "nameLabel": "Назив",
+    "namePlaceholder": "Шта си купио",
+    "vendorLabel": "Продавац",
+    "vendorPlaceholder": "Изабери или упиши продавца",
+    "modelLabel": "Број модела",
+    "serialsLabel": "Серијски бројеви",
+    "serialLabel": "Серијски број {index}",
+    "addSerial": "Додај серијски број",
+    "removeSerial": "Уклони серијски број {index}",
+    "serialsLimit": "Највише {max} серијских бројева",
+    "kindLabel": "Врста гаранције",
+    "purchaseDateLabel": "Датум куповине",
+    "expiry": {
+      "label": "Покриће истиче",
+      "date": "На датум",
+      "duration": "После одређеног периода",
+      "lifetime": "Никад",
+      "expiresOnLabel": "Истиче",
+      "years": "Године",
+      "months": "Месеци",
+      "days": "Дани",
+      "computed": "Истиче {date}",
+      "needsPurchaseDate": "Унеси датум куповине да би се израчунало када истиче",
+      "lifetimeHint": "Доживотна гаранција нема датум истека ни подсетник"
+    },
+    "priceLabel": "Куповна цена",
+    "productUrlLabel": "Страница производа",
+    "productUrlPlaceholder": "хттпс://",
+    "notesLabel": "Белешке",
+    "submitCreate": "Додај гаранцију",
+    "submitUpdate": "Сачувај измене"
+  },
+  "validation": {
+    "nameRequired": "Унеси назив",
+    "nameTooLong": "Користи највише 200 знакова",
+    "vendorTooLong": "Користи највише 200 знакова",
+    "modelTooLong": "Користи највише 100 знакова",
+    "serialTooLong": "Користи највише 100 знакова за сваки серијски број",
+    "serialsTooMany": "Највише 10 серијских бројева",
+    "purchaseDateRequired": "Унеси датум куповине",
+    "expiresOnRequired": "Унеси датум истека гаранције",
+    "expiresBeforePurchase": "Гаранција не може истећи пре датума куповине",
+    "durationRequired": "Унеси трајање дуже од нуле",
+    "priceNegative": "Цена не може бити негативна",
+    "priceNeedsCurrency": "Изабери валуту цене",
+    "urlInvalid": "Унеси веб-адресу која почиње са хттп:// или хттпс://",
+    "urlTooLong": "Користи највише 500 знакова",
+    "notesTooLong": "Користи највише 2000 знакова"
+  },
+  "detail": {
+    "back": "Назад на гаранције",
+    "loading": "Учитавање гаранције...",
+    "loadFailed": "Ову гаранцију није могуће учитати.",
+    "notFound": "Ова гаранција није пронађена.",
+    "retry": "Покушај поново",
+    "archivedBadge": "Архивирано",
+    "switcher": {
+      "trigger": "Промени гаранцију",
+      "placeholder": "Филтрирај гаранције...",
+      "noMatches": "Ниједна гаранција не одговара"
+    },
+    "summary": {
+      "expires": "Истиче",
+      "purchased": "Купљено",
+      "price": "Куповна цена",
+      "openClaims": "Отворени захтеви"
+    },
+    "card": {
+      "title": "Детаљи",
+      "kind": "Врста гаранције",
+      "vendor": "Продавац",
+      "serialNumbers": "Серијски бројеви",
+      "model": "Број модела",
+      "productUrl": "Страница производа",
+      "notes": "Белешке",
+      "none": "Нема",
+      "lifetime": "Доживотна"
+    },
+    "transaction": {
+      "title": "Куповина",
+      "edit": "Измени куповину од {date}: {payee}, {amount}",
+      "viewInRegister": "Прикажи у регистру",
+      "loadFailed": "Учитавање куповине није успело",
+      "dateInAccount": "{date} · {account}",
+      "none": "Нема повезане трансакције",
+      "unreadable": "Куповина је на рачуну који не можеш да видиш.",
+      "noPayee": "Нема примаоца",
+      "link": "Повежи трансакцију",
+      "change": "Промени",
+      "unlink": "Прекини везу"
+    },
+    "link": {
+      "title": "Повезивање трансакције",
+      "changeTitle": "Промена повезане трансакције",
+      "help": "Изабери куповину из које потиче ова гаранција. Документи гаранције тада се приказују међу прилозима те трансакције.",
+      "fromLabel": "Од",
+      "toLabel": "До",
+      "searchPlaceholder": "Претражи примаоце, описе и белешке",
+      "loading": "Учитавање трансакција",
+      "loadFailed": "Трансакције није могуће учитати.",
+      "empty": "Нема трансакција у овом периоду. Прошири опсег или потражи примаоца.",
+      "emptySearch": "Ниједна трансакција у овом периоду не одговара претрази.",
+      "rangeReversed": "Датум Од је после датума До.",
+      "rangeIncomplete": "Унеси оба датума да би се приказале трансакције.",
+      "row": "{date} · {payee} · {amount}",
+      "linkRow": "Повежи куповину од {date}: {payee}, {amount}",
+      "linkButton": "Повежи",
+      "hasMore": "Приказано је првих {count}. Сузи датуме или претрагу да пронађеш ону коју тражиш.",
+      "failed": "Трансакцију није могуће повезати.",
+      "linked": "Трансакција је повезана"
+    },
+    "unlink": {
+      "title": "Прекид везе са трансакцијом",
+      "message": "Прекинути везу куповине са \"{name}\"? Гаранција и трансакција остају; документи гаранције се више не приказују међу прилозима трансакције, а прилози трансакције се више не приказују међу документима гаранције.",
+      "confirm": "Прекини везу",
+      "done": "Веза са трансакцијом је прекинута",
+      "failed": "Везу са трансакцијом није могуће прекинути."
+    }
+  },
+  "documents": {
+    "title": "Документи",
+    "empty": "Још нема докумената",
+    "emptyOwn": "Још нема сопствених докумената",
+    "fromLinkedPurchase": "Из повезане куповине",
+    "pendingHint": "Документи ће бити отпремљени када сачуваш гаранцију.",
+    "tooMany": "Највише {max} докумената по гаранцији",
+    "uploadFailedAfterCreate": "Гаранција је додата, али {count, plural, one {овај документ није могао да се отпреми} few {ова документа нису могла да се отпреме} other {ови документи нису могли да се отпреме}}: {names}. Додај поново из одељка Документи гаранције.",
+    "kindFor": "Врста документа за {name}",
+    "kindUpdateFailed": "Промена врсте документа није успела",
+    "addExisting": "Додај постојећи",
+    "addExistingTitle": "Додавање постојећег документа",
+    "addExistingHelp": "Изабери фајл који си већ отпремио уз трансакцију или другу гаранцију, па изабери Додај документ. Копија се додаје овој гаранцији, а оригинал остаје где јесте. Прилози повезане куповине већ се приказују међу документима ове гаранције, па нису наведени овде.",
+    "addExistingSearch": "Претрага по називу фајла, примаоцу или гаранцији",
+    "addExistingListLabel": "Документи које можеш да додаш",
+    "addExistingFromTransaction": "Трансакција: {payee}",
+    "addExistingFromTransactionUnknown": "Трансакција",
+    "addExistingFromWarranty": "Гаранција: {name}",
+    "addExistingChosen": "Изабрано",
+    "addExistingSelected": "Изабрано: {name}",
+    "addExistingChooseHint": "Изабери документ са листе.",
+    "addExistingLoading": "Учитавање докумената...",
+    "addExistingLoadingMore": "Учитавање још докумената...",
+    "addExistingLoadMore": "Учитај још",
+    "addExistingRetry": "Покушај поново",
+    "addExistingKind": "Врста документа на овој гаранцији",
+    "addExistingNone": "Немаш других докумената за додавање.",
+    "addExistingNoMatch": "Ниједан документ не одговара претрази.",
+    "addExistingLoadFailed": "Документе није могуће учитати. Покушај поново.",
+    "addExistingFailed": "Додавање документа није успело",
+    "addExistingSubmit": "Додај документ",
+    "preview": "Преглед",
+    "kinds": {
+      "receipt": "Рачун",
+      "manual": "Упутство",
+      "photo": "Фотографија",
+      "warranty": "Гаранција",
+      "other": "Остало"
+    }
+  },
+  "claims": {
+    "title": "Захтеви",
+    "add": "Додај захтев",
+    "empty": "Још нема захтева",
+    "loading": "Учитавање захтева...",
+    "loadFailed": "Захтеве није могуће учитати.",
+    "retry": "Покушај поново",
+    "statuses": {
+      "open": "Отворен",
+      "approved": "Одобрен",
+      "denied": "Одбијен",
+      "resolved": "Решен"
+    },
+    "claimedOn": "Поднет {date}",
+    "resolvedOnLine": "Затворен {date}",
+    "resolutionLine": "Решење: {text}",
+    "modal": {
+      "newTitle": "Нови захтев",
+      "editTitle": "Измена захтева"
+    },
+    "form": {
+      "claimDateLabel": "Датум захтева",
+      "statusLabel": "Статус",
+      "descriptionLabel": "Опис",
+      "resolutionLabel": "Решење",
+      "resolvedOnLabel": "Затворен",
+      "resolvedOnHint": "Само за решен или одбијен захтев",
+      "submitCreate": "Додај захтев",
+      "submitUpdate": "Сачувај измене"
+    },
+    "validation": {
+      "claimDateRequired": "Унеси датум захтева",
+      "resolvedOnBeforeClaim": "Захтев не може бити затворен пре него што је поднет",
+      "textTooLong": "Користи највише 2000 знакова"
+    },
+    "delete": {
+      "title": "Брисање захтева",
+      "message": "Обрисати захтев поднет {date}? Ово се не може поништити."
+    },
+    "toasts": {
+      "created": "Захтев је додат",
+      "updated": "Захтев је ажуриран",
+      "deleted": "Захтев је обрисан",
+      "createFailed": "Захтев није могуће додати",
+      "updateFailed": "Захтев није могуће ажурирати",
+      "deleteFailed": "Захтев није могуће обрисати"
+    }
+  },
+  "import": {
+    "title": "Увоз гаранција из CSV-а",
+    "description": "CSV фајл са Wаррацкер колонама, на пример извезен из Wаррацкера или са ове странице. Пре чувања видиш сваки ред.",
+    "fileLabel": "CSV фајл",
+    "chooseFile": "Изабери фајл",
+    "noFileChosen": "Фајл није изабран",
+    "checking": "Провера фајла...",
+    "previewFailed": "Фајл није могуће проверити",
+    "summary": "{count, plural, one {{valid} од {total} ред може да се увезе.} few {{valid} од {total} реда могу да се увезу.} other {{valid} од {total} редова може да се увезе.}}",
+    "invalidSummary": "{count, plural, one {{shown} ред је неисправан и не може да се увезе како је написан.} few {{shown} реда су неисправна и не могу да се увезу како су написана.} other {{shown} редова је неисправно и не може да се увезе како је написано.}}",
+    "skipInvalid": "Прескочи неисправне редове и увези остале",
+    "nothingToImport": "Исправи фајл и изабери га поново.",
+    "skippedColumns": "Колоне које нису увезене:",
+    "columns": {
+      "line": "Ред",
+      "name": "Назив",
+      "expires": "Истиче",
+      "outcome": "Резултат",
+      "problems": "Проблеми"
+    },
+    "outcome": {
+      "valid": "Спремно",
+      "invalid": "Неисправно",
+      "created": "Увезено"
+    },
+    "unnamed": "(без назива)",
+    "noExpiry": "Није постављено",
+    "lifetime": "Доживотна",
+    "errorItem": "Грешка: {message}",
+    "warningItem": "Напомена: {message}",
+    "submit": "Увези",
+    "submitCount": "{count, plural, one {Увези {shown} гаранцију} few {Увези {shown} гаранције} other {Увези {shown} гаранција}}",
+    "toasts": {
+      "imported": "{count, plural, one {Увезена {shown} гаранција} few {Увезене {shown} гаранције} other {Увезено {shown} гаранција}}",
+      "failed": "Гаранције није могуће увести"
+    }
+  }
+}

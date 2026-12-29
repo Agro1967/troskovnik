@@ -19,6 +19,7 @@
       "separator": ", फिर ",
       "names": {
         "euro_fixed": "यूरो रूपांतरण दरें (स्थिर)",
+        "nbs": "National Bank of Serbia (NBS)",
         "frankfurter_v2": "Frankfurter (केंद्रीय बैंक दरें)",
         "yahoo": "Yahoo Finance",
         "crypto": "क्रिप्टो जोड़े (Yahoo)"

@@ -1,0 +1,2196 @@
+{
+  "language": {
+    "label": "Jezik",
+    "browserOption": "Koristi jezik pregledača (automatski prepoznat: {locale})",
+    "helpText": "Izaberi jezik koji se koristi u celom Monize okruženju. Format brojeva i datuma podešava se odvojeno, ispod.",
+    "saved": "Jezik je ažuriran",
+    "saveFailed": "Čuvanje jezika nije uspelo"
+  },
+  "profile": {
+    "heading": "Profil",
+    "firstNameLabel": "Ime",
+    "firstNamePlaceholder": "Unesi ime",
+    "lastNameLabel": "Prezime",
+    "lastNamePlaceholder": "Unesi prezime",
+    "emailLabel": "E-pošta",
+    "emailPlaceholder": "Unesi adresu e-pošte",
+    "currentPasswordLabel": "Trenutna lozinka",
+    "currentPasswordPlaceholder": "Potrebna za promenu e-pošte",
+    "passwordRequired": "Za promenu e-pošte potrebna je trenutna lozinka",
+    "noChanges": "Nema izmena za čuvanje",
+    "passwordConfirmNote": "Pri promeni adrese e-pošte potrebna je potvrda lozinkom.",
+    "pendingEmailNotice": "Link za potvrdu poslat je na adresu {email}. Adresa e-pošte se menja kada pratiš taj link.",
+    "saveButton": "Sačuvaj profil",
+    "toasts": {
+      "success": "Profil je uspešno ažuriran",
+      "confirmationSent": "Proveri {email} za link za potvrdu nove adrese e-pošte",
+      "updateFailed": "Ažuriranje profila nije uspelo"
+    },
+    "validation": {
+      "firstNameMax": "Ime može imati najviše 100 znakova",
+      "lastNameMax": "Prezime može imati najviše 100 znakova",
+      "emailRequired": "E-pošta je obavezna",
+      "emailInvalid": "Unesi ispravnu adresu e-pošte",
+      "emailMax": "E-pošta može imati najviše 254 znaka",
+      "passwordMax": "Lozinka može imati najviše 128 znakova"
+    }
+  },
+  "security": {
+    "heading": "Bezbednost",
+    "ssoPasswordFallbackNotice": "Tvoj nalog koristi jedinstvenu prijavu (SSO). Kada SSO nije dostupan, možeš se prijaviti i lozinkom ispod. Uključi dvofaktorsku autentifikaciju da zaštitiš ovu rezervnu prijavu.",
+    "ssoNotice": "Tvoj nalog koristi jedinstvenu prijavu (SSO). Prijava lozinkom je isključena za SSO naloge na ovom serveru.",
+    "currentPasswordLabel": "Trenutna lozinka",
+    "currentPasswordPlaceholder": "Unesi trenutnu lozinku",
+    "newPasswordLabel": "Nova lozinka",
+    "newPasswordPlaceholder": "Unesi novu lozinku",
+    "confirmPasswordLabel": "Potvrda nove lozinke",
+    "confirmPasswordPlaceholder": "Potvrdi novu lozinku",
+    "changePasswordButton": "Promeni lozinku",
+    "toasts": {
+      "passwordChanged": "Lozinka je uspešno promenjena",
+      "passwordChangeFailed": "Promena lozinke nije uspela"
+    },
+    "twoFactor": {
+      "heading": "Dvofaktorska autentifikacija",
+      "ssoUnavailable": "Dvofaktorska autentifikacija nije dostupna za SSO naloge. Bezbednost prijave uređuje tvoj provajder identiteta.",
+      "enabledBadge": "Uključeno",
+      "enabledDescription": "Tvoj nalog je zaštićen TOTP verifikacijom.",
+      "requiredByAdmin": "Obavezno po nalogu administratora",
+      "addLayerDescription": "Dodaj dodatni sloj zaštite svom nalogu.",
+      "enableButton": "Uključi 2FA",
+      "disableButton": "Isključi 2FA",
+      "resetButton": "Resetuj 2FA",
+      "disableModal": {
+        "title": "Isključivanje dvofaktorske autentifikacije",
+        "description": "Unesi šestocifreni kôd iz aplikacije za autentifikaciju ili jedan od rezervnih kodova (xxxx-xxxx) da potvrdiš isključivanje 2FA.",
+        "verificationCodeLabel": "Verifikacioni kôd",
+        "disablingButton": "Isključivanje...",
+        "toasts": {
+          "disabled": "Dvofaktorska autentifikacija je isključena",
+          "disableFailed": "Isključivanje 2FA nije uspelo"
+        }
+      },
+      "resetModal": {
+        "title": "Resetovanje dvofaktorske autentifikacije",
+        "description": "Koristi ovo ako su aplikacija za autentifikaciju ili rezervni kodovi možda izloženi, ili ako kodovi iz aplikacije više ne rade (na primer nakon promene tajnog ključa servera).",
+        "effect": "Tvoja trenutna aplikacija za autentifikaciju, rezervni kodovi i pouzdani uređaji prestaju da rade, a odjavljuješ se sa svih ostalih uređaja. Zatim odmah podešavaš novu aplikaciju za autentifikaciju.",
+        "passwordLabel": "Lozinka naloga",
+        "codeLabel": "Kôd iz aplikacije ili rezervni kôd",
+        "codeHint": "Unesi šestocifreni kôd iz aplikacije za autentifikaciju. Ako aplikacija više ne radi, unesi jedan od rezervnih kodova (xxxx-xxxx).",
+        "resettingButton": "Resetovanje...",
+        "toasts": {
+          "reset": "Dvofaktorska autentifikacija je resetovana. Podesi novu aplikaciju za autentifikaciju.",
+          "resetFailed": "Resetovanje 2FA nije uspelo"
+        }
+      }
+    },
+    "backupCodes": {
+      "heading": "Rezervni kodovi",
+      "description": "Rezervne kodove koristi za prijavu ako izgubiš pristup aplikaciji za autentifikaciju.",
+      "regenerateButton": "Generiši nove kodove",
+      "regenerateModal": {
+        "title": "Ponovno generisanje rezervnih kodova",
+        "description": "Unesi trenutni šestocifreni kôd da potvrdiš ponovno generisanje rezervnih kodova. Time se poništavaju svi postojeći kodovi.",
+        "verificationCodeLabel": "Verifikacioni kôd",
+        "regeneratingButton": "Generisanje...",
+        "regenerateButton": "Generiši ponovo"
+      },
+      "toasts": {
+        "generateFailed": "Generisanje rezervnih kodova nije uspelo"
+      }
+    },
+    "trustedDevices": {
+      "heading": "Pouzdani uređaji",
+      "revokeAllButton": "Opozovi sve",
+      "noDevices": "Nema pouzdanih uređaja. Kada pri 2FA prijavi označiš \"Ne pitaj ponovo u ovom pregledaču\", uređaj će se pojaviti ovde.",
+      "currentBadge": "Trenutni",
+      "revokeButton": "Opozovi",
+      "ipAddress": "IP: {ip}",
+      "dates": "Dodat {added} · Poslednja upotreba {lastUsed} · Ističe {expires}",
+      "revokeAllModal": {
+        "title": "Opozivanje svih pouzdanih uređaja",
+        "description": "Time se uklanjaju svi pouzdani uređaji. Pri sledećoj prijavi sa bilo kog uređaja moraćeš da uneseš 2FA kôd."
+      },
+      "toasts": {
+        "revoked": "Uređaj je opozvan",
+        "revokedAll": "Opozvano uređaja: {count}",
+        "revokeFailed": "Opozivanje uređaja nije uspelo",
+        "revokeAllFailed": "Opozivanje uređaja nije uspelo"
+      }
+    },
+    "validation": {
+      "currentPasswordRequired": "Trenutna lozinka je obavezna",
+      "passwordMax": "Lozinka može imati najviše 128 znakova",
+      "confirmRequired": "Potvrdi novu lozinku",
+      "newPasswordsNoMatch": "Nove lozinke se ne podudaraju"
+    }
+  },
+  "preferences": {
+    "heading": "Podešavanja",
+    "groups": {
+      "languageRegion": "Jezik i region",
+      "appearance": "Izgled",
+      "datesNumbers": "Datumi i brojevi",
+      "investments": "Investicije",
+      "transactions": "Transakcije",
+      "application": "Aplikacija",
+      "defaultViews": "Podrazumevani prikazi",
+      "mobileNavigation": "Mobilna navigacija"
+    },
+    "themeLabel": "Tema",
+    "defaultCurrencyLabel": "Podrazumevana valuta",
+    "defaultCurrencyHelp": "Koristi se za zbir računa, neto vrednost i izveštaje, i to je valuta u koju se preračunava kolona Kurs na stranici Valute.",
+    "defaultCurrencyNoCrypto": "Kriptovalute se ovde ne nude: zbirovi i izveštaji se uvek prikazuju u zvaničnoj valuti.",
+    "preferredExchangesLabel": "Preferirane berze (za pretragu hartija od vrednosti)",
+    "preferredExchangesHelp": "Izaberi do 3 berze po redosledu prioriteta. One će imati prednost pri pretrazi hartija od vrednosti.",
+    "exchangePriorityPlaceholder": "Prioritet {n}",
+    "defaultQuoteProviderLabel": "Podrazumevani provajder kotacija akcija",
+    "defaultQuoteProviderHelp": "Koristi se kada hartija od vrednosti nema sopstvenog provajdera. Ako izabrani provajder zakaže, Monize automatski pokušava sa drugim.",
+    "msnNoIntradayNote": "Napomena: MSN Money ne pruža unutardnevne kotacije, pa opsezi 1D / 1W / 1M na grafikonu Vrednost portfolija tokom vremena nisu dostupni za pozicije koje prati MSN.",
+    "msnNotConfigured": "MSN je izabran kao podrazumevani provajder kotacija, ali MSN_API_KEY nije podešen na serveru. MSN kotacije neće raditi dok administrator ne postavi tu promenljivu okruženja i ne restartuje backend.",
+    "dateFormatLabel": "Format datuma",
+    "numberFormatLabel": "Format brojeva",
+    "timezoneLabel": "Vremenska zona",
+    "timezonePlaceholder": "Pretraži vremenske zone...",
+    "weekStartsOnLabel": "Nedelja počinje danom",
+    "taxYearStartLabel": "Poreska godina počinje",
+    "taxYearStartMonthLabel": "Mesec početka poreske godine",
+    "taxYearStartDayLabel": "Dan početka poreske godine",
+    "taxYearStartHelp": "Izveštaj o porezima obuhvata jednu poresku godinu od ovog datuma. Za kalendarsku poresku godinu ostavi 1. januar; britanska poreska godina počinje 6. aprila.",
+    "showCreatedAtLabel": "Prikaži datum kreiranja u formama transakcija",
+    "showCreatedAtTooltip": "Prikazuje datum i vreme kada je transakcija prvobitno kreirana u formama transakcija. Odvojeno je od datuma transakcije i može pomoći da vidiš kada je unos stvarno dodat u Monize.",
+    "showWhatsNewLabel": "Prikaži šta je novo nakon nadogradnje",
+    "showWhatsNewTooltip": "Prikazuje sažetak beleški o izdanju prvi put kada se prijaviš nakon što se Monize ažurira na novu verziju. Uvek ga možeš ponovo otvoriti klikom na broj verzije na dnu ove stranice ili na ekranu za prijavu.",
+    "lockReconciledLabel": "Zaključaj usaglašene transakcije",
+    "lockReconciledTooltip": "Dok je ovo isključeno, Monize te upozorava pre izmene koja bi promenila datum ili iznos usaglašene transakcije, a zatim je propušta. Dok je uključeno, usaglašene transakcije se uopšte ne mogu menjati, brisati niti im se može poništiti usaglašenost. Ponovo isključi da bi izvršio ispravku.",
+    "investmentDescriptionAsCashPayeeLabel": "Prikaži opis investicije kao primaoca u gotovinskom redu",
+    "investmentDescriptionAsCashPayeeTooltip": "Kada je uključeno, povezani gotovinski red investicione transakcije kao primaoca prikazuje opis transakcije (na primer naziv hartije od vrednosti), a generisani tekst poput \"Dividenda: ABC 10.00\" prelazi u opis gotovinskog reda. Transakcije bez opisa zadržavaju generisanog primaoca. Važi za transakcije koje sačuvaš nakon uključivanja; postojeći gotovinski redovi se ne menjaju.",
+    "timeFormatLabel": "Format vremena",
+    "timeFormatOptions": {
+      "h24": "24-časovni (14:30)",
+      "h12": "12-časovni (2:30 PM)"
+    },
+    "recentTransactionsLabel": "Nedavne transakcije u brzom popunjavanju",
+    "recentTransactionsHelp": "Broj stavki prikazanih u iskačućem prozoru istorije pored polja Primalac u formama transakcija.",
+    "mapProviderLabel": "Provajder mapa za adrese",
+    "mapProviderHelp": "Koja se usluga mapa otvara kada klikneš na adresu u pregledaču na računaru. Telefoni i tableti uvek otvaraju sopstvenu aplikaciju za mape, bez obzira na ovaj izbor. Automatski koristi OpenStreetMap na računaru.",
+    "mapProviderOptions": {
+      "device": "Automatski",
+      "apple": "Apple Maps",
+      "bing": "Bing Maps",
+      "google": "Google Maps",
+      "openstreetmap": "OpenStreetMap",
+      "waze": "Waze"
+    },
+    "toasts": {
+      "saved": "Podešavanja su sačuvana",
+      "saveFailed": "Čuvanje podešavanja nije uspelo",
+      "themeSaveFailed": "Čuvanje teme nije uspelo",
+      "colorThemeSaveFailed": "Čuvanje teme boja nije uspelo",
+      "uiStyleSaveFailed": "Čuvanje stila interfejsa nije uspelo"
+    },
+    "browserLocale": "Koristi jezik pregledača (automatski)",
+    "numberFormatOptions": {
+      "browser": "Koristi jezik pregledača (automatski prepoznat: {sample})",
+      "enUS": "Engleski (SAD) - 1,234.56",
+      "enGB": "Engleski (UK) - 1,234.56",
+      "deDE": "Nemački - 1.234,56",
+      "frFR": "Francuski - 1 234,56"
+    },
+    "weekDays": {
+      "sunday": "Nedelja",
+      "monday": "Ponedeljak",
+      "tuesday": "Utorak",
+      "wednesday": "Sreda",
+      "thursday": "Četvrtak",
+      "friday": "Petak",
+      "saturday": "Subota"
+    },
+    "themeOptions": {
+      "system": "Sistemska (prati podešavanje uređaja)",
+      "light": "Svetla",
+      "dark": "Tamna"
+    },
+    "uiStyleLabel": "Stil interfejsa",
+    "uiStyleHint": "Menja tipografiju, oblike i izgled tabela. Radi sa bilo kojom temom boja.",
+    "uiStyleOptions": {
+      "standard": {
+        "name": "Standardni",
+        "description": "Poznati Monize izgled."
+      },
+      "folio": {
+        "name": "Folio",
+        "description": "Inspirisan knjigovodstvenom knjigom: naslovi sa serifima, linijske tabele, oštri uglovi."
+      },
+      "pebble": {
+        "name": "Pebble",
+        "description": "Podebljan tekst, zaobljeni obojeni blokovi i kontrole u obliku pilule."
+      },
+      "money": {
+        "name": "MS Money",
+        "description": "Po uzoru na Microsoft Money: kartice, okno čestih zadataka, registri sa mrežom i Tahoma."
+      }
+    },
+    "colorThemeLabel": "Tema boja",
+    "colorThemeHint": "Pregledi koriste tvoj trenutni svetli ili tamni režim.",
+    "colorThemeStyleHint": "Prikazane su teme boja napravljene za stil {style}.",
+    "colorThemeOptions": {
+      "default": "Podrazumevana",
+      "latte": "Latte",
+      "msmoney": "Greenback",
+      "moneyblue": "MS Money",
+      "newspaper": "Novine",
+      "burgundy": "Burgund",
+      "nord": "Nord",
+      "forest": "Šuma",
+      "solarized": "Solarized",
+      "gruvbox": "Gruvbox",
+      "dracula": "Dracula",
+      "tokyonight": "Tokyo Night",
+      "rosepine": "Rosé Pine",
+      "ledger": "Knjiga",
+      "studio": "Studio",
+      "midnight": "Ponoć",
+      "highcontrast": "Visok kontrast",
+      "colorblind": "Prilagođeno daltonizmu"
+    },
+    "timezoneBrowserOption": "Koristi vremensku zonu pregledača (automatski prepoznata: {tz})",
+    "defaultViews": {
+      "intro": "Ovo važi u svakom pregledaču koji nema sopstveno podešavanje, na primer na novom uređaju ili u privatnom prozoru. Izmena koju napraviš na stranici pamti se u tom pregledaču i ima prednost.",
+      "rowsLabel": "Gustina redova",
+      "hideRegisterYearLabel": "Sakrij godinu u datumima registra",
+      "chartCollapsedLabel": "Počni sa skupljenim grafikonom na stranici Transakcije",
+      "widgetsCollapsedLabel": "Počni sa skupljenim informacijama o računu, primaocu i kategoriji",
+      "accountOpenTargetLabel": "Podrazumevani prikaz računa",
+      "accountOpenTargetOptions": {
+        "register": "Prikaži njegove transakcije",
+        "dashboard": "Prikaži njegovu kontrolnu tablu"
+      },
+      "accountOpenTargetHelp": "Važi kada klikneš na račun na stranici Računi ili u Omiljenim računima na kontrolnoj tabli.",
+      "columnsLabel": "Prikazane kolone",
+      "columnsHelp": "Isprazni polje da bi se ta kolona podrazumevano sakrila. Meni Kolone u tabeli menja to samo u tom pregledaču.",
+      "columnTables": {
+        "transactions": "Transakcije",
+        "investmentHoldings": "Investicione pozicije",
+        "investmentRegister": "Investicione transakcije",
+        "categories": "Kategorije"
+      },
+      "applyHere": "Koristi ova podrazumevana podešavanja u ovom pregledaču",
+      "applyHereHelp": "Briše podešavanja prikaza koja je ovaj pregledač sačuvao, tako da se podrazumevana podešavanja iznad primenjuju i ovde.",
+      "appliedHere": "Ovaj pregledač sada koristi tvoje podrazumevane prikaze"
+    },
+    "mobileTabs": {
+      "intro": "Izaberi do tri kartice za traku na dnu telefona ili tableta. Dugme za dodavanje i Više uvek su tu.",
+      "slotLabel": "Kartica {number}",
+      "none": "Nijedna",
+      "addOpensLabel": "Dugme + otvara",
+      "addOpensOptions": {
+        "quickAdd": "Brzi unos",
+        "fullForm": "Formu nove transakcije"
+      },
+      "addOpensHelp": "Važi tamo gde dugme + pokreće novu transakciju: na stranici Transakcije i na stranici koja nema sopstveno dodavanje. Brzi unos ima dugme Puna forma za ostalo."
+    }
+  },
+  "notifications": {
+    "heading": "Obaveštenja",
+    "portfolioAlert": {
+      "title": "Promena vrednosti investicija",
+      "description": "Obavesti me jednom dnevno kada se moji investicioni računi pomere preko praga, mereno prema promenama na tržištu i dividendama (uplate i isplate su isključene).",
+      "enableLabel": "Uključi upozorenja o kretanju investicija",
+      "thresholdLabel": "Obavesti kada je dnevna promena najmanje",
+      "saveError": "Čuvanje praga nije uspelo",
+      "loadError": "Učitavanje podešavanja upozorenja o investicijama nije uspelo",
+      "retry": "Pokušaj ponovo"
+    },
+    "smtpNotConfigured": "Obaveštenja e-poštom nisu dostupna. Administrator nije podesio SMTP.",
+    "emailNotificationsTitle": "Obaveštenja e-poštom",
+    "emailNotificationsDescription": "Primaj podsetnike e-poštom o predstojećim računima i upozorenja o budžetu",
+    "budgetNotificationsHeading": "Obaveštenja o budžetu",
+    "weeklyBudgetDigestTitle": "Nedeljni pregled budžeta",
+    "weeklyBudgetDigestDescription": "Primaj nedeljni sažetak upozorenja i stanja budžeta",
+    "toggleBudgetDigestLabel": "Uključi/isključi pregled budžeta",
+    "digestDayLabel": "Dan pregleda",
+    "digestDayAriaLabel": "Dan pregleda budžeta",
+    "mondayOption": "Ponedeljak",
+    "fridayOption": "Petak",
+    "immediateAlertsNote": "Kritična upozorenja o budžetu (prekoračenje budžeta, manjak prihoda) šalju se odmah, bez obzira na podešavanja pregleda.",
+    "sendTestEmailDescription": "Pošalji probnu poruku e-pošte da proveriš da li obaveštenja rade.",
+    "sendTestEmailButton": "Pošalji probnu poruku",
+    "sendingTestEmailButton": "Slanje...",
+    "toasts": {
+      "emailEnabled": "Obaveštenja e-poštom su uključena",
+      "emailDisabled": "Obaveštenja e-poštom su isključena",
+      "digestEnabled": "Pregled budžeta je uključen",
+      "digestDisabled": "Pregled budžeta je isključen",
+      "digestDaySet": "Dan pregleda budžeta postavljen je na: {day}",
+      "testEmailSent": "Probna poruka je poslata! Proveri sanduče.",
+      "emailUpdateFailed": "Ažuriranje podešavanja obaveštenja nije uspelo",
+      "digestUpdateFailed": "Ažuriranje podešavanja pregleda budžeta nije uspelo",
+      "digestDayFailed": "Ažuriranje dana pregleda nije uspelo",
+      "testEmailFailed": "Slanje probne poruke nije uspelo"
+    },
+    "push": {
+      "heading": "Push obaveštenja u pregledaču",
+      "collapsedDevices": "{count, plural, =0 {Nema registrovanih uređaja} one {# registrovan uređaj} few {# registrovana uređaja} other {# registrovanih uređaja}}",
+      "collapsedDevicesWithRetired": "{count, plural, =0 {Nema registrovanih uređaja} one {# registrovan uređaj} few {# registrovana uređaja} other {# registrovanih uređaja}}, {retired, plural, one {# povučen} few {# povučena} other {# povučenih}}",
+      "collapsedDevicesUnavailable": "Lista uređaja nije dostupna",
+      "diagnostics": {
+        "summary": "Dijagnostika obaveštenja",
+        "intro": "Šta ovaj pregledač i uređaj prijavljuju Monize-u o obaveštenjima. Osveži nakon promene podešavanja, a zatim Kopiraj da pošalješ ceo izveštaj.",
+        "refresh": "Osveži",
+        "copy": "Kopiraj izveštaj",
+        "copied": "Dijagnostika je kopirana u beležnicu"
+      },
+      "description": "Registruj ovaj uređaj da bi Monize mogao da ga dosegne i kada je aplikacija zatvorena. Za sada se samo probno obaveštenje isporučuje na ovaj način; sve ostalo i dalje stiže u zvonce.",
+      "androidNotify": "Na Androidu odobrena dozvola nije dovoljna: sistem i dalje može da sakrije obaveštenja. Dugo pritisni ikonu Monize na početnom ekranu, dodirni Informacije o aplikaciji, zatim Obaveštenja i proveri da su uključena.",
+      "permissionHint": "Kada ovo uključiš, pregledač traži dozvolu za prikazivanje obaveštenja. Ništa se ne šalje dok ne dozvoliš.",
+      "enableButton": "Uključi na ovom uređaju",
+      "enablingButton": "Uključivanje...",
+      "sendTestButton": "Pošalji probno obaveštenje",
+      "sendingTestButton": "Slanje...",
+      "removeButton": "Ukloni",
+      "removeDialog": {
+        "title": "Uklanjanje uređaja",
+        "message": "Ukloniti {device}? Prestaje da prima push obaveštenja dok se push tamo ponovo ne uključi."
+      },
+      "thisDevice": "Ovaj uređaj",
+      "held": "Odjavljen na ovom uređaju. Push se nastavlja kada se ovde ponovo prijaviš.",
+      "unifiedpushBadge": "UnifiedPush",
+      "unnamedDevice": "Uređaj bez naziva",
+      "noLiveDevices": "Još nijedan uređaj nije registrovan. Uključi push na ovom uređaju da pošalješ probno obaveštenje.",
+      "noDeliverableDevices": "Svi uređaji su odjavljeni, pa probno obaveštenje nema kuda. Push se na uređaju nastavlja kada se tamo ponovo prijaviš.",
+      "notConfigured": "Push obaveštenja u pregledaču nisu dostupna na ovoj Monize instanci. Administrator ih može uključiti u administratorskom delu.",
+      "disabledByAdmin": "Administrator je isključio push obaveštenja u pregledaču na ovoj Monize instanci.",
+      "keyUnreadable": "Monize ne može da pročita par push ključeva ove instance, pa se ništa ne može isporučiti. Administrator to može popraviti rotacijom para ključeva u administratorskom delu.",
+      "serverKeyMissing": "Ovoj Monize instanci nedostaje ključ za šifrovanje potreban da otvori njen par push ključeva, pa se ništa ne može isporučiti. Administrator mora da ga postavi u okruženju i restartuje servis.",
+      "statusUnavailable": "Monize nije mogao da proveri da li su push obaveštenja u pregledaču dostupna. Ponovo učitaj stranicu da pokušaš opet.",
+      "devicesUnavailable": "Monize nije mogao da učita tvoje registrovane uređaje. Sve ostalo na ovoj stranici i dalje radi; ponovo učitaj da pokušaš opet.",
+      "unsupported": {
+        "unsupported": "Ovaj pregledač ne može da prima push obaveštenja.",
+        "denied": "Obaveštenja su blokirana za Monize u ovom pregledaču. Dozvoli ih u podešavanjima sajta u pregledaču, a zatim ponovo učitaj ovu stranicu.",
+        "ios-browser": "Na iPhone-u i iPad-u push obaveštenja rade tek kada je Monize instaliran na početni ekran. Koristi Deli, pa Dodaj na početni ekran, i otvori Monize odatle.",
+        "shell": {
+          "electron": "Obaveštenja nisu dostupna u Monize prozoru za računar. Otvori Monize u pregledaču iz menija u sistemskoj traci (Otvori u pregledaču) i push obaveštenja tamo i dalje rade.",
+          "capacitor": "Push obaveštenja još nisu dostupna u Monize Android aplikaciji. Otvori Monize u pregledaču da ih primaš."
+        }
+      },
+      "native": "Monize aplikacija za računar prikazuje tvoja obaveštenja na ovom računaru dok radi, i kada je prozor zatvoren u sistemskoj traci, pa ovde nema šta da se uključuje. Podešavanja obaveštenja u Windows-u određuju kako se prikazuju.",
+      "disabledReason": {
+        "GONE": "Više nije dostupan. Ponovo uključi push u tom pregledaču.",
+        "KEY_ROTATED": "Povučen kada je ova instanca rotirala svoj par push ključeva. Ponovo uključi push u tom pregledaču.",
+        "FAILING": "Povučen nakon ponovljenih neuspeha isporuke. Ponovo uključi push u tom pregledaču."
+      },
+      "toasts": {
+        "enabled": "Push obaveštenja su uključena na ovom uređaju",
+        "enableFailed": "Uključivanje push obaveštenja nije uspelo",
+        "permissionDenied": "Ovaj pregledač blokira obaveštenja za Monize. Dozvoli ih u podešavanjima sajta u pregledaču, pa pokušaj ponovo.",
+        "permissionDeniedIos": "Obaveštenja su blokirana za Monize. Otvori iOS Podešavanja, zatim Obaveštenja, pa Monize da ih dozvoliš.",
+        "permissionDismissed": "Obaveštenja nisu uključena. Izaberi Dozvoli kada pregledač pita.",
+        "permissionNoPrompt": "Obaveštenja nisu uključena i nije se pojavio upit. Otvori iOS Podešavanja, zatim Obaveštenja, pa Monize i tamo ih dozvoli. Ako Monize nije na spisku, ukloni ga sa početnog ekrana, ponovo ga dodaj (Deli, pa Dodaj na početni ekran) i pokušaj još jednom.",
+        "removed": "Uređaj je uklonjen",
+        "removeFailed": "Uklanjanje uređaja nije uspelo",
+        "testSent": "{count, plural, one {Probno obaveštenje poslato na 1 uređaj} few {Probno obaveštenje poslato na # uređaja} other {Probno obaveštenje poslato na # uređaja}}",
+        "testPartial": "Probno obaveštenje stiglo je na {delivered} od {attempted} uređaja",
+        "testFailed": "Isporuka probnog obaveštenja nije uspela",
+        "pushServiceRefused": "Push servis pregledača odbio je registraciju. Pokušaj ponovo za trenutak; ako i dalje ne uspeva, proveri push podešavanja pregledača.",
+        "pushServiceRefusedBrave": "Brave podrazumevano blokira push servis. U Brave-u otvori Podešavanja, zatim Privatnost i bezbednost, uključi \"Koristi Google usluge za push poruke\", restartuj pregledač i pokušaj ponovo."
+      },
+      "testResults": {
+        "heading": "Poslednji test, po uređaju",
+        "status": {
+          "sent": "isporučeno push servisu",
+          "expired": "pretplata je istekla; ponovo uključi push na tom uređaju",
+          "transient": "nije isporučeno (privremena greška); pokušaj ponovo",
+          "unconfigured": "ova instanca trenutno ne može da potpisuje push poruke"
+        }
+      },
+      "transport": {
+        "webpush": "Web push",
+        "unifiedpush": "UnifiedPush"
+      },
+      "facts": {
+        "endpoint": "Krajnja tačka",
+        "transport": "Isporučuje",
+        "registeredIp": "Registrovano sa",
+        "registered": "Registrovano",
+        "lastSeen": "Poslednja aktivnost",
+        "lastDelivery": "Poslednja isporuka",
+        "noDelivery": "Još ništa nije isporučeno",
+        "userAgent": "Pregledač",
+        "unknownIp": "Nepoznato"
+      }
+    },
+    "preferences": {
+      "heading": "Kako da me obaveštavate",
+      "description": "Izaberi koje vrste Monize šalje e-poštom ili push-om i koliko često.",
+      "categoryHeader": "Obaveštenje",
+      "channels": {
+        "emailReport": "E-pošta (izveštaj)",
+        "emailNotification": "E-pošta (upozorenje)",
+        "push": "Push",
+        "unifiedpush": "UnifiedPush",
+        "unifiedpushHint": "Obaveštenja se isporučuju preko aplikacije distributera koju sam pokrećeš, kao što je ntfy, umesto push servisa proizvođača pregledača. Registruj krajnju tačku u toj aplikaciji da koristiš ovaj kanal."
+      },
+      "categories": {
+        "PAYMENTS": "Računi i zakazano",
+        "BUDGETS": "Budžeti",
+        "SYSTEM": "Sistemska upozorenja",
+        "BALANCES": "Stanja računa",
+        "INVESTMENTS": "Vrednost investicija",
+        "STRATEGIES": "Signali strategije",
+        "BANK_SYNC": "Veze sa bankom",
+        "BANK_SYNC_ACTIVITY": "Rezultati sinhronizacije banke",
+        "EMAIL_RECEIPTS": "Računi iz e-pošte",
+        "BONDS": "Obveznice",
+        "AI_REVIEW": "Predlozi AI provere",
+        "WARRANTIES": "Podsetnici o garanciji",
+        "SECURITY": "Bezbednost",
+        "SHARED_EXPENSES": "Zajednički rashodi"
+      },
+      "channelNotApplicable": "Nije primenljivo za ovu vrstu obaveštenja",
+      "emailToggleLabel": "E-pošta sa izveštajem za: {category}",
+      "emailNotificationToggleLabel": "E-pošta sa upozorenjem za: {category}",
+      "pushToggleLabel": "Push za: {category}",
+      "unifiedpushToggleLabel": "UnifiedPush za: {category}",
+      "saveFailed": "Čuvanje tog podešavanja nije uspelo",
+      "emailUnavailable": "Uključi obaveštenja e-poštom iznad da bi se ovo slalo e-poštom.",
+      "pushUnavailable": "Nijedan uređaj nije registrovan za push, pa ovaj kanal ne može da isporuči.",
+      "throttle": {
+        "label": "Pauza",
+        "ariaLabel": "Pauza za: {category}",
+        "hint": "Preskoči upozorenje ili push ako je jedno iz iste grupe poslato u ovom vremenskom okviru.",
+        "options": {
+          "0": "Isključeno",
+          "5": "5 minuta",
+          "15": "15 minuta",
+          "30": "30 minuta",
+          "60": "1 sat",
+          "360": "6 sati",
+          "1440": "24 sata"
+        }
+      },
+      "pushEnableHint": "Ovaj pregledač nije registrovan za push obaveštenja."
+    }
+  },
+  "help": {
+    "heading": "Pomoć i podrška",
+    "description": "Pronađi dokumentaciju, prijavi probleme ili se pridruži razgovoru.",
+    "github": {
+      "label": "GitHub",
+      "description": "Pogledaj izvorni kôd i označi projekat zvezdicom."
+    },
+    "openIssue": {
+      "label": "Otvori problem",
+      "description": "Prijavi grešku ili zatraži funkciju."
+    },
+    "discussions": {
+      "label": "Diskusije",
+      "description": "Postavljaj pitanja i deli ideje sa zajednicom."
+    },
+    "docs": {
+      "label": "Dokumentacija",
+      "description": "Pregledaj korisničko uputstvo.",
+      "openOnline": "Otvori na monize.net"
+    },
+    "supportBackup": {
+      "label": "Napravi rezervnu kopiju za podršku",
+      "description": "Podeli depersonalizovanu, šifrovanu kopiju svojih podataka da bi održavalac mogao da reprodukuje grešku, a da ne vidi tvoja prava imena ni iznose."
+    }
+  },
+  "about": {
+    "heading": "O aplikaciji",
+    "description": "Šta ova instanca pokreće i gde se nalaze beleške o izdanju, licenca i bezbednosna politika.",
+    "appName": "Monize",
+    "tagline": "Samostalno hostovano upravljanje ličnim finansijama.",
+    "versionLabel": "Verzija",
+    "versionUnknown": "Nepoznata",
+    "versionButtonTitle": "Pogledaj beleške o izdanju za v{version}",
+    "apiVersionLabel": "Verzija API-ja",
+    "versionMismatch": "Veb aplikacija i API rade na različitim verzijama. To obično znači da je nadogradnja samo delimično sprovedena -- restartuj ili ponovo postavi servis koji kasni.",
+    "updateLabel": "Ažuriranja",
+    "updateUpToDate": "Ažurno",
+    "updateAvailable": "Dostupna je v{version}",
+    "updateAvailableGeneric": "Dostupna je novija verzija",
+    "updateViewRelease": "Pogledaj izdanje",
+    "whatsNew": {
+      "label": "Šta je novo u v{version}",
+      "labelGeneric": "Šta je novo",
+      "description": "Pročitaj beleške o izdanju ove verzije, a da ne napustiš aplikaciju."
+    },
+    "allReleases": {
+      "label": "Sva izdanja",
+      "description": "Pregledaj sva izdanja i njihove beleške na GitHub-u."
+    },
+    "license": {
+      "label": "Licenca",
+      "description": "Monize je slobodan softver pod licencom GNU AGPL v3."
+    },
+    "securityPolicy": {
+      "label": "Bezbednosna politika",
+      "description": "Kako privatno prijaviti ranjivost."
+    },
+    "diagnostics": {
+      "label": "Kopiraj dijagnostiku",
+      "description": "Kopiraj podatke o verziji, pregledaču i jeziku da ih nalepiš u prijavu greške.",
+      "copied": "Dijagnostika je kopirana u beležnicu",
+      "copyFailed": "Kopiranje dijagnostike u beležnicu nije uspelo"
+    }
+  },
+  "supportBackup": {
+    "title": "Napravi rezervnu kopiju za podršku",
+    "howItWorks": "Ovo pravi depersonalizovanu kopiju tvoje rezervne kopije: imena su maskirana (zadržavaju se prva i poslednja dva znaka), beleške/opisi/brojevi računa se uklanjaju, a svaki iznos se množi jednim skrivenim faktorom, dok javne vrednosti (kursevi, cene, kamatne stope) ostaju netaknute. Fajl je uvek šifrovan lozinkom ispod i vraća se kao obična rezervna kopija. Ovo štiti od slučajnog izlaganja, ali ne od nekoga ko te već poznaje -- datumi, učestalosti i struktura se čuvaju kako bi se greške i dalje mogle reprodukovati.",
+    "sectionsLabel": "Odeljci za uključivanje",
+    "sections": {
+      "investments": "Investicije (hartije od vrednosti, pozicije, cene)",
+      "scheduled": "Zakazane transakcije",
+      "budgets": "Budžeti",
+      "reports": "Izveštaji i projekcije",
+      "importMappings": "Mapiranja kolona za uvoz",
+      "autoBackup": "Podešavanja automatske rezervne kopije"
+    },
+    "priceHistoryLabel": "Uključi istoriju cena i podele hartija od vrednosti",
+    "priceHistoryHint": "Podrazumevano isključeno: cela serija cena, ili datumi podela, poklapa se sa javnim tržišnim podacima i može identifikovati maskiranu oznaku hartije. Uključi samo kada se greška tiče cena, podela ili procena vrednosti.",
+    "accountsLabel": "Ograniči na određene račune",
+    "accountsHint": "Ostavi sve neoznačeno da se uključe svi računi. Izbor podskupa povlači i račune i primaoce na koje se oni odnose.",
+    "dateRangeLabel": "Period (opciono)",
+    "dateRangeHint": "Ograniči izvezenu istoriju na ove datume. Početna stanja se prilagođavaju da skraćeni fajl i dalje bude usaglašen.",
+    "dateFromLabel": "Od",
+    "dateToLabel": "Do",
+    "multiplierLabel": "Množilac iznosa",
+    "multiplierHint": "Svaki privatni iznos se množi ovim brojem da bi se sakrala stvarna vrednost, a sve ostalo ostalo dosledno. Radi svaki neceo broj veći od 1; Generiši ponovo bira novi.",
+    "multiplierWarning": "Ne deli množilac ni sa kim — to je ključ kojim se otkrivaju skriveni iznosi.",
+    "multiplierInvalid": "Unesi neceo broj veći od 1.",
+    "regenerate": "Generiši ponovo",
+    "passwordLabel": "Lozinka za šifrovanje",
+    "preview": "Pregled",
+    "previewLabel": "Pregled",
+    "previewBefore": "Pre",
+    "previewAfter": "Posle",
+    "previewEmpty": "Nema uzoraka redova za pregled za ovaj izbor.",
+    "previewFailed": "Pregled nije mogao da se napravi. Pokušaj ponovo.",
+    "generate": "Generiši",
+    "confirmPasswordTitle": "Da li si sačuvao lozinku?",
+    "confirmPasswordMessage": "Fajl se može otvoriti samo lozinkom za šifrovanje prikazanom iznad. Ona se nigde ne čuva i kasnije se ne može povratiti -- proveri da li si je sačuvao pre generisanja.",
+    "confirmPasswordConfirm": "Sačuvao sam je -- generiši",
+    "generatedToast": "Rezervna kopija za podršku je preuzeta.",
+    "generateFailed": "Rezervna kopija za podršku nije mogla da se generiše. Pokušaj ponovo.",
+    "passwordHint": "Fajl je uvek šifrovan. Podeli ovu lozinku sa istraživačem posebnim kanalom, ne zajedno sa fajlom.",
+    "passwordInvalid": "Unesi najmanje 8 znakova."
+  },
+  "dangerZone": {
+    "heading": "Opasna zona",
+    "deleteData": {
+      "heading": "Brisanje podataka",
+      "description": "Ukloni finansijske podatke sa svog naloga. Ovo se ne može poništiti.",
+      "openButton": "Obriši podatke...",
+      "alwaysDeletedHeading": "Sledeće će uvek biti obrisano:",
+      "alwaysDeletedItems": {
+        "transactions": "Sve transakcije i podele",
+        "scheduled": "Sve zakazane/ponavljajuće transakcije",
+        "securities": "Sve hartije od vrednosti, cene, pozicije i investicione transakcije",
+        "budgets": "Svi budžeti i upozorenja o budžetu",
+        "monthlySummaries": "Mesečni sažeci stanja računa",
+        "customReports": "Prilagođeni izveštaji, sačuvani filteri, oznake i mapiranja za uvoz",
+        "actionHistory": "Istorija radnji (poništi/ponovi)",
+        "rules": "Sva pravila za transakcije",
+        "institutions": "Finansijske institucije",
+        "deletedTransactions": "Evidencija obrisanih transakcija"
+      },
+      "optionalHeading": "Opciono obriši i:",
+      "accountsOption": "Računi",
+      "accountsOptionDetail": "Briše i investicione izveštaje i Monte Karlo scenarije koji navode neki račun.",
+      "categoriesOption": "Kategorije",
+      "payeesOption": "Primaoci",
+      "currencyPreferencesOption": "Podešavanja valuta",
+      "balanceResetNote": "Stanja računa biće vraćena na početno stanje.",
+      "oidcConfirmLabel": "Ponovo se potvrdi kod provajdera identiteta da bi potvrdio:",
+      "passwordConfirmLabel": "Unesi lozinku da potvrdiš:",
+      "passwordPlaceholder": "Unesi lozinku",
+      "oidcReauthButton": "Ponovo potvrdi identitet i obriši",
+      "deletingButton": "Brisanje...",
+      "confirmButton": "Potvrdi brisanje podataka",
+      "toasts": {
+        "success": "Uspešno obrisano zapisa: {count}",
+        "failed": "Brisanje podataka nije uspelo"
+      }
+    },
+    "deleteAccount": {
+      "heading": "Brisanje naloga",
+      "description": "Trajno obriši nalog i sve povezane podatke. Ovo se ne može poništiti.",
+      "delegateNotice": {
+        "title": "Ti si delegat drugog naloga.",
+        "body": "Brisanjem naloga uklanjaju se tvoji podaci, ali ostaju tvoja prijava i zajednički pristup koji su ti drugi odobrili, da bi delegiranje nastavilo da radi. Da opozoveš taj pristup, zamoli vlasnika da te prvo ukloni sa svog spiska Zajedničkog pristupa."
+      },
+      "openButton": "Obriši nalog",
+      "typeDeleteLabel": "Ukucaj DELETE da potvrdiš brisanje naloga:",
+      "typeDeletePlaceholder": "Ukucaj DELETE",
+      "enterPasswordLabel": "Unesi lozinku:",
+      "enterPasswordPlaceholder": "Unesi lozinku",
+      "deletingButton": "Brisanje...",
+      "confirmButton": "Potvrdi brisanje",
+      "toasts": {
+        "downgraded": "Tvoji podaci su uklonjeni. Prijava i zajednički pristup su sačuvani da delegiranje ostane na snazi.",
+        "deleted": "Nalog je obrisan",
+        "failed": "Brisanje naloga nije uspelo",
+        "reauthRedirect": "Preusmeravamo te kod provajdera identiteta da potvrdi da si to ti. Posle toga se vraćaš ovde."
+      },
+      "errors": {
+        "typeDelete": "Ukucaj DELETE da potvrdiš",
+        "passwordRequired": "Unesi lozinku da potvrdiš"
+      }
+    }
+  },
+  "apiAccess": {
+    "heading": "API pristup",
+    "description": "Napravi lične pristupne tokene za povezivanje spoljnih AI alata poput Claude Desktop-a preko MCP-a ili za pozive REST API-ja na /api/v1.",
+    "restrictedNote": "Tokeni za čitanje mogu samo da čitaju. Prijava, bezbednost, administracija, deljenje i krajnje tačke za rezervne kopije nisu dostupni tokenima.",
+    "createTokenButton": "Napravi token",
+    "mcpServerUrlLabel": "URL MCP servera",
+    "mcpServerUrlHelp": "Koristi ovaj URL pri podešavanju MCP klijenata kao što su Claude Code ili Claude Desktop.",
+    "copyButton": "Kopiraj",
+    "copiedButton": "Kopirano",
+    "noTokens": "Još nema API tokena. Napravi jedan da počneš.",
+    "tokenPrefix": "Poslednja upotreba",
+    "expires": "Ističe",
+    "created": "Napravljen",
+    "lastUsed": "Poslednja upotreba",
+    "revokeButton": "Opozovi",
+    "revokeModal": {
+      "title": "Opozivanje tokena",
+      "message": "Ovaj token odmah prestaje da radi. Sve MCP veze ili API klijenti koji ga koriste biće prekinuti.",
+      "confirmLabel": "Opozovi"
+    },
+    "createModal": {
+      "title": "Pravljenje API tokena",
+      "tokenNameLabel": "Naziv tokena",
+      "tokenNamePlaceholder": "npr. Claude Desktop",
+      "scopesLabel": "Opsezi",
+      "expirationLabel": "Isticanje",
+      "creatingButton": "Pravljenje...",
+      "createButton": "Napravi token",
+      "scopes": {
+        "read": {
+          "label": "Čitanje",
+          "description": "Pregled računa, transakcija, kategorija i finansijskih izveštaja"
+        },
+        "write": {
+          "label": "Pisanje",
+          "description": "Pravljenje transakcija, primalaca i kategorija"
+        }
+      },
+      "expiry": {
+        "none": "Bez isticanja",
+        "d30": "30 dana",
+        "d90": "90 dana",
+        "y1": "1 godina"
+      },
+      "validation": {
+        "nameRequired": "Naziv tokena je obavezan",
+        "nameMax": "Naziv tokena može imati najviše 100 znakova"
+      }
+    },
+    "createdModal": {
+      "title": "Token je napravljen",
+      "warningNote": "Kopiraj ovaj token sada. Nećeš moći ponovo da ga vidiš.",
+      "doneButton": "Gotovo"
+    },
+    "toasts": {
+      "copied": "Token je kopiran u beležnicu",
+      "mcpUrlCopied": "MCP URL je kopiran u beležnicu",
+      "revoked": "Token je opozvan",
+      "selectScope": "Izaberi bar jedan opseg",
+      "copyTokenFailed": "Kopiranje tokena nije uspelo",
+      "copyUrlFailed": "Kopiranje URL-a nije uspelo",
+      "loadFailed": "Učitavanje API tokena nije uspelo",
+      "createFailed": "Pravljenje tokena nije uspelo",
+      "revokeFailed": "Opozivanje tokena nije uspelo",
+      "reauthFailed": "Potvrda ponovne autentifikacije nije uspela"
+    },
+    "stepUp": {
+      "reason": "Token može pristupiti tvom nalogu bez prijave, zato potvrdi da si to ti pre nego što ga napraviš."
+    },
+    "relative": {
+      "never": "Nikada"
+    }
+  },
+  "connectedApps": {
+    "heading": "Povezane aplikacije",
+    "description": "Aplikacije kojima si dozvolio pristup Monize nalogu sa njegovog ekrana saglasnosti, kao što su AI asistenti povezani preko MCP-a. Svaki red počinje odredištem autorizacija aplikacije, jer je naziv aplikacije ono kako je sama odlučila da se zove. Opozovi svaku aplikaciju koju ne prepoznaješ.",
+    "emptyTitle": "Nema povezanih aplikacija",
+    "emptyDescription": "Kada dozvoliš aplikaciju na Monize ekranu saglasnosti, pojaviće se ovde.",
+    "loadError": "Povezane aplikacije nisu mogle da se učitaju, pa ovaj spisak možda nije potpun.",
+    "retryButton": "Pokušaj ponovo",
+    "callsItself": "Naziva sebe „{name}“",
+    "destinationUnknown": "Odredište nepoznato",
+    "registrationExpired": "Registracija je istekla; aplikacija se ponovo registruje kada se ponovo poveže",
+    "scopes": {
+      "read": "Čitanje",
+      "write": "Pisanje"
+    },
+    "connectedOn": "Povezano {date}",
+    "lastUsed": "Poslednja upotreba {time}",
+    "notUsedYet": "Još nije korišćena",
+    "expiresOn": "Pristup se završava {date}",
+    "separator": " · ",
+    "revokeButton": "Opozovi",
+    "revokeAriaLabel": "Opozovi {name}",
+    "revokeModal": {
+      "title": "Opozvati ovu aplikaciju?",
+      "message": "„{name}“ odmah gubi pristup tvom Monize nalogu. Da je ponovo koristiš, poveži je ponovo iz aplikacije.",
+      "confirmLabel": "Opozovi",
+      "revoking": "Opozivanje..."
+    },
+    "toasts": {
+      "loadFailed": "Učitavanje povezanih aplikacija nije uspelo",
+      "revoked": "Aplikacija je opozvana",
+      "revokeFailed": "Opozivanje aplikacije nije uspelo"
+    }
+  },
+  "autoBackup": {
+    "heading": "Automatska rezervna kopija",
+    "description": "Jedan raspored za celu instalaciju: server pravi rezervnu kopiju podataka svakog naloga u skladište ispod. Pošto Monize radi u Docker-u, lokalni folder mora biti mapiran u kontejner kao volumen (npr. -v /host/backups:/data/backups).",
+    "adminManagedNote": "Samo administratori mogu menjati ovu politiku, i ona važi za svaki nalog na ovoj instalaciji, svaki u sopstveni folder.",
+    "demoDisabledNote": "Ove kontrole su samo za čitanje u demo režimu.",
+    "loadingText": "Učitavanje...",
+    "enableLabel": "Uključi automatske rezervne kopije",
+    "backupFolderLabel": "Folder za rezervne kopije",
+    "backupFolderPlaceholder": "/data/backups",
+    "perUserFolderHelp": "Rezervne kopije svakog naloga idu u njegov sopstveni folder unutar ovog, imenovan prema ID-u naloga.",
+    "perUserFolderHelpWithPath": "Rezervne kopije svakog naloga idu u njegov sopstveni folder unutar ovog, imenovan prema ID-u naloga. Primer: {path}",
+    "browseButton": "Pregledaj...",
+    "validateButton": "Proveri",
+    "validatingButton": "Provera...",
+    "folderValid": "Folder je ispravan i može se pisati u njega",
+    "selectThisFolder": "Izaberi ovaj folder",
+    "noSubdirectories": "Nema podfoldera",
+    "frequencyLabel": "Učestalost rezervnih kopija",
+    "backupTimeLabel": "Vreme rezervne kopije ({timezone})",
+    "backupTimeHelpInterval": "Prva rezervna kopija u danu počinje u ovo vreme ({timezone}). Naredne slede u podešenom intervalu.",
+    "backupTimeHelpDaily": "Doba dana za pravljenje rezervne kopije ({timezone}).",
+    "timezoneDiffers": "Ovaj raspored radi u zoni {policyTimezone}, a ne u tvojoj vremenskoj zoni ({userTimezone}).",
+    "useMyTimezone": "Koristi moju vremensku zonu",
+    "retention": {
+      "heading": "Politika čuvanja",
+      "description": "Podesi koliko rezervnih kopija se čuva. Starije kopije preko ovih ograničenja automatski se brišu.",
+      "dailyLabel": "Dnevne rezervne kopije",
+      "dailyHelp": "Najnovije kopije koje se čuvaju",
+      "weeklyLabel": "Nedeljne rezervne kopije",
+      "weeklyHelp": "Čuva se po jedna nedeljno",
+      "monthlyLabel": "Mesečne rezervne kopije",
+      "monthlyHelp": "Čuva se po jedna mesečno"
+    },
+    "status": {
+      "heading": "Stanje instalacije",
+      "lastBackup": "Poslednja rezervna kopija",
+      "nextBackup": "Sledeća zakazana rezervna kopija",
+      "error": "Greška",
+      "success": "Uspeh",
+      "partial": "Delimično",
+      "failed": "Neuspešno"
+    },
+    "saveButton": "Sačuvaj politiku",
+    "runNowButton": "Napravi kopiju svakog naloga sada",
+    "runningButton": "Pravljenje kopije...",
+    "toasts": {
+      "saved": "Politika rezervnih kopija je sačuvana i primenjena na svaki nalog",
+      "folderValid": "Folder je ispravan i može se pisati u njega",
+      "loadFailed": "Učitavanje podešavanja automatske rezervne kopije nije uspelo",
+      "saveFailed": "Čuvanje podešavanja nije uspelo",
+      "runFailed": "Pravljenje rezervne kopije nije uspelo",
+      "browseFailed": "Pregled foldera nije uspeo",
+      "backupRunFinished": "Napravljena kopija za {backedUp} od {requested} {requested, plural, one {račun} few {računa} other {računa}}",
+      "backupRunIncomplete": "Napravljena kopija za {backedUp} od {requested}: {partial} delimično, {failed} neuspešno. Proveri stanje ispod."
+    },
+    "folderErrors": {
+      "required": "Putanja foldera je obavezna",
+      "validationFailed": "Provera foldera nije uspela",
+      "validationError": "Provera nije uspela"
+    },
+    "frequencyOptions": {
+      "every6hours": "Svakih 6 sati",
+      "every12hours": "Svakih 12 sati",
+      "daily": "Dnevno",
+      "weekly": "Nedeljno"
+    },
+    "noStorage": {
+      "title": "Ova instalacija nema skladište za rezervne kopije",
+      "body": "Automatske rezervne kopije bile bi upisivane u {folderPath}, u šta ova instalacija ne može da piše. Administrator mora da omogući to skladište pre nego što raspored može da radi."
+    },
+    "never": "Nikada",
+    "coverage": {
+      "accounts": "Zakazano za {scheduled} od {total} aktivnih {total, plural, one {računa} few {računa} other {računa}} na ovoj instalaciji.",
+      "unknown": "Obuhvat ove politike nije dostupan."
+    },
+    "storage": {
+      "heading": "Skladište rezervnih kopija",
+      "providerLocal": "Lokalni folder",
+      "providerS3": "Objektno skladište kompatibilno sa S3",
+      "providerUnknown": "Skladište",
+      "localHelp": "Postavlja BACKUP_STORAGE_PROVIDER. Rezervne kopije svakog naloga idu u njegov sopstveni folder unutar ovog, imenovan prema ID-u naloga.",
+      "fixedHelp": "Postavlja BACKUP_STORAGE_PROVIDER. Bucket i prefiks ključa pripadaju instalaciji, pa ovde nema foldera za izbor; rezervne kopije svakog naloga idu pod njegov sopstveni prefiks ključa.",
+      "artifactCount": "Ovo skladište trenutno sadrži {count} {count, plural, one {fajl rezervne kopije} few {fajla rezervne kopije} other {fajlova rezervne kopije}} za tvoj nalog. Promena skladišta ne premešta postojeće rezervne kopije."
+    }
+  },
+  "backupRestore": {
+    "heading": "Rezervna kopija i vraćanje",
+    "encryption": {
+      "heading": "Šifrovanje rezervnih kopija",
+      "descriptionOidc": "Šifruj ručne i automatske rezervne kopije posebnom lozinkom za rezervne kopije koju ovde postavljaš. Lozinka je potrebna za vraćanje.",
+      "descriptionLocal": "Tvoje rezervne kopije se šifruju lozinkom za prijavu. Ne moraš da pamtiš ništa drugo: ista lozinka ih vraća.",
+      "unavailable": "Ovaj server nije podešen da šifruje rezervne kopije, pa se upisuju nešifrovane.",
+      "enabledBadge": "Uključeno",
+      "disabledBadge": "Nije uključeno",
+      "enabledLocalNote": "Rezervne kopije se šifruju lozinkom za prijavu.",
+      "disabledLocalNote": "Rezervne kopije se upisuju nešifrovane dok ne potvrdiš lozinku za prijavu.",
+      "enableWithLoginPasswordButton": "Uključi mojom lozinkom za prijavu",
+      "loading": "Učitavanje...",
+      "changePasswordButton": "Promeni lozinku za rezervne kopije",
+      "disableButton": "Isključi",
+      "setPasswordButton": "Postavi lozinku za rezervne kopije",
+      "setupModal": {
+        "titleOidc": "Postavljanje lozinke za rezervne kopije",
+        "titleLocal": "Uključivanje šifrovanih rezervnih kopija",
+        "descriptionOidc": "Izaberi lozinku koja će se koristiti za šifrovanje rezervnih kopija. Sačuvaj je na bezbednom mestu, jer je potrebna za vraćanje.",
+        "descriptionLocal": "Potvrdi lozinku za prijavu da uključiš šifrovane rezervne kopije. To je lozinka kojom će se tvoje kopije šifrovati i koja ti je potrebna za njihovo vraćanje.",
+        "placeholderOidc": "Nova lozinka za rezervne kopije (12+ znakova)",
+        "placeholderLocal": "Tvoja lozinka za prijavu",
+        "savingButton": "Čuvanje...",
+        "confirmButton": "Potvrdi"
+      },
+      "toasts": {
+        "enabled": "Šifrovane rezervne kopije su uključene",
+        "disabled": "Šifrovane rezervne kopije su isključene",
+        "enableFailed": "Uključivanje šifrovanja nije uspelo",
+        "disableFailed": "Isključivanje šifrovanja nije uspelo"
+      }
+    },
+    "export": {
+      "heading": "Napravi rezervnu kopiju",
+      "description": "Preuzmi punu rezervnu kopiju svojih finansijskih podataka. Obuhvata račune, transakcije, kategorije, primaoce, budžete, investicije i sve ostale korisničke podatke.",
+      "downloadButton": "Preuzmi rezervnu kopiju",
+      "creatingButton": "Pravljenje rezervne kopije...",
+      "exportPasswordModal": {
+        "title": "Šifrovanje rezervne kopije",
+        "description": "Unesi lozinku kojom će se ova rezervna kopija šifrovati. Biće ti potrebna za vraćanje.",
+        "placeholderOidc": "Lozinka za rezervne kopije",
+        "placeholderLocal": "Lozinka za prijavu",
+        "encryptingButton": "Šifrovanje...",
+        "downloadButton": "Preuzmi"
+      },
+      "toasts": {
+        "success": "Rezervna kopija je uspešno preuzeta",
+        "failed": "Pravljenje rezervne kopije nije uspelo",
+        "incomplete": "Rezervna kopija je preuzeta, ali je NEPOTPUNA: {unusable} od {total} priloga nije moglo da se sačuva neoštećeno ({missing} nedostaje, {inconsistent} nije prošlo proveru integriteta). Ne tretiraj ovaj fajl kao punu rezervnu kopiju — popravi skladište priloga i ponovo izvezi."
+      }
+    },
+    "restore": {
+      "heading": "Vraćanje iz rezervne kopije",
+      "description": "Zameni sve trenutne podatke podacima iz ranije izvezenog fajla rezervne kopije. Time se trajno prepisuju postojeći podaci.",
+      "openButton": "Vrati iz rezervne kopije...",
+      "warning": "Upozorenje: Ovo briše sve tvoje trenutne podatke i zamenjuje ih sadržajem rezervne kopije. Ova radnja se ne može poništiti.",
+      "selectFileLabel": "Izaberi fajl rezervne kopije",
+      "encryptedBackupLabel": "Ova rezervna kopija je šifrovana. Unesi lozinku kojom je napravljena:",
+      "backupPasswordPlaceholder": "Lozinka za rezervne kopije",
+      "oidcConfirmLabel": "Ponovo se potvrdi kod provajdera identiteta da bi potvrdio:",
+      "passwordConfirmLabel": "Unesi lozinku naloga da potvrdiš:",
+      "passwordPlaceholder": "Unesi lozinku",
+      "oidcRestoreButton": "Ponovo potvrdi identitet i vrati",
+      "restoringButton": "Vraćanje...",
+      "confirmRestoreButton": "Potvrdi vraćanje",
+      "running": {
+        "title": "Vraćanje je u toku",
+        "description": "Server zamenjuje tvoje podatke rezervnom kopijom. Rezultat se pojavljuje ovde kada se završi. Možeš napustiti ovu stranicu; vraćanje se nastavlja, a ova stranica ga ponovo prikazuje kada se vratiš."
+      },
+      "toasts": {
+        "pleaseSelectFile": "Izaberi fajl rezervne kopije",
+        "pleaseEnterPassword": "Unesi lozinku da potvrdiš",
+        "encryptedNeedsPassword": "Ova rezervna kopija je šifrovana. Unesi lozinku kojom je napravljena u polje \"Lozinka za rezervne kopije\", pa pokušaj ponovo.",
+        "failed": "Vraćanje rezervne kopije nije uspelo",
+        "checkingStatus": "Veza je izgubljena, proverava se stanje...",
+        "notStarted": "Veza je izgubljena pre nego što je server pokrenuo vraćanje. Tvoji podaci nisu zamenjeni i možeš pokušati ponovo.",
+        "statusUnreachable": "Veza sa serverom je izgubljena i od tada nije odgovarao. Vraćanje se možda i dalje izvršava, zato ne pokreći novo. Ponovo učitaj stranicu za nekoliko minuta da vidiš stanje.",
+        "statusLost": "Server više nema stanje ovog vraćanja. Ponovo učitaj stranicu da vidiš koji su podaci na snazi.",
+        "stalled": "Vraćanje se zaustavilo pre završetka, najverovatnije jer se server restartovao. Poništeno je i tvoji podaci nisu zamenjeni. Možeš ga pokrenuti ponovo.",
+        "reauthRedirect": "Preusmeravamo te kod provajdera identiteta da potvrdi da si to ti. Kada se vratiš, ponovo izaberi fajl rezervne kopije."
+      },
+      "keepOriginalUuids": "Zadrži originalne UUID-ove",
+      "keepOriginalUuidsHelp": "Sačuvaj UUID-ove zapisa vraćenih iz ove rezervne kopije. Sukob sa postojećim podacima zaustavlja vraćanje.",
+      "selectedFile": "Izabrano: {filename}"
+    },
+    "restoreResult": {
+      "title": "Vraćanje je završeno",
+      "totalRecords": "Ukupno zapisa",
+      "skippedAttachments": "{count, plural, one {# prilog nije vraćen} few {# priloga nisu vraćena} other {# priloga nije vraćeno}}: rezervna kopija nije sadržala upotrebljive bajtove za njih — nedostajali su ili nisu prošli proveru kontrolnog zbira pri izvozu, ili je fajl stariji od samostalnih rezervnih kopija. Izvezi novu rezervnu kopiju kada skladište priloga bude ispravno da bi ih obuhvatila.",
+      "unusableAiProviderKeys": "{count, plural, one {# AI provajder je vraćen bez upotrebljivog API ključa} few {# AI provajdera su vraćena bez upotrebljivih API ključeva} other {# AI provajdera je vraćeno bez upotrebljivih API ključeva}}: rezervna kopija je napisana pre nego što su ključevi provajdera uključivani u nju, pa sačuvani ključ pripada serveru koji je napravio fajl, ili ovaj server nema podešen ključ za šifrovanje da ga sačuva. Otvori Podešavanja → AI provajderi i ponovo unesi API ključ.",
+      "unlinkedBondSecurities": "{count, plural, one {# hartija od vrednosti tipa obveznica vraćena je nepovezana sa svojim instrumentom obveznice} few {# hartije od vrednosti tipa obveznica vraćene su nepovezane sa svojim instrumentima obveznica} other {# hartija od vrednosti tipa obveznica vraćeno je nepovezano sa svojim instrumentima obveznica}}: katalog obveznica ovog servera ne sadrži seriju (ili je sadrži u drugoj valuti), pa mehanizam za obveznice više ne određuje njihove cene i njihove izračunate cene nisu vraćene. Otvori svaku hartiju od vrednosti i ponovo je poveži sa instrumentom obveznice.",
+      "unlinkedBondSeries": "{count, plural, one {# transakcija obveznice izgubila je seriju} few {# transakcije obveznice izgubile su seriju} other {# transakcija obveznice izgubilo je seriju}} jer se njihova serija nije mogla dobiti iz zvaničnog izvora. Vraćene su bez serije i ostaju bez nje dok je ne preuzmeš.",
+      "unrecoveredBondSeries": "Serije obveznica navedene u rezervnoj kopiji koje nisu mogle da se preuzmu: {count}.",
+      "unrecoveredBondSeriesItem": "{series} ({country}): {reason}",
+      "unrecoveredBondSeriesMore": "i još {count}",
+      "unrecoveredBondSeriesAction": "Da ih vratiš, otvori hartiju od vrednosti tipa obveznica, preuzmi seriju na njenoj stranici (Osveži) i izaberi seriju na transakcijama kojima nedostaje.",
+      "unrecoveredBondSeriesReason": {
+        "not-published": "emitent još nije objavio ovu seriju",
+        "source-unavailable": "zvanični izvor nije odgovorio; pokušaj kasnije",
+        "no-adapter": "ovaj server nema izvor za zemlju ovog emitenta",
+        "refused": "odgovor zvaničnog izvora nije prihvaćen",
+        "rate-limited": "zvanični izvor je tražio usporavanje; pokušaj kasnije",
+        "not-attempted": "previše serija u jednom vraćanju; nije pokušano",
+        "other": "nepoznat razlog"
+      },
+      "delegationRowsLost": "{count, plural, one {# stavka zajedničkog pristupa na tvojim računima nije mogla da se vrati} few {# stavke zajedničkog pristupa na tvojim računima nisu mogle da se vrate} other {# stavki zajedničkog pristupa na tvojim računima nije moglo da se vrati}}: odobrenje, ili omiljeni račun ili isključenje iz neto vrednosti koje je drugi korisnik postavio na jednom od tvojih računa. Račun nije u rezervnoj kopiji, ili je deljenje uklonjeno. Ponovo podeli račun sa tim korisnikom.",
+      "delegationRowsKept": "{count, plural, one {# stavka zajedničkog pristupa je zadržana} few {# stavke zajedničkog pristupa su zadržane} other {# stavki zajedničkog pristupa je zadržano}}: osobe sa kojima deliš račune zadržavaju pristup, omiljene račune i isključenja iz neto vrednosti na vraćenim računima.",
+      "severedReferences": "Neki redovi su upućivali na podatke kojih nema u rezervnoj kopiji. Vraćeni su bez te veze:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "{count, plural, one {# prenos ka drugom korisniku ili od njega izgubio je uparenu transakciju} few {# prenosa ka drugom korisniku ili od njega izgubila su uparenu transakciju} other {# prenosa ka drugom korisniku ili od njega izgubilo je uparenu transakciju}}. Strana drugog korisnika nije u tvojoj rezervnoj kopiji.",
+        "accounts_institution_id": "{count, plural, one {# račun je izgubio svoju instituciju} few {# računa su izgubila svoju instituciju} other {# računa je izgubilo svoju instituciju}}: rezervna kopija je ne sadrži. Ponovo izaberi instituciju na računu.",
+        "budget_categories_bucket_id": "{count, plural, one {# budžetska kategorija izgubila je svoju korpu} few {# budžetske kategorije izgubile su svoju korpu} other {# budžetskih kategorija izgubilo je svoju korpu}}: smatra se nedodeljenom.",
+        "other": "{count, plural, one {# red je izgubio vezu} few {# reda su izgubila vezu} other {# redova je izgubilo vezu}} ({name})."
+      },
+      "doneButton": "Gotovo",
+      "unlinkedBondSecuritiesList": "Pogođene hartije od vrednosti: {symbols}.",
+      "unlinkedBondSecuritiesMore": "i još {count}",
+      "unrepairedCashEntries": "{count, plural, one {# uvezena investiciona stavka vratila se u starom formatu koji nije mogao da se popravi} few {# uvezene investicione stavke vratile su se u starom formatu koji nije mogao da se popravi} other {# uvezenih investicionih stavki vratilo se u starom formatu koji nije mogao da se popravi}}. Ako je neka ranije uređivana, njena gotovina je možda već dvaput uračunata, a uređivanje sada može da uradi isto.",
+      "unrepairedCashEntry": "{date}, {account}: {reason}",
+      "unrepairedCashEntryWithSecurity": "{date}, {account}, {symbol}: {reason}",
+      "unrepairedCashEntriesMore": "i još {count}",
+      "unrepairedCashEntriesAction": "Da popraviš jednu, obriši investicionu stavku i svaku transakciju koju ostavlja na gotovinskom računu, pa je ponovo unesi. Prvo sačuvaj fajlove priložene uz njih.",
+      "unrepairedCashEntryReason": {
+        "attached": "nešto je priloženo uz transakciju koju bi popravka uklonila",
+        "void": "stavka i njena gotovinska transakcija se ne slažu oko toga da li su poništene",
+        "reconciled": "popravka bi promenila usaglašenu gotovinsku transakciju",
+        "rate": "izmena je zabeležila gotovinu bez originalnog kursa",
+        "other": "nepoznat razlog"
+      },
+      "currencyKindMismatchAccounts": "{count, plural, one {# račun se vratio sa valutom čija vrsta ne odgovara njegovom tipu} few {# računa su se vratila sa valutom čija vrsta ne odgovara njihovom tipu} other {# računa se vratilo sa valutom čija vrsta ne odgovara njihovom tipu}}: kripto račun zahteva kriptovalutu, a svaki drugi račun zvaničnu valutu. Na ovom serveru je valuta druge vrste. Izmeni valutu računa ili vrstu valute na stranici Valute.",
+      "currencyKindMismatchAccountsList": "Pogođeni računi: {names}.",
+      "currencyKindMismatchSecurities": "{count, plural, one {# hartija od vrednosti se na ovom serveru cene u kriptovaluti} few {# hartije od vrednosti se na ovom serveru cene u kriptovaluti} other {# hartija od vrednosti se na ovom serveru cene u kriptovaluti}}, a hartija od vrednosti zahteva zvaničnu valutu. Izmeni valutu hartije od vrednosti ili vrstu valute na stranici Valute.",
+      "currencyKindMismatchSecuritiesList": "Pogođene hartije od vrednosti: {symbols}.",
+      "currencyKindMismatchMore": "i još {count}",
+      "currencyKindMismatchDefaultCurrency": "Tvoja podrazumevana valuta, {code}, na ovom serveru je kriptovaluta, a zbirovi i izveštaji se uvek prikazuju u zvaničnoj valuti. Izaberi zvaničnu podrazumevanu valutu u Podešavanja → Podešavanja.",
+      "counts": {
+        "sharedGroups": "Zajedničke grupe",
+        "sharedParticipants": "Učesnici grupe",
+        "sharedEntries": "Stavke grupe",
+        "sharedAllocations": "Raspodele rashoda",
+        "sharedActivity": "Aktivnost grupe",
+        "sharedPeople": "Kontakti za zajedničke rashode",
+        "sharedPersonLinks": "Povezani kontakti",
+        "sharedIntegrations": "Veze sa ličnim finansijama",
+        "sharedPostings": "Lična knjiženja zajedničkih rashoda",
+        "sharedLedgerLinks": "Povezane lične transakcije",
+        "sharedTransactionLinks": "Veze zajedničkih rashoda",
+        "savedFilters": "Sačuvani filteri",
+        "retirementPlans": "Penzioni planovi",
+        "retirementPlanAccounts": "Računi penzionih planova",
+        "retirementPlanLimits": "Ograničenja penzionih planova",
+        "retirementPlanKinds": "Vrste uplata u penzione planove",
+        "retirementPlanYears": "Godine penzionih planova",
+        "retirementPlanLimitYears": "Iznosi ograničenja penzionih planova",
+        "budgetBuckets": "Budžetske korpe",
+        "budgetPeriodBuckets": "Budžetske korpe po periodu",
+        "budgetCategoryMonths": "Mesečni iznosi budžeta",
+        "investmentTransactionCharges": "Investicione naknade i porezi",
+        "scheduledInvestmentCharges": "Zakazane investicione naknade i porezi",
+        "securitySplits": "Stavke istorije podela",
+        "deletedTransactions": "Obrisane transakcije",
+        "kmySyncFiles": "Sinhronizovani KMyMoney fajlovi",
+        "kmySyncEntities": "KMyMoney veze sinhronizacije",
+        "kmySyncTransactions": "KMyMoney sinhronizovane transakcije",
+        "kmySyncTransactionRows": "KMyMoney sinhronizovani redovi",
+        "deliveries": "Isporuke paketa",
+        "deliveryEvents": "Ažuriranja statusa isporuke"
+      }
+    },
+    "storedBackups": {
+      "heading": "Automatske rezervne kopije",
+      "description": "Rezervne kopije koje je ovaj server napravio za tebe po sopstvenom rasporedu. Preuzmi jednu da zadržiš sopstvenu kopiju ili vrati iz jedne pomoću forme ispod.",
+      "adminScheduleNote": "Podešavanja automatske rezervne kopije nalaze se u <link>Administracija → Rezervne kopije</link>.",
+      "loading": "Učitavanje rezervnih kopija...",
+      "loadFailed": "Učitavanje rezervnih kopija sačuvanih na serveru nije uspelo",
+      "retryButton": "Pokušaj ponovo",
+      "empty": "Ovaj server još ne čuva nijednu automatsku rezervnu kopiju za tebe.",
+      "columns": {
+        "filename": "Fajl",
+        "modified": "Datum izmene",
+        "size": "Veličina",
+        "actions": "Radnje"
+      },
+      "downloadButton": "Preuzmi",
+      "restoreButton": "Vrati",
+      "workingButton": "Radi se...",
+      "downloadFailed": "Preuzimanje rezervne kopije nije uspelo",
+      "offsite": {
+        "disclosure": "Odredišta van lokacije",
+        "disclosureDescription": "Nakon svake potpune automatske rezervne kopije, šifrovana kopija može biti poslata na S3 skladište, e-poštom, ili oba: tri kopije, dve vrste skladišta, jedna van ovog računara. Šalje se isključivo šifrovana rezervna kopija.",
+        "encryptionUnavailable": "Ovaj server nema postavljen ključ za šifrovanje, pa se podaci za pristup sopstvenom bucket-u ne mogu čuvati. Sopstveni bucket servera i kopije poslate e-poštom i dalje rade.",
+        "loading": "Učitavanje odredišta van lokacije...",
+        "loadFailed": "Učitavanje odredišta rezervnih kopija van lokacije nije uspelo",
+        "retryButton": "Pokušaj ponovo",
+        "demoNote": "Odredišta van lokacije ne mogu se menjati u demo režimu.",
+        "saveButton": "Sačuvaj odredišta",
+        "saved": "Odredišta van lokacije su sačuvana",
+        "saveFailed": "Čuvanje odredišta rezervnih kopija van lokacije nije uspelo",
+        "s3": {
+          "heading": "S3 skladište",
+          "modeLabel": "Odredište kopije",
+          "modeOff": "Isključeno",
+          "modeDeployment": "Bucket ovog servera",
+          "modeOwn": "Moj sopstveni bucket",
+          "deploymentUnavailable": "Ovaj server nema sopstveni bucket van lokacije, pa bi administrator morao da ga postavi. Umesto toga možeš koristiti sopstveni bucket.",
+          "bucketLabel": "Bucket",
+          "regionLabel": "Region",
+          "regionHelp": "Mnoge usluge kompatibilne sa S3 ovo ignorišu.",
+          "prefixLabel": "Prefiks ključa",
+          "prefixHelp": "Opcioni folder unutar bucket-a, tako da tvoje rezervne kopije mogu deliti bucket sa drugim podacima.",
+          "endpointLabel": "Krajnja tačka",
+          "endpointHelp": "Samo za uslugu kompatibilnu sa S3 kao što su MinIO, R2 ili B2. Za AWS ostavi prazno.",
+          "forcePathStyleLabel": "Koristi adresiranje u stilu putanje",
+          "forcePathStyleHelp": "Zahteva ga MinIO i neke druge usluge kompatibilne sa S3.",
+          "accessKeyIdLabel": "ID pristupnog ključa",
+          "secretAccessKeyLabel": "Tajni pristupni ključ",
+          "storedPlaceholder": "•••• sačuvano",
+          "credentialsHelp": "Podaci za pristup čuvaju se šifrovani na ovom serveru i nikada se više ne prikazuju. Ostavi ova polja prazna da zadržiš već sačuvane.",
+          "clearCredentialsButton": "Ukloni sačuvane podatke za pristup",
+          "clearConfirmTitle": "Ukloniti sačuvane podatke za pristup?",
+          "clearConfirmMessage": "Ovaj server će zaboraviti ID tvog pristupnog ključa i tajni pristupni ključ. Nove kopije se neće slati u tvoj bucket dok ih ponovo ne uneseš.",
+          "credentialsCleared": "Sačuvani podaci za pristup su uklonjeni",
+          "clearFailed": "Uklanjanje sačuvanih podataka za pristup nije uspelo"
+        },
+        "email": {
+          "heading": "E-pošta",
+          "toggleLabel": "Pošalji mi e-poštom kopiju svake završene automatske rezervne kopije",
+          "addressLabel": "Pošalji kopije na",
+          "addressPlaceholder": "ti@primer.com",
+          "sizeNote": "Rezervna kopija iznad ograničenja veličine ovog servera ne prilaže se; umesto toga dobijaš obaveštenje sa nazivom fajla."
+        },
+        "rowStatus": {
+          "iconTitle": "{destination}: {status}",
+          "destinationS3": "S3",
+          "destinationEmail": "E-pošta",
+          "statusPending": "Na čekanju",
+          "statusUploading": "Slanje",
+          "statusUploaded": "Kopirano",
+          "statusFailed": "Neuspešno",
+          "statusConflict": "Sukob",
+          "statusSkippedUnencrypted": "Preskočeno: nije šifrovano",
+          "statusSkippedTooLarge": "Preskočeno: prevelika"
+        }
+      }
+    }
+  },
+  "sharedAccess": {
+    "description": "Delegati se prijavljuju sopstvenim podacima i nikada ne vide tvoju lozinku. Vide samo račune i odeljke koje im odobriš.",
+    "addDelegateButton": "Dodaj delegata",
+    "loading": "Učitavanje...",
+    "noDelegates": "Još nema delegata.",
+    "statusLabel": "Status: {status}",
+    "sectionsLabel": "Odeljci: {count}",
+    "accountsLabel": "Računi: {count}",
+    "sharedDataLabel": "Zajednički podaci: {count}",
+    "editAccessButton": "Izmeni pristup",
+    "resetPasswordButton": "Resetuj lozinku",
+    "resetPasswordDisabledTitle": "Ova osoba sama upravlja svojom lozinkom (ima sopstveni Monize nalog ili delegirani pristup negde drugde).",
+    "removeButton": "Ukloni",
+    "createModal": {
+      "title": "Dodaj delegata",
+      "description": "Odobri drugoj osobi ograničen pristup svojim računima.",
+      "emailLabel": "E-pošta",
+      "emailPlaceholder": "E-pošta delegata",
+      "checkingEmail": "Provera ove adrese e-pošte u postojećim Monize nalozima…",
+      "retryEmailCheck": "Proveri ponovo",
+      "firstNameLabel": "Ime",
+      "firstNamePlaceholder": "Ime (opciono)",
+      "lastNameLabel": "Prezime",
+      "lastNamePlaceholder": "Prezime (opciono)",
+      "existingAccountNotice": "Ova osoba već ima Monize prijavu. Zadržaće sopstvene podatke za prijavu i samo će joj biti odobren dodatni zajednički pristup — nije potrebna lozinka ni pozivnica.",
+      "sendInviteLabel": "Pošalji pozivnicu e-poštom umesto postavljanja lozinke",
+      "passwordLabel": "Lozinka",
+      "passwordPlaceholder": "Postavi lozinku",
+      "submitButton": "Dodaj delegata"
+    },
+    "revokeDialog": {
+      "title": "Uklanjanje delegata",
+      "message": "Ukloniti ovog delegata? Gubi pristup tvom nalogu. Ako nema nijedan drugi zajednički pristup i nikada nije preuzeo ovu e-poštu kao sopstveni Monize nalog, uklanja se i njegova prijava kojom upravlja vlasnik.",
+      "removingButton": "Uklanjanje...",
+      "removeButton": "Ukloni"
+    },
+    "tempPasswordModal": {
+      "title": "Privremena lozinka",
+      "description": "Podeli ovo sa delegatom na bezbedan način. Biće zatražena promena pri prvoj prijavi. Neće biti ponovo prikazana.",
+      "copyButton": "Kopiraj",
+      "copiedButton": "Kopirano",
+      "doneButton": "Gotovo"
+    },
+    "toasts": {
+      "created": "Delegat je napravljen",
+      "createdWithTempPassword": "Delegat je napravljen. Privremena lozinka: {password}",
+      "invited": "Pozivnica je poslata e-poštom",
+      "removed": "Delegat je uklonjen"
+    },
+    "errors": {
+      "setPasswordOrInvite": "Postavi lozinku ili pošalji pozivnicu e-poštom.",
+      "loadFailed": "Učitavanje zajedničkog pristupa nije uspelo",
+      "createFailed": "Pravljenje delegata nije uspelo",
+      "revokeFailed": "Opozivanje delegata nije uspelo",
+      "resetPasswordFailed": "Resetovanje lozinke nije uspelo",
+      "copyFailed": "Kopiranje u beležnicu nije uspelo",
+      "lookupFailed": "Ova e-pošta nije mogla da se proveri u postojećim Monize nalozima. Dodavanje delegata je pauzirano dok provera ne uspe, da postojeća lozinka nikada ne bude greškom prepisana."
+    },
+    "jointLabel": "{count, plural, one {# zajednički račun} few {# zajednička računa} other {# zajedničkih računa}}"
+  },
+  "delegateAccessModal": {
+    "title": "Izmena pristupa",
+    "tabs": {
+      "accounts": "Računi",
+      "sections": "Odeljci",
+      "shared": "Zajednički podaci"
+    },
+    "ops": {
+      "read": "Čitanje",
+      "create": "Pravljenje",
+      "edit": "Izmena",
+      "delete": "Brisanje",
+      "joint": "Zajednički"
+    },
+    "sections": {
+      "description": "Odobri pristup samo za čitanje celim odeljcima aplikacije. Podaci vezani za račun i dalje zahtevaju pristup po računu.",
+      "bills": {
+        "label": "Računi i uplate",
+        "description": "Zakazane transakcije za odobrene račune"
+      },
+      "investments": {
+        "label": "Investicije",
+        "description": "Pozicije i investicione transakcije za odobrene račune"
+      },
+      "budgets": {
+        "label": "Budžeti",
+        "description": "Budžetski podaci samo za čitanje"
+      },
+      "reports": {
+        "label": "Izveštaji",
+        "description": "Izveštaji samo za čitanje"
+      },
+      "ai": {
+        "label": "AI asistent",
+        "description": "Koristi AI provajdera koji je podesio vlasnik"
+      },
+      "aiRequiresFullAccess": "AI asistent čita preko svih računa i odeljaka, pa odgovara za ovog delegata tek kada može da čita sve tvoje račune i svaki drugi odeljak.",
+      "warranties": {
+        "label": "Garancije",
+        "description": "Garancije, njihova dokumenta i zahtevi. Povezana kupovina se prikazuje samo za račun koji delegat može da čita."
+      },
+      "toggleLabel": "Odeljak: {section}"
+    },
+    "accounts": {
+      "noAccounts": "Nema računa za odobravanje.",
+      "grantAll": "Odobri sve",
+      "jointRequiresFullAccount": "Zajednički računi mogu se deliti samo sa korisnicima koji imaju sopstveni Monize nalog",
+      "grantAllLabel": "{op}: svi računi tipa {type}",
+      "grantLabel": "{op}: pristup računu {account}"
+    },
+    "shared": {
+      "description": "ČITANJE primalaca, kategorija i oznaka je uvek dozvoljeno. Ovo kontroliše pravljenje/izmenu/brisanje.",
+      "toggleLabel": "{op}: {resource}",
+      "resources": {
+        "payees": "Primaoci",
+        "categories": "Kategorije",
+        "tags": "Oznake"
+      }
+    },
+    "saveButton": "Sačuvaj",
+    "toasts": {
+      "saved": "Pristup je ažuriran",
+      "saveFailed": "Ažuriranje pristupa nije uspelo"
+    }
+  },
+  "nav": {
+    "sectionsAriaLabel": "Odeljci podešavanja",
+    "profile": "Profil",
+    "preferences": "Podešavanja",
+    "tours": "Vođene ture",
+    "notifications": "Obaveštenja",
+    "security": "Bezbednost",
+    "sharedAccess": "Zajednički pristup",
+    "emergencyAccess": "Hitni pristup",
+    "apiAccess": "API pristup",
+    "connectedApps": "Povezane aplikacije",
+    "aiSettings": "AI podešavanja",
+    "emailReceipts": "Računi iz e-pošte",
+    "backupRestore": "Rezervna kopija i vraćanje",
+    "help": "Pomoć i podrška",
+    "dangerZone": "Opasna zona",
+    "about": "O aplikaciji",
+    "payeeLookup": "Pretraga primalaca",
+    "documents": "Dokumenti",
+    "bankSync": "Sinhronizacija banke"
+  },
+  "page": {
+    "title": "Podešavanja",
+    "demoRestricted": {
+      "heading": "Ograničeno u demo režimu",
+      "body": "Izmena profila, promena lozinke, dvofaktorska autentifikacija i brisanje naloga isključeni su u demo režimu."
+    },
+    "sharedAccessCard": {
+      "title": "Zajednički pristup",
+      "description": "Odobri drugoj osobi detaljan pristup određenim računima."
+    },
+    "toursCard": {
+      "title": "Vođene ture",
+      "description": "Sve ture koje Monize nudi, sa onim što si već video. Pokreni ili ponovi bilo koju."
+    },
+    "emergencyAccessCard": {
+      "title": "Hitni pristup",
+      "description": "Odredi kontakte koji automatski dobijaju pun pristup tvom nalogu ako se duže vreme ne prijaviš."
+    },
+    "aiSettingsCard": {
+      "title": "AI podešavanja",
+      "description": "Podesi AI provajdere, upravljaj API ključevima i pregledaj statistiku korišćenja."
+    },
+    "emailReceiptsCard": {
+      "title": "Računi iz e-pošte",
+      "description": "Poveži poštansko sanduče za potvrde porudžbina i upravljaj profilima koji ih čitaju."
+    },
+    "bankSyncCard": {
+      "title": "Sinhronizacija banke",
+      "description": "Poveži banku preko Open Banking-a i uvezi njene knjižene transakcije u svoje račune."
+    },
+    "documentsCard": {
+      "title": "Dokumenti",
+      "description": "Svaki račun, uputstvo, skeniranje i izvod koji si otpremio, sa mestom čuvanja i onim za šta je priložen."
+    },
+    "delegateSecurityError": "Učitavanje podešavanja bezbednosti nije moguće.",
+    "toasts": {
+      "securityLoadFailed": "Učitavanje podešavanja bezbednosti nije uspelo",
+      "loadFailed": "Učitavanje podešavanja nije uspelo"
+    }
+  },
+  "aiSettings": {
+    "backLink": "Nazad na podešavanja",
+    "title": "AI podešavanja",
+    "subtitle": "Podesi AI provajdere za inteligentne finansijske funkcije",
+    "bubble": {
+      "title": "Plutajući čet balon",
+      "subtitle": "Prikaži dugme za čet na svakoj stranici da AI asistenta možeš pitati odakle god. Otvara se kao donji panel koji možeš proširiti na ceo ekran.",
+      "toggleLabel": "Uključi plutajući AI čet balon",
+      "enabled": "Plutajući čet balon je uključen",
+      "disabled": "Plutajući čet balon je isključen",
+      "saveFailed": "Ažuriranje podešavanja čet balona nije uspelo"
+    },
+    "trivia": {
+      "title": "AI zanimljivosti",
+      "subtitle": "Popunjava vidžet Zanimljivosti na kontrolnoj tabli činjenicama o tvojoj neto vrednosti i investicijama, koje se svakog jutra iznova prave i formuliše ih AI kada imaš podešenog provajdera. Dodaj vidžet pomoću Prilagodi na kontrolnoj tabli. Kada je isključeno, vidžet ne prikazuje činjenice i nijedan provajder se ne pita.",
+      "toggleLabel": "Popuni vidžet Zanimljivosti na kontrolnoj tabli AI zanimljivostima",
+      "enabled": "AI zanimljivosti su uključene",
+      "disabled": "AI zanimljivosti su isključene",
+      "saveFailed": "Ažuriranje podešavanja AI zanimljivosti nije uspelo"
+    },
+    "demoRestricted": {
+      "heading": "Ograničeno u demo režimu",
+      "body": "Podešavanje AI provajdera isključeno je u demo režimu."
+    },
+    "toasts": {
+      "loadFailed": "Učitavanje AI podešavanja nije uspelo",
+      "usageLoadFailed": "Učitavanje podataka o korišćenju nije uspelo"
+    },
+    "mcpRelay": {
+      "title": "Donesi sopstvenog asistenta (MCP relej)",
+      "subtitle": "Odgovaraj na upite u četu sopstvenim MCP agentom umesto AI provajderom na serveru.",
+      "toggleLabel": "Koristi MCP relej",
+      "saved": "Podešavanje releja je sačuvano",
+      "saveFailed": "Čuvanje podešavanja releja nije uspelo",
+      "how": {
+        "intro": "Kada je uključeno, AI čet ne poziva LLM na serveru. Umesto toga:",
+        "step1": "Na sopstvenom računaru pokrećeš MCP agenta (npr. Claude CLI), prijavljenog na svoju pretplatu.",
+        "step2": "Agent dugim upitima (long-poll) traži od Monize-a upite koje kucaš u četu i odgovara na njih koristeći Monize alate.",
+        "step3": "Odgovori se strimuju nazad u čet. Statusna tačka pokazuje da li je agent povezan.",
+        "note": "Ništa ne radi dok agent nije povezan i ne sluša. Čet prikazuje uputstvo za povezivanje."
+      }
+    }
+  },
+  "sharedAccessPage": {
+    "backLink": "Nazad na podešavanja",
+    "title": "Zajednički pristup",
+    "subtitle": "Odobri drugoj osobi detaljan pristup određenim računima",
+    "demoRestricted": {
+      "heading": "Ograničeno u demo režimu",
+      "body": "Upravljanje delegatima isključeno je u demo režimu."
+    }
+  },
+  "emergencyAccess": {
+    "backLink": "Nazad na podešavanja",
+    "title": "Hitni pristup",
+    "subtitle": "Odredi kontakte koji automatski dobijaju pun pristup tvom nalogu ako se duže vreme ne prijaviš",
+    "delegateRestricted": "Hitni pristup može podesiti samo vlasnik naloga.",
+    "demoRestricted": "Hitni pristup je isključen u demo režimu.",
+    "emailNotConfigured": {
+      "heading": "E-pošta nije podešena",
+      "body": "Hitni pristup zavisi od isporuke e-pošte. Zamoli administratora da podesi SMTP promenljive okruženja (SMTP_HOST, SMTP_USER, SMTP_PASSWORD) i pokušaj ponovo."
+    },
+    "encryptionNotConfigured": {
+      "heading": "Potreban je ključ za šifrovanje",
+      "body": "Hitni pristup zahteva da ENCRYPTION_KEY bude postavljen na serveru. Odobrenje čuva šifrovan link za pristup svakog kontakta da bi ponovni pokušaj mogao da pošalje isti link, a bez tog ključa nijedan link se ne može poslati."
+    },
+    "alreadyGranted": {
+      "heading": "Hitni pristup je već odobren",
+      "clearButton": "Obriši stanje odobrenja",
+      "descriptionWithDate": "Dana {date} tvoji određeni kontakti primili su magične linkove za preuzimanje naloga. Ako to nije bilo namerno, obriši stanje odobrenja ispod da poništiš neiskorišćene linkove."
+    },
+    "loadError": "Učitavanje podešavanja hitnog pristupa nije moguće.",
+    "settings": {
+      "heading": "Podešavanja",
+      "enableLabel": "Uključi hitni pristup",
+      "grantAfterDaysLabel": "Dana neaktivnosti pre odobravanja pristupa",
+      "reminderAfterDaysLabel": "Dana neaktivnosti pre podsetnika e-poštom",
+      "saveButton": "Sačuvaj podešavanja",
+      "toasts": {
+        "saved": "Podešavanja hitnog pristupa su sačuvana",
+        "saveFailed": "Čuvanje podešavanja nije uspelo"
+      }
+    },
+    "message": {
+      "heading": "Poruka tvojim kontaktima",
+      "description": "Šifrovano u mirovanju. Za pregled ili izmenu potrebna je ponovna provera identiteta.",
+      "unlockTimer": "Otključano još {mins}:{secs}",
+      "messageSet": "Poruka je postavljena",
+      "charCount": "({count} znakova",
+      "updatedAt": ", ažurirano {timestamp}",
+      "noMessage": "Poruka nije postavljena",
+      "revealButton": "Prikaži poruku",
+      "editButton": "Izmeni poruku",
+      "addButton": "Dodaj poruku",
+      "emptyMessage": "(prazno)",
+      "lockNowButton": "Zaključaj sada",
+      "editMessageButton": "Izmeni",
+      "messagePlaceholder": "Beleške, uputstva, mesta važnih dokumenata...",
+      "maxCharsNote": "Najviše 4000 znakova. Čuva se šifrovano u mirovanju.",
+      "saveButton": "Sačuvaj poruku",
+      "toasts": {
+        "saved": "Poruka je sačuvana",
+        "verifyAgain": "Provera je istekla -- ponovo proveri da sačuvaš",
+        "loadFailed": "Učitavanje poruke nije uspelo",
+        "saveFailed": "Čuvanje poruke nije uspelo"
+      }
+    },
+    "contacts": {
+      "heading": "Kontakti za hitne slučajeve",
+      "description": "Svaki kontakt prima magični link e-poštom kada se pristup odobri. Pomoću njega postavlja novu lozinku i preuzima tvoj nalog. Pobeđuje prvi kontakt koji ga iskoristi.",
+      "addButton": "Dodaj kontakt",
+      "noContacts": "Još nema kontakata.",
+      "editButton": "Izmeni",
+      "removeButton": "Ukloni",
+      "contactModal": {
+        "addTitle": "Dodavanje kontakta za hitne slučajeve",
+        "editTitle": "Izmena kontakta",
+        "firstNameLabel": "Ime",
+        "emailLabel": "E-pošta",
+        "addButton": "Dodaj kontakt",
+        "saveButton": "Sačuvaj izmene"
+      },
+      "removeDialog": {
+        "title": "Uklanjanje kontakta",
+        "message": "Ovaj kontakt više neće primati hitni pristup. Možeš ga kasnije ponovo dodati.",
+        "removingButton": "Uklanjanje...",
+        "removeButton": "Ukloni"
+      },
+      "toasts": {
+        "added": "Kontakt je dodat",
+        "updated": "Kontakt je ažuriran",
+        "removed": "Kontakt je uklonjen",
+        "saveFailed": "Čuvanje kontakta nije uspelo",
+        "removeFailed": "Uklanjanje kontakta nije uspelo"
+      }
+    },
+    "status": {
+      "heading": "Status",
+      "lastAccess": "Poslednji pristup: ",
+      "lastReminderSent": "Poslednji podsetnik poslat: ",
+      "grantStatus": "Status odobrenja: ",
+      "unknown": "nepoznato",
+      "never": "nikada",
+      "withRelative": "{timestamp} ({relative})",
+      "grantedOn": "odobreno {timestamp}",
+      "notYetGranted": "još nije odobreno",
+      "timerNote": "Tajmer se automatski vraća na početak kad god koristiš aplikaciju -- prijava, pregled stranice, evidentiranje transakcije, bilo šta autentifikovano."
+    },
+    "resetConfirm": {
+      "title": "Brisanje stanja odobrenja",
+      "message": "Ovo poništava sve neiskorišćene magične linkove, dozvoljava da podsetnici ponovo krenu i dozvoljava da se odobrenje ponovo pokrene nakon novog perioda neaktivnosti.",
+      "clearingButton": "Brisanje...",
+      "clearButton": "Obriši",
+      "toasts": {
+        "cleared": "Stanje odobrenja je obrisano",
+        "resetFailed": "Resetovanje stanja odobrenja nije uspelo"
+      }
+    },
+    "stepUp": {
+      "reason": "Ponovo potvrdi identitet da pregledaš ili izmeniš poruku hitnog pristupa."
+    },
+    "validation": {
+      "wholeDays": "Samo celi dani",
+      "minDays": "{min, plural, one {Mora biti najmanje # dan} few {Mora biti najmanje # dana} other {Mora biti najmanje # dana}}",
+      "maxDays": "{max, plural, one {Mora biti # dan ili manje} few {Mora biti # dana ili manje} other {Mora biti # dana ili manje}}",
+      "reminderBeforeGrant": "Dani za podsetnik moraju biti manji od dana za odobrenje",
+      "messageMax": "Poruka može imati najviše {max} znakova",
+      "firstNameRequired": "Ime je obavezno",
+      "firstNameMax": "Ime može imati najviše {max} znakova",
+      "emailInvalid": "Unesi ispravnu adresu e-pošte",
+      "emailMax": "E-pošta može imati najviše {max} znakova"
+    },
+    "toasts": {
+      "loadFailed": "Učitavanje hitnog pristupa nije uspelo",
+      "reauthFailed": "Potvrda ponovne autentifikacije nije uspela"
+    }
+  },
+  "aiProviders": {
+    "heading": "AI provajderi",
+    "addButton": "Dodaj provajdera",
+    "encryptionWarning": "ENCRYPTION_KEY nije podešen. Možeš koristiti Ollama (lokalno, API ključ nije potreban), ali cloud provajderi zahtevaju šifrovanje da bi bezbedno čuvali API ključeve.",
+    "systemDefault": {
+      "heading": "Dostupan je sistemski podrazumevani AI provajder",
+      "description": "Administrator je podesio centralnog AI provajdera",
+      "usedAutomatically": "Koristiće se automatski jer nemaš podešene lične provajdere.",
+      "personalPriority": "Tvoji lični provajderi imaju prednost nad sistemskim podrazumevanim.",
+      "limitsManaged": "Njegova podešavanja, uključujući koliko posla sme da uradi da odgovori na jedno pitanje, uređuje administrator. Dodaj sopstvenog provajdera da to kontrolišeš sam."
+    },
+    "noProviders": {
+      "withSystemDefault": "Nema podešenih ličnih AI provajdera. Koristiće se sistemski podrazumevani provajder.",
+      "withoutSystemDefault": "Nema podešenih AI provajdera. Dodaj provajdera da uključiš AI funkcije."
+    },
+    "providerCard": {
+      "activeBadge": "Aktivan",
+      "inactiveBadge": "Neaktivan",
+      "priorityLabel": "Prioritet: {n}",
+      "modelLabel": "Model: {model}",
+      "keyLabel": "Ključ: {key}",
+      "urlLabel": "URL: {url}",
+      "costLabel": "Cena/1M ({currency}): {input} ulaz / {output} izlaz",
+      "disableButton": "Isključi",
+      "enableButton": "Uključi",
+      "editButton": "Izmeni",
+      "deleteButton": "Obriši"
+    },
+    "deleteDialog": {
+      "title": "Brisanje AI provajdera",
+      "message": "Obrisati {name}? Njegov sačuvani API ključ se briše sa njim. Ovo se ne može poništiti."
+    },
+    "configForm": {
+      "addTitle": "Dodavanje AI provajdera",
+      "editTitle": "Izmena provajdera",
+      "providerLabel": "Provajder",
+      "displayNameLabel": "Prikazani naziv",
+      "modelLabel": "Model",
+      "testButton": "Testiraj",
+      "testingButton": "Testiranje...",
+      "ollamaCloudNote": "Nazivi modela moraju sadržati sufiks -cloud (npr. gpt-oss:20b-cloud).",
+      "apiKeyLabel": "API ključ",
+      "baseUrlLabel": "Osnovni URL",
+      "baseUrlPrivateNote": "Privatna ili lokalna adresa (localhost, 192.168.x.x ili naziv kontejnera) radi samo za administratora, ili kada operater servera dozvoli tu adresu. U suprotnom koristi adresu dostupnu sa interneta.",
+      "priorityLabel": "Prioritet",
+      "priorityHelp": "Manji broj = veći prioritet. Koristi se za redosled rezervnih opcija.",
+      "costRatesHeading": "Cene (opciono)",
+      "costRatesHelp": "Unesi objavljene cene svog provajdera na 1.000.000 tokena da vidiš procenjeni trošak na kontrolnoj tabli Korišćenje. Ostavi prazno da preskočiš procene troška.",
+      "inputCostLabel": "Cena ulaza / 1M tokena",
+      "outputCostLabel": "Cena izlaza / 1M tokena",
+      "rateCurrencyLabel": "Valuta cene",
+      "rateCurrencyHelp": "Ako se razlikuje od tvoje matične valute, kontrolna tabla Korišćenje može preračunati troškove pomoću tvojih sačuvanih kurseva.",
+      "saveButton": "Sačuvaj izmene",
+      "addProviderButton": "Dodaj provajdera",
+      "modelPlaceholder": "Unesi naziv modela",
+      "testModelAria": "Testiraj model",
+      "apiKeyPlaceholder": "Unesi API ključ",
+      "saveFailed": "Čuvanje konfiguracije nije uspelo",
+      "inputCostPlaceholder": "npr. 3.00",
+      "outputCostPlaceholder": "npr. 15.00",
+      "toasts": {
+        "notReachable": "Provajder nije mogao da se dosegne.",
+        "modelUnavailable": "Model \"{model}\" nije dostupan kod ovog provajdera.",
+        "modelReady": "Model \"{model}\" je spreman.",
+        "success": "Veza je uspešna.",
+        "testFailed": "Test modela nije uspeo"
+      },
+      "costCurrencies": {
+        "USD": "USD - Američki dolar",
+        "EUR": "EUR - Evro",
+        "GBP": "GBP - Britanska funta",
+        "CAD": "CAD - Kanadski dolar",
+        "AUD": "AUD - Australijski dolar",
+        "JPY": "JPY - Japanski jen",
+        "CNY": "CNY - Kineski juan",
+        "INR": "INR - Indijska rupija"
+      },
+      "validation": {
+        "displayNameMax": "Prikazani naziv može imati najviše 100 znakova",
+        "mustBeNumber": "Mora biti broj",
+        "currencyCode": "Mora biti troslovna oznaka valute",
+        "budgetRange": "Mora biti između {min} i {max}"
+      },
+      "queryBudgets": {
+        "heading": "Ograničenja upita (opciono)",
+        "help": "Koliko posla ovaj provajder sme da uradi da odgovori na jedno pitanje. Ostavi polje prazno da koristiš prikazanu podrazumevanu vrednost. Prvo povećaj korake analize ako se asistent često zaustavi pre nego što završi pretragu.",
+        "defaultPlaceholder": "Podrazumevano: {value}",
+        "noLimitPlaceholder": "Bez ograničenja",
+        "maxIterationsLabel": "Koraci analize",
+        "maxIterationsHelp": "Prolazi kroz petlju pozivanja alata. Manji lokalni model obično troši jedan korak po pretrazi.",
+        "maxToolCallsLabel": "Pretrage podataka",
+        "maxToolCallsHelp": "Ukupan broj pretraga koje asistent sme da izvrši dok odgovara na jedno pitanje.",
+        "timeoutMinutesLabel": "Vremensko ograničenje (minuti)",
+        "timeoutMinutesHelp": "Vremenski budžet za jedno pitanje. Povećaj ga za sporo lokalno izvršavanje.",
+        "maxInputTokensLabel": "Ulazni tokeni",
+        "maxInputTokensHelp": "Ukupni ulazni tokeni kroz sve korake. Glavna kontrola troška kod plaćenog provajdera.",
+        "maxToolResultCharsLabel": "Veličina rezultata (znakova)",
+        "maxToolResultCharsHelp": "Koliko rezultata jedne pretrage model vidi pre nego što se skrati.",
+        "maxOutputTokensLabel": "Maks. izlaznih tokena",
+        "maxOutputTokensHelp": "Najduži odgovor koji model sme da napiše, uključujući razmišljanje. Povećaj ga za modele koji razmišljaju pre odgovora. Važi i za uvide, prognoze i zanimljivosti. Kada je prazno, Ollama modeli nemaju ograničenje."
+      }
+    },
+    "testButton": {
+      "testLabel": "Testiraj",
+      "connectionFailed": "Veza nije uspela",
+      "modelUnavailable": "Model \"{model}\" nije dostupan kod ovog provajdera.",
+      "successWithModel": "Veza je uspešna. Model \"{model}\" je spreman.",
+      "success": "Veza je uspešna",
+      "testFailed": "Test veze nije uspeo"
+    },
+    "toasts": {
+      "added": "Provajder je dodat",
+      "updated": "Provajder je ažuriran",
+      "removed": "Provajder je uklonjen",
+      "modelReady": "Model \"{model}\" je spreman.",
+      "notReachable": "Sačuvano, ali provajder nije mogao da se dosegne. Proveri URL/API ključ.",
+      "modelUnavailable": "Sačuvano, ali model \"{model}\" nije dostupan kod ovog provajdera.",
+      "deleteFailed": "Brisanje provajdera nije uspelo",
+      "updateFailed": "Ažuriranje provajdera nije uspelo"
+    }
+  },
+  "usage": {
+    "heading": "Korišćenje",
+    "totalRequests": "Ukupno zahteva",
+    "inputTokens": "Ulazni tokeni",
+    "outputTokens": "Izlazni tokeni",
+    "estCost": "Proc. trošak",
+    "setRatesToEnable": "Postavi cene kod provajdera da uključiš",
+    "inHomeCurrency": "U valuti {currency}",
+    "inProviderCurrency": "U valuti provajdera",
+    "byProvider": {
+      "heading": "Po provajderu",
+      "provider": "Provajder",
+      "requests": "Zahtevi",
+      "inputTokens": "Ulazni tokeni",
+      "outputTokens": "Izlazni tokeni",
+      "estCost": "Proc. trošak"
+    },
+    "recentActivity": {
+      "heading": "Nedavna aktivnost",
+      "date": "Datum",
+      "provider": "Provajder",
+      "feature": "Funkcija",
+      "tokens": "Tokeni",
+      "duration": "Trajanje",
+      "estCost": "Proc. trošak"
+    },
+    "noUsage": "Još nema podataka o korišćenju. Pojaviće se ovde kada počneš da koristiš AI funkcije.",
+    "periods": {
+      "d7": "7 dana",
+      "d30": "30 dana",
+      "d90": "90 dana",
+      "all": "Sve vreme"
+    },
+    "estCostTooltip": "Procenjeno prema cenama koje si podesio kod svakog provajdera. Isključuje aktivnost za koju nije postavljena odgovarajuća cena."
+  },
+  "payeeLookup": {
+    "title": "Pretraga primalaca",
+    "subtitle": "Odakle dolaze veb sajt, adresa, e-pošta i telefon primaoca i kada se pretraga pokreće sama.",
+    "saved": "Podešavanja pretrage primalaca su sačuvana",
+    "saveFailed": "Čuvanje podešavanja pretrage primalaca nije uspelo",
+    "loadFailed": "Učitavanje podešavanja pretrage primalaca nije uspelo. Ponovo učitaj stranicu da pokušaš opet.",
+    "googlePlaces": {
+      "toggleLabel": "Koristi Google Places za pretragu primalaca",
+      "notConfigured": "Dodaj Google Places API ključ da pretražuješ firme u Google direktorijumu umesto preko svog AI provajdera.",
+      "operatorManaged": "Podešava administrator ovog servera. Možeš ga isključiti za sopstvene primaoce.",
+      "configure": "Podesi",
+      "edit": "Izmeni",
+      "removeKey": "Ukloni ključ",
+      "usage": "Iskorišćeno ovog meseca: {used} od {cap}",
+      "usageNoCap": "Iskorišćeno ovog meseca: {used}. Bez mesečnog ograničenja.",
+      "keyUnreadable": "Ovaj server ne može da pročita sačuvani API ključ. To se dešava kada se rezervna kopija vrati na drugu instancu ili nakon promene ključa za šifrovanje. Ponovo unesi ključ da to popraviš.",
+      "encryptionUnavailable": "Ovaj server nema podešen ključ za šifrovanje, pa se API ključ ne može bezbedno čuvati. Zamoli administratora da ga postavi.",
+      "modalTitle": "Google Places",
+      "modalSubtitle": "Monize šalje Google-u naziv primaoca i adresu koju već imaš, a kod njih ne čuva ništa.",
+      "apiKeyLabel": "API ključ",
+      "apiKeyPlaceholder": "Nalepi svoj Google Places API ključ",
+      "apiKeyHelp": "Napravi ključ u Google Cloud konzoli sa uključenim Places API (New). Ostavi prazno da zadržiš već sačuvan ključ.",
+      "capToggleLabel": "Ograniči zahteve svakog meseca",
+      "capHelp": "Google daje {free} besplatnih Text Search zahteva mesečno za polja koja ova pretraga treba. Nakon ograničenja, pretrage se vraćaju na tvog AI provajdera.",
+      "capLabel": "Zahteva mesečno",
+      "capRange": "Unesi broj između {min} i {max}.",
+      "test": "Testiraj",
+      "testing": "Testiranje...",
+      "testSuccess": "Google je prihvatio ključ.",
+      "save": "Sačuvaj",
+      "cancel": "Otkaži",
+      "setupInstructions": "Uputstvo za podešavanje"
+    },
+    "automatic": {
+      "title": "Automatska pretraga kontakta primaoca",
+      "subtitle": "Automatski traži veb sajt, adresu, e-poštu i telefon novog primaoca. Šalje se naziv primaoca, zajedno sa svim beleškama, veb sajtom, adresom, e-poštom i telefonom koje već ima, da bi pretraga mogla da razlikuje pravu firmu i pravu lokaciju.",
+      "toggleLabel": "Uključi automatsku pretragu kontakta primaoca",
+      "enabled": "Automatska pretraga kontakta primaoca je uključena",
+      "disabled": "Automatska pretraga kontakta primaoca je isključena",
+      "saveFailed": "Ažuriranje podešavanja pretrage kontakta primaoca nije uspelo",
+      "noSource": "Uključi izvor iznad da bi se primaoci pretraživali automatski. Kada su oba isključena, ništa ne može da odgovori na pretragu."
+    },
+    "order": {
+      "title": "Koji izvor odgovara prvi",
+      "placesTitle": "Google Places",
+      "placesHelp": "Podaci iz direktorijuma, jeftiniji po pretrazi. Google ne poseduje adrese e-pošte.",
+      "aiTitle": "Postojeći AI provajder",
+      "aiHelp": "Može da nađe adresu e-pošte, a svaka pretraga košta poziv modela.",
+      "aiToggleLabel": "Koristi AI provajdera za pretragu primalaca",
+      "aiProviderLabel": "Provajder za korišćenje",
+      "aiProviderAny": "Bilo koji provajder, po redosledu prioriteta",
+      "moveUp": "Pomeri gore",
+      "moveDown": "Pomeri dole"
+    }
+  },
+  "bankSync": {
+    "backLink": "Nazad na podešavanja",
+    "title": "Sinhronizacija banke",
+    "subtitle": "Uvezi knjižene transakcije svojih bankovnih računa preko Open Banking-a",
+    "demoRestricted": {
+      "heading": "Ograničeno u demo režimu",
+      "body": "Sinhronizacija banke isključena je u demo režimu."
+    },
+    "loadFailed": {
+      "title": "Učitavanje sinhronizacije banke nije uspelo",
+      "retry": "Pokušaj ponovo"
+    },
+    "all": {
+      "title": "Sve banke",
+      "description": "Preuzmi nove transakcije za svaki povezani bankovni račun odjednom.",
+      "syncAll": "Sinhronizuj sve banke",
+      "syncing": "Sinhronizacija...",
+      "syncFailed": "Sinhronizacija banaka nije uspela.",
+      "needsPreview": "Pregledaj i uvezi svaki povezani račun jednom pre nego što ih sve sinhronizuješ.",
+      "waitingAccounts": "{bank}: {accounts}",
+      "timeLabel": "Vreme dnevne sinhronizacije ({timezone})",
+      "timeHelp": "Banke podešene za automatsku sinhronizaciju sinhronizuju se jednom dnevno u ovo vreme. Ako Monize tada ne radi, sinhronizacija se izvršava ubrzo nakon sledećeg pokretanja.",
+      "timeSaved": "Vreme dnevne sinhronizacije je sačuvano",
+      "timeFailed": "Čuvanje vremena dnevne sinhronizacije nije uspelo.",
+      "timeLoadFailed": "Učitavanje vremena dnevne sinhronizacije nije uspelo."
+    },
+    "credentials": {
+      "title": "Enable Banking aplikacija",
+      "subtitle": "Monize čita tvoje bankovne račune preko tvoje sopstvene Enable Banking aplikacije. Registruj je u Enable Banking kontrolnom panelu, a zatim ovde unesi ID aplikacije i privatni ključ.",
+      "notConfigured": "Aplikacija još nije podešena.",
+      "applicationId": "ID aplikacije",
+      "keyStored": "Privatni ključ je sačuvan.",
+      "keyMissing": "Privatni ključ nije sačuvan.",
+      "configure": "Podesi pristupne podatke",
+      "edit": "Izmeni pristupne podatke",
+      "remove": "Ukloni pristupne podatke",
+      "test": "Testiraj vezu",
+      "testing": "Testiranje...",
+      "encryptionUnavailable": "Ovaj server nema podešen ključ za šifrovanje, pa se pristupni podaci ne mogu čuvati.",
+      "redirectUrlLabel": "URL za preusmeravanje",
+      "redirectUrlHelp": "Registruj tačno ovaj URL kao URL za preusmeravanje u Enable Banking kontrolnom panelu. Banka te vraća na njega nakon što odobriš pristup.",
+      "redirectUrlNotPublic": "URL za preusmeravanje ne mora biti dostupan sa interneta. Otvara ga samo tvoj pregledač.",
+      "redirectUrlHttpWarning": "\"Production\" aplikacija prihvata samo https URL za preusmeravanje. Ovaj koristi http, pa radi samo sa \"Sandbox\" aplikacijom. Postavi PUBLIC_APP_URL na https adresu Monize-a.",
+      "copy": "Kopiraj",
+      "copied": "Kopirano",
+      "copyFailed": "Kopiranje nije uspelo",
+      "testSuccess": "Aplikacija radi: {name}",
+      "testSuccessNoName": "Aplikacija radi.",
+      "testRedirectMissing": "Aplikacija radi, ali URL za preusmeravanje iznad nije registrovan za nju. Dodaj ga u Enable Banking kontrolnom panelu.",
+      "testFailed": "Provajder nije prihvatio ove pristupne podatke.",
+      "testError": "Testiranje pristupnih podataka nije uspelo",
+      "saved": "Pristupni podaci su sačuvani. Koristi Testiraj vezu da ih proveriš.",
+      "saveFailed": "Čuvanje pristupnih podataka nije uspelo",
+      "removed": "Pristupni podaci su uklonjeni",
+      "removeFailed": "Uklanjanje pristupnih podataka nije uspelo",
+      "removeConfirm": {
+        "title": "Uklanjanje pristupnih podataka",
+        "message": "Sačuvani ID aplikacije i privatni ključ brišu se iz Monize-a. Moraćeš da ih ponovo uneseš pre nego što možeš da povežeš banku ili sinhronizuješ.",
+        "confirm": "Ukloni"
+      },
+      "help": {
+        "show": "Prikaži pomoć za podešavanje",
+        "hide": "Sakrij pomoć za podešavanje",
+        "whatIsTitle": "Šta je Enable Banking?",
+        "whatIsBody": "Enable Banking je kompanija sa licencom u EU kao pružalac usluge informisanja o računu (AISP) prema PSD2. Povezuje se sa tvojom bankom umesto tebe i daje Monize-u pristup samo za čitanje tvojim računima, stanjima i transakcijama. Prijavljuješ se u svojoj banci. Monize i Enable Banking nikada ne vide lozinku tvoje banke. Enable Banking radi sa bankama u Evropskom ekonomskom prostoru.",
+        "dataFlow": "Nakon što povežeš banku, Enable Banking može da čita tvoje bankovne podatke: podaci tvog računa prolaze kroz njegovu uslugu na putu do Monize-a. Enable Banking navodi da ove podatke ne čuva. Primenjuju se njegovi uslovi: <terms>Uslovi Enable Banking API-ja</terms>.",
+        "whatIsFree": "Za ličnu upotrebu dovoljna je besplatna aplikacija u ograničenom produkcionom režimu. Čita samo račune koje povežeš sa njom u kontrolnom panelu.",
+        "setupTitle": "Kako da je podesiš",
+        "step1": "Napravi nalog na <link>Enable Banking</link> (izaberi \"Get Started\" i sačekaj poruku e-pošte sa potvrdom). Zatim se prijavi u kontrolni panel i otvori \"API applications\".",
+        "step2": "Izaberi \"Production\". Monize čita tvoje stvarne bankovne račune samo preko Production aplikacije. Izaberi \"Sandbox\" samo ako želiš prvo da isprobaš vezu: prikazuje samo demo podatke iz test banaka.",
+        "step3": "Za privatni ključ zadrži \"Generate in the browser\".",
+        "step4": "Unesi vrednosti ispod u formu. Za \"Production\" sva polja su obavezna.",
+        "registrationValuesTitle": "Vrednosti za lepljenje u formu",
+        "registrationValuesNote": "Oznake i vrednosti ostaju na engleskom jer je kontrolni panel na engleskom.",
+        "registrationTemplatesNote": "Dva URL-a upućuju na Monize šablone. U ograničenom režimu Enable Banking ih ne proverava. Ako tvoju Monize instancu koriste i drugi ljudi, umesto toga objavi sopstvene stranice sa svojim imenom.",
+        "emailPlaceholder": "Tvoja adresa e-pošte",
+        "copyField": "Kopiraj {field}",
+        "step5": "Izaberi \"Register\". Tvoj pregledač čuva fajl privatnog ključa (.pem). Čuvaj ovaj fajl u tajnosti.",
+        "step6": "Za \"Production\", nova aplikacija prikazuje \"Inactive\". Izaberi \"Activate by linking accounts\", izaberi zemlju, svoju banku i vrstu korišćenja (\"personal\" za lični račun, \"business\" za račun firme), pa izaberi \"Link\". Zatim se prijavi u banci i odobri svoje račune. Ne biraj \"Request activation\": traži opštu dostupnost, što lična upotreba ne zahteva. Bez povezanih računa banka ne vraća nijedan račun. Kasnije, kada povezuješ banku u Monize-u, izaberi istu vrstu korišćenja.",
+        "step7": "Unesi ID aplikacije sa spiska aplikacija i ovde učitaj fajl privatnog ključa.",
+        "sandboxNote": "Transakcije iz Sandbox aplikacije su demo podaci. Sandbox bankovni račun povezuj samo sa probnim računom u Monize-u, ne sa računom koji sadrži tvoje stvarne transakcije.",
+        "networkTitle": "Mrežni pristup",
+        "networkBody": "Kada te banka vrati nazad, tvoj pregledač otvara URL za preusmeravanje. Enable Banking serveri se ne povezuju sa Monize-om. Dakle, Monize ne mora biti dostupan sa interneta niti sa IP adresa Enable Banking-a. URL za preusmeravanje mora se otvoriti u pregledaču koji koristiš za odobravanje pristupa.",
+        "networkOutbound": "Monize server mora moći da se poveže na api.enablebanking.com preko HTTPS-a (port 443)."
+      },
+      "modalSource": "ID aplikacije i privatni ključ preuzmi iz <link>Enable Banking kontrolnog panela</link>."
+    },
+    "credentialsModal": {
+      "title": "Enable Banking pristupni podaci",
+      "subtitle": "Čuvaju se šifrovani na ovom serveru. Privatni ključ se više nikada ne prikazuje.",
+      "applicationIdLabel": "ID aplikacije",
+      "applicationIdPlaceholder": "ID tvoje Enable Banking aplikacije",
+      "applicationIdRequired": "Unesi ID aplikacije",
+      "applicationIdTooLong": "ID aplikacije je predugačak",
+      "privateKeyLabel": "Privatni ključ (PEM)",
+      "privateKeyPlaceholder": "Nalepi PEM privatni ključ svoje aplikacije",
+      "privateKeyStoredPlaceholder": "Ključ je sačuvan. Ostavi prazno da ga zadržiš ili nalepi novi da ga zameniš.",
+      "privateKeyHelp": "Nalepi ceo PEM fajl koji si preuzeo kada si registrovao aplikaciju.",
+      "privateKeyRequired": "Unesi privatni ključ",
+      "privateKeyInvalid": "Ovo ne izgleda kao PEM privatni ključ. Treba da bude blok koji počinje sa BEGIN i završava se sa PRIVATE KEY.",
+      "privateKeyTooLong": "Privatni ključ je predugačak",
+      "loadKeyFile": "Učitaj fajl ključa",
+      "keyFileTooLarge": "Fajl je veći od 16 KB. Izaberi .pem fajl koji je sačuvao Enable Banking.",
+      "keyFileReadFailed": "Fajl nije mogao da se pročita.",
+      "cancel": "Otkaži",
+      "save": "Sačuvaj",
+      "saving": "Čuvanje..."
+    },
+    "connections": {
+      "title": "Povezane banke",
+      "subtitle": "Svaki bankovni račun povezan je sa jednim Monize računom, i u njega se uvoze njegove knjižene transakcije.",
+      "connect": "Poveži banku",
+      "credentialsFirst": "Podesi svoje Enable Banking pristupne podatke iznad pre nego što povežeš banku.",
+      "loadFailed": "Učitavanje tvojih bankovnih veza nije uspelo.",
+      "empty": {
+        "title": "Nijedna banka nije povezana",
+        "description": "Poveži banku da uvezeš njene knjižene transakcije u svoje Monize račune."
+      }
+    },
+    "connect": {
+      "title": "Povezivanje banke",
+      "subtitle": "Biće te preusmereno u banku da odobriš pristup samo za čitanje.",
+      "whySecondAuthorization": "Ovde ponovo odobravaš pristup u banci, čak i ako si iste račune već povezao u Enable Banking kontrolnom panelu. Kontrolni panel samo navodi koje račune aplikacija sme da čita, a njegova saglasnost ističe istog dana. Ovaj korak daje Monize-u sopstvenu saglasnost za čitanje stanja i transakcija, do 180 dana. Kada se približi kraj, kartica veze prikazuje \"Obnovi saglasnost\".",
+      "countryLabel": "Zemlja",
+      "countryPlaceholder": "Izaberi zemlju",
+      "institutionLabel": "Banka",
+      "institutionPlaceholder": "Pretraži svoju banku",
+      "institutionsLoading": "Učitavanje banaka...",
+      "institutionsFailed": "Učitavanje spiska banaka nije uspelo.",
+      "retry": "Pokušaj ponovo",
+      "noInstitutions": "Provajder ne navodi nijednu banku za ovu zemlju.",
+      "psuTypeLabel": "Vlasnik računa",
+      "psuPersonal": "Fizičko lice",
+      "psuBusiness": "Pravno lice",
+      "consentDays": "{days, plural, one {Ova banka dozvoljava pristup do # dan pre nego što moraš da ga obnoviš.} few {Ova banka dozvoljava pristup do # dana pre nego što moraš da ga obnoviš.} other {Ova banka dozvoljava pristup do # dana pre nego što moraš da ga obnoviš.}}",
+      "continue": "Nastavi do banke",
+      "continuing": "Povezivanje...",
+      "cancel": "Otkaži",
+      "unsafeUrl": "Adresa banke koju je server vratio nije bezbedna https adresa, pa je Monize nije otvorio.",
+      "failed": "Pokretanje veze nije uspelo"
+    },
+    "connection": {
+      "status": {
+        "pending": "Na čekanju",
+        "active": "Aktivna",
+        "expired": "Istekla",
+        "revoked": "Opozvana",
+        "failed": "Neuspešna"
+      },
+      "validUntil": "Pristup važi do {date}",
+      "expiresSoon": "Uskoro ističe",
+      "autoSync": "Sinhronizuj automatski jednom dnevno",
+      "autoSyncOn": "Automatska sinhronizacija je uključena",
+      "autoSyncOff": "Automatska sinhronizacija je isključena",
+      "autoSyncFailed": "Promena automatske sinhronizacije nije uspela",
+      "renew": "Obnovi saglasnost",
+      "renewFailed": "Pokretanje obnove nije uspelo",
+      "syncAll": "Sinhronizuj sve",
+      "syncingAll": "Sinhronizacija...",
+      "syncAllFailed": "Sinhronizacija ove banke nije uspela",
+      "disconnect": "Prekini vezu",
+      "disconnected": "Veza sa bankom je prekinuta",
+      "disconnectFailed": "Prekid veze sa bankom nije uspeo",
+      "disconnectConfirm": {
+        "title": "Prekid veze sa: {bank}",
+        "message": "Monize prestaje da sinhronizuje ovu banku i traži od nje da okonča pristup. Već uvezene transakcije ostaju, a ponovno povezivanje banke ne uvozi ih drugi put.",
+        "confirm": "Prekini vezu"
+      },
+      "pendingHint": "Odobravanje u banci nije dovršeno. Obnovi saglasnost da pokušaš ponovo; računi koje si povezao su sačuvani.",
+      "noAccounts": "Banka nije prijavila nijedan račun za ovu vezu.",
+      "accountsHeading": "Bankovni računi",
+      "matchAccounts": "Upari po broju računa",
+      "matching": "Uparivanje...",
+      "matchLinked": "{count, plural, one {# bankovni račun povezan je sa računom istog broja} few {# bankovna računa povezana su sa računima istih brojeva} other {# bankovnih računa povezano je sa računima istih brojeva}}",
+      "matchSuggested": "{count, plural, one {# bankovni račun odgovara više tvojih računa: sam izaberi njegov račun} few {# bankovna računa odgovaraju više tvojih računa: sam izaberi njihove račune} other {# bankovnih računa odgovara više tvojih računa: sam izaberi njihove račune}}",
+      "matchBoth": "{linked}. {suggested}",
+      "matchNone": "Nijedan bankovni račun nije povezan: nijedan nema broj računa koji odgovara nekom od tvojih računa.",
+      "matchFailed": "Uparivanje bankovnih računa nije uspelo",
+      "syncAllNeedsPreview": "Sinhronizuj sve čeka dok se ne potvrdi prvi uvoz svakog novopovezanog računa. Koristi Sinhronizuj sada na tom računu da ga pregledaš.",
+      "notifySuccess": "Obavesti nakon dnevne sinhronizacije",
+      "notifySuccessOptions": {
+        "always": "Nakon svake sinhronizacije",
+        "when_imported": "Samo kada su uvezene transakcije",
+        "never": "Nikada"
+      },
+      "notifySuccessSaved": "Podešavanje obaveštenja je sačuvano",
+      "notifySuccessFailed": "Promena podešavanja obaveštenja nije uspela",
+      "tagOperationType": "Označi transakcije vrstom operacije banke",
+      "tagOperationTypeHelp": "Svaka uvezena transakcija dobija oznaku nazvanu po vrsti operacije banke, kao što je Plaćanje karticom ili Dolazni prenos, da bi je pravila i izveštaji mogli koristiti.",
+      "tagOperationTypeOn": "Oznake vrste operacije su uključene",
+      "tagOperationTypeOff": "Oznake vrste operacije su isključene",
+      "tagOperationTypeFailed": "Promena oznaka vrste operacije nije uspela"
+    },
+    "profileNotes": {
+      "title": "Kako radi API ove banke",
+      "show": "Prikaži kako radi API ove banke",
+      "hide": "Sakrij kako radi API ove banke",
+      "severity": {
+        "warning": "Upozorenje:",
+        "info": "Napomena:"
+      }
+    },
+    "account": {
+      "unnamed": "Bankovni račun bez naziva",
+      "linkLabel": "Monize račun",
+      "notLinked": "Nije povezan",
+      "noEligibleAccounts": "Nije dostupan nijedan otvoren Monize račun ove valute za povezivanje.",
+      "linkFailed": "Povezivanje računa nije uspelo",
+      "unlinked": "Račun je razdvojen",
+      "unlinkFailed": "Razdvajanje računa nije uspelo",
+      "syncFrom": "Uvoz od {date}",
+      "changeCutoff": "Promeni početni datum",
+      "syncNow": "Sinhronizuj sada",
+      "syncing": "Sinhronizacija...",
+      "syncFailed": "Sinhronizacija ovog računa nije uspela",
+      "neverSynced": "Još nije sinhronizovano",
+      "lastSynced": "Poslednja sinhronizacija {time}",
+      "lastSyncOk": "Uspešna",
+      "lastSyncFailed": "Neuspešna",
+      "bankBalance": "Stanje u banci",
+      "bankBalanceAsOf": "{amount} na dan {date}",
+      "balanceNotReported": "Banka ne prijavljuje",
+      "balanceNotSynced": "Još nije sinhronizovano",
+      "monizeBalance": "Stanje u Monize-u",
+      "difference": "Razlika",
+      "differenceHelp": "Stanje u banci je ono što je banka prijavila na prikazani datum. Može uključivati transakcije koje banka još nije knjižila ili ih je knjižila posle tog datuma, pa je mala razlika između sinhronizacija normalna.",
+      "differenceHidden": "Stanje u banci je u valuti {bankCurrency}, a Monize račun u valuti {monizeCurrency}, pa se razlika ne prikazuje.",
+      "deletedNote": "Transakcija koju obrišeš u Monize-u ne uvozi se ponovo pri kasnijoj sinhronizaciji, pa obrisan red ostaje obrisan.",
+      "createNew": "Napravi novi račun",
+      "suggestedName": "{type} {number}",
+      "createdLinked": "Račun je napravljen i povezan",
+      "createdLinkFailed": "Račun je napravljen, ali nije mogao da se poveže",
+      "preview": "Pregled",
+      "firstSyncPreview": "Prvi uvoz se potvrđuje na osnovu pregleda transakcija.",
+      "heldDuplicates": "{count, plural, one {# mogući duplikat čeka tvoju odluku u pregledu.} few {# moguća duplikata čekaju tvoju odluku u pregledu.} other {# mogućih duplikata čeka tvoju odluku u pregledu.}}"
+    },
+    "link": {
+      "title": "Povezivanje sa: {account}",
+      "editTitle": "Početni datum za: {account}",
+      "syncFromLabel": "Uvezi transakcije od",
+      "syncFromHelp": "Popunjeno datumom koji Monize podrazumevano bira. Isprazni polje i Monize će ga izabrati umesto tebe.",
+      "beforeCutoff": "Transakcije koje je banka knjižila pre ovog datuma nikada se ne uvoze.",
+      "duplicateWarning": "Datum raniji od najnovije transakcije na računu može napraviti duplikate transakcija koje si već uneo.",
+      "save": "Poveži račun",
+      "saveEdit": "Sačuvaj",
+      "saving": "Čuvanje...",
+      "cancel": "Otkaži",
+      "saved": "Račun je povezan",
+      "editSaved": "Početni datum je sačuvan",
+      "saveFailed": "Čuvanje veze nije uspelo",
+      "loadingDefaults": "Čitanje računa...",
+      "defaultsFailed": "Najnovija transakcija na ovom računu nije mogla da se pročita, pa Monize ne može reći da li ovaj početni datum može napraviti duplikate.",
+      "newestTransaction": "Najnovija transakcija na ovom računu: {date}",
+      "emptyAccount": "{days, plural, one {Račun je prazan: uvoz obuhvata poslednji dan} few {Račun je prazan: uvoz obuhvata poslednja # dana} other {Račun je prazan: uvoz obuhvata poslednjih # dana}}"
+    },
+    "sync": {
+      "summary": "{imported, plural, =0 {Nijedna transakcija nije uvezena} one {# transakcija uvezena} few {# transakcije uvezene} other {# transakcija uvezeno}}, {skipped, plural, =0 {nijedna preskočena} one {# preskočena jer je već uvezena} few {# preskočene jer su već uvezene} other {# preskočeno jer je već uvezeno}}, {refused, plural, =0 {nijedna odbijena} one {# odbijena} few {# odbijene} other {# odbijeno}}",
+      "summaryWithReasons": "{summary}. Odbijeno: {reasons}",
+      "outcomeUnknown": "Ishod sinhronizacije još nije poznat. Ponovo učitaj stranicu da vidiš šta je uvezeno.",
+      "failedAccountItem": "{account} ({message})",
+      "allFailed": "Sinhronizacija nije uspela: {accounts}",
+      "partialFailure": "{summary}. Sinhronizacija nije uspela: {accounts}",
+      "reason": {
+        "missing_date": "{count, plural, one {# bez datuma} few {# bez datuma} other {# bez datuma}}",
+        "future_date": "{count, plural, one {# sa datumom u budućnosti} few {# sa datumom u budućnosti} other {# sa datumom u budućnosti}}",
+        "invalid_amount": "{count, plural, one {# sa neispravnim iznosom} few {# sa neispravnim iznosom} other {# sa neispravnim iznosom}}",
+        "unknown_direction": "{count, plural, one {# sa nepoznatim smerom} few {# sa nepoznatim smerom} other {# sa nepoznatim smerom}}",
+        "currency_mismatch": "{count, plural, one {# u drugoj valuti} few {# u drugoj valuti} other {# u drugoj valuti}}",
+        "other": "{count, plural, one {# iz drugog razloga} few {# iz drugog razloga} other {# iz drugog razloga}}",
+        "missing_identity": "{count, plural, one {# bez ID-a bankovne transakcije} few {# bez ID-a bankovne transakcije} other {# bez ID-a bankovne transakcije}}"
+      },
+      "needsPreview": "Otvori pregled za {accounts} i potvrdi prvi uvoz",
+      "withNeedsPreview": "{message}. {needsPreview}",
+      "heldDuplicates": "{count, plural, one {# mogući duplikat čeka tvoju odluku u pregledu} few {# moguća duplikata čekaju tvoju odluku u pregledu} other {# mogućih duplikata čeka tvoju odluku u pregledu}}",
+      "withHeldDuplicates": "{message}. {held}"
+    },
+    "callback": {
+      "title": "Povezivanje banke",
+      "subtitle": "Sačekaj dok Monize završi povezivanje",
+      "success": "Banka je povezana",
+      "successNamed": "Povezano sa: {bank}",
+      "bankError": "Tvoja banka nije odobrila pristup: {message}",
+      "missingState": "Banka nije vratila ispravan odgovor. Ponovo pokreni povezivanje.",
+      "notActive": "Povezivanje nije moglo da se završi",
+      "failed": "Povezivanje nije moglo da se završi",
+      "autoLinked": "{count, plural, one {# bankovni račun povezan je sa računom istog broja. Pregledaj ga pre prvog uvoza.} few {# bankovna računa povezana su sa računima istih brojeva. Pregledaj ih pre prvog uvoza.} other {# bankovnih računa povezano je sa računima istih brojeva. Pregledaj ih pre prvog uvoza.}}",
+      "autoSuggested": "{count, plural, one {# bankovni račun odgovara više tvojih računa: izaberi njegov račun sa spiska.} few {# bankovna računa odgovaraju više tvojih računa: izaberi njihove račune sa spiska.} other {# bankovnih računa odgovara više tvojih računa: izaberi njihove račune sa spiska.}}"
+    },
+    "accountType": {
+      "CACC": "Tekući račun",
+      "CARD": "Kartica",
+      "SVGS": "Štednja",
+      "LOAN": "Kredit",
+      "other": "Tip računa {code}"
+    },
+    "mismatch": {
+      "bankCard": "Banka prijavljuje ovaj račun kao karticu, ali je tip računa {account} {type}, a ne {creditCard}. Transakcije kartice bile bi uvezene u pogrešnu vrstu računa.",
+      "monizeCard": "Tip računa {account} je {creditCard}, ali banka prijavljuje ovaj račun kao: {bankType}. Proveri da li je ovo pravi bankovni račun.",
+      "confirm": "Razumem, ipak poveži ove račune"
+    },
+    "preview": {
+      "title": "Pregled uvoza u: {account}",
+      "description": "Ništa se ne uvozi dok ne potvrdiš. Ovo je ono što banka prijavljuje i šta bi Monize uradio sa svakom transakcijom.",
+      "loading": "Čitanje banke...",
+      "loadFailed": "Pregled ovog računa nije uspeo",
+      "retry": "Pokušaj ponovo",
+      "close": "Zatvori",
+      "import": "{count, plural, =0 {Potvrdi: nema ničeg novog za uvoz} one {Uvezi # transakciju} few {Uvezi # transakcije} other {Uvezi # transakcija}}",
+      "importing": "Uvoz...",
+      "importFailed": "Uvoz transakcija nije uspeo",
+      "planChanged": "Podaci banke su se promenili od ovog pregleda, pa ništa nije uvezeno. Pregled je ponovo pročitan: proveri ga i uvezi još jednom.",
+      "monizeBalance": "Trenutno stanje u Monize-u",
+      "balanceAfter": "Stanje u Monize-u nakon uvoza",
+      "bankBalance": "Stanje u banci",
+      "bankBalanceAsOf": "{amount} na dan {date}",
+      "bankBalanceNotReported": "Banka ne prijavljuje",
+      "difference": "Razlika nakon uvoza",
+      "differenceHelp": "Stanje u banci minus stanje u Monize-u nakon uvoza. Nula znači da se oba slažu. Stanje u banci može uključivati transakcije koje banka još nije knjižila, pa je mala razlika normalna.",
+      "differenceHidden": "Stanje u banci je u valuti {bankCurrency}, a Monize račun u valuti {monizeCurrency}, pa se razlika ne prikazuje.",
+      "filterLabel": "Prikaži transakcije",
+      "filter": {
+        "all": "Sve",
+        "new": "Nove",
+        "possible_duplicate": "Mogući duplikati",
+        "duplicate": "Već uvezeno",
+        "refused": "Odbijeno",
+        "pending": "Na čekanju",
+        "before_cutoff": "Pre početnog datuma",
+        "withCount": "{label} ({count})",
+        "excluded": "Izuzeci"
+      },
+      "outcome": {
+        "new": "Nova",
+        "possible_duplicate": "Mogući duplikat",
+        "duplicate": "Već uvezena",
+        "refused": "Odbijena",
+        "pending": "Na čekanju",
+        "before_cutoff": "Pre početnog datuma",
+        "excluded": "Izuzetak"
+      },
+      "refusal": {
+        "missing_date": "Nema datuma",
+        "future_date": "Datum u budućnosti",
+        "invalid_amount": "Neispravan iznos",
+        "unknown_direction": "Nepoznat smer",
+        "currency_mismatch": "Druga valuta",
+        "other": "Odbijena",
+        "missing_identity": "Nedostaje ID bankovne transakcije"
+      },
+      "columns": {
+        "date": "Datum",
+        "payee": "Primalac",
+        "category": "Kategorija",
+        "status": "Status",
+        "amount": "Iznos",
+        "select": "Izbor i detalji"
+      },
+      "noPayee": "Nema primaoca",
+      "dateUnknown": "Nema datuma",
+      "amountUnknown": "Nepoznato",
+      "empty": {
+        "all": "Banka nije vratila nijednu transakciju za ovaj period.",
+        "filtered": "Nema transakcija na ovom spisku."
+      },
+      "selectAllNew": "Izaberi sve nove transakcije na ovom spisku",
+      "selectAllExceptions": "Izaberi sve izuzetke na ovom spisku",
+      "selectRow": "Uvezi: {payee}",
+      "selectException": "Ukloni {payee} iz izuzetaka",
+      "summary": "Uvezi {import}, preskoči {skip}, dodaj {except} u izuzetke",
+      "importNothing": "Potvrdi bez uvoza",
+      "exceptions": {
+        "intro": "Transakcije u izuzecima se nikada ne uvoze. Ukloni jednu iz izuzetaka da je ponovo vidiš kao novu.",
+        "remove": "{count, plural, =0 {Ukloni iz izuzetaka} other {Ukloni # iz izuzetaka}}",
+        "removing": "Uklanjanje...",
+        "removed": "{count, plural, one {# transakcija uklonjena je iz izuzetaka} few {# transakcije uklonjene su iz izuzetaka} other {# transakcija uklonjeno je iz izuzetaka}}",
+        "removedNone": "Ništa nije uklonjeno iz izuzetaka",
+        "removeFailed": "Uklanjanje izuzetaka nije uspelo"
+      },
+      "details": {
+        "operation": {
+          "heading": "Vrsta operacije",
+          "none": "Nema oznake vrste operacije za ovu transakciju.",
+          "tag": "Oznaka iz vrste operacije banke: {tag}"
+        }
+      },
+      "download": {
+        "fresh": "Preuzeto sa SimpleFIN-a u {time}.",
+        "reused": "Prikazano je ono što je preuzeto sa SimpleFIN-a u {time}; ništa nije ponovo preuzeto. Transakcije koje je banka knjižila od tada nisu na spisku. Ponovno preuzimanje troši jedan od dnevnih zahteva SimpleFIN-a.",
+        "again": "Preuzmi ponovo"
+      },
+      "historyBatch": "Paket istorije: {from} do {to}.",
+      "historyBatchRemaining": "Paket istorije: {from} do {to}. Preostaje još istorije; pregledaj sledeći paket nakon uvoza ovog.",
+      "applyDecisions": "Primeni odluke",
+      "duplicates": {
+        "intro": "Ove transakcije izgledaju kao one koje su već na računu. Za njih se ništa ne upisuje dok ne odlučiš šta da se uradi sa svakom.",
+        "summary": "Mogući duplikati: {later} ostavljeno za kasnije, {merge} spojeno, {keep} zadržano, {replace} zamenjeno, {import} uvezeno, {except} dodato u izuzetke"
+      }
+    },
+    "simplefin": {
+      "title": "SimpleFIN",
+      "provider": "Provajder podataka",
+      "description": "Poveži banke u <bridge>SimpleFIN Bridge-u</bridge>, a zatim ovde nalepi jednokratni token za podešavanje. Pristup je samo za čitanje.",
+      "openBridge": "Otvori SimpleFIN Bridge",
+      "setupToken": "Token za podešavanje",
+      "connect": "Poveži SimpleFIN",
+      "connected": "SimpleFIN je povezan.",
+      "savedDiscoveryFailed": "Povezano, ali otkrivanje računa zahteva pažnju. Ponovi otkrivanje bez novog tokena.",
+      "reviewNeeded": "Računi su osveženi. Ove institucije zahtevaju tvoj pregled; ostale nisu pogođene.",
+      "issue": "{bank}: {message}",
+      "refresh": "Osveži račune",
+      "failed": "Zahtev nije mogao da se dovrši. Proveri status veze pre korišćenja novog tokena.",
+      "loadFailed": "Učitavanje statusa SimpleFIN-a nije uspelo.",
+      "encryptionRequired": "Zamoli administratora da podesi šifrovanje pre povezivanja SimpleFIN-a.",
+      "remove": "Ukloni SimpleFIN iz Monize-a",
+      "removeTitle": "Ukloniti pristup za sve institucije?",
+      "removeBody": "Ovo isključuje svu SimpleFIN sinhronizaciju u Monize-u i čuva tvoju istoriju. Opozovi token aplikacije u Bridge-u da okončaš udaljeni pristup.",
+      "replaceTitle": "Zameniti SimpleFIN pristup?",
+      "replaceBody": "Ovo zamenjuje pristup za sve institucije. Postojeća mapiranja računa ostaju; promenjeni identiteti zahtevaju pregled.",
+      "quota": "Preostalo zahteva: {remaining}",
+      "nextEligible": "Sledeće dostupno: {date}",
+      "stopTitle": "Zaustaviti sinhronizaciju: {bank}?",
+      "stopBody": "Postojeća mapiranja i transakcije ostaju. Koristi Nastavi sinhronizaciju da ponovo povežeš ovu instituciju.",
+      "stop": "Zaustavi sinhronizaciju",
+      "errors": {
+        "unauthorized": "Poveži se ponovo pomoću novog tokena za podešavanje.",
+        "payment_required": "Proveri svoju pretplatu na SimpleFIN Bridge.",
+        "rate_limited": "Dostignuto je ograničenje zahteva. Sačekaj pre osvežavanja.",
+        "no_accounts": "Nijedan račun nije podeljen. Proveri pristup računima u Bridge-u.",
+        "partial_data": "Neki podaci računa su nepotpuni. Pregledaj Bridge, pa osveži.",
+        "identity_review": "Identiteti računa su se promenili. Pregledaj mapiranja pre uključivanja sinhronizacije.",
+        "invalid_response": "Bridge je vratio nepodržane podatke. Osveži kasnije.",
+        "unavailable": "SimpleFIN nije odgovorio. Pokušaj kasnije."
+      },
+      "enableBanking": "Enable Banking",
+      "stopped": "Sinhronizacija zaustavljena",
+      "resume": "Nastavi sinhronizaciju",
+      "lastKnownConnected": "SimpleFIN je bio povezan pri poslednjoj uspešnoj proveri."
+    }
+  },
+  "documents": {
+    "backLink": "Nazad na podešavanja",
+    "title": "Dokumenti",
+    "subtitle": "Svaki fajl koji si otpremio, bez obzira gde je priložen.",
+    "loadFailed": "Dokumenti nisu mogli da se učitaju. Ništa nije izgubljeno; pokušaj ponovo.",
+    "summaryFailed": "Zbirovi nisu mogli da se učitaju. Ništa nije izgubljeno; pokušaj ponovo.",
+    "retry": "Pokušaj ponovo",
+    "sortLabel": "Sortiraj po",
+    "empty": {
+      "title": "Još nema dokumenata",
+      "description": "Fajlovi koje priložiš uz transakcije, garancije, račune, izvode i zajedničke rashode pojavljuju se ovde."
+    },
+    "emptyFiltered": {
+      "title": "Nijedan dokument se ne podudara",
+      "description": "Promeni filter ili pretragu da vidiš više."
+    },
+    "summary": {
+      "heading": "Sažetak",
+      "totalItems": "Ukupno stavki",
+      "totalSize": "Ukupna veličina",
+      "totalSizeHint": "Uključuje originalne fotografije sačuvane uz skeniranja.",
+      "scanOriginals": "Originali skeniranja",
+      "scanOriginalsValue": "{count, plural, one {# fajl} few {# fajla} other {# fajlova}}, {size}",
+      "largest": "Najveći fajl",
+      "largestNone": "Nema",
+      "largestValue": "{filename} ({size})",
+      "activeProvider": "Nova otpremanja se čuvaju u",
+      "byType": "Po tipu",
+      "byKind": "Po tome za šta je priloženo",
+      "byLocation": "Po mestu čuvanja",
+      "byLocationHint": "Broji svaki sačuvani fajl, uključujući originale skeniranja.",
+      "countAndSize": "{count, plural, one {# fajl} few {# fajla} other {# fajlova}}, {size}",
+      "none": "Ništa nije sačuvano"
+    },
+    "typeGroups": {
+      "images": "Slike",
+      "pdf": "PDF",
+      "other": "Ostalo"
+    },
+    "providers": {
+      "database": "Baza podataka",
+      "local": "Lokalni folder",
+      "s3": "S3 objektno skladište"
+    },
+    "kinds": {
+      "transaction": "Transakcija",
+      "warranty": "Garancija",
+      "account": "Račun",
+      "account-statement": "Izvod računa",
+      "shared-group": "Zajednička grupa",
+      "shared-entry": "Zajednički rashod"
+    },
+    "toolbar": {
+      "kindLabel": "Priloženo uz",
+      "kindAll": "Sve",
+      "searchLabel": "Pretraga po nazivu fajla",
+      "searchPlaceholder": "Pretraga po nazivu fajla"
+    },
+    "columns": {
+      "filename": "Naziv fajla",
+      "path": "Putanja",
+      "attachedTo": "Priloženo uz",
+      "size": "Veličina",
+      "uploaded": "Otpremljeno",
+      "actions": "Radnje"
+    },
+    "location": {
+      "database": "Sačuvano u bazi podataka",
+      "noPath": "Za ovaj fajl nije dostupna putanja",
+      "withheld": "Samo administrator može videti gde su fajlovi sačuvani na serveru.",
+      "host": "Putanja na hostu",
+      "container": "Putanja u kontejneru",
+      "object": "Adresa u objektnom skladištu"
+    },
+    "attached": {
+      "unknown": "Nepoznato",
+      "unavailable": "Nedostupno: stavka uz koju je ovaj fajl priložen nije mogla da se pročita",
+      "transaction": "{payee}",
+      "transactionDetail": "{date} · {amount} · {account}",
+      "statement": "{account}",
+      "statementDetail": "Izvod od {date}",
+      "sharedEntry": "{title}",
+      "sharedEntryDetail": "U grupi {group}"
+    },
+    "size": {
+      "original": "Originalna fotografija: {size}"
+    },
+    "actions": {
+      "preview": "Pregled",
+      "editTransaction": "Izmeni transakciju",
+      "viewInTransactions": "Prikaži u transakcijama",
+      "openWarranty": "Otvori garanciju",
+      "openAccount": "Otvori račun",
+      "openSharedGroup": "Otvori zajedničku grupu",
+      "delete": "Obriši"
+    },
+    "transactionLoadFailed": "Transakcija nije mogla da se učita. Pokušaj ponovo.",
+    "pagination": {
+      "itemName": "dokumenata",
+      "total": "{count, plural, one {# dokument} few {# dokumenta} other {# dokumenata}}"
+    }
+  }
+}

@@ -59,6 +59,8 @@ export class SeedService {
       { code: "TWD", name: "Taiwan Dollar", symbol: "NT$", decimals: 2 },
       { code: "DKK", name: "Danish Krone", symbol: "kr", decimals: 2 },
       { code: "PLN", name: "Polish Zloty", symbol: "zł", decimals: 2 },
+
+      { code: "RSD", name: "Serbian Dinar", symbol: "din.", decimals: 2 },
       { code: "THB", name: "Thai Baht", symbol: "฿", decimals: 2 },
       { code: "IDR", name: "Indonesian Rupiah", symbol: "Rp", decimals: 0 },
       { code: "HUF", name: "Hungarian Forint", symbol: "Ft", decimals: 2 },

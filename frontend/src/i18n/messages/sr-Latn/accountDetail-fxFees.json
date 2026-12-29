@@ -1,0 +1,38 @@
+{
+  "title": "Naknade za transakcije u stranoj valuti",
+  "currencyFilter": {
+    "label": "Valute",
+    "placeholder": "Sve valute"
+  },
+  "chart": {
+    "title": "Naknade tokom vremena",
+    "noData": "Još nema transakcija u stranoj valuti",
+    "monthlyAvg": "Mesečni prosek",
+    "quarterlyAvg": "Kvartalni prosek",
+    "yearlyAvg": "Godišnji prosek",
+    "total": "Ukupne naknade",
+    "transactions": "Transakcije",
+    "tooltip": "{count, plural, one {# transakcija} few {# transakcije} other {# transakcija}}",
+    "quarterLabel": "Q{quarter} {year}",
+    "quarterTick": "Q{quarter} {year}",
+    "granularityLabel": "Veličina intervala",
+    "granularity": {
+      "auto": "Automatski",
+      "month": "Mesec",
+      "quarter": "Kvartal",
+      "year": "Godina"
+    },
+    "granularityAutoTitle": "Automatski ({granularity})",
+    "granularityTitle": "Prikaz: {label}"
+  },
+  "list": {
+    "title": "Transakcije u stranoj valuti",
+    "editTitle": "Izmena transakcije",
+    "investmentLinked": "Ova transakcija je povezana sa investicijom. Otvara se uređivač investicije.",
+    "export": {
+      "success": "Izvezeno: {count, plural, one {# transakcija} few {# transakcije} other {# transakcija}}",
+      "none": "Nema transakcija za izvoz",
+      "failed": "Izvoz transakcija nije uspeo"
+    }
+  }
+}

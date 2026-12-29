@@ -19,6 +19,7 @@
       "separator": "[XX-, then -XX]",
       "names": {
         "euro_fixed": "[XX-Euro conversion rates (fixed)-XX]",
+        "nbs": "[XX-National Bank of Serbia (NBS)-XX]",
         "frankfurter_v2": "[XX-Frankfurter (central bank rates)-XX]",
         "yahoo": "[XX-Yahoo Finance-XX]",
         "crypto": "[XX-Crypto pairs (Yahoo)-XX]"

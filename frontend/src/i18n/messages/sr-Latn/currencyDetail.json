@@ -1,0 +1,116 @@
+{
+  "loading": "Učitavanje valute...",
+  "loadFailed": "Učitavanje valute nije uspelo",
+  "notFound": "Valuta {code} nije pronađena",
+  "tryAgain": "Pokušaj ponovo",
+  "backToCurrencies": "Nazad na valute",
+  "ratesLoadFailed": "Učitavanje istorije kurseva nije uspelo",
+  "defaultCurrencyNote": "{code} je tvoja podrazumevana valuta. Sve ostale valute se konvertuju u nju, pa nema sopstveni kurs.",
+  "header": {
+    "title": "{code} · {name}",
+    "subtitle": "Simbol {symbol}, {decimals, plural, =0 {bez decimalnih mesta} one {# decimalno mesto} few {# decimalna mesta} other {# decimalnih mesta}}",
+    "switchCurrency": "Promeni valutu",
+    "switchPlaceholder": "Pronađi valutu...",
+    "switchNoMatches": "Nema odgovarajućih valuta",
+    "defaultBadge": "Podrazumevana",
+    "cryptoBadge": "Kripto",
+    "inactiveBadge": "Neaktivna"
+  },
+  "summary": {
+    "transactions": "Transakcije",
+    "sinceYear": "Od {year}.",
+    "totalIn": "Ukupno u {currency}",
+    "grossNote": "Svaki iznos, bez obzira da li je potrošen ili primljen",
+    "totalInCurrencyUnknown": "Za transakciju plaćenu u valuti {currency} nije zabeležen iznos u njoj",
+    "convertedPartIn": "Konvertovani deo u {currency}",
+    "convertedNote": "Svaka transakcija po sopstvenom kursu ili kursu na svoj datum",
+    "missingRates": "{count, plural, one {# transakcija je izostavljena} few {# transakcije su izostavljene} other {# transakcija je izostavljeno}}: nema kursa {pairs} za njen datum. Koristi Popuni praznine u istoriji kurseva ispod da ga preuzmeš.",
+    "missingRatesElsewhere": "{count, plural, one {# transakcija je izostavljena} few {# transakcije su izostavljene} other {# transakcija je izostavljeno}}: nema kursa {pairs} za njen datum. Koristi Popuni praznine u istoriji kurseva na stranici sa detaljima svake valute koju navodi.",
+    "latestRate": "Poslednji kurs",
+    "rateValue": "1 {code} = {rate} {currency}",
+    "rateAsOf": "{date}, {source}",
+    "noStoredRates": "Još nema sačuvanih kurseva"
+  },
+  "storedHistory": {
+    "title": "Sačuvani kursevi"
+  },
+  "sources": {
+    "yahooFinance": "Yahoo Finance",
+    "yahooCrypto": "Kripto parovi (Yahoo)",
+    "frankfurter": "Frankfurter (ECB)",
+    "frankfurterV2": "Frankfurter (centralne banke)",
+    "euroFixed": "Fiksni kurs evra",
+    "nbs": "Narodna banka Srbije",
+    "mnyImport": "Uvoz iz Money-ja",
+    "kmyImport": "Uvoz iz KMyMoney-ja",
+    "transaction": "Transakcija",
+    "unknown": "Nepoznato"
+  },
+  "chart": {
+    "title": "Kurs",
+    "direction": "{currency} za 1 {code}",
+    "filename": "{code}-{currency}-exchange-rate",
+    "noData": "Nema kurseva u ovom periodu",
+    "transactionPoint": "Tvoja transakcija po kursu {rate}: {description}",
+    "legend": {
+      "provider": "Izvor kursa",
+      "transaction": "Tvoje transakcije ({count})"
+    },
+    "ranges": {
+      "1m": "1M",
+      "3m": "3M",
+      "ytd": "YTD",
+      "1y": "1G",
+      "5y": "5G",
+      "all": "Sve"
+    }
+  },
+  "period": {
+    "rates": "Kursevi u periodu",
+    "ratesSpan": "{start} do {end}",
+    "noRates": "Nema kurseva u ovom periodu",
+    "averageSpread": "Prosečno odstupanje",
+    "spreadNote": "Koliko se {count, plural, one {# transakcija razlikovala} few {# transakcije su se razlikovale} other {# transakcija se razlikovalo}} od sačuvanog kursa za isti datum, naviše ili naniže",
+    "spreadNoteUnmeasured": "Koliko se {measured, plural, one {# transakcija razlikovala} few {# transakcije su se razlikovale} other {# transakcija se razlikovalo}} od sačuvanog kursa za isti datum. {unmeasured, plural, one {# dodatna nema} few {# dodatne nemaju} other {# dodatnih nema}} sačuvan kurs {pair} u 45 dana pre datuma, najranije na dan {date}; Popuni praznine u istoriji kurseva iznad preuzima ono što izvor ima.",
+    "spreadNoneMeasured": "{count, plural, one {# transakcija nema} few {# transakcije nemaju} other {# transakcija nema}} sačuvan kurs {pair} u 45 dana pre datuma sa kojim bi se poredila, najranije na dan {date}. Popuni praznine u istoriji kurseva iznad preuzima ono što izvor ima.",
+    "noTransactions": "Nema transakcija sa kursom u ovom periodu"
+  },
+  "table": {
+    "title": "Istorija kurseva",
+    "loading": "Učitavanje kurseva...",
+    "itemName": "kurseva",
+    "filterAriaLabel": "Filtriraj po izvoru",
+    "filters": {
+      "all": "Sve ({count})",
+      "yahoo": "Yahoo ({count})",
+      "frankfurter": "Frankfurter ({count})",
+      "transaction": "Transakcije ({count})",
+      "other": "Ostalo ({count})"
+    },
+    "export": "Izvezi CSV",
+    "exportFilename": "{code}-{currency}-exchange-rates",
+    "columns": {
+      "date": "Datum",
+      "rate": "{currency} za {code}",
+      "inverseRate": "{code} za {currency}",
+      "source": "Izvor",
+      "details": "Detalji"
+    },
+    "unknownRate": "Nepoznato",
+    "kinds": {
+      "foreignEntry": "Plaćanje u stranoj valuti",
+      "transfer": "Prenos"
+    },
+    "detail": "{kind} na računu {account}",
+    "detailWithPayee": "{kind} primaocu {payee} na računu {account}",
+    "empty": {
+      "title": "Još nema kurseva",
+      "filteredTitle": "Nema kurseva iz ovog izvora",
+      "description": "Kursevi za {code} prema {currency} pojaviće se ovde kada ih izvor kurseva sačuva ili kada evidentiraš transakciju između ove dve valute.",
+      "periodTitle": "Nema kurseva u ovom periodu"
+    },
+    "totalLabel": "{count, plural, one {# kurs} few {# kursa} other {# kurseva}}",
+    "storedTruncated": "Prikazano je {count} najnovijih sačuvanih kurseva; stariji nisu navedeni.",
+    "transactionsTruncated": "Prikazani su kursevi tvojih {count} najnovijih transakcija; stariji nisu navedeni."
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "loading": "Učitava se hartija od vrednosti...",
+  "loadFailed": "Učitavanje ove hartije od vrednosti nije uspelo",
+  "notFound": "Hartija od vrednosti nije pronađena",
+  "backToSecurities": "Hartije od vrednosti",
+  "error": {
+    "retry": "Pokušaj ponovo"
+  },
+  "header": {
+    "priceAt": "Cena na dan {date}",
+    "priceAtTime": "Cena u {datetime} {zone}",
+    "marketOpen": "Tržište je otvoreno",
+    "marketClosed": "Tržište je zatvoreno",
+    "marketHours": "Trguje se od {open} do {close}, {zone}. Državni praznici nisu uzeti u obzir.",
+    "noPrice": "Cena još nije zabeležena",
+    "changeToday": "{change} ({percent}) danas",
+    "changeLast": "{change} ({percent}) poslednja promena",
+    "inactiveBadge": "Neaktivna",
+    "edit": "Izmeni",
+    "favourites": "Omiljene",
+    "switchSecurity": "Pređi na drugu hartiju od vrednosti",
+    "switchPlaceholder": "Filtriraj po simbolu ili nazivu...",
+    "switchNoMatches": "Nijedna hartija od vrednosti ne odgovara"
+  },
+  "toasts": {
+    "favouriteAdded": "Dodato u omiljene",
+    "favouriteRemoved": "Uklonjeno iz omiljenih",
+    "favouriteFailed": "Omiljene nisu mogle da se ažuriraju"
+  },
+  "cards": {
+    "marketValue": "Tržišna vrednost",
+    "costBasis": "Nabavna vrednost",
+    "unrealizedPl": "Nerealizovani dobitak/gubitak",
+    "units": "Jedinice",
+    "avgCostPerUnit": "Prosečna cena / jedinici",
+    "heldInAccounts": "Drži se na računima",
+    "unitsShare": "{units} ({share})",
+    "valueUnknown": "Bez cene",
+    "approx": "~ {amount}"
+  },
+  "chart": {
+    "title": "Cena {symbol}",
+    "seriesAriaLabel": "Serije grafikona",
+    "modes": {
+      "price": "Cena",
+      "value": "Vrednost investicije",
+      "return": "Prinos"
+    },
+    "titles": {
+      "price": "Cena",
+      "value": "Vrednost investicije",
+      "return": "Prinos"
+    },
+    "summary": {
+      "first": "Prvo",
+      "latest": "Poslednje",
+      "ending": "Krajnje",
+      "lowest": "Najniže"
+    },
+    "panEarlier": "Prikaži prethodni period istorije",
+    "panLater": "Prikaži sledeći period istorije"
+  },
+  "keyInfo": {
+    "title": "Ključne informacije",
+    "symbol": "Simbol",
+    "isin": "ISIN",
+    "securityType": "Vrsta hartije od vrednosti",
+    "distributions": "Isplate",
+    "distributing": "Isplaćuje se (uočeno)",
+    "accumulating": "Nema (akumulira se)",
+    "distributionsTitle": "Očitano iz istorije cena: prilagođena cena zatvaranja odstupa od kotirane cene zatvaranja svaki put kada se isplati distribucija. Uočeno iz podataka, a ne navedeno od strane emitenta.",
+    "exchange": "Berza",
+    "currency": "Valuta",
+    "sector": "Sektor",
+    "industry": "Industrija",
+    "provider": "Provajder",
+    "lastPrice": "Poslednja cena",
+    "bondDescription": "Opis obveznice"
+  },
+  "tabs": {
+    "ariaLabel": "Odeljci hartije od vrednosti",
+    "overview": "Pregled",
+    "transactions": "Transakcije",
+    "prices": "Istorija cena",
+    "terms": "Istorija uslova",
+    "documents": "Dokumenti",
+    "news": "Vesti"
+  },
+  "bondPrices": {
+    "title": "Istorija cena"
+  },
+  "about": {
+    "title": "O hartiji",
+    "noDescription": "Za ovu hartiju od vrednosti nije sačuvan opis.",
+    "sector": "Sektor",
+    "industry": "Industrija",
+    "country": "Zemlja",
+    "website": "Veb-sajt",
+    "irWebsite": "Veb-sajt za odnose sa investitorima",
+    "tags": "Oznake",
+    "option": {
+      "underlying": "Osnovna imovina",
+      "right": "Tip",
+      "call": "Kupovna opcija",
+      "put": "Prodajna opcija",
+      "strike": "Izvršna cena",
+      "expiration": "Datum isteka",
+      "contractSize": "Veličina ugovora",
+      "grantDate": "Datum dodele",
+      "taxKind": "Poreski tretman",
+      "nso": "Nekvalifikovana (NSO)",
+      "iso": "Podsticajna (ISO)"
+    }
+  },
+  "performance": {
+    "title": "Performanse hartije od vrednosti",
+    "subject": "Kako se sam instrument kretao, bez obzira na to da li si ga držao. Šta je tvoja pozicija zaradila nalazi se pod Ukupan prinos.",
+    "empty": "Još nema dovoljno istorije cena za merenje prinosa.",
+    "unavailable": "n/d",
+    "periods": {
+      "1m": "1M",
+      "3m": "3M",
+      "ytd": "Od početka godine",
+      "1y": "1G",
+      "3y": "3G",
+      "5y": "5G"
+    },
+    "includesDividends": "Uključuje dividende",
+    "excludesDividends": "Isključuje dividende",
+    "excludesDividendsTitle": "Ovaj provajder ne daje seriju prilagođenih cena zatvaranja, pa se ovi prinosi mere samo po ceni. Kod fonda koji isplaćuje, oni potcenjuju prinos za iznos njegovog prinosa od isplata."
+  },
+  "positionInfo": {
+    "title": "Informacije o poziciji",
+    "firstTransaction": "Prva transakcija",
+    "lastTransaction": "Poslednja transakcija",
+    "totalInvested": "Ukupno uloženo",
+    "totalSold": "Ukupno prodato",
+    "dividends": "Dividende",
+    "fees": "Naknade i porezi",
+    "realizedPl": "Realizovani dobitak/gubitak",
+    "realizedMixed": "Realizovano u {currencies}, pa nije sabrano",
+    "realizedUnknownReason": "Ovaj dobitak ne može da se izračuna: pozicija sadrži akcije dodate bez troška, pa nije poznato koliko su koštale prodate akcije. Otvori transakciju koja ih je dodala i unesi njihovu cenu.",
+    "realizedKnownPart": "Poznati deo: {amount}",
+    "totalReturn": "Ukupan prinos",
+    "totalReturnValue": "{amount} ({percent})",
+    "totalReturnTitle": "Nerealizovani dobitak, plus ono što si realizovao/la prodajom i primio/la kao prihod, minus naknade, u odnosu na uloženi kapital. Jednostavan prinos na taj kapital: nije svođen na godišnji nivo i ne ponderiše tranše prema dužini držanja.",
+    "status": "Status",
+    "statusOpen": "Otvorena",
+    "statusClosed": "Zatvorena",
+    "statusNone": "Nikad držana"
+  },
+  "accounts": {
+    "title": "Računi",
+    "closedSuffix": "{name} (zatvoren)",
+    "total": "Ukupno",
+    "columns": {
+      "account": "Račun",
+      "currency": "Valuta",
+      "units": "Jedinice",
+      "avgCost": "Prosečna cena / jedinici",
+      "marketValue": "Tržišna vrednost",
+      "costBasis": "Nabavna vrednost",
+      "unrealizedPl": "Nerealizovani dobitak/gubitak"
+    }
+  },
+  "closed": {
+    "title": "Pozicija je zatvorena",
+    "description": "Više ne držiš ovu hartiju od vrednosti. Njena istorija ostaje dostupna u nastavku.",
+    "realizedPl": "Realizovani dobitak/gubitak",
+    "realizedUnknownReason": "Ovaj dobitak ne može da se izračuna: pozicija je sadržala akcije dodate bez troška, pa nije poznato koliko su koštale prodate akcije. Otvori transakciju koja ih je dodala i unesi njihovu cenu.",
+    "realizedKnownPart": "Poznati deo: {amount}",
+    "heldFrom": "Držano od",
+    "heldRange": "{start} do {end}"
+  },
+  "empty": {
+    "noPosition": "Nema podataka o poziciji",
+    "noPositionHint": "Za ovu hartiju od vrednosti još nisi evidentirao/la nijednu transakciju.",
+    "noPrices": "Istorija cena nije dostupna",
+    "noAccounts": "Ova hartija od vrednosti se ne drži ni na jednom računu."
+  },
+  "weightings": {
+    "title": "Raspodela",
+    "ariaLabel": "Dimenzija raspodele",
+    "sectorTab": "Sektor",
+    "countryTab": "Zemlja",
+    "assetClassTab": "Klasa imovine",
+    "sectorEmpty": "Raspodela po sektorima nije sačuvana. Monize je popunjava od provajdera za fondove i ETF-ove.",
+    "countryEmpty": "Raspodela po zemljama nije sačuvana. Možeš da je uneseš pri izmeni hartije od vrednosti.",
+    "assetClassEmpty": "Raspodela po klasama imovine još nije sačuvana.",
+    "remainder": "{percent} nije klasifikovano",
+    "bond": {
+      "seriesTab": "Serije",
+      "maturityTab": "Dospeće",
+      "empty": "Još ne držiš nijednu seriju ove vrste obveznica.",
+      "someUnknown": "Neke vrednosti nisu poznate, pa se udeli ne prikazuju.",
+      "issuerCountry": "Zemlja emitenta",
+      "rate": "Kamatna stopa",
+      "interest": "Kamata",
+      "term": "Rok do dospeća",
+      "interestValue": "{capitalization}, period: {period}",
+      "rateType": {
+        "FIXED": "Fiksna",
+        "BENCHMARK_PLUS_SPREAD": "Promenljiva (referentna stopa + marža)",
+        "INFLATION_PLUS_MARGIN_AS_RATE": "Indeksirana inflacijom (referentna stopa + marža)",
+        "ZERO_COUPON_DISCOUNT": "Bez kupona (diskont)"
+      }
+    }
+  },
+  "splits": {
+    "title": "Istorija podela akcija",
+    "description": "Evidencija podela akcija koje je ova hartija od vrednosti imala. Tvoj broj akcija ih već uključuje, pa dodavanje, izmena ili brisanje ovde ne menja nijedan udeo. Da bi pomnožio/la akcije koje držiš, unesi transakciju Podela akcija na stranici Investicije.",
+    "add": "Dodaj podelu",
+    "loadFailed": "Istorija podela ove hartije od vrednosti nije mogla da se učita",
+    "empty": "Za ovu hartiju od vrednosti nije evidentirana nijedna podela.",
+    "columns": {
+      "date": "Datum",
+      "ratio": "Odnos",
+      "source": "Izvor",
+      "actions": "Radnje"
+    },
+    "sources": {
+      "MANUAL": "Uneto ručno",
+      "MICROSOFT_MONEY": "Microsoft Money"
+    },
+    "actions": {
+      "edit": "Izmeni",
+      "delete": "Obriši"
+    },
+    "form": {
+      "addTitle": "Dodaj podelu",
+      "editTitle": "Izmeni podelu",
+      "date": "Datum podele",
+      "newShares": "Nove akcije",
+      "oldShares": "Stare akcije",
+      "ratioHint": "Unesi odnos onako kako je objavljen. Za podelu 2 za 1 unesi 2 nove i 1 staru; za obrnutu podelu 1 za 2 unesi 1 novu i 2 stare.",
+      "create": "Dodaj podelu",
+      "save": "Sačuvaj podelu"
+    },
+    "validation": {
+      "dateRequired": "Unesi datum podele",
+      "sharesPositive": "Unesi broj veći od nule",
+      "sharesTooLarge": "Ovaj broj je prevelik"
+    },
+    "delete": {
+      "title": "Obrisati podelu?",
+      "message": "Ovo uklanja podelu {ratio} od {date} iz istorije. Nijedan broj akcija se ne menja."
+    },
+    "toasts": {
+      "created": "Podela je dodata",
+      "updated": "Podela je ažurirana",
+      "deleted": "Podela je obrisana",
+      "saveFailed": "Podela nije mogla da se sačuva",
+      "deleteFailed": "Podela nije mogla da se obriše"
+    }
+  },
+  "documents": {
+    "title": "Dokumenti",
+    "add": "Dodaj dokument",
+    "loadFailed": "Dokumenti za ovu hartiju od vrednosti nisu mogli da se učitaju",
+    "noDate": "Bez datuma",
+    "columns": {
+      "type": "Tip",
+      "name": "Naziv",
+      "date": "Datum",
+      "address": "Adresa",
+      "actions": "Radnje"
+    },
+    "types": {
+      "FACTSHEET": "Informativni list",
+      "KIID": "KIID",
+      "PROSPECTUS": "Prospekt",
+      "ANNUAL_REPORT": "Godišnji izveštaj",
+      "SEMI_ANNUAL_REPORT": "Polugodišnji izveštaj",
+      "TAX": "Poreski dokument",
+      "RESEARCH": "Istraživanje",
+      "OTHER": "Ostalo"
+    },
+    "actions": {
+      "open": "Otvori",
+      "openNamed": "Otvori {name} u novoj kartici",
+      "edit": "Izmeni",
+      "delete": "Obriši"
+    },
+    "empty": {
+      "title": "Još nema dokumenata",
+      "description": "Čuvaj dokumentaciju za ovu hartiju od vrednosti na jednom mestu: njen informativni list, KIID, prospekt, godišnji izveštaj, poreski obrazac. Svaki je link koji možeš da otvoriš direktno odavde.",
+      "action": "Dodaj prvi dokument"
+    },
+    "form": {
+      "addTitle": "Dodaj dokument",
+      "editTitle": "Izmeni dokument",
+      "date": "Datum dokumenta",
+      "dateHint": "Datum na samom dokumentu, a ne današnji. Ostavi prazno ako ga nema.",
+      "url": "Adresa",
+      "notes": "Beleške",
+      "create": "Dodaj dokument",
+      "save": "Sačuvaj dokument"
+    },
+    "validation": {
+      "nameRequired": "Daj dokumentu naziv",
+      "urlRequired": "Adresa je obavezna",
+      "urlScheme": "Adresa mora da počinje sa http:// ili https://"
+    },
+    "delete": {
+      "title": "Obrisati dokument?",
+      "message": "Ovo uklanja link ka „{name}“. Sam dokument se ne dira."
+    },
+    "toasts": {
+      "created": "Dokument je dodat",
+      "updated": "Dokument je ažuriran",
+      "deleted": "Dokument je obrisan",
+      "saveFailed": "Dokument nije mogao da se sačuva",
+      "deleteFailed": "Dokument nije mogao da se obriše"
+    },
+    "issueLetters": {
+      "title": "Emisiona pisma",
+      "loadFailed": "Emisiona pisma nisu mogla da se učitaju.",
+      "empty": "Za ovu vrstu obveznica još nije sačuvano nijedno emisiono pismo.",
+      "held": "Držano",
+      "onSale": "U prodaji",
+      "noLetter": "Za ovu seriju nije evidentirano pismo",
+      "open": "Zvanični PDF",
+      "openNamed": "Otvori emisiono pismo za {series}"
+    }
+  },
+  "news": {
+    "title": "Vesti koje pominju {symbol}",
+    "subject": "Provajder prijavljuje vest uz svaki ticker koji navede, pa se neke od ovih odnose na drugu kompaniju koja pominje ovu.",
+    "loadFailed": "Vesti za ovu hartiju od vrednosti nisu mogle da se učitaju",
+    "video": "Video",
+    "alsoMentions": "Pominje i {tickers}",
+    "unsupportedProvider": "Provajder kotacija za ovu hartiju od vrednosti ne daje vesti. Prelazak na Yahoo, pri izmeni hartije od vrednosti, donosi naslove ovde.",
+    "empty": {
+      "title": "Trenutno nema naslova",
+      "description": "Nedavno nije objavljeno ništa o ovom simbolu. Lista se osvežava kada joj se vratiš."
+    }
+  },
+  "bond": {
+    "loading": "Učitava se vrednovanje obveznice...",
+    "loadFailed": "Vrednovanje obveznice nije moglo da se učita.",
+    "unknown": "Nepoznato",
+    "asOf": "Vrednovano na dan",
+    "termsSource": "Uslovi: {document}",
+    "termsManual": "Uslove je ručno uneo administrator",
+    "noLots": "Na ovaj datum nema otvorenih lotova.",
+    "totals": {
+      "quantity": "Držane obveznice",
+      "grossValue": "Bruto vrednost",
+      "earlyRedemptionValue": "Vrednost prevremenog otkupa",
+      "accruedInterest": "Obračunata kamata",
+      "unknownLot": "Bar jedan lot nema iznos, pa ukupan zbir nije naveden.",
+      "unknownRefusal": "Lotovi ne mogu da se izračunaju, pa ukupan zbir nije naveden."
+    },
+    "lots": {
+      "purchaseDate": "Kupljeno",
+      "assumed": "Pretpostavljeno",
+      "assumedTitle": "Pravi datum kupovine nije poznat: ovaj lot je stigao prenosom bez povezane strane pošiljaoca.",
+      "quantity": "Količina",
+      "maturity": "Dospeće",
+      "period": "Tekući period",
+      "periodValue": "{index}: {start} do {end}",
+      "rate": "Stopa",
+      "principal": "Glavnica po obveznici",
+      "principalIssuePrice": "Trošak nije unet: koristi se cena sa aukcije",
+      "accruedInterest": "Obračunata kamata",
+      "grossValue": "Bruto vrednost",
+      "earlyRedemption": "Prevremeni otkup",
+      "nextCashFlow": "Sledeći novčani tok",
+      "cashFlowValue": "{type} {amount} na dan {date}",
+      "noCashFlow": "Nema",
+      "projected": "Projektovano",
+      "maturityValue": "Vrednost pri dospeću",
+      "maturityKnown": "Poznato",
+      "maturityProjected": "Projektovano",
+      "matured": "Dospelo",
+      "refused": "Nije vrednovano",
+      "amountUnknown": "Iznos nepoznat"
+    },
+    "rateSource": {
+      "TERMS": "Uslovi",
+      "ANNOUNCED": "Objavljeno",
+      "DERIVED": "Izvedeno",
+      "PROJECTED": "Projektovano"
+    },
+    "cashFlowType": {
+      "INTEREST": "Kamata",
+      "PRINCIPAL": "Glavnica"
+    },
+    "earlyRefusal": {
+      "NOT_REDEEMABLE": "Prevremeni otkup nije moguć",
+      "TOO_EARLY": "Prerano za otkup",
+      "TOO_LATE": "Prekasno za otkup",
+      "RECORD_DAY": "Otkup nije moguć na dan evidencije",
+      "MATURED": "Dospelo",
+      "RATE_UNKNOWN": "Stopa još nije poznata",
+      "TERMS_INCOMPLETE": "Uslovi nepotpuni"
+    },
+    "lotsRefusal": {
+      "SPLIT": "Lotovi ne mogu da se izvedu: obveznica se ne deli.",
+      "FRACTIONAL_QUANTITY": "Lotovi ne mogu da se izvedu: količina nije ceo broj obveznica.",
+      "OVER_REMOVAL": "Lotovi ne mogu da se izvedu: uklonjeno je više obveznica nego što je držano.",
+      "INVALID_QUANTITY": "Lotovi ne mogu da se izvedu: količina nedostaje, negativna je ili je prevelika.",
+      "REMOVAL_EXCEEDS_SERIES": "Lotovi ne mogu da se izvedu: uklonjeno je više obveznica jedne serije nego što je držano.",
+      "SERIES_NOT_DETERMINED": "Lotovi ne mogu da se izvedu: serija kupovine nije poznata."
+    },
+    "lotsRefusalDetail": {
+      "SPLIT": "Na ovoj hartiji od vrednosti evidentirana je podela akcija ({action} na dan {date}); obveznica se ne deli.",
+      "FRACTIONAL_QUANTITY": "{action} na dan {date} prenosi {quantity} obveznica, što nije ceo broj.",
+      "OVER_REMOVAL": "{action} na dan {date} uklanja {quantity} obveznica, više nego što je držano.",
+      "INVALID_QUANTITY": "Količina za {action} na dan {date} nedostaje, negativna je ili je prevelika.",
+      "REMOVAL_EXCEEDS_SERIES": "{action} na dan {date} uklanja {quantity} obveznica svoje serije, više nego što je držano u toj seriji.",
+      "SERIES_NOT_DETERMINED": "{action} na dan {date} ne navodi nijednu seriju, a nijedna sačuvana serija ove vrste obveznica nije bila u prodaji tog dana. Preuzmi serije i izaberi je u transakciji."
+    },
+    "assumptions": {
+      "title": "Pretpostavke projekcije",
+      "latestObservation": "{benchmark} pretpostavljen na {value} za svaki naredni period, što je poslednja objavljena vrednost ({observation})",
+      "supplied": "{benchmark} pretpostavljen na {value} za svaki naredni period",
+      "suppliedSimpleAnnual": "{benchmark} pretpostavljen da raste {value} godišnje (prost godišnji rast, bez kapitalizacije) za svaki naredni mesec"
+    },
+    "missing": {
+      "title": "Podaci koji su još potrebni",
+      "item": "{benchmark} {observation} — objavljuje {publisher}",
+      "itemNoPublisher": "{benchmark} {observation} — izdavač nije poznat"
+    },
+    "recompute": {
+      "button": "Ponovo izračunaj cene",
+      "done": "Cene su ponovo izračunate: upisano {written}, uklonjeno {deleted}.",
+      "failed": "Cene nisu mogle da se ponovo izračunaju."
+    },
+    "rate": {
+      "title": "Kamatna stopa",
+      "rule": {
+        "fixed": "Fiksna {rate} za ceo rok",
+        "firstThen": "Period 1: {firstRate}. Zatim {benchmark} + {addend}",
+        "every": "Svaki period: {benchmark} + {addend}",
+        "floorZero": "Negativan {benchmark} računa se kao 0",
+        "dailyFloor": "Dnevna stopa (indeks plus marža) nikada nije ispod {floor}",
+        "discount": "Diskont u odnosu na nominalnu vrednost",
+        "daily": "Svaki dan: {benchmark} + {addend}, sabrano po danima",
+        "lockout": "Aukcija u okviru {days, plural, one {# radnog dana} few {# radna dana} other {# radnih dana}} pre kraja perioda ne koristi se za taj period",
+        "fixedFor": "Fiksna {rate} za prvih {periods, plural, one {# period} few {# perioda} other {# perioda}}",
+        "afterValidPeriods": "Stopu posle toga kasnije određuje emitent; dok se ne objavi, vrednost nije poznata",
+        "composite": "Svaki period: fiksna stopa {fixedRate} u kombinaciji sa {benchmark}",
+        "compositeFloor": "Kombinovana stopa ispod 0 računa se kao 0"
+      },
+      "daily": "Dnevno, {benchmark}",
+      "dailyNoIndex": "Dnevno, {benchmark}: indeks još nije sačuvan",
+      "dailyRun": "Od {from}: {rate}",
+      "dailyRunUnknown": "Od {from}: indeks nije sačuvan",
+      "lotHeading": "Lot kupljen {date}",
+      "range": "{start} do {end}",
+      "current": "Tekući",
+      "columns": {
+        "period": "Period",
+        "dates": "Datumi",
+        "rate": "Stopa",
+        "source": "Izvor",
+        "how": "Kako se određuje"
+      },
+      "how": {
+        "stated": "Navedena stopa",
+        "observed": "{benchmark} {observation}: {value} + {addend}",
+        "floored": "(ograničeno na {floor})",
+        "missing": "{benchmark} {observation}: još nije objavljeno"
+      },
+      "nextRateReset": "Sledeće resetovanje stope: {date}",
+      "nextCapitalization": "Sledeća kapitalizacija: {date}"
+    },
+    "indexation": {
+      "inflation": "Indeksirana inflacijom: od {date} (period 2) stopa je {benchmark} + {addend}, preračunava se svaki period",
+      "floating": "Promenljiva stopa: od {date} (period 2) stopa je {benchmark} + {addend}, preračunava se svaki period",
+      "composite": "Indeksirana inflacijom: svaki period stopa kombinuje fiksnu stopu {fixedRate} sa {benchmark}, uključujući prvi period"
+    },
+    "interestParts": {
+      "fixed": "Fiksna kamata (1. period)",
+      "margin": "Kamata od marže",
+      "inflation": "Kamata od inflacije",
+      "benchmark": "Kamata od referentne stope",
+      "announced": "Objavljena kamata",
+      "fixedTerm": "Kamata po fiksnoj stopi"
+    },
+    "chart": {
+      "title": "Kumulativna kamata na kraju svakog perioda",
+      "assumption": "Projekcija uz pretpostavku {benchmark} = {value}",
+      "projectedNote": "Svetliji stubovi su projektovani periodi",
+      "stoppedAt": "Kamata nije poznata od perioda {period}, pa grafikon staje pre njega."
+    },
+    "scenarios": {
+      "title": "Scenariji inflacije",
+      "titleBenchmark": "Scenariji kamatne stope",
+      "projection": "Projekcija",
+      "caption": "Projektovana vrednost pri dospeću i kamata po pretpostavljenoj vrednosti",
+      "intro": "Projekcije, ne sigurnosti: pretpostavlja se da svaki period koji nije počeo prati vrednost {benchmark} iz prve kolone. Poznati i objavljeni periodi se ne menjaju. Izaberi red da vidiš njegovu tabelu stopa i grafikon.",
+      "custom": "Tvoja vrednost {benchmark} (%)",
+      "add": "Dodaj scenario",
+      "useDefault": "Koristi podrazumevanu pretpostavku",
+      "selected": "Izabrano",
+      "loading": "Učitavaju se scenariji...",
+      "loadFailed": "Scenariji nisu mogli da se učitaju.",
+      "columns": {
+        "assumed": "Pretpostavljeni {benchmark}",
+        "maturityValue": "Vrednost pri dospeću (projekcija)",
+        "totalInterest": "Ukupna kamata (projekcija)"
+      },
+      "asOfNote": "Vrednovano na dan {date}, datum izabran gore: iznosi obuhvataju obveznice držane tog dana."
+    },
+    "benchmarks": {
+      "PL_CPI_GUS_YOY": "Indeks potrošačkih cena, 12 meseci (GUS)",
+      "PL_NBP_REFERENCE": "Referentna stopa NBP",
+      "US_CPI_U_NSA": "CPI-U, sve stavke, bez sezonskog prilagođavanja (BLS)",
+      "US_TBILL_13W_MMY": "Prinos 13-nedeljnog trezorskog zapisa",
+      "US_I_BOND_INFLATION": "Polugodišnja stopa inflacije serije I (Trezor)"
+    },
+    "valuationRefusal": {
+      "PURCHASE_OUTSIDE_SALE_WINDOW": "Ova serija može da se kupi samo od {from} do {to}. Ovaj lot je kupljen {purchaseDate}, pa nije vrednovan.",
+      "PURCHASE_AFTER_MATURITY": "Ova serija je dospela {maturityDate}. Ovaj lot je kupljen {purchaseDate}, na taj dan ili posle njega, pa nije vrednovan."
+    },
+    "marketPriceRequired": "Ova hartija od vrednosti sadrži seriju kojom se trguje na tržištu, pa njena cena nije funkcija njenih uslova. Monize za nju ne upisuje cenu: unesi cenu sam/a. Vrednosti lotova u nastavku izračunate su iz uslova i nisu tržišne vrednosti.",
+    "partial": {
+      "title": "Ovo vrednovanje je nepotpuno, pa iznose čitaj kao delimične.",
+      "terms": "Uslovi obveznice su nepotpuni (na primer, kalendar nije instaliran).",
+      "reference": "Nedostaju referentni podaci; pogledaj listu podataka koji su još potrebni u nastavku.",
+      "earlyRedemption": "Uslovi prevremenog otkupa su nepotpuni, pa vrednosti prevremenog otkupa mogu da nedostaju.",
+      "other": "Bar jedan lot još ne može potpuno da se vrednuje (na primer, stopa nije poznata)."
+    },
+    "projectionMissing": {
+      "title": "Naredni periodi ne mogu da se projektuju",
+      "item": "{benchmark}: nijedna vrednost nije objavljena i nije postavljena nijedna pretpostavka, pa naredni periodi ne mogu da se projektuju (objavljuje {publisher})",
+      "itemNoPublisher": "{benchmark}: nijedna vrednost nije objavljena i nije postavljena nijedna pretpostavka, pa naredni periodi ne mogu da se projektuju (izdavač nije poznat)"
+    },
+    "coverage": {
+      "asOf": "Podaci za {benchmark} na dan {date}",
+      "none": "Podaci za {benchmark} još nisu sačuvani"
+    },
+    "issuers": {
+      "PL_MF": "Ministarstvo finansija (PL)",
+      "US_TREASURY": "Ministarstvo finansija SAD (US)"
+    },
+    "redemption": {
+      "title": "Uslovi prevremenog otkupa",
+      "fixedFee": "Naknada za prevremeni otkup: {amount} po obveznici.",
+      "forfeitAccrued": "Pri prevremenom otkupu gubi se kamata obračunata u tekućem periodu.",
+      "floorAllPeriods": "U svakom periodu naknada nikada ne spušta prihod ispod nominalne vrednosti.",
+      "floorFirstPeriod": "Samo u prvom periodu naknada ne može da spusti prihod ispod nominalne vrednosti; od drugog perioda odbija se cela naknada.",
+      "earliestMonths": "Može da se otkupi najranije {months, plural, one {# mesec} few {# meseca} other {# meseci}} posle datuma emisije.",
+      "forfeitLastMonths": "Ako se otkupi u roku od {years, plural, one {# godine} other {# godina}} od datuma emisije, gubi se kamata za poslednjih {months, plural, one {# mesec} few {# meseca} other {# meseci}}."
+    },
+    "programs": {
+      "OTS": "OTS: 3-mesečne štedne obveznice sa fiksnom stopom",
+      "ROR": "ROR: 1-godišnje štedne obveznice sa promenljivom stopom",
+      "DOR": "DOR: 2-godišnje štedne obveznice sa promenljivom stopom",
+      "TOS": "TOS: 3-godišnje štedne obveznice sa fiksnom stopom",
+      "COI": "COI: 4-godišnje štedne obveznice indeksirane inflacijom",
+      "EDO": "EDO: 10-godišnje štedne obveznice indeksirane inflacijom",
+      "ROS": "ROS: 6-godišnje porodične štedne obveznice indeksirane inflacijom",
+      "ROD": "ROD: 12-godišnje porodične štedne obveznice indeksirane inflacijom",
+      "BILL": "BILL: trezorski zapisi, 4 do 52 nedelje, prodaju se sa diskontom",
+      "NOTE": "NOTE: trezorske obveznice, 2 do 10 godina, fiksni polugodišnji kupon",
+      "BOND": "BOND: trezorske obveznice, 20 i 30 godina, fiksni polugodišnji kupon",
+      "TIPS": "TIPS: trezorske hartije zaštićene od inflacije, glavnica indeksirana prema CPI-U",
+      "FRN": "FRN: trezorske obveznice sa promenljivom stopom, 2 godine, kamata tromesečno",
+      "I": "I: štedne obveznice serije I, 30 godina, fiksna stopa plus polugodišnja inflacija",
+      "EE": "EE: štedne obveznice serije EE, 30 godina, fiksna stopa, udvostručuju se posle 20 godina"
+    },
+    "series": {
+      "title": "Tvoje serije",
+      "column": "Serija",
+      "nextRateChange": "Sledeća promena stope",
+      "total": "Ukupno za vrstu obveznica",
+      "purchasedRange": "{from} do {to}",
+      "expand": "Prikaži detalje za {series}",
+      "collapse": "Sakrij detalje za {series}",
+      "partial": "Delimično"
+    },
+    "program": {
+      "title": "Vrsta obveznica",
+      "newest": "Uslovi najnovije serije, {series}.",
+      "noTerms": "Uslovi još nisu poznati: ne držiš nijednu seriju ove vrste obveznica i nijedna nije u prodaji.",
+      "autoFetchFailed": "Podešavanje nije moglo da se sačuva."
+    },
+    "onSale": {
+      "title": "Trenutno u prodaji"
+    }
+  }
+}

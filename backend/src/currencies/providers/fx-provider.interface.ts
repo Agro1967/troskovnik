@@ -13,6 +13,7 @@
  */
 export const FX_PROVIDER_NAMES = [
   "euro_fixed",
+  "nbs",
   "frankfurter_v2",
   "yahoo",
 ] as const;

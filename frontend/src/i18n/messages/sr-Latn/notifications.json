@@ -1,0 +1,293 @@
+{
+  "title": "Obaveštenja",
+  "unread": "{count} nepročitanih",
+  "markAllRead": "Označi sve kao pročitano",
+  "loading": "Učitavanje obaveštenja...",
+  "empty": "Nema obaveštenja",
+  "undo": "Poništi",
+  "buttonTitle": "Obaveštenja",
+  "buttonAriaLabel": "Obaveštenja",
+  "dismissAriaLabel": "Odbaci obaveštenje",
+  "closeAriaLabel": "Zatvori obaveštenja",
+  "emptyFiltered": "Nijedno obaveštenje ne odgovara trenutnom filteru",
+  "deleteAll": "Obriši sve",
+  "deleteAllConfirmTitle": "Brisanje obaveštenja",
+  "deleteAllConfirmMessageAll": "Obrisati sva obaveštenja? Ovo se ne može poništiti.",
+  "deleteAllConfirmMessageFiltered": "Obrisati svako obaveštenje koje odgovara trenutnom filteru, uključujući ona koja nisu prikazana? Ovo se ne može poništiti.",
+  "deleted": "{count, plural, one {# obaveštenje je obrisano} few {# obaveštenja su obrisana} other {# obaveštenja je obrisano}}",
+  "deleteFailed": "Obaveštenja nisu mogla da se obrišu",
+  "filter": {
+    "financial": "Finansije",
+    "system": "Sistem"
+  },
+  "severity": {
+    "critical": "Kritično",
+    "warning": "Upozorenje",
+    "success": "Dobre vesti",
+    "info": "Informacija"
+  },
+  "reminder": {
+    "remindAriaLabel": "Podseti me na ovo",
+    "stopAriaLabel": "Zaustavi ovaj podsetnik",
+    "stopped": "Podsetnik je zaustavljen",
+    "stopFailed": "Podsetnik nije mogao da se zaustavi",
+    "created": "Podsetnik je postavljen",
+    "createFailed": "Podsetnik nije mogao da se postavi",
+    "dialogTitle": "Podseti me",
+    "dialogDescription": "Dobij ovo obaveštenje ponovo kasnije dok ne reaguješ na njega.",
+    "modeLabel": "Učestalost",
+    "modeRepeat": "Ponavljaj dok ne zaustavim",
+    "modeOnce": "Samo još jednom",
+    "intervalLabelRepeat": "Podsećaj me na svakih",
+    "intervalLabelOnce": "Podseti me nakon",
+    "durationMinutes": "{minutes, plural, one {# minut} few {# minuta} other {# minuta}}",
+    "durationHours": "{hours, plural, one {# sat} few {# sata} other {# sati}}",
+    "cancel": "Otkaži",
+    "confirm": "Postavi podsetnik",
+    "pageTitle": "Aktivni podsetnici",
+    "empty": "Nema aktivnih podsetnika",
+    "loadFailed": "Podsetnici nisu mogli da se učitaju",
+    "retry": "Pokušaj ponovo",
+    "nextFire": "Sledeći podsetnik: {date}",
+    "openTarget": "Otvori povezanu stranicu",
+    "delegateUnavailable": "Vrati se na svoj nalog da bi upravljao podsetnicima.",
+    "eyebrow": "Obaveštenja"
+  },
+  "billDue": {
+    "titleOverdue": "{payee}: kasni plaćanje",
+    "titleToday": "{payee}: dospeva danas",
+    "titleTomorrow": "{payee}: dospeva sutra",
+    "titleInDays": "{payee}: dospeva za {days} dana",
+    "amountDue": "{amount} dospeva {date}",
+    "amountUnavailable": "Iznos nije dostupan (nema aktuelnog kursa), dospeva {date}"
+  },
+  "gemSignal": {
+    "riskTitle": "{strategy} je prešla u stanje {state}",
+    "riskMessage": "Tvoja GEM strategija „{strategy}“ promenila je stanje iz {fromState} u {toState}. Otvori da pregledaš preporuku.",
+    "allocationTitle": "{strategy} je promenila cilj",
+    "allocationMessage": "Tvoja GEM strategija „{strategy}“ sada cilja {target}. Otvori da pregledaš preporuku.",
+    "riskOn": "rizik uključen",
+    "riskOff": "rizik isključen"
+  },
+  "bond": {
+    "maturitySoonTitle": "{series} dospeva {date}",
+    "maturitySoonMessage": "{quantity} x {series} dospeva {date}. {payout}",
+    "interestTitle": "{series}: isplata kamate {date}",
+    "interestMessage": "{quantity} x {series} isplaćuje {amount} kamate {date}. Knjiži je na stranici hartije od vrednosti ako još nije na tvom računu.",
+    "interestMessageUnknown": "{quantity} x {series} isplaćuje kamatu {date}. Iznos još nije poznat: kurs od kog zavisi nije objavljen.",
+    "rateResetTitle": "{series}: novi kamatni period",
+    "rateResetMessage": "{series} je {date} ušla u period {period} sa {rate} godišnje.",
+    "unbookedTitle": "{series}: dospela, otkup nije knjižen",
+    "unbookedMessage": "{quantity} x {series} dospelo je {date}, a otkup nije knjižen. {payout} Knjiži otkup na stranici hartije od vrednosti.",
+    "payoutKnown": "Isplata iznosi {payout}.",
+    "payoutUnknown": "Isplata još nije poznata: {reason}.",
+    "reason": {
+      "RATE_UNKNOWN": "kurs od kog zavisi još nije objavljen",
+      "TERMS_INCOMPLETE": "uslovi serije su nepotpuni",
+      "PURCHASE_OUTSIDE_SALE_WINDOW": "datum kupovine je van perioda prodaje serije",
+      "PURCHASE_AFTER_MATURITY": "datum kupovine je na dan dospeća serije ili posle njega",
+      "other": "ne može da se izračuna iz sačuvanih podataka"
+    },
+    "benchmarkTitle": "{benchmark}: novo zapažanje {observation}",
+    "benchmarkIntro": "{publisher} je objavio {benchmark} za {observation}: {value}.",
+    "benchmarkSeries": "{series}: period od {date} sa {rate} godišnje.",
+    "benchmarkSeriesProjected": "{series}: period od {date}, projektovano na {rate} godišnje.",
+    "benchmarkSeriesUnknown": "{series}: period od {date}, kurs još nije poznat.",
+    "benchmarkMore": "I još {more}.",
+    "missingTitle": "Podaci o obveznicama još nisu poznati",
+    "missingMessage": "Neki podaci o obveznicama ne mogu da se izračunaju. {causes}",
+    "cause": {
+      "observation": "Zapažanje {observation} za {benchmark} ({publisher}) nije sačuvano: još nije objavljeno ili izvor od tada nije preuzet. Osveži na stranici obveznica.",
+      "observationNoPublisher": "Zapažanje {observation} za {benchmark} nije sačuvano: još nije objavljeno ili izvor od tada nije preuzet. Osveži na stranici obveznica.",
+      "terms": "Uslovi serije {series} su nepotpuni. Osveži seriju na stranici obveznica.",
+      "purchase": "Kupovina serije {series} dana {date} je van njenog perioda prodaje ({from} do {to}). Ispravi datum kupovine.",
+      "purchaseAfterMaturity": "Kupovina serije {series} dana {date} je na dan njenog dospeća ({maturity}) ili posle njega. Ispravi datum kupovine.",
+      "lots": "Partije ne mogu da se izvedu iz knjige ({code}). Ispravi knjigu.",
+      "lotsRow": "{action} dana {date} onemogućava izvođenje partija ({code}). Ispravi transakciju.",
+      "lotsRowSeries": "{action} dana {date} nije smeštena ni u jednu seriju ({code}). Izaberi seriju na toj transakciji.",
+      "lotsRowRemoval": "{action} dana {date} uklanja više nego što račun ima te serije ({code}). Ispravi transakciju."
+    },
+    "action": {
+      "BUY": "Kupovina",
+      "SELL": "Prodaja",
+      "REINVEST": "Reinvestiranje",
+      "ADD_SHARES": "Dodavanje akcija",
+      "REMOVE_SHARES": "Uklanjanje akcija",
+      "SPLIT": "Podela akcija",
+      "TRANSFER_IN": "Dolazni prenos",
+      "TRANSFER_OUT": "Odlazni prenos",
+      "other": "Transakcija"
+    },
+    "benchmarks": {
+      "PL_CPI_GUS_YOY": "CPI, 12 meseci (GUS)",
+      "PL_NBP_REFERENCE": "Referentna stopa NBP",
+      "US_CPI_U_NSA": "CPI-U, sve stavke, bez sezonske prilagodbe (BLS)",
+      "US_TBILL_13W_MMY": "Prinos na 13-nedeljne trezorske zapise",
+      "US_I_BOND_INFLATION": "Polugodišnja stopa inflacije serije I (Trezor)"
+    }
+  },
+  "emailReceiptsAttention": {
+    "title": "Potvrde iz e-pošte traže pažnju",
+    "message": "U tvom sandučetu potvrda ima {noParser} bez profila i {parseFailed} koje njihov profil nije prepoznao. Otvori da pregledaš."
+  },
+  "portfolioMovement": {
+    "titleUp": "Investicije u porastu {percent}%",
+    "titleDown": "Investicije u padu {percent}%",
+    "messageUp": "Tvoje investicije su porasle {percent}% od {from} do {to}, bez uplata i isplata. Otvori da pregledaš.",
+    "messageDown": "Tvoje investicije su pale {percent}% od {from} do {to}, bez uplata i isplata. Otvori da pregledaš."
+  },
+  "balanceThreshold": {
+    "titleLow": "{account} je ispod tvog praga",
+    "titleHigh": "{account} je iznad tvog praga",
+    "messageLow": "{account} je pao na {balance}, ispod tvog praga od {threshold}.",
+    "messageHigh": "{account} je porastao na {balance}, iznad tvog praga od {threshold}."
+  },
+  "system": {
+    "backupFailed": {
+      "title": "Automatska rezervna kopija nije uspela",
+      "message": "Automatska rezervna kopija za korisnika {user} nije uspela: {error}"
+    },
+    "backupPartial": {
+      "title": "Automatska rezervna kopija je nepotpuna",
+      "messageAttachments": "Rezervna kopija za korisnika {user} je napisana, ali {missing} od {expected} priloga nije moglo da se uključi, a {inconsistent} se nije poklapalo sa svojim metapodacima. Potpune rezervne kopije su sačuvane.",
+      "messagePromotion": "Dnevna rezervna kopija za korisnika {user} je uspela, ali njena nedeljna ili mesečna kopija nije mogla da se napiše: {error}",
+      "messageRetention": "Rezervna kopija za korisnika {user} je uspela, ali stari fajlovi rezervnih kopija nisu mogli da se očiste: {error}"
+    },
+    "encryptionKeyMissing": {
+      "title": "Ključ za šifrovanje nije podešen",
+      "message": "ENCRYPTION_KEY nije postavljen, pa se rezervne kopije pišu nešifrovane i tajne ne mogu da se čuvaju. Buduće izdanje odbiće da se pokrene bez njega."
+    },
+    "jwtSecretWeak": {
+      "title": "JWT_SECRET je slab",
+      "message": "JWT_SECRET je objavljena probna vrednost ili je previše predvidiv, pa tokeni sesija mogu da se falsifikuju. Generiši jak (openssl rand -base64 32). Promena zaustavlja rad kodova iz aplikacije za autentifikaciju i zaboravlja pouzdane uređaje: korisnici se prijavljuju rezervnim kodom i ponovo podešavaju 2FA, a ti u upravljanju korisnicima poništavaš 2FA svakome ko ga nema. Prvo pogledaj docs/backend/modules-and-runtime.md (Changing JWT_SECRET)."
+    },
+    "smtpFailure": {
+      "title": "Slanje e-pošte ne radi",
+      "message": "Monize nije mogao da pošalje e-poštu: {error}. Obaveštenja i podsetnici se ne isporučuju."
+    },
+    "providerOutage": {
+      "title": "{provider} ne odgovara",
+      "message": "Tržišni podaci sa {provider} nisu dostupni. Cene i podaci o indeksima mogu biti zastareli dok ponovo ne odgovori."
+    },
+    "providerRecovered": {
+      "title": "{provider} ponovo odgovara",
+      "message": "Prekid je završen i tržišni podaci sa {provider} se ponovo ažuriraju."
+    },
+    "scheduledPostFailed": {
+      "title": "{name} nije mogao da se knjiži",
+      "message": "Tvoja zakazana transakcija koja dospeva {date} nije automatski proknjižena: {error}. Možeš da je proknjižiš ručno u Obavezama."
+    }
+  },
+  "priceMovement": {
+    "title": "Upozorenje o promeni cene: {symbol} ({percent}%)",
+    "message": "{symbol}: {percent}% u poređenju sa prethodnom dostupnom sesijom."
+  },
+  "bankSync": {
+    "expiringTitleToday": "{institution}: pristup banci ističe danas",
+    "expiringTitleOneDay": "{institution}: pristup banci ističe za 1 dan",
+    "expiringTitleDays": "{institution}: pristup banci ističe za {days} dana",
+    "expiringMessage": "Tvoja saglasnost da Monize čita podatke banke {institution} ističe {date}. Obnovi vezu u Monize-u da sinhronizacija ostane aktivna.",
+    "expiredTitle": "{institution}: pristup banci je istekao",
+    "expiredMessage": "Tvoja saglasnost da Monize čita podatke banke {institution} je istekla. Obnovi vezu u Monize-u da nastaviš sinhronizaciju.",
+    "failedTitle": "{institution}: sinhronizacija nije uspela",
+    "failedMessage": "Dnevna sinhronizacija banke {institution} nije uspela za: {accounts}. Otvori podešavanja sinhronizacije banke da vidiš zašto.",
+    "failedCredentialsMessage": "Dnevna sinhronizacija banke {institution} nije mogla da se pokrene jer pristupni podaci za sinhronizaciju banke nedostaju ili su odbijeni. Proveri ih u podešavanjima sinhronizacije banke.",
+    "unnamedAccount": "račun",
+    "importedTitle": "{institution}: uvezene nove transakcije",
+    "importedMessage": "Transakcije koje je dnevna sinhronizacija uvezla iz banke {institution}: {imported}.",
+    "importedNoneTitle": "{institution}: nema novih transakcija",
+    "importedNoneMessage": "Dnevna sinhronizacija banke {institution} nije našla nove transakcije.",
+    "duplicatesHeldTitle": "{institution}: mogući duplikati za pregled",
+    "duplicatesHeldMessage": "Dnevna sinhronizacija banke {institution} zadržala je transakcije koje liče na one koje već postoje na tvojim računima: {held}. Otvori podešavanja sinhronizacije banke da odlučiš šta s njima."
+  },
+  "aiReview": {
+    "readyTitle": "AI predlozi čekaju tvoje odobrenje",
+    "readyMessage": "{count, plural, one {# AI predlog čeka} few {# AI predloga čekaju} other {# AI predloga čeka}} tvoje odobrenje ({added} novih). Otvori AI sanduče za pregled da odobriš ili odbaciš.",
+    "expiringTitle": "AI predlozi uskoro ističu",
+    "expiringMessage": "{count, plural, one {# AI predlog uskoro ističe} few {# AI predloga uskoro ističu} other {# AI predloga uskoro ističe}}. Prvi ističe {date}. Otvori AI sanduče za pregled da odobriš ili odbaciš."
+  },
+  "warranty": {
+    "expiringTitle": "{name}: garancija ističe za {days, plural, one {# dan} few {# dana} other {# dana}}",
+    "expiringMessage": "Garancija za {name} ističe {date}. Otvori da pregledaš dokumenta ili evidentiraš reklamaciju.",
+    "todayTitle": "{name}: garancija ističe danas",
+    "todayMessage": "Garancija za {name} ističe danas, {date}. Otvori da pregledaš dokumenta ili evidentiraš reklamaciju."
+  },
+  "security": {
+    "oauthTitle": "Povezana nova aplikacija: {clientName}",
+    "oauthMessage": "Aplikaciji {clientName} upravo je odobren pristup tvom Monize nalogu. Ako to nisi bio ti, odmah promeni lozinku: time se opoziva pristup svih povezanih aplikacija.",
+    "oauthConnectedTitle": "Nova aplikacija je povezana sa tvojim Monize nalogom",
+    "oauthConnectedMessage": "Aplikaciji koja sebe naziva {clientName} odobren je pristup, a njena ovlašćenja idu na {destination}. Ako to nisi bio ti, opozovi je u Podešavanjima pod Povezane aplikacije.",
+    "relayTitle": "Nova veza je odgovorila u tvom AI ćaskanju",
+    "relayMessage": "Veza koja ranije nije odgovarala u tvom Monize AI ćaskanju upravo je preuzela upit. Ako nisi povezao ovog asistenta, promeni lozinku."
+  },
+  "payrollDeduction": {
+    "resetTitle": "{category}: potvrdi maksimum za sledeću godinu",
+    "resetMessage": "Odbitak {category} na obavezi {bill} resetuje se {date}. Ažuriraj godišnji maksimum ako se menja; u suprotnom se ponovo primenjuje {amount}."
+  },
+  "shared": {
+    "title": "Zajednički troškovi",
+    "message": "Zajednička grupa ima novost. Otvori Monize da je pregledaš."
+  },
+  "native": {
+    "payments": {
+      "title": "Podsetnik za plaćanje",
+      "body": "Obaveza ili zakazano plaćanje traži tvoju pažnju. Otvori Monize za detalje."
+    },
+    "budgets": {
+      "title": "Upozorenje o budžetu",
+      "body": "Jedan od tvojih budžeta traži tvoju pažnju. Otvori Monize za detalje."
+    },
+    "system": {
+      "title": "Sistemsko obaveštenje",
+      "body": "Monize ima sistemsko obaveštenje za tebe. Otvori aplikaciju za detalje."
+    },
+    "balances": {
+      "title": "Upozorenje o stanju",
+      "body": "Stanje računa prešlo je prag koji si postavio. Otvori Monize za detalje."
+    },
+    "investments": {
+      "title": "Kretanje investicija",
+      "body": "Tvoje investicije su se danas pomerile. Otvori Monize za detalje."
+    },
+    "strategies": {
+      "title": "Signal strategije",
+      "body": "Jedna od tvojih strategija promenila je preporuku. Otvori Monize za detalje."
+    },
+    "bank_sync": {
+      "title": "Veza sa bankom",
+      "body": "Veza sa bankom traži tvoju pažnju. Otvori Monize za detalje."
+    },
+    "bank_sync_activity": {
+      "title": "Sinhronizacija banke",
+      "body": "Sinhronizacija banke ima novosti. Otvori Monize za detalje."
+    },
+    "email_receipts": {
+      "title": "Potvrde iz e-pošte traže pažnju",
+      "body": "Nekim porukama u sandučetu potvrda treba profil ili ispravka. Otvori Monize za detalje."
+    },
+    "bonds": {
+      "title": "Obaveštenje o obveznici",
+      "body": "Jedna od tvojih obveznica ima novosti. Otvori Monize za detalje."
+    },
+    "ai_review": {
+      "title": "Predlozi AI pregleda",
+      "body": "Neki predlozi AI pregleda čekaju tvoju odluku. Otvori Monize za detalje."
+    },
+    "warranties": {
+      "title": "Podsetnik o garanciji",
+      "body": "Jedna od tvojih garancija uskoro ističe. Otvori Monize za detalje."
+    },
+    "shared_expenses": {
+      "title": "Zajednički troškovi",
+      "body": "Zajednička grupa ima novost. Otvori Monize da je pregledaš."
+    },
+    "security": {
+      "title": "Bezbednosno obaveštenje",
+      "body": "Nešto se promenilo u tome ko može da pristupi tvom Monize nalogu. Otvori Monize za detalje."
+    },
+    "fallback": {
+      "title": "Monize",
+      "body": "Imaš novo obaveštenje u Monize-u."
+    }
+  }
+}

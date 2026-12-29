@@ -1,0 +1,122 @@
+{
+  "page": {
+    "title": "Prijemno sanduče AI pregleda",
+    "subtitle": "Transakcije koje je pravilo poslalo AI-u na pregled, profili koje je asistent trebalo da sastavi i izmene koje je asistent predložio da ih odobriš.",
+    "eyebrow": "Čeka tvoj pregled"
+  },
+  "filter": {
+    "label": "Filtriraj po statusu",
+    "open": "Otvoreno",
+    "pending": "Na čekanju",
+    "claimed": "U pregledu",
+    "proposed": "Predloženo",
+    "applied": "Primenjeno",
+    "rejected": "Odbijeno",
+    "expired": "Isteklo"
+  },
+  "kindFilter": {
+    "label": "Filtriraj po vrsti",
+    "all": "Sve",
+    "email_receipt": "Računi iz imejla",
+    "transaction_review": "Pravila",
+    "option": "{label} ({count})"
+  },
+  "status": {
+    "pending": "Na čekanju",
+    "claimed": "U pregledu",
+    "proposed": "Predloženo",
+    "applied": "Primenjeno",
+    "rejected": "Odbijeno",
+    "expired": "Isteklo"
+  },
+  "columns": {
+    "date": "Datum",
+    "request": "Zahtev",
+    "amount": "Iznos",
+    "status": "Status"
+  },
+  "row": {
+    "noPayee": "Bez primaoca",
+    "transactionMissing": "Ova transakcija više ne postoji",
+    "rule": "Pravilo: {name}",
+    "manualRequest": "Zatraženo ručno",
+    "trade": "{action, select, BUY {Kupovina {quantity} akcija: {symbol}} SELL {Prodaja {quantity} akcija: {symbol}} DIVIDEND {Dividenda od {symbol}} REINVEST {Reinvestiranje dividende u {quantity} akcija: {symbol}} other {Trgovanje: {symbol}}}",
+    "receiptInstruction": {
+      "automatic": "Dopuni ovu transakciju iz priloženog imejla porudžbine: podeli je po stavkama sa kategorijom za svaku ili postavi opis.",
+      "chat": "Tražio/la si da se prepozna priloženi imejl porudžbine: podeli ovu transakciju po proizvodima sa kategorijom za svaki ili postavi opis.",
+      "categorize": "Dodeli kategoriju svakoj stavci priloženog imejla porudžbine koju nijedno pravilo nije kategorisalo, pa predloži podelu ove transakcije ili postavi opis.",
+      "parsed": "Sačuvani parser je pročitao imejl porudžbine i predlaže ove stavke kategorija i ovaj opis za transakciju.",
+      "trade": "Imejl o potvrdi trgovanja, koji je pročitao sačuvani profil, predlaže ovu investicionu transakciju. Pre odobravanja proveri račun, hartiju od vrednosti, akcije i ukupan iznos kod svog brokera.",
+      "tradeChat": "Tražio/la si da se prepozna priložena potvrda trgovanja: predloži investicionu transakciju koju prijavljuje, a to je kupovina, prodaja, isplata dividende u gotovini ili reinvestirana dividenda."
+    },
+    "emailReceipt": "Račun iz imejla: {subject}, pošiljalac {sender}",
+    "emailReceiptForwarded": "Račun iz imejla: {subject}, pošiljalac {sender}, prosledio {forwarder}",
+    "emailReceiptAutoForwarded": "Račun iz imejla: {subject}, pošiljalac {sender}, automatski prosledio {forwarder}",
+    "emailReceiptMissing": "Račun iz imejla (imejl je obrisan)",
+    "parserDraft": "Nacrt profila iz {count, plural, one {# imejla} few {# imejla} other {# imejlova}} ({domain})",
+    "viewEmailReceipts": "Prikaži račune iz imejla",
+    "agentNote": "Napomena asistenta: {reason}",
+    "dates": "Kreirano {created}, ističe {expires}",
+    "viewTransaction": "Prikaži transakciju",
+    "waitingForAgent": "Čeka se AI agent. <link>Poveži AI provajdera u podešavanjima</link> ili neka ga preuzme MCP klijent.",
+    "parserDraftReady": "Nacrt profila je spreman. <link>Testiraj ga i odobri u podešavanjima profila</link>.",
+    "tradePending": "Trgovanje iz imejla, još nije pročitano",
+    "tradeEmail": "Imejl o potvrdi trgovanja",
+    "parserDraftIds": "ID-jevi nacrta profila: {ids}"
+  },
+  "actions": {
+    "dismiss": "Odbaci"
+  },
+  "proposal": {
+    "errorTitle": "Ovaj predlog više ne može da se primeni"
+  },
+  "bulk": {
+    "selectRow": "Izaberi {name}",
+    "selectAll": "Izaberi sve prikazane zahteve koji mogu da se odobre ili pošalju",
+    "approveSelected": "Odobri izabrane ({count})",
+    "approveAllShown": "Odobri sve prikazane ({count})",
+    "summary": "{approved, plural, one {# predlog je primenjen} few {# predloga su primenjena} other {# predloga je primenjeno}}, {failed, plural, one {# nije primenjen} few {# nisu primenjena} other {# nije primenjeno}}.",
+    "closeSummary": "Zatvori",
+    "failure": "{name}: {reason}",
+    "noReason": "Razlog nije naveden",
+    "unknownRequest": "Zahtev",
+    "failed": "Predlozi nisu mogli da se primene",
+    "dialog": {
+      "title": "{count, plural, one {Primeniti # predlog?} few {Primeniti # predloga?} other {Primeniti # predloga?}}",
+      "message": "Svaki predlog se proverava u odnosu na trenutno stanje svoje transakcije i primenjuje se zasebno. Predlog koji više ne odgovara se preskače i prijavljuje, a ostali se i dalje primenjuju. Pregledaj predloge pre odobravanja.",
+      "confirm": "{count, plural, one {Primeni # predlog} few {Primeni # predloga} other {Primeni # predloga}}"
+    }
+  },
+  "sendToAssistant": {
+    "button": "Pošalji AI asistentu: {count, plural, one {# zahtev na čekanju} few {# zahteva na čekanju} other {# zahteva na čekanju}}",
+    "buttonSelected": "Pošalji AI asistentu: {count, plural, one {# izabrani zahtev} few {# izabrana zahteva} other {# izabranih zahteva}}",
+    "prompt": "Obradi moje zahteve za AI pregled na čekanju pomoću alata ai_review_requests: izlistaj ih, preuzmi svaki, izvrši njegovo uputstvo i pošalji predlog. Za zahtev za nacrt profila umesto toga napravi profil pomoću alata email_receipt_parsers. Ništa se ne menja dok ne odobrim predloge u prijemnom sandučetu AI pregleda.",
+    "promptSelected": "Obradi {count, plural, one {ovaj zahtev za AI pregled} few {ova # zahteva za AI pregled} other {ovih # zahteva za AI pregled}} pomoću alata ai_review_requests: {ids}. Preuzmi svaki po njegovom ID-u, izvrši njegovo uputstvo i pošalji predlog. Za zahtev za nacrt profila umesto toga napravi profil pomoću alata email_receipt_parsers. Ostale zahteve ne diraj. Ništa se ne menja dok ne odobrim predloge u prijemnom sandučetu AI pregleda.",
+    "opened": "Otvoreno je ćaskanje sa pripremljenom porukom. Pročitaj je i pritisni Pošalji.",
+    "unavailable": "AI asistent trenutno ne može da odgovori. Poveži AI provajdera u podešavanjima ili poveži svog MCP klijenta. Zahtevi ovde ostaju na čekanju."
+  },
+  "dismissDialog": {
+    "title": "Odbaciti ovaj zahtev?",
+    "message": "Niko više neće biti zamoljen da radi na ovom zahtevu. Ništa na šta se odnosio se ne menja.",
+    "confirm": "Odbaci zahtev"
+  },
+  "loading": "Učitavaju se zahtevi za pregled...",
+  "error": {
+    "title": "Zahtevi za pregled nisu mogli da se učitaju",
+    "body": "Lista nije učitana, pa možda nije prazna. Proveri vezu i pokušaj ponovo.",
+    "retry": "Pokušaj ponovo"
+  },
+  "empty": {
+    "title": "Nema zahteva za pregled",
+    "body": "Zahtevi se ovde pojavljuju kada pravilo sa radnjom Zatraži AI pregled odgovara transakciji. AI asistent ili MCP klijent, kao što je relay agent, obrađuje red i predlaže izmenu koju ti odobravaš.",
+    "filteredTitle": "Nema zahteva sa ovim statusom",
+    "filteredBody": "Izaberi drugi status da vidiš ostale zahteve."
+  },
+  "toasts": {
+    "approved": "Predlog je primenjen",
+    "dismissed": "Zahtev je odbačen",
+    "dismissFailed": "Zahtev nije mogao da se odbaci",
+    "approveFailed": "Predlog nije mogao da se primeni",
+    "changed": "Ovaj zahtev se u međuvremenu promenio. Lista je ponovo učitana."
+  }
+}

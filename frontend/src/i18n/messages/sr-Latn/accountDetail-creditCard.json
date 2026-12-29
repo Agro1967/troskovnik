@@ -1,0 +1,77 @@
+{
+  "summary": {
+    "currentBalance": "Trenutno stanje",
+    "creditLimit": "Kreditni limit",
+    "availableCredit": "Raspoloživi kredit",
+    "utilization": "Iskorišćenost",
+    "interestRate": "Kamatna stopa",
+    "notSet": "Nije podešeno"
+  },
+  "statement": {
+    "title": "Tekući ciklus izvoda",
+    "cycleWindow": "Ciklus: {start} do {end}",
+    "statementBalance": "Stanje na izvodu",
+    "statementBalanceNote": "Na dan {date}",
+    "expensesSinceStatement": "Rashodi od izvoda",
+    "expensesSinceStatementNote": "Nova terećenja, uključujući neusaglašena",
+    "amountPaid": "Plaćeno od izvoda",
+    "paymentDue": "Dospeva na naplatu",
+    "settlement": "Zatvaranje izvoda",
+    "settlesIn": "{days, plural, =0 {Zatvara se danas} one {Zatvara se za # dan} few {Zatvara se za # dana} other {Zatvara se za # dana}}",
+    "dueIn": "{days, plural, =0 {Dospeva danas} one {Preostao # dan} few {Preostala # dana} other {Preostalo # dana}}",
+    "noDueDate": "Rok dospeća nije podešen",
+    "unavailable": "Ciklus izvoda nije dostupan",
+    "unavailableHint": "Podesi dan zatvaranja izvoda na ovoj kartici da bi video njen ciklus."
+  },
+  "chart": {
+    "title": "Istorija stanja",
+    "empty": "Još nema istorije stanja"
+  },
+  "spending": {
+    "title": "Potrošnja u ovom ciklusu",
+    "uncategorised": "Bez kategorije",
+    "empty": "Nema evidentirane potrošnje u ovom ciklusu"
+  },
+  "interestAndFees": {
+    "title": "Kamata i naknade",
+    "ytd": "Od početka godine",
+    "charges": "{count, plural, one {# terećenje} few {# terećenja} other {# terećenja}}",
+    "none": "Ove godine nisu zaračunate kamata ni naknade"
+  },
+  "payoff": {
+    "title": "Kalkulator otplate",
+    "description": "Procena koliko je potrebno da se trenutno stanje otplati fiksnom mesečnom ratom.",
+    "monthlyPayment": "Mesečna rata",
+    "payoffTime": "Otplaćeno za",
+    "totalInterest": "Ukupna kamata",
+    "payoffDate": "Datum otplate",
+    "months": "{count, plural, one {# mesec} few {# meseca} other {# meseci}}",
+    "neverPaysOff": "Uz ovu ratu stanje se nikada ne otplaćuje -- rata ne pokriva mesečnu kamatu.",
+    "noBalance": "Ova kartica nema stanje za otplatu."
+  },
+  "payment": {
+    "open": "Izvrši uplatu",
+    "title": "Izvrši uplatu",
+    "amountType": "Iznos",
+    "statementBalance": "Stanje na izvodu",
+    "fullBalance": "Puno stanje",
+    "custom": "Proizvoljno",
+    "fromAccount": "Sa računa",
+    "selectAccount": "Izaberi račun",
+    "noFundingAccounts": "Nije dostupan nijedan tekući, štedni ili gotovinski račun u istoj valuti sa kog bi se moglo platiti.",
+    "date": "Datum uplate",
+    "mode": "Kada",
+    "recordNow": "Evidentiraj odmah",
+    "scheduleMonthly": "Zakaži mesečno",
+    "cancel": "Otkaži",
+    "submitRecord": "Evidentiraj uplatu",
+    "submitSchedule": "Zakaži uplatu",
+    "submitting": "Slanje...",
+    "recordName": "Uplata za {name}",
+    "toastRecorded": "Uplata je evidentirana",
+    "toastScheduled": "Mesečna uplata je zakazana",
+    "toastFailed": "Slanje uplate nije uspelo",
+    "fillRequired": "Izaberi iznos, račun za uplatu i datum"
+  },
+  "loadFailed": "Učitavanje detalja kreditne kartice nije uspelo"
+}

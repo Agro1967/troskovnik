@@ -34,6 +34,8 @@ export const SUPPORTED_LOCALE_CODES: readonly string[] = [
   "pt",
   "pt-BR",
   "ru",
+  "sr-Latn",
+  "sr-Cyrl",
   "tr",
   "uk",
   "vi",
