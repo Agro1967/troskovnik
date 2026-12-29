@@ -5,6 +5,8 @@ name: Windows installer (manual)
 # is untouched.
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/serbian-rsd-nbs]
 
 jobs:
   windows-exe:
