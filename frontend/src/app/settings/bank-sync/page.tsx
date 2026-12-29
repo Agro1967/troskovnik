@@ -1,7 +1,5 @@
 "use client";
 
-import { Select } from "@/components/ui/Select";
-import { SimplefinSettingsCard } from "@/components/settings/bank-sync/SimplefinSettingsCard";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BackToSettingsLink } from "@/components/settings/BackToSettingsLink";
@@ -40,28 +38,6 @@ interface ConnectionsData {
   accounts: Account[];
 }
 
-/** Active linked accounts determine the default; autoSync only selects the cadence. */
-function defaultProvider(connections: Loaded<ConnectionsData>): string {
-  if (connections.state !== "ready") return "enable_banking";
-  const openAccountIds = new Set(
-    connections.data.accounts
-      .filter((account) => !account.isClosed)
-      .map((account) => account.id),
-  );
-  const liveConnections = connections.data.connections.filter(
-    (connection) =>
-      connection.status === "active" &&
-      connection.accounts.some(
-        (account) =>
-          account.accountId !== null && openAccountIds.has(account.accountId),
-      ),
-  );
-  return liveConnections.length > 0 &&
-    liveConnections.every((connection) => connection.provider === "simplefin")
-    ? "simplefin"
-    : "enable_banking";
-}
-
 function BankSyncSettingsContent() {
   const t = useTranslations("settings.bankSync");
   const isDemoMode = useDemoMode();
@@ -72,8 +48,8 @@ function BankSyncSettingsContent() {
     state: "loading",
   });
   // A manual choice wins over defaults, including a late connections response.
-  const [selectedProvider, setProvider] = useState<string | null>(null);
-  const provider = selectedProvider ?? defaultProvider(connections);
+  // SimpleFIN is a US-only aggregator and is not offered; Enable Banking is the only provider.
+  const provider = "enable_banking";
   const [showConnect, setShowConnect] = useState(false);
   // Guards a reload against an older one landing after it.
   const connectionsRequest = useRef(0);
@@ -167,24 +143,6 @@ function BankSyncSettingsContent() {
           />
         )}
 
-        <div className="mb-6">
-          <Select
-            label={t("simplefin.provider")}
-            value={provider}
-            onChange={(event) => setProvider(event.target.value)}
-            options={[
-              { value: "enable_banking", label: t("simplefin.enableBanking") },
-              { value: "simplefin", label: t("simplefin.title") },
-            ]}
-          />
-        </div>
-        {provider === "simplefin" && (
-          <SimplefinSettingsCard
-            key="simplefin"
-            disabled={isDemoMode}
-            onChanged={reloadConnections}
-          />
-        )}
         {provider === "enable_banking" && status.state === "loading" && (
           <LoadingSpinner />
         )}
