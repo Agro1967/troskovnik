@@ -271,7 +271,7 @@
       "workingTotal": "Ukupno",
       "workingUnknown": "Udeo ne može da se izračuna dok posedi ne mogu da se vrednuju.",
       "basisComposition": "Izloženost se procenjuje na osnovu onoga što svaki instrument drži, poređeno po {dimension}. To je procena uz alokaciju, a ne njen deo: samo sam ciljni instrument se računa kao posed cilja.",
-      "basisInstrument": "Izloženost tržištu ne može da se proceni, jer {target} nema evidentiranu strukturu po {dimension} u Monize. Usklađenost sa signalom se i dalje tačno izračunava, po instrumentu.",
+      "basisInstrument": "Izloženost tržištu ne može da se proceni, jer {target} nema evidentiranu strukturu po {dimension} u Troškovnik. Usklađenost sa signalom se i dalje tačno izračunava, po instrumentu.",
       "basisPartialData": "{count, plural, one {# posed nema evidentiranu strukturu} few {# poseda nemaju evidentiranu strukturu} other {# poseda nema evidentiranu strukturu}}, pa procena za portfolio nije dostupna.",
       "isTarget": "ciljni instrument",
       "notInStrategy": "nije deo strategije",

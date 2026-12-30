@@ -230,8 +230,8 @@ jobs:
         # anonymous Docker Hub pull from a shared runner IP is rate-limited.
         image: mirror.gcr.io/library/postgres:18-alpine@sha256:b6972e1115a4ff8eba5d7f7d19184926d1e16d7d1136ae1e1a7ebf286da0f015
         env:
-          POSTGRES_DB: monize_test
-          POSTGRES_USER: monize_test
+          POSTGRES_DB: troskovnik_test
+          POSTGRES_USER: troskovnik_test
           POSTGRES_PASSWORD: test_password
         ports:
           - 5432:5432
@@ -253,8 +253,8 @@ jobs:
     env:
       DATABASE_HOST: localhost
       DATABASE_PORT: 5432
-      DATABASE_NAME: monize_test
-      DATABASE_USER: monize_test
+      DATABASE_NAME: troskovnik_test
+      DATABASE_USER: troskovnik_test
       DATABASE_PASSWORD: test_password
       JWT_SECRET: test-jwt-secret-for-ci-minimum-32-characters-long
       # CLUSTER_MODE is deliberately NOT set job-wide. Setting it here would put
@@ -282,12 +282,12 @@ jobs:
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
         run: |
-          docker exec "$PG_CONTAINER" psql -U monize_test -d monize_test -v ON_ERROR_STOP=1 \
+          docker exec "$PG_CONTAINER" psql -U troskovnik_test -d troskovnik_test -v ON_ERROR_STOP=1 \
             -c "ALTER SYSTEM SET fsync = off" \
             -c "ALTER SYSTEM SET synchronous_commit = off" \
             -c "ALTER SYSTEM SET full_page_writes = off" \
             -c "SELECT pg_reload_conf()"
-          docker exec "$PG_CONTAINER" psql -U monize_test -d monize_test -tAc "SHOW fsync" | grep -qx off
+          docker exec "$PG_CONTAINER" psql -U troskovnik_test -d troskovnik_test -tAc "SHOW fsync" | grep -qx off
       - name: Restore the Jest transform cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -551,7 +551,7 @@ jobs:
       - name: Report bundle sizes
         # Read the report without starting the application container.
         run: |
-          container=$(docker create monize-e2e-frontend:local)
+          container=$(docker create troskovnik-e2e-frontend:local)
           trap 'docker rm "$container"' EXIT
           docker cp "$container:/app/bundle-sizes.md" "$RUNNER_TEMP/bundle-sizes.md"
           cat "$RUNNER_TEMP/bundle-sizes.md" >> "$GITHUB_STEP_SUMMARY"
@@ -640,7 +640,7 @@ jobs:
         # resource it exists to produce -- a template that silently rendered
         # nothing would leave the valid statefulsets/services and pass the parse.
         run: |
-          helm template monize ./helm > "$RUNNER_TEMP/rendered.yaml"
+          helm template troskovnik ./helm > "$RUNNER_TEMP/rendered.yaml"
           grep -q '^kind: HTTPRoute$' "$RUNNER_TEMP/rendered.yaml" \
             || { echo "default values rendered no HTTPRoute (httpRoute.enabled defaults true)"; exit 1; }
       # Each variant the README documents. Rendering only the defaults would
@@ -652,21 +652,21 @@ jobs:
       # here as well, since parsing a doc that never rendered cannot fail.
       - name: Render with Ingress enabled
         run: |
-          helm template monize ./helm \
+          helm template troskovnik ./helm \
             --set ingress.enabled=true \
             --set httpRoute.enabled=false \
             --set ingress.className=nginx > "$RUNNER_TEMP/rendered-ingress.yaml"
           grep -q '^kind: Ingress$' "$RUNNER_TEMP/rendered-ingress.yaml" \
             || { echo "ingress.enabled=true rendered no Ingress -- the value flag is not turning the resource on"; exit 1; }
       - name: Render with HTTPRoute disabled
-        run: helm template monize ./helm --set httpRoute.enabled=false > "$RUNNER_TEMP/rendered-minimal.yaml"
+        run: helm template troskovnik ./helm --set httpRoute.enabled=false > "$RUNNER_TEMP/rendered-minimal.yaml"
       # CLUSTER_MODE=multi turns on templates the default render never reaches:
       # both PodDisruptionBudgets, the backend HPA and CLUSTER_MODE in the
       # configmap. Asserted by presence for the same reason as the Ingress
       # above -- parsing a doc that never rendered cannot fail.
       - name: Render with CLUSTER_MODE=multi
         run: |
-          helm template monize ./helm -f ./helm/ci/multi-values.yaml \
+          helm template troskovnik ./helm -f ./helm/ci/multi-values.yaml \
             > "$RUNNER_TEMP/rendered-multi.yaml"
           grep -q '^kind: PodDisruptionBudget$' "$RUNNER_TEMP/rendered-multi.yaml" \
             || { echo "multi values rendered no PodDisruptionBudget"; exit 1; }
@@ -713,7 +713,7 @@ jobs:
         # operator chose. Nothing else renders this branch: persistence is off
         # by default and ReadWriteMany in the multi values.
         run: |
-          helm template monize ./helm \
+          helm template troskovnik ./helm \
             --set backend.persistence.backups.enabled=true \
             > "$RUNNER_TEMP/rendered-exclusive-claim.yaml"
           grep -q 'type: Recreate' "$RUNNER_TEMP/rendered-exclusive-claim.yaml" \
@@ -730,7 +730,7 @@ jobs:
           set -uo pipefail
           refuses() {
             local why="$1"; shift
-            if helm template monize ./helm "$@" > /dev/null 2>&1; then
+            if helm template troskovnik ./helm "$@" > /dev/null 2>&1; then
               echo "chart rendered a configuration it must refuse: $why"
               exit 1
             fi
@@ -745,7 +745,7 @@ jobs:
             --set backend.topologySpreadConstraints[0].maxSkew=1 \
             --set backend.topologySpreadConstraints[0].topologyKey=kubernetes.io/hostname \
             --set backend.topologySpreadConstraints[0].whenUnsatisfiable=ScheduleAnyway \
-            --set backend.topologySpreadConstraints[0].labelSelector.matchLabels.app=monize
+            --set backend.topologySpreadConstraints[0].labelSelector.matchLabels.app=troskovnik
           refuses "a disruption budget that permits no disruption" \
             -f ./helm/ci/multi-values.yaml \
             --set backend.autoscaling.enabled=false \
@@ -759,7 +759,7 @@ jobs:
       # `minAvailable` -- giving the operator a budget they did not write.
       - name: Honour an explicit maxUnavailable
         run: |
-          helm template monize ./helm -f ./helm/ci/multi-values.yaml \
+          helm template troskovnik ./helm -f ./helm/ci/multi-values.yaml \
             --set backend.podDisruptionBudget.maxUnavailable=1 \
             > "$RUNNER_TEMP/rendered-maxunavailable.yaml"
           grep -q '^  maxUnavailable: 1$' "$RUNNER_TEMP/rendered-maxunavailable.yaml" \
@@ -770,7 +770,7 @@ jobs:
       # boot refusal into two replicas writing backups to two different disks.
       - name: Refuse to assert a shared volume the operator set to a quoted false
         run: |
-          helm template monize ./helm -f ./helm/ci/multi-values.yaml \
+          helm template troskovnik ./helm -f ./helm/ci/multi-values.yaml \
             --set-string cluster.backupSharedVolume=false \
             > "$RUNNER_TEMP/rendered-quoted-false.yaml"
           ! grep -q 'BACKUP_SHARED_VOLUME: "true"' "$RUNNER_TEMP/rendered-quoted-false.yaml" \
@@ -877,7 +877,7 @@ jobs:
           skip-rule: "javascript_lang_logger_leak,javascript_express_https_protocol_missing,javascript_lang_exception" 
           # .trail/ is the Trail tool's own hook and learning notes: developer tooling
           # that never ships in an image or runs in the app, so its findings are not
-          # Monize's attack surface.
+          # Troskovnik's attack surface.
           # desktop/scripts/ is the desktop package's build and development tooling
           # (the staging script, the icon generator, dev-boot, the PostgreSQL and
           # install smoke tests, and their tests). It runs on a developer's machine
@@ -1347,7 +1347,7 @@ jobs:
   # Code signing (task C3, desktop/README.md "Code signing") goes through
   # SignPath, which signs what it downloads from this run's artifacts: a file
   # is uploaded, signed and brought back. SignPath cannot open an NSIS
-  # installer, so that happens twice. Monize.exe is signed first and the
+  # installer, so that happens twice. Troskovnik.exe is signed first and the
   # installer is rebuilt around it; then the installer itself is signed and
   # the updater's files are rewritten to match it. The SignPath settings are
   # repository variables and a secret; a fork has none and builds unsigned.
@@ -1489,17 +1489,17 @@ jobs:
         working-directory: desktop
         run: npm run dist:staged
 
-      - name: Upload Monize.exe for signing
+      - name: Upload Troskovnik.exe for signing
         id: unsigned-exe
         if: github.repository_owner == 'kenlasko'
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: monize-exe-unsigned
-          path: desktop/release/win-unpacked/Monize.exe
+          name: troskovnik-exe-unsigned
+          path: desktop/release/win-unpacked/Troskovnik.exe
           if-no-files-found: error
           retention-days: 1
-      # desktop/signpath/monize-exe.xml is the artifact configuration.
-      - name: Sign Monize.exe
+      # desktop/signpath/troskovnik-exe.xml is the artifact configuration.
+      - name: Sign Troskovnik.exe
         if: github.repository_owner == 'kenlasko'
         uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
         with:
@@ -1507,27 +1507,27 @@ jobs:
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
           project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-          artifact-configuration-slug: monize-exe
+          artifact-configuration-slug: troskovnik-exe
           github-artifact-id: ${{ steps.unsigned-exe.outputs.artifact-id }}
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: ${{ runner.temp }}/signed-exe
 
-      # The same application with the signed Monize.exe in it, packed again by
+      # The same application with the signed Troskovnik.exe in it, packed again by
       # electron-builder with no build or staging step. The first pass's
       # installer and feed file are removed first, so nothing unsigned is
       # left for a later step to pick up.
-      - name: Rebuild the installer around the signed Monize.exe
+      - name: Rebuild the installer around the signed Troskovnik.exe
         if: github.repository_owner == 'kenlasko'
         working-directory: desktop
         run: |
-          $signed = Join-Path $env:RUNNER_TEMP 'signed-exe/Monize.exe'
+          $signed = Join-Path $env:RUNNER_TEMP 'signed-exe/Troskovnik.exe'
           $sig = Get-AuthenticodeSignature -LiteralPath $signed
-          if ($null -eq $sig.SignerCertificate) { throw "SignPath returned a Monize.exe with no signature" }
-          Write-Host "Monize.exe: $($sig.Status), $($sig.SignerCertificate.Subject), $($sig.SignerCertificate.Thumbprint)"
-          Copy-Item -LiteralPath $signed -Destination release/win-unpacked/Monize.exe -Force
+          if ($null -eq $sig.SignerCertificate) { throw "SignPath returned a Troskovnik.exe with no signature" }
+          Write-Host "Troskovnik.exe: $($sig.Status), $($sig.SignerCertificate.Subject), $($sig.SignerCertificate.Thumbprint)"
+          Copy-Item -LiteralPath $signed -Destination release/win-unpacked/Troskovnik.exe -Force
           Get-ChildItem -LiteralPath release -File |
-            Where-Object { $_.Name -match '^(Monize-Setup-.*|latest\.yml|beta\.yml)$' } |
+            Where-Object { $_.Name -match '^(Troskovnik-Setup-.*|latest\.yml|beta\.yml)$' } |
             Remove-Item
           npm run dist:prepackaged
           if ($LASTEXITCODE -ne 0) { throw "electron-builder --prepackaged exited with $LASTEXITCODE" }
@@ -1537,11 +1537,11 @@ jobs:
         if: github.repository_owner == 'kenlasko'
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: monize-installer-unsigned
-          path: desktop/release/Monize-Setup-*.exe
+          name: troskovnik-installer-unsigned
+          path: desktop/release/Troskovnik-Setup-*.exe
           if-no-files-found: error
           retention-days: 1
-      # desktop/signpath/monize-installer.xml is the artifact configuration.
+      # desktop/signpath/troskovnik-installer.xml is the artifact configuration.
       - name: Sign the installer
         if: github.repository_owner == 'kenlasko'
         uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
@@ -1550,7 +1550,7 @@ jobs:
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
           project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-          artifact-configuration-slug: monize-installer
+          artifact-configuration-slug: troskovnik-installer
           github-artifact-id: ${{ steps.unsigned-installer.outputs.artifact-id }}
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
@@ -1564,18 +1564,18 @@ jobs:
         if: github.repository_owner == 'kenlasko'
         working-directory: desktop
         run: |
-          $signed = @(Get-ChildItem -LiteralPath (Join-Path $env:RUNNER_TEMP 'signed-installer') -Filter 'Monize-Setup-*.exe' -File)
-          if ($signed.Count -ne 1) { throw "expected one signed Monize-Setup-*.exe from SignPath, found $($signed.Count)" }
+          $signed = @(Get-ChildItem -LiteralPath (Join-Path $env:RUNNER_TEMP 'signed-installer') -Filter 'Troskovnik-Setup-*.exe' -File)
+          if ($signed.Count -ne 1) { throw "expected one signed Troskovnik-Setup-*.exe from SignPath, found $($signed.Count)" }
           if (-not (Test-Path -LiteralPath (Join-Path release $signed[0].Name))) { throw "SignPath returned $($signed[0].Name), which this build did not make" }
           Copy-Item -LiteralPath $signed[0].FullName -Destination release -Force
           $installer = Get-AuthenticodeSignature -LiteralPath (Join-Path release $signed[0].Name)
-          $app = Get-AuthenticodeSignature -LiteralPath release/win-unpacked/Monize.exe
+          $app = Get-AuthenticodeSignature -LiteralPath release/win-unpacked/Troskovnik.exe
           foreach ($sig in $installer, $app) {
             if ($null -eq $sig.SignerCertificate) { throw "$($sig.Path) has no signature" }
             Write-Host "$(Split-Path -Leaf $sig.Path): $($sig.Status), $($sig.SignerCertificate.Subject), $($sig.SignerCertificate.Thumbprint)"
           }
           if ($installer.SignerCertificate.Thumbprint -ne $app.SignerCertificate.Thumbprint) {
-            throw "the installer and Monize.exe were signed with different certificates"
+            throw "the installer and Troskovnik.exe were signed with different certificates"
           }
           npm run signed-update-info
           if ($LASTEXITCODE -ne 0) { throw "signed-update-info exited with $LASTEXITCODE" }
@@ -1590,9 +1590,9 @@ jobs:
       - name: Install, run and uninstall the installer
         timeout-minutes: 30
         run: |
-          $dataDir = Join-Path $env:USERPROFILE 'monize smoke data'
-          $installer = @(Get-ChildItem -Path desktop/release -Filter 'Monize-Setup-*.exe' -File | Where-Object { $_.Extension -ieq '.exe' })
-          if ($installer.Count -ne 1) { throw "expected one Monize-Setup-*.exe in desktop/release, found $($installer.Count)" }
+          $dataDir = Join-Path $env:USERPROFILE 'troskovnik smoke data'
+          $installer = @(Get-ChildItem -Path desktop/release -Filter 'Troskovnik-Setup-*.exe' -File | Where-Object { $_.Extension -ieq '.exe' })
+          if ($installer.Count -ne 1) { throw "expected one Troskovnik-Setup-*.exe in desktop/release, found $($installer.Count)" }
           pwsh -NoProfile -File desktop/scripts/smoke-install.ps1 -Installer $installer[0].FullName -DataDir $dataDir
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
@@ -1601,7 +1601,7 @@ jobs:
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: desktop-windows-smoke-logs
-          path: ~/monize smoke data/logs/
+          path: ~/troskovnik smoke data/logs/
           if-no-files-found: ignore
           retention-days: 7
 
@@ -1613,10 +1613,10 @@ jobs:
       - name: Upload the installer
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: monize-windows-installer
+          name: troskovnik-windows-installer
           path: |
-            desktop/release/Monize-Setup-*.exe
-            desktop/release/Monize-Setup-*.exe.blockmap
+            desktop/release/Troskovnik-Setup-*.exe
+            desktop/release/Troskovnik-Setup-*.exe.blockmap
             desktop/release/latest.yml
             desktop/release/beta.yml
           if-no-files-found: error
@@ -1699,13 +1699,13 @@ jobs:
       # Against the packaged binaries: they have been cut to one processor and
       # signed again since npm delivered them.
       - name: Smoke-test the packaged PostgreSQL
-        run: node scripts/smoke-postgres.mjs --bin-dir=release/mac-arm64/Monize.app/Contents/Resources/postgres/bin
+        run: node scripts/smoke-postgres.mjs --bin-dir=release/mac-arm64/Troskovnik.app/Contents/Resources/postgres/bin
       # Even after the step above failed: a macOS runner is slow to come by, so
       # one run reports on both.
       - name: Install, run and remove the application
         if: ${{ !cancelled() && steps.image.outcome == 'success' }}
         timeout-minutes: 20
-        run: node scripts/smoke-install-mac.mjs --data-dir="$HOME/monize smoke data"
+        run: node scripts/smoke-install-mac.mjs --data-dir="$HOME/troskovnik smoke data"
       - name: Upload the smoke test's logs
         if: failure()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
@@ -1713,7 +1713,7 @@ jobs:
           name: desktop-macos-smoke-logs
           # A later try's, over an earlier one's.
           overwrite: true
-          path: ~/monize smoke data/logs/
+          path: ~/troskovnik smoke data/logs/
           if-no-files-found: ignore
           retention-days: 7
       # What an installed application's update check reads.
@@ -1722,15 +1722,15 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
         run: |
           grep -qx "version: ${VERSION}" release/latest-mac.yml
-          grep -qx "path: Monize-${VERSION}-arm64.dmg" release/latest-mac.yml
+          grep -qx "path: Troskovnik-${VERSION}-arm64.dmg" release/latest-mac.yml
       # Only an image that passed the smoke test.
       - name: Upload the disk image
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: monize-macos-disk-image
+          name: troskovnik-macos-disk-image
           overwrite: true
           path: |
-            desktop/release/Monize-*.dmg
+            desktop/release/Troskovnik-*.dmg
             desktop/release/latest-mac.yml
           if-no-files-found: error
           retention-days: 7
@@ -1889,19 +1889,19 @@ jobs:
       matrix:
         include:
           - name: backend
-            image: ghcr.io/kenlasko/monize-backend
+            image: ghcr.io/agro1967/troskovnik-backend
             context: .
             file: backend/Dockerfile
             workdir: backend
-            title: Monize Backend
-            description: Backend for Monize, a self-hosted personal finance app
+            title: Troskovnik Backend
+            description: Backend for Troskovnik, a self-hosted personal finance app
           - name: frontend
-            image: ghcr.io/kenlasko/monize-frontend
+            image: ghcr.io/agro1967/troskovnik-frontend
             context: frontend
             file: frontend/Dockerfile
             workdir: frontend
-            title: Monize Frontend
-            description: Frontend for Monize, a self-hosted personal finance app
+            title: Troskovnik Frontend
+            description: Frontend for Troskovnik, a self-hosted personal finance app
     steps:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
         with:
@@ -1965,8 +1965,8 @@ jobs:
           annotations: |
             index:org.opencontainers.image.title=${{ matrix.title }}
             index:org.opencontainers.image.description=${{ matrix.description }}
-            index:org.opencontainers.image.source=https://github.com/kenlasko/monize
-            index:org.opencontainers.image.url=https://github.com/kenlasko/monize
+            index:org.opencontainers.image.source=https://github.com/Agro1967/troskovnik
+            index:org.opencontainers.image.url=https://github.com/Agro1967/troskovnik
             index:org.opencontainers.image.authors=ken.lasko@gmail.com
             index:org.opencontainers.image.vendor=Ken Lasko
             index:org.opencontainers.image.revision=${{ needs.prepare-release.outputs.git_sha }}
@@ -2215,7 +2215,7 @@ jobs:
         if: steps.existing.outputs.published != 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: monize-windows-installer
+          name: troskovnik-windows-installer
           path: ${{ runner.temp }}/windows-installer
 
       - name: Check the Windows installer
@@ -2229,7 +2229,7 @@ jobs:
             echo "::error::The Windows installer is $BUILT_VERSION, the release is $VERSION"
             exit 1
           fi
-          for file in "Monize-Setup-${VERSION}.exe" "Monize-Setup-${VERSION}.exe.blockmap" latest.yml; do
+          for file in "Troskovnik-Setup-${VERSION}.exe" "Troskovnik-Setup-${VERSION}.exe.blockmap" latest.yml; do
             if [ ! -f "$DIR/$file" ]; then
               echo "::error::The Windows installer artifact has no $file"
               exit 1
@@ -2246,7 +2246,7 @@ jobs:
         timeout-minutes: 10
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: monize-macos-disk-image
+          name: troskovnik-macos-disk-image
           path: ${{ runner.temp }}/macos
 
       # The tag goes on the bump commit, and is pushed before the release is
@@ -2268,8 +2268,8 @@ jobs:
           MAC_DIR: ${{ runner.temp }}/macos
         run: |
           ASSETS=(
-            "$DIR/Monize-Setup-${VERSION}.exe"
-            "$DIR/Monize-Setup-${VERSION}.exe.blockmap"
+            "$DIR/Troskovnik-Setup-${VERSION}.exe"
+            "$DIR/Troskovnik-Setup-${VERSION}.exe.blockmap"
             "$DIR/latest.yml"
           )
           OPTIONS=(--repo "$REPO" --verify-tag --title "v${VERSION}")
@@ -2282,7 +2282,7 @@ jobs:
             git push origin "${BUMP_SHA}:refs/tags/v${VERSION}"
           fi
           # Both or neither: the feed must never name an image that is not there.
-          IMAGE="Monize-${VERSION}-arm64.dmg"
+          IMAGE="Troskovnik-${VERSION}-arm64.dmg"
           if [ -f "$MAC_DIR/$IMAGE" ] && grep -qx "path: ${IMAGE}" "$MAC_DIR/latest-mac.yml"; then
             ASSETS+=("$MAC_DIR/$IMAGE" "$MAC_DIR/latest-mac.yml")
           else
@@ -2304,7 +2304,7 @@ jobs:
           fi
 
   # Publishes the Helm chart to GHCR as an OCI artifact
-  # (oci://ghcr.io/kenlasko/charts/monize), which is what Artifact Hub indexes.
+  # (oci://ghcr.io/agro1967/charts/troskovnik), which is what Artifact Hub indexes.
   # Runs only after the release exists, so a chart version never points at a
   # release that failed. The chart is packaged from the same gated revision the
   # images were built from (the default checkout ref), with version and
@@ -2351,8 +2351,8 @@ jobs:
           VERSION: ${{ needs.prepare-release.outputs.version }}
         run: |
           set -euo pipefail
-          sed -i -E "s#(ghcr\.io/kenlasko/monize-(backend|frontend)):latest#\1:${VERSION}#" helm/Chart.yaml
-          [ "$(grep -c "ghcr.io/kenlasko/monize-.*:${VERSION}\$" helm/Chart.yaml)" -eq 2 ] \
+          sed -i -E "s#(ghcr\.io/Agro1967/troskovnik-(backend|frontend)):latest#\1:${VERSION}#" helm/Chart.yaml
+          [ "$(grep -c "ghcr.io/agro1967/troskovnik-.*:${VERSION}\$" helm/Chart.yaml)" -eq 2 ] \
             || { echo "::error::artifacthub.io/images was not pinned to ${VERSION}"; exit 1; }
       - name: Package chart
         env:
@@ -2369,7 +2369,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$GH_TOKEN" | helm registry login ghcr.io -u "$ACTOR" --password-stdin
-          helm push "$RUNNER_TEMP/monize-${VERSION}.tgz" oci://ghcr.io/kenlasko/charts 2>&1 | tee "$RUNNER_TEMP/push.log"
+          helm push "$RUNNER_TEMP/troskovnik-${VERSION}.tgz" oci://ghcr.io/agro1967/charts 2>&1 | tee "$RUNNER_TEMP/push.log"
           DIGEST=$(sed -n -E 's/^Digest: (sha256:[0-9a-f]{64})$/\1/p' "$RUNNER_TEMP/push.log")
           [ -n "$DIGEST" ] || { echo "::error::helm push printed no digest"; exit 1; }
           echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
@@ -2385,7 +2385,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$GH_TOKEN" | cosign login ghcr.io -u "$ACTOR" --password-stdin
-          cosign sign --yes "ghcr.io/kenlasko/charts/monize@${DIGEST}"
+          cosign sign --yes "ghcr.io/agro1967/charts/troskovnik@${DIGEST}"
 
   # ---------------------------------------------------------------------------
   # Preview publish (push to main)
@@ -2486,19 +2486,19 @@ jobs:
       matrix:
         include:
           - name: backend
-            image: ghcr.io/kenlasko/monize-backend
+            image: ghcr.io/agro1967/troskovnik-backend
             context: .
             file: backend/Dockerfile
             workdir: backend
-            title: Monize Backend
-            description: Backend for Monize, a self-hosted personal finance app
+            title: Troskovnik Backend
+            description: Backend for Troskovnik, a self-hosted personal finance app
           - name: frontend
-            image: ghcr.io/kenlasko/monize-frontend
+            image: ghcr.io/agro1967/troskovnik-frontend
             context: frontend
             file: frontend/Dockerfile
             workdir: frontend
-            title: Monize Frontend
-            description: Frontend for Monize, a self-hosted personal finance app
+            title: Troskovnik Frontend
+            description: Frontend for Troskovnik, a self-hosted personal finance app
     steps:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
         with:
@@ -2563,8 +2563,8 @@ jobs:
           annotations: |
             index:org.opencontainers.image.title=${{ matrix.title }}
             index:org.opencontainers.image.description=${{ matrix.description }}
-            index:org.opencontainers.image.source=https://github.com/kenlasko/monize
-            index:org.opencontainers.image.url=https://github.com/kenlasko/monize
+            index:org.opencontainers.image.source=https://github.com/Agro1967/troskovnik
+            index:org.opencontainers.image.url=https://github.com/Agro1967/troskovnik
             index:org.opencontainers.image.authors=ken.lasko@gmail.com
             index:org.opencontainers.image.vendor=Ken Lasko
             index:org.opencontainers.image.revision=${{ needs.prepare-preview.outputs.git_sha }}
@@ -2636,7 +2636,7 @@ jobs:
       - name: Download the Windows installer
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: monize-windows-installer
+          name: troskovnik-windows-installer
           path: ${{ runner.temp }}/windows-installer
 
       # A Mac failure never holds up the beta: without these files it is a
@@ -2649,7 +2649,7 @@ jobs:
         timeout-minutes: 10
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: monize-macos-disk-image
+          name: troskovnik-macos-disk-image
           path: ${{ runner.temp }}/macos
 
       - name: Publish the beta prerelease
@@ -2668,12 +2668,12 @@ jobs:
           fi
           TAG="v${VERSION}"
           shopt -s nullglob
-          ASSETS=("$DIR"/Monize-Setup-*.exe "$DIR"/Monize-Setup-*.exe.blockmap "$DIR"/*.yml)
-          if [ ! -f "$DIR/Monize-Setup-${VERSION}.exe" ]; then
-            echo "::error::The artifact has no Monize-Setup-${VERSION}.exe"
+          ASSETS=("$DIR"/Troskovnik-Setup-*.exe "$DIR"/Troskovnik-Setup-*.exe.blockmap "$DIR"/*.yml)
+          if [ ! -f "$DIR/Troskovnik-Setup-${VERSION}.exe" ]; then
+            echo "::error::The artifact has no Troskovnik-Setup-${VERSION}.exe"
             exit 1
           fi
-          IMAGE="Monize-${VERSION}-arm64.dmg"
+          IMAGE="Troskovnik-${VERSION}-arm64.dmg"
           NOTES="$RUNNER_TEMP/beta-notes.md"
           MAC=false
           TITLE="Windows beta ${VERSION}"
@@ -2688,7 +2688,7 @@ jobs:
             echo "::warning::This beta has no macOS disk image: the build for macOS failed or got no runner. Re-run the failed jobs to try again."
           fi
           {
-            echo "A preview of the next Monize release. ${CONTENTS}"
+            echo "A preview of the next Troskovnik release. ${CONTENTS}"
             echo
             echo "Betas are not tested as much as releases. Before you install one, back up (Settings > Backup) and keep your recovery key."
             echo
@@ -2697,7 +2697,7 @@ jobs:
             echo "## Windows"
             echo
             echo "- **You need:** 64-bit Windows 10 or 11."
-            echo "- **Install:** download Monize-Setup-${VERSION}.exe below and run it."
+            echo "- **Install:** download Troskovnik-Setup-${VERSION}.exe below and run it."
             echo "- **If Windows SmartScreen warns about it:** choose More info, then Run anyway. It may do so until the installer's certificate has built up a reputation."
             echo "- **Updates:** an installed beta updates itself to the next beta or the next release, whichever is newer."
           } > "$NOTES"
@@ -2707,10 +2707,10 @@ jobs:
               echo "## macOS"
               echo
               echo "- **You need:** a Mac with an M1 chip or later, and macOS 13 or later."
-              echo "- **Install:** download ${IMAGE} below, open it and drag Monize onto Applications."
-              echo "- **The first time you open it, and after each update,** macOS refuses, because Monize is not signed with an Apple certificate yet. Close the message, then choose Open Anyway in System Settings > Privacy & Security."
-              echo "- **If macOS asks about \"Monize Safe Storage\" in your keychain:** choose Always Allow."
-              echo "- **Updates:** choose Check for updates from the Monize icon in the menu bar. If there is a new version, Monize offers to download it. Quit Monize, then drag the new one onto Applications, replacing the old one. Your data stays where it is."
+              echo "- **Install:** download ${IMAGE} below, open it and drag Troskovnik onto Applications."
+              echo "- **The first time you open it, and after each update,** macOS refuses, because Troskovnik is not signed with an Apple certificate yet. Close the message, then choose Open Anyway in System Settings > Privacy & Security."
+              echo "- **If macOS asks about \"Troskovnik Safe Storage\" in your keychain:** choose Always Allow."
+              echo "- **Updates:** choose Check for updates from the Troskovnik icon in the menu bar. If there is a new version, Troskovnik offers to download it. Quit Troskovnik, then drag the new one onto Applications, replacing the old one. Your data stays where it is."
             } >> "$NOTES"
           fi
           # What an earlier attempt of this run published, if anything.
@@ -2760,14 +2760,14 @@ jobs:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
         with:
           persist-credentials: false
-      # Builds monize-e2e-backend:local and monize-e2e-frontend:local, the names
+      # Builds troskovnik-e2e-backend:local and troskovnik-e2e-frontend:local, the names
       # docker-compose.e2e.yml pins; backend-2 reuses the backend image.
       - name: Build application images
         run: docker compose -f docker-compose.e2e.yml build
       - name: Save application images
         shell: bash
         run: |
-          docker save monize-e2e-backend:local monize-e2e-frontend:local \
+          docker save troskovnik-e2e-backend:local troskovnik-e2e-frontend:local \
             | zstd -T0 -3 -o "$RUNNER_TEMP/test-images.tar.zst"
           ls -lh "$RUNNER_TEMP/test-images.tar.zst"
       - name: Upload application images

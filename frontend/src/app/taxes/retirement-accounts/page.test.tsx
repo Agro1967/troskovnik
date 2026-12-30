@@ -121,7 +121,7 @@ describe('RetirementAccountsPage', () => {
     expect(screen.getByText('No retirement plans yet')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/taxes#creating-a-retirement-plan',
+      'https://www.troskovnik.local/docs/taxes#creating-a-retirement-plan',
     );
     fireEvent.click(screen.getByRole('button', { name: 'Create Your First Plan' }));
     expect(screen.getByTestId('plan-form')).toBeInTheDocument();

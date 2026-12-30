@@ -26,5 +26,5 @@ touches:
 - Adding the loop to exchange-rate-history.service.ts: already over 1000 lines.
 ## Watch out
 - investment-void-classification.guard.spec.ts needs the literal `status != 'VOID'` (or `includes VOID`) within 20 lines of a `FROM investment_transactions`; investmentEffectStatusSql("it") alone does not satisfy it, so write the comment "renders `it.status != 'VOID'`" as the history service does.
-- Integration specs run fine against `docker run mirror.gcr.io/library/postgres:16` with DATABASE_PORT set, after `npm run pretest:integration` creates monize_test.
+- Integration specs run fine against `docker run mirror.gcr.io/library/postgres:16` with DATABASE_PORT set, after `npm run pretest:integration` creates troskovnik_test.
 - Neither backend/ nor frontend/ node_modules come installed in a worktree; `npm ci` first. Website doc edits need `npm run docs:build` in frontend/.

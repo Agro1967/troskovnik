@@ -12,7 +12,7 @@ import { join } from "path";
  */
 
 const COMPLETE_BACKUP =
-  /^monize-backup-(?:(daily|weekly)-(\d{4}-\d{2}-\d{2})|(monthly)-(\d{2}-\d{2}))\.(json\.gz|mzbe)$/;
+  /^troskovnik-backup-(?:(daily|weekly)-(\d{4}-\d{2}-\d{2})|(monthly)-(\d{2}-\d{2}))\.(json\.gz|mzbe)$/;
 
 /** The three kinds of complete backup, each with a retention count of its own. */
 export type BackupTier = "daily" | "weekly" | "monthly";

@@ -1,6 +1,6 @@
 # Spec: the portfolio's result over a period
 
-Status: **proposed.** Scope from kenlasko/monize#1392 ("Portfolio value over time:
+Status: **proposed.** Scope from Agro1967/troskovnik#1392 ("Portfolio value over time:
 change for the period counts deposits as gain"), part of the #1387 family.
 
 Owner: net-worth. Related: `docs/specs/portfolio-movement-notifications.md` (the
@@ -412,7 +412,7 @@ fails exactly that one.
 
 ## 10. The invested part: P&L and time-weighted return
 
-Status: **proposed.** Scope from kenlasko/monize#1392, the second reading of the
+Status: **proposed.** Scope from Agro1967/troskovnik#1392, the second reading of the
 same caption. Sections 1-9 stay exactly as they are: the account-level measure
 (`valueChange`, `netExternalFlows`, `investmentResult`, `returnPercent`) is
 unchanged, still served by the same fields, and INV-PORTRESULT-001 still governs
@@ -476,7 +476,7 @@ currency.
 
   A row's value is its **executed total** where it carries one -- BUY and SELL
   store `total_amount` commission-in on an acquisition and commission-out on a
-  disposal (`deriveInvestmentTotal`), which is Monize's cost-basis convention
+  disposal (`deriveInvestmentTotal`), which is Troškovnik's cost-basis convention
   (`acquisitionCost`) -- and `quantity * price` where it does not, which is the
   share-moving legs' carried basis (the same expression
   `computeFirstActiveMonthCostBasis` reads for a transfer). Each row is in its
@@ -873,7 +873,7 @@ last point less first point is `investedValueChange`, to the cent.
 
 ## 11. Money-weighted return of the invested part
 
-Status: **proposed.** Scope from kenlasko/monize#1392, the third reading of the
+Status: **proposed.** Scope from Agro1967/troskovnik#1392, the third reading of the
 same caption. Sections 10.1-10.8 stay exactly as they are: `IV(t)`, `K(d)`,
 `I(d)`, `investmentPnl` and the daily-chained `investmentReturnPercent` are
 unchanged, and INV-PORTRESULT-002 still governs them. This section adds a

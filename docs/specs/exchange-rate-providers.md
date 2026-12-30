@@ -21,12 +21,12 @@ document carries its own contracts, truth tables and recorded fixtures
 
 - Exchange rates keep arriving when Yahoo stops answering. Yahoo has said
   (issue #1585) that API-level access to its quotes is being withdrawn, and
-  every FX read in Monize goes through it today.
+  every FX read in Troškovnik goes through it today.
 - An operator chooses the providers and their order with one environment
   variable, and a new provider is one file, one constant and one line of
   documentation: no caller changes.
 - Frankfurter ships as the first alternative. It carries 30 currencies, 28 of
-  Monize's 44 (section 6.5), with daily history back to 1999-01-04, which is
+  Troškovnik's 44 (section 6.5), with daily history back to 1999-01-04, which is
   longer than Yahoo's FX history (`USDCAD=X` starts in December 2003).
 - Nothing a reader is told changes shape: a rate is still a dated observation
   in one stored orientation, resolved through `resolveFxRate`, and an
@@ -339,7 +339,7 @@ nothing:
 AUD BRL CAD CHF CNY CZK DKK EUR GBP HKD HUF IDR ILS INR ISK JPY KRW MXN MYR
 NOK NZD PHP PLN RON SEK SGD THB TRY USD ZAR (30).
 
-### 6.5 Coverage of Monize's currencies
+### 6.5 Coverage of Troškovnik's currencies
 
 Of the 44 codes in `backend/src/currencies/currency-metadata.ts`, Frankfurter
 carries 28. The 16 it does not, which the chain sends to the next provider:

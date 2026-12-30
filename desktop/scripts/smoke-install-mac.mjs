@@ -4,7 +4,7 @@
 // smoke-install.ps1; the CI job desktop-macos runs it against the image it has
 // just built. In order:
 //
-//   1. The image opens and holds Monize.app beside a link to Applications; the
+//   1. The image opens and holds Troskovnik.app beside a link to Applications; the
 //      copy in /Applications has a signature that verifies, and every file the
 //      shell starts from.
 //   2. Started with no locale set, as Finder does, on a fresh data folder with
@@ -21,9 +21,9 @@
 //
 //   node scripts/smoke-install-mac.mjs [--dmg=<file>] [--data-dir=<new folder>]
 //
-// It refuses to run where /Applications/Monize.app exists. The data folder is
-// removed after a pass and kept, with its logs, after a failure. The key Monize
-// keeps in the login keychain ("Monize Safe Storage") is never removed: an
+// It refuses to run where /Applications/Troskovnik.app exists. The data folder is
+// removed after a pass and kept, with its logs, after a failure. The key Troskovnik
+// keeps in the login keychain ("Troskovnik Safe Storage") is never removed: an
 // earlier installation's data would be lost with it.
 
 import assert from "node:assert/strict";
@@ -46,8 +46,8 @@ import {
   tryAsk,
 } from "./lib/mac-system.mjs";
 
-const INSTALL_DIR = "/Applications/Monize.app";
-const EXE = `${INSTALL_DIR}/Contents/MacOS/Monize`;
+const INSTALL_DIR = "/Applications/Troskovnik.app";
+const EXE = `${INSTALL_DIR}/Contents/MacOS/Troskovnik`;
 /** `src/ports.ts`, DEFAULT_PORTS. */
 const PORTS = { frontend: 3380, backend: 3381, postgres: 5433 };
 /** `--quit` gives up after 120 s itself (`src/shell/quit-wait.ts`). */
@@ -67,8 +67,8 @@ const REQUIRED = [
   "postgres/bin/pg_ctl",
   "postgres/bin/postgres",
   "shell/backend-deps.cjs",
-  "shell/monizeTemplate.png",
-  "shell/monizeTemplate@2x.png",
+  "shell/troskovnikTemplate.png",
+  "shell/troskovnikTemplate@2x.png",
   "shell/packed-app.cjs",
   "shell/parent-watch.cjs",
 ];
@@ -92,7 +92,7 @@ function newestDmg() {
     "../release",
   );
   const images = fs.existsSync(release)
-    ? fs.readdirSync(release).filter((name) => /^Monize-.*\.dmg$/.test(name))
+    ? fs.readdirSync(release).filter((name) => /^Troskovnik-.*\.dmg$/.test(name))
     : [];
   const age = (name) => fs.statSync(path.join(release, name)).mtimeMs;
   const [newest] = images.sort((a, b) => age(b) - age(a));
@@ -106,13 +106,13 @@ if (fs.existsSync(INSTALL_DIR)) {
   );
 }
 const dmg = flag("dmg") ?? newestDmg();
-if (!dmg) refuse("No Monize-*.dmg in release/; run npm run dist:mac first.");
+if (!dmg) refuse("No Troskovnik-*.dmg in release/; run npm run dist:mac first.");
 const dataDir = path.resolve(
-  flag("data-dir") ?? path.join(os.homedir(), `monize smoke ${Date.now()}`),
+  flag("data-dir") ?? path.join(os.homedir(), `troskovnik smoke ${Date.now()}`),
 );
 if (fs.existsSync(dataDir)) refuse(`${dataDir} exists; pass a new folder.`);
 
-const appEnv = { MONIZE_DATA_DIR: dataDir, MONIZE_INSECURE_SECRETS: "1" };
+const appEnv = { TROSKOVNIK_DATA_DIR: dataDir, TROSKOVNIK_INSECURE_SECRETS: "1" };
 /** What Finder gives an application: no LANG and no LC_ variable. */
 const finderEnv = Object.fromEntries(
   ["HOME", "USER", "LOGNAME", "SHELL", "TMPDIR"]
@@ -132,7 +132,7 @@ async function until(what, timeoutMs, condition, watch = null) {
       return;
     }
     if (watch !== null && !isAlive(watch)) {
-      assert.fail(`Monize (pid ${watch}) exited while waiting for: ${what}`);
+      assert.fail(`Troskovnik (pid ${watch}) exited while waiting for: ${what}`);
     }
     await sleep(500);
   }
@@ -156,7 +156,7 @@ const verifySignature = () =>
 
 function install() {
   const start = Date.now();
-  mounted = fs.mkdtempSync(path.join(os.tmpdir(), "monize dmg "));
+  mounted = fs.mkdtempSync(path.join(os.tmpdir(), "troskovnik dmg "));
   ask("/usr/bin/hdiutil", [
     ..."attach -nobrowse -readonly -noautoopen -mountpoint".split(" "),
     mounted,
@@ -168,7 +168,7 @@ function install() {
   );
   const copying = Date.now();
   installed = true;
-  ask("/usr/bin/ditto", [path.join(mounted, "Monize.app"), INSTALL_DIR]);
+  ask("/usr/bin/ditto", [path.join(mounted, "Troskovnik.app"), INSTALL_DIR]);
   detail(
     `${(fs.statSync(dmg).size / 1e6).toFixed(0)} MB image opened in ${((copying - start) / 1000).toFixed(1)}s, copied in ${seconds(copying)}`,
   );
@@ -379,7 +379,7 @@ const steps = [
       assert.ok(
         fs
           .readFileSync(inData("logs/backend.log"), "utf8")
-          .includes('RLS_MODE=enforce verified: connected as \\"monize_app\\"'),
+          .includes('RLS_MODE=enforce verified: connected as \\"troskovnik_app\\"'),
         "the backend did not report row-level security enforced",
       );
     },
@@ -451,7 +451,7 @@ function report() {
   const crashes = path.join(os.homedir(), "Library/Logs/DiagnosticReports");
   if (fs.existsSync(crashes)) {
     for (const name of fs.readdirSync(crashes)) {
-      if (/^(Monize|postgres|initdb)/.test(name)) detail(`crash: ${name}`);
+      if (/^(Troskovnik|postgres|initdb)/.test(name)) detail(`crash: ${name}`);
     }
   }
   if (!fs.existsSync(inData("logs"))) return;

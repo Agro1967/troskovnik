@@ -4,5 +4,5 @@
  * context switch (`clearIdentityScopedLocalStorage`), because they hold one
  * account's search text and ids.
  */
-export const INVESTMENTS_BROKERAGE_FILTERS_KEY = 'monize-investments-brokerage-filters';
-export const INVESTMENTS_CASH_FILTERS_KEY = 'monize-investments-cash-filters';
+export const INVESTMENTS_BROKERAGE_FILTERS_KEY = 'troskovnik-investments-brokerage-filters';
+export const INVESTMENTS_CASH_FILTERS_KEY = 'troskovnik-investments-cash-filters';

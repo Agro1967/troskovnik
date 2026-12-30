@@ -2747,7 +2747,7 @@ PStore
   });
 
   it("leaves the type unknown when neither header nor !Account names a QIF type", () => {
-    // "GIZMO" is no Monize account type; creating an account under it, or
+    // "GIZMO" is no Troškovnik account type; creating an account under it, or
     // under an assumed CHEQUING, would be a guess the user never made.
     const qif = `!Account
 NMystery

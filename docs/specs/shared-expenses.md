@@ -16,13 +16,13 @@ Its invariants are SE-001 through SE-012 in `docs/system-invariants.md`. The
 implementation plan and its task lists are retired; this document is kept as
 the specification the code is held to, and the items left open are recorded
 under Follow-ups at the end.
-Date: 2026-10-25. Based on Monize `b9ee599b2`.
+Date: 2026-10-25. Based on Troškovnik `b9ee599b2`.
 
 This specification defines the product, financial meaning, screens, data and
 acceptance criteria. The user confirmed both modes: manage expenses for named
 people without accounts, then optionally invite those people to collaborate.
 
-The [research companion](shared-expenses-research.md) records existing Monize
+The [research companion](shared-expenses-research.md) records existing Troškovnik
 capabilities, official Tricount sources and pinned Spliit/SplitPro code references.
 The [UX and document contract](shared-expenses-ux.md) is part of this draft:
 it specifies split editing, files independent of expenses, private publication,
@@ -39,13 +39,13 @@ already reached my accounts?** Starting a group requires names, not invitations,
 bank accounts or accounting configuration.
 
 Example: I pay PLN 300 for dinner for three people. The group shows my cost as
-PLN 100 and my receivable as PLN 200. If I include this in Monize finances, my
+PLN 100 and my receivable as PLN 200. If I include this in Troškovnik finances, my
 bank account decreases by PLN 300, spending increases by PLN 100 and a settlement
 receivable increases by PLN 200. A later PLN 100 repayment increases bank cash
 and decreases that receivable; it does not create income.
 
 The product combines Spliit's simple group entry, SplitPro's people-oriented
-overview and Monize's existing financial ledger. It is a native Monize feature,
+overview and Troškovnik's existing financial ledger. It is a native Troškovnik feature,
 not an embedded upstream application.
 
 ## 2. Proposed release boundary
@@ -63,13 +63,13 @@ may divide its delivery into reviewable PRs with an agreed dependency order.
 | Original currencies and one fixed settlement currency per group | Required | Tricount-like balance reading; rates frozen when accepted. |
 | Suggested repayments, partial payments and payment history | Required | Suggestions reduce transfers; payment records affect balances. |
 | People view across groups; private optional payee links | Required | No implicit merging or settlement across groups. |
-| Existing transaction picker and optional personal-finance posting | Required | The key Monize integration, with preview and duplicate protection. |
-| Receipt photos/PDFs, group files independent of expenses, activity, search/filter, CSV export, archived groups | Required | Reuse Monize upload, scan and preview patterns; publication has explicit scope. |
+| Existing transaction picker and optional personal-finance posting | Required | The key Troškovnik integration, with preview and duplicate protection. |
+| Receipt photos/PDFs, group files independent of expenses, activity, search/filter, CSV export, archived groups | Required | Reuse Troškovnik upload, scan and preview patterns; publication has explicit scope. |
 | In-app notifications and existing optional push delivery | Required for collaboration | Per-group mute and no bank details in shared notifications. |
-| Offline financial edits with later synchronization | Later | Tricount supports this; an installable Monize PWA is not equivalent. |
+| Offline financial edits with later synchronization | Later | Tricount supports this; an installable Troškovnik PWA is not equivalent. |
 | Recurring shared expenses, line-item receipt allocation/OCR | Later | Reuse existing recurrence/document infrastructure only after a separate behavior specification. |
 | Tricount/Spliit/SplitPro/Splitwise import | Later | Requires real exported fixtures and an explicit fidelity contract; no assumption of compatible APIs. |
-| Anonymous public group access, cross-instance federation | Outside first release | Invitees authenticate on the same Monize instance; unregistered friends can remain named participants. |
+| Anonymous public group access, cross-instance federation | Outside first release | Invitees authenticate on the same Troškovnik instance; unregistered friends can remain named participants. |
 | Payment initiation, BLIK/bank links, card/eSIM services | Outside this feature | “Record repayment” means record a fact, not send money. |
 | Automatic netting between groups, pooled household wallets | Later | Group consent and ownership are materially different from individual expenses. |
 
@@ -82,13 +82,13 @@ approval or change a guard, dependency, deployment file or schema.
 
 | Concept | Meaning | Relationship |
 | --- | --- | --- |
-| Monize user | An authenticated account on this instance | May claim one participant per group through an accepted invitation. |
+| Troškovnik user | An authenticated account on this instance | May claim one participant per group through an accepted invitation. |
 | Person | A private, reusable contact in my settlement address book | May map to several group participants and optionally to one of my payees. |
 | Group participant | A stable identity in one group, with a display name | Exists without a login; financial history references its ID, not its name. |
 | Membership | Permission for an authenticated user to access a group | Separate from being named in an expense and from account delegation. |
 | Payer/recipient | Person who actually paid/received external money | Can differ from the author of the record and from its beneficiaries. |
 | Beneficiary | Person assigned a cost or income share | May have paid nothing and may be excluded from another expense. |
-| Bank/cash account | An existing Monize account containing actual movements | Private; an account ID is not a participant ID. |
+| Bank/cash account | An existing Troškovnik account containing actual movements | Private; an account ID is not a participant ID. |
 | Settlement account | Optional managed private account for receivables/payables | Holds the user's accepted group position, not available cash. |
 
 Adding “Anna” creates a group participant and, optionally, a private Person.
@@ -533,7 +533,7 @@ it; accepting `NUMERIC(20,4)` does not authorize unsafe Number arithmetic.
 ### Mixed-currency trip from an existing payment
 
 The maintainer's walkthrough feedback on Discussion #1889 asked for a USD/CAD
-trip that starts from a payment already recorded in Monize. Three people share
+trip that starts from a payment already recorded in Troškovnik. Three people share
 a CAD group. I paid a cabin bill of USD 900 from a USD account holding
 USD 2,000, and that bank row is already in the register with the trip's tag.
 
@@ -610,7 +610,7 @@ Proposed bounds: 50 participants per group, 120 characters for a group/entry tit
 80 for a participant name, 60 for a shared category label, and the existing
 `TRANSACTION_NOTE_MAX_LENGTH` for entry notes. Lists default to 50 rows and cap at
 200; contribution/share arrays cap at the group participant limit. Ordinary dates
-follow Monize's existing calendar-date validation; future expenses remain drafts
+follow Troškovnik's existing calendar-date validation; future expenses remain drafts
 and do not change today's debt. Invitation lifetime is seven days, with explicit
 revoke/reissue. Money input/bridge limits must honor the existing transaction DTO
 limit and reject unsafe numerical conversions; storage precision alone is not a
@@ -806,7 +806,7 @@ requests to invent the behavior during implementation:
    own costs and claims. A links-only alternative is smaller but leaves the bank's
    full debit as personal expense; it must not be marketed as the same capability.
 3. **Authenticated invitations, same instance, no anonymous financial links**:
-   borrow Spliit's ease of entry while retaining Monize's private-account boundary.
+   borrow Spliit's ease of entry while retaining Troškovnik's private-account boundary.
 4. **Online first, with explicit parity gaps**: offline writes, recurring expenses,
    automatic receipt allocation, cross-group settlement and historical import need
    subsequent agreed scope. PWA installation is not offline editing.

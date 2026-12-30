@@ -9,7 +9,7 @@ import type { TableRules } from "./support-backup-rule-kinds";
  * about. The two hashes are a digest of a person's transaction content, so
  * they never leave; both columns are NOT NULL, so they are replaced with a
  * constant of the column's width rather than dropped. A restored support
- * backup then sees every synced group as changed in Monize, which is the safe
+ * backup then sees every synced group as changed in Troškovnik, which is the safe
  * reading: a conflict, never an overwrite.
  */
 const NO_HASH = konst("0".repeat(64));
@@ -42,7 +42,7 @@ export const KMY_SYNC_RULES: Record<string, TableRules> = {
     kmy_transaction_id: keep,
     hash_version: keep,
     source_hash: NO_HASH, // NOT NULL
-    monize_fingerprint: NO_HASH, // NOT NULL
+    troskovnik_fingerprint: NO_HASH, // NOT NULL
     row_count: keep,
     source_deleted_at: keep,
     synced_at: keep,

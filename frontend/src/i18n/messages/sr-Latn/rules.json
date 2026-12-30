@@ -263,7 +263,7 @@
       "splitGuideName2": "interest",
       "loanGuide": "Koristi ovo za bankovno zaduženje kojim se jednim iznosom plaća rata hipoteke ili kredita. U „Ako“ poklopi zaduženje po računu, tekstu primaoca ili opisu. Transakcija postaje podeljena: glavnica se prenosi na račun kredita, a kamata ide u kategoriju kamate, oba obračunata za ratu koju plaća. Savet: isključi automatsko knjiženje na zakazanoj uplati kredita da rata ne bude plaćena dvaput i koristi panel Test pre čuvanja.",
       "loan": {
-        "help": "Poklopljeno zaduženje plaća sledeću ratu kredita koja dospeva blizu njegovog datuma. Monize izračunava glavnicu i kamatu za tu ratu; nikada ne kucaš iznos.",
+        "help": "Poklopljeno zaduženje plaća sledeću ratu kredita koja dospeva blizu njegovog datuma. Troškovnik izračunava glavnicu i kamatu za tu ratu; nikada ne kucaš iznos.",
         "account": "Račun kredita",
         "accountPlaceholder": "Izaberi hipoteku ili kredit...",
         "noLoans": "Nemaš otvoren račun hipoteke ili kredita za poravnanje.",

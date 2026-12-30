@@ -33,7 +33,7 @@ export { BackupDecryptionError };
  */
 
 /**
- * True if `buf` carries the Monize encrypted-backup magic header, in either
+ * True if `buf` carries the Troškovnik encrypted-backup magic header, in either
  * container version. Used so restore can tell whether the upload is a raw gzip
  * backup (legacy) or an encrypted envelope, without trying both code paths.
  */
@@ -70,7 +70,7 @@ export async function encryptBackup(
 }
 
 /**
- * Decrypt a Monize encrypted-backup envelope, whichever container it uses. A
+ * Decrypt a Troškovnik encrypted-backup envelope, whichever container it uses. A
  * wrong password (or any tampering) surfaces as a BackupDecryptionError --
  * callers map this to a prompt-for-password response instead of a transaction
  * failure.
@@ -82,7 +82,7 @@ export async function decryptBackup(
   const version = backupEnvelopeVersion(envelope);
   if (version === null) {
     throw new BackupDecryptionError(
-      "Backup file is not in the encrypted Monize format",
+      "Backup file is not in the encrypted Troškovnik format",
     );
   }
   if (version === VERSION_FRAMED) {

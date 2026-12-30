@@ -19,11 +19,11 @@ touches:
 
 ## Decided
 - The recovery-key reminder's state is `recovery-reminder.json` at the top of the data folder. A "Move data folder" copies only `shell/Local State` out of the Chromium profile folder, so anything else written under `shell/` is left behind by a move.
-- A new top-level file Monize creates goes in OWNED_TOP_LEVEL and gets a matching `Delete` in the uninstaller's moved-folder cleanup; packaging.spec.ts fails until both lists agree.
+- A new top-level file Troškovnik creates goes in OWNED_TOP_LEVEL and gets a matching `Delete` in the uninstaller's moved-folder cleanup; packaging.spec.ts fails until both lists agree.
 
 ## Watch out
 - move.spec.ts "failing to mark the old folder is a warning" fails when jest runs as root (root ignores the read-only folder the spec sets up); run the desktop specs as the `node` user in the container.
 
 In the code:
-- desktop/src/move/layout.ts (movesWithData, OWNED_TOP_LEVEL), desktop/build/installer.nsh (un.MonizeRemoveMovedFolder), desktop/src/packaging.spec.ts
+- desktop/src/move/layout.ts (movesWithData, OWNED_TOP_LEVEL), desktop/build/installer.nsh (un.TroskovnikRemoveMovedFolder), desktop/src/packaging.spec.ts
 - desktop/src/shell/recovery-reminder.ts, desktop/src/recovery-reminder.ts

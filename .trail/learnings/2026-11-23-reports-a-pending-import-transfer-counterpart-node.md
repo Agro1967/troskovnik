@@ -23,5 +23,5 @@ touches:
 ## Tried and ruled out
 - Folding the pending check into the existing `OR fx_leg.linked_transaction_id = t.id` clause: it breaks an existing substring assertion in transfer-rate-sql.spec.ts; a separate `AND (fx_leg.is_split IS TRUE OR <not pending>)` keeps it.
 ## Watch out
-- Integration specs DO run on this worker: `docker run -d -p 55438:5432 -e POSTGRES_USER=monize_user -e POSTGRES_PASSWORD=monize_password mirror.gcr.io/library/postgres:18`, then DATABASE_PORT=55438 npm run pretest:integration and `npx jest --config ./test/jest-integration.json --runInBand <files>`.
+- Integration specs DO run on this worker: `docker run -d -p 55438:5432 -e POSTGRES_USER=troskovnik_user -e POSTGRES_PASSWORD=troskovnik_password mirror.gcr.io/library/postgres:18`, then DATABASE_PORT=55438 npm run pretest:integration and `npx jest --config ./test/jest-integration.json --runInBand <files>`.
 - tsc needs NODE_OPTIONS=--max-old-space-size=4096 here; budget-alert.service.spec.ts fails under the machine's America/Toronto TZ and passes with TZ=UTC.

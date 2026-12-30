@@ -10,9 +10,9 @@ const input = (env: Record<string, string> = {}): AppPathsInput => ({
   desktopRoot: "/repo/desktop",
   homeDir: "/home/a",
 });
-const DEFAULT = "/home/a/.local/share/Monize";
+const DEFAULT = "/home/a/.local/share/Troskovnik";
 const MOVED: DataLocation = {
-  dataDir: "/mnt/big/Monize",
+  dataDir: "/mnt/big/Troskovnik",
   previousDataDir: DEFAULT,
   state: "pending",
   movedAt: "2026-11-13T10:00:00.000Z",
@@ -42,13 +42,13 @@ describe("resolveLaunchPaths", () => {
   it("follows the pointer", () => {
     const launch = resolveLaunchPaths(input(), () => MOVED);
     expect(launch).toMatchObject({ origin: "pointer", location: MOVED });
-    expect(launch.paths.data.pgdata).toBe("/mnt/big/Monize/pgdata");
+    expect(launch.paths.data.pgdata).toBe("/mnt/big/Troskovnik/pgdata");
   });
 
-  it("MONIZE_DATA_DIR wins and the pointer is not even read", () => {
+  it("TROSKOVNIK_DATA_DIR wins and the pointer is not even read", () => {
     const read = jest.fn(() => MOVED);
     const launch = resolveLaunchPaths(
-      input({ MONIZE_DATA_DIR: "/tmp/one-launch" }),
+      input({ TROSKOVNIK_DATA_DIR: "/tmp/one-launch" }),
       read,
     );
     expect(launch).toMatchObject({
@@ -77,7 +77,7 @@ describe("launchVerdict", () => {
       launchVerdict(
         moved,
         "linux",
-        probe({ "/mnt/big/Monize/config.json": "" }),
+        probe({ "/mnt/big/Troskovnik/config.json": "" }),
       ),
     ).toEqual({ kind: "ok" });
   });
@@ -95,7 +95,7 @@ describe("launchVerdict", () => {
   it("refuses a moved folder that is not there, rather than create an empty one", () => {
     expect(
       launchVerdict(moved, "linux", probe({ [`${DEFAULT}/config.json`]: "" })),
-    ).toEqual({ kind: "missing", dataDir: "/mnt/big/Monize", canGoBack: true });
+    ).toEqual({ kind: "missing", dataDir: "/mnt/big/Troskovnik", canGoBack: true });
   });
 
   it("offers no way back once the move was confirmed, or the old copy is gone", () => {
@@ -117,10 +117,10 @@ describe("launchVerdict", () => {
   it("refuses a folder whose data was moved away, however it was reached", () => {
     const note = JSON.stringify({
       version: 1,
-      movedTo: "/mnt/big/Monize",
+      movedTo: "/mnt/big/Troskovnik",
       movedAt: "2026-11-13T10:00:00.000Z",
     });
-    const byHand = resolveLaunchPaths(input({ MONIZE_DATA_DIR: DEFAULT }));
+    const byHand = resolveLaunchPaths(input({ TROSKOVNIK_DATA_DIR: DEFAULT }));
     const files = probe({
       [`${DEFAULT}/moved-elsewhere.json`]: note,
       [`${DEFAULT}/config.json`]: "",
@@ -128,7 +128,7 @@ describe("launchVerdict", () => {
     expect(launchVerdict(byHand, "linux", files)).toEqual({
       kind: "moved-away",
       dataDir: DEFAULT,
-      movedTo: "/mnt/big/Monize",
+      movedTo: "/mnt/big/Troskovnik",
     });
     const lostPointer = resolveLaunchPaths(input(), () => null);
     expect(launchVerdict(lostPointer, "linux", files).kind).toBe("moved-away");

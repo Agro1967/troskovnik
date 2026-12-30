@@ -54,7 +54,7 @@ export async function showRepairFailed(message: string): Promise<void> {
   });
 }
 
-/** What to do next, now that Monize runs on an empty database. */
+/** What to do next, now that Troškovnik runs on an empty database. */
 export async function showRepaired(
   parent: BrowserWindow | null,
   backups: BackupFiles | null,

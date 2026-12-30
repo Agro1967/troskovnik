@@ -28,7 +28,7 @@
     "title": "Pomoć",
     "back": "Nazad",
     "forward": "Napred",
-    "openOnline": "Otvori na monize.net",
+    "openOnline": "Otvori na troskovnik.local",
     "pin": "Zakači panel pomoći da ostane otvoren dok prelaziš sa stranice na stranicu",
     "unpin": "Otkači panel pomoći",
     "expand": "Proširi panel pomoći",
@@ -44,15 +44,15 @@
     },
     "error": {
       "heading": "Pomoć nije mogla da se učita",
-      "body": "Vodič se nije učitao. Pokušaj ponovo ili pročitaj ovu stranicu na monize.net.",
+      "body": "Vodič se nije učitao. Pokušaj ponovo ili pročitaj ovu stranicu na troskovnik.local.",
       "retry": "Pokušaj ponovo"
     },
     "search": "Pretraži vodič",
     "tour": {
       "prompt": "Ova stranica ima vođeni obilazak."
     },
-    "version": "Vodič za Monize {version}",
-    "latestOnline": "Najnoviji vodič je na monize.net"
+    "version": "Vodič za Troškovnik {version}",
+    "latestOnline": "Najnoviji vodič je na troskovnik.local"
   },
   "search": {
     "title": "Pretraži vodič",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Snimak ekrana",
-    "viewScreenshot": "Prikaži snimak ekrana na monize.net",
+    "viewScreenshot": "Prikaži snimak ekrana na troskovnik.local",
     "callout": {
       "note": "Napomena",
       "tip": "Savet",

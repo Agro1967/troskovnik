@@ -19,12 +19,12 @@ describe('ReleaseNotesMarkdown', () => {
     const first = screen.getByRole('link', { name: '#931' });
     expect(first).toHaveAttribute(
       'href',
-      'https://github.com/kenlasko/monize/issues/931',
+      'https://github.com/Agro1967/troskovnik/issues/931',
     );
     expect(first).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('link', { name: '#933' })).toHaveAttribute(
       'href',
-      'https://github.com/kenlasko/monize/issues/933',
+      'https://github.com/Agro1967/troskovnik/issues/933',
     );
   });
 
@@ -36,7 +36,7 @@ describe('ReleaseNotesMarkdown', () => {
   it('opens a guide link in the help panel on a plain click', () => {
     useHelpStore.getState().setGuideAvailable(true);
     render(
-      <ReleaseNotesMarkdown content="See [Budgets](https://www.monize.net/docs/budgets)." />,
+      <ReleaseNotesMarkdown content="See [Budgets](https://www.troskovnik.local/docs/budgets)." />,
     );
     fireEvent.click(screen.getByRole('link', { name: 'Budgets' }));
     expect(useHelpStore.getState().open).toBe(true);
@@ -46,7 +46,7 @@ describe('ReleaseNotesMarkdown', () => {
   it('leaves a modified click on a guide link to the browser', () => {
     useHelpStore.getState().setGuideAvailable(true);
     render(
-      <ReleaseNotesMarkdown content="See [Budgets](https://www.monize.net/docs/budgets)." />,
+      <ReleaseNotesMarkdown content="See [Budgets](https://www.troskovnik.local/docs/budgets)." />,
     );
     fireEvent.click(screen.getByRole('link', { name: 'Budgets' }), { ctrlKey: true });
     expect(useHelpStore.getState().open).toBe(false);
@@ -55,7 +55,7 @@ describe('ReleaseNotesMarkdown', () => {
   it('leaves a non-guide link to the browser', () => {
     useHelpStore.getState().setGuideAvailable(true);
     render(
-      <ReleaseNotesMarkdown content="See [GitHub](https://github.com/kenlasko/monize)." />,
+      <ReleaseNotesMarkdown content="See [GitHub](https://github.com/Agro1967/troskovnik)." />,
     );
     fireEvent.click(screen.getByRole('link', { name: 'GitHub' }));
     expect(useHelpStore.getState().open).toBe(false);

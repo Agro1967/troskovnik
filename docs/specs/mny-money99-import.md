@@ -6,7 +6,7 @@ Specification of how the native Money importer reads a Microsoft Money 97, 98 or
 
 A user with a Microsoft Money 97, 98 or 99 file uploads it to the existing `.mny` wizard and it imports, with no conversion step. Today `readMnyFileHeader` rejects it with `mnyUnsupportedVersion` ("open and save it in Money Plus Sunset").
 
-The community workaround (catrucho/Money-import on GitHub, Python) converts Money 99 into a Sunset file by copying rows into a blank Sunset template, translating codes on the way. Monize does not port the converter: it reads the old file directly and teaches the existing mappers what the Money 99 codes mean. The converter is used only as a source of hypotheses, and every one of them is re-measured below.
+The community workaround (catrucho/Money-import on GitHub, Python) converts Money 99 into a Sunset file by copying rows into a blank Sunset template, translating codes on the way. Troškovnik does not port the converter: it reads the old file directly and teaches the existing mappers what the Money 99 codes mean. The converter is used only as a source of hypotheses, and every one of them is re-measured below.
 
 ## Evidence
 
@@ -43,7 +43,7 @@ The collision is the defect: Money 99's loan-template bit is Plus's VOID bit, an
 
 ### `TRN.act`: a different code table
 
-| Money 99 `act` | Meaning | Monize action | Evidence |
+| Money 99 `act` | Meaning | Troškovnik action | Evidence |
 |---|---|---|---|
 | 0 | Buy | `BUY` | `LOT.htrnBuy`, 3 rows |
 | 1 | Sell | `SELL` | `LOT.htrnSell`, 2 rows |
@@ -88,8 +88,8 @@ The test file's EUR->USD rate is 112 (the author's typo), so cross-currency trad
 ## Decisions (agreed 2026-10-27)
 
 - **D1 Fixture.** The second test file is committed as `backend/src/import/mny/__fixtures__/sample-money99.mny` (1.2 MB, fabricated data), with its author's permission.
-- **D2 Other income / other expenses (`act` 12, 13).** *Superseded for issue #2975; see D3.* Money's cash-companion row imports as an ordinary categorized transaction in the cash account, taking the investment row's category, and no investment transaction is created. Monize has no misc-income action; the QIF importer maps both to `INTEREST`, which records an expense as income. A row with no cash partner stays an `unknownInvestmentAction`.
-- **D3 Employee stock options (`act` 19, 20, 22).** Skipped, each with a `stockOptionNotImported` warning rather than `unknownInvestmentAction`. They move no cash and no shares. *Superseded for issue #2975:* Monize now has an action for each Money investment activity, so `act` 12 and 13 import as `MISC_INCOME` and `MISC_EXPENSE` (D2 above no longer applies) and 19, 20 and 22 as `OPTION_GRANT`, `OPTION_VEST` and `OPTION_EXPIRE`, record-only rows that move no cash or shares (`docs/specs/money-investment-activities.md`).
+- **D2 Other income / other expenses (`act` 12, 13).** *Superseded for issue #2975; see D3.* Money's cash-companion row imports as an ordinary categorized transaction in the cash account, taking the investment row's category, and no investment transaction is created. Troškovnik has no misc-income action; the QIF importer maps both to `INTEREST`, which records an expense as income. A row with no cash partner stays an `unknownInvestmentAction`.
+- **D3 Employee stock options (`act` 19, 20, 22).** Skipped, each with a `stockOptionNotImported` warning rather than `unknownInvestmentAction`. They move no cash and no shares. *Superseded for issue #2975:* Troškovnik now has an action for each Money investment activity, so `act` 12 and 13 import as `MISC_INCOME` and `MISC_EXPENSE` (D2 above no longer applies) and 19, 20 and 22 as `OPTION_GRANT`, `OPTION_VEST` and `OPTION_EXPIRE`, record-only rows that move no cash or shares (`docs/specs/money-investment-activities.md`).
 - **D4 Legacy euro currencies (DEM, ESP, FRF and the rest).** Out of scope until a file shows how Money 99 stores them. The converter relabels them as EUR, saying Money 99 quoted them numerically in euros; neither test file has one.
 
 ## The first real file (2026-10-27)
@@ -101,12 +101,12 @@ The second test file's author imported their own Money 99 file and rebuilt each 
 - **Recording a split rewrites the trades before it.** Between the second and third files the only AMZN change is a second 1:2 split, and every AMZN `TRN_INV.qty` and `LOT.qty` doubled while every `TRN_INV.dPrice` and quote halved. The quantities read are already split-adjusted, so `securitySplitNotApplied` is not raised for a Money 99 file. The splits themselves are recorded in the security's split history (`docs/specs/security-split-history.md`).
 - **Five columns are absent from every Money 99 file** (`CRNC.fHidden`, `CRNC_EXCHG.fHist`, `ACCT.fWatch`, `TRN.hbillHead`, `TRN_INV.amtInt`) and their defaults are what Money 99 means, so they raise no `missingField` warning.
 - **A skipped trade's cash row was lost.** The cash row in the trade's own sleeve was wired to a synthesized counterpart in that same sleeve, netting it to zero; the third file's cash account came out 11.00 short (its two interest rows). Such a row now imports on its own, with the investment row's category.
-- **A trade the file cannot convert takes the market rate.** `CRNC_EXCHG` holds one rate per pair, dated when it was last edited, so a trade of a foreign-quoted security before that date has no rate on or before it (`resolveFxRate`); 101 rows in the real file stayed in the account's currency. `MnyMarketRateService` now looks each pair and date up in Monize's rate history and, for what that lacks, one provider window per pair, and re-parses with the answers (`crossCurrencyTradeMarketRate`). A trade neither source covers still stays unconverted.
+- **A trade the file cannot convert takes the market rate.** `CRNC_EXCHG` holds one rate per pair, dated when it was last edited, so a trade of a foreign-quoted security before that date has no rate on or before it (`resolveFxRate`); 101 rows in the real file stayed in the account's currency. `MnyMarketRateService` now looks each pair and date up in Troškovnik's rate history and, for what that lacks, one provider window per pair, and re-parses with the answers (`crossCurrencyTradeMarketRate`). A trade neither source covers still stays unconverted.
 - **Not changed:** a loan payment with two or more non-principal category legs still leaves the interest category unset (`loanInterestCategoryUnclear`); the third file's split payment names one, so the real file's shape is not yet known. The real file's `act` 12 and 14 rows were reported as `unconfirmedInvestmentAction`, which no Money 99 code raises on `main`.
 
 ## Out of scope
 
-Budgets (Monize does not import them from any `.mny`), stripping a leading `_` from security names (one user's naming habit), the converter's account merge and link options, and a password-protected Money 99 file (the converter's author reports the password encrypts nothing; untested).
+Budgets (Troškovnik does not import them from any `.mny`), stripping a leading `_` from security names (one user's naming habit), the converter's account merge and link options, and a password-protected Money 99 file (the converter's author reports the password encrypts nothing; untested).
 
 ## Follow-ups
 

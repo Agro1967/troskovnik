@@ -1,12 +1,12 @@
-# monize-site
+# troskovnik-site
 
-The marketing / "what is Monize" site and the user documentation at `/docs`. No framework, no
+The marketing / "what is Troškovnik" site and the user documentation at `/docs`. No framework, no
 build step on Cloudflare, no dependencies. The marketing page is three files: `index.html`,
 `assets/css/styles.css`, `assets/js/app.js`. The documentation is described in
 [Documentation](#documentation-docs) below.
 
-* Live app demo: https://demo.monize.net
-* Source: https://github.com/kenlasko/monize
+* Live app demo: https://demo.troskovnik.local
+* Source: https://github.com/Agro1967/troskovnik
 
 ## Run it locally
 
@@ -26,17 +26,17 @@ three options below and leave the folder without one.
 ### Option A - drag and drop (fastest, ~60 seconds)
 
 1. Cloudflare dashboard -> **Workers & Pages** -> **Create** -> **Pages** -> **Upload assets**.
-2. Name the project `monize-site`.
+2. Name the project `troskovnik-site`.
 3. Drag this whole folder onto the upload area (not a zip of the folder - the folder itself).
-4. **Deploy site**. You get `https://monize-site.pages.dev`.
-5. **Custom domains** -> add `monize.net` / `www.monize.net`. If the DNS is already on Cloudflare it wires itself up.
+4. **Deploy site**. You get `https://troskovnik-site.pages.dev`.
+5. **Custom domains** -> add `troskovnik.local` / `www.troskovnik.local`. If the DNS is already on Cloudflare it wires itself up.
 
 ### Option B - Wrangler CLI
 
 ```bash
 npm i -g wrangler
 wrangler login
-wrangler pages deploy . --project-name=monize-site
+wrangler pages deploy . --project-name=troskovnik-site
 ```
 
 ### Option C - Git (auto-deploy on push)
@@ -58,7 +58,7 @@ index.html                     the whole page
 404.html                       friendly not-found page
 _headers                       security headers + revalidate-always caching
 _redirects                     /demo /github /wiki /issues short links
-robots.txt, sitemap.xml        change the domain if it is not monize.net
+robots.txt, sitemap.xml        change the domain if it is not troskovnik.local
 assets/css/styles.css          all styling, light + dark themes
 assets/js/app.js               the home page's behaviour; the content is in index.html
 assets/css/docs.css            documentation layout, on top of styles.css
@@ -189,7 +189,7 @@ readable height on a phone and pans sideways.
 ## Documentation (`/docs`)
 
 The user guide lives in `docs/` as Markdown, one file per page, and is served at
-`https://monize.net/docs/<page>` (`docs/accounts.md` is `/docs/accounts`, `docs/index.md` is
+`https://troskovnik.local/docs/<page>` (`docs/accounts.md` is `/docs/accounts`, `docs/index.md` is
 `/docs/`). It replaced the GitHub wiki so that a change to a feature and the change to its
 documentation land in the same pull request.
 
@@ -270,23 +270,23 @@ shows it, and a feature's page shows its main screen and its main dialog; a chan
 a pictured screen looks retakes its pictures in the same PR. A setting that is one switch, or text
 the page already says, needs no picture. Whole-screen pictures are the 1600x1000 desktop viewport.
 
-**Running them** needs a Monize instance holding the demo data, with rate limits raised, demo
+**Running them** needs a Troškovnik instance holding the demo data, with rate limits raised, demo
 mode off (it renames the sign-in button and adds a banner) and no plain-HTTP warning. The e2e
 stack does all of that, built from the working tree so the pictures show the branch:
 
 ```bash
 # repository root
-printf 'services:\n  backend:\n    environment:\n      DEMO_MODE: "false"\n  frontend:\n    environment:\n      DISABLE_HTTPS_HEADERS: "true"\n' > /tmp/monize-docs.yml
-docker compose -p monize-docs -f docker-compose.e2e.yml -f /tmp/monize-docs.yml up -d --build --wait
+printf 'services:\n  backend:\n    environment:\n      DEMO_MODE: "false"\n  frontend:\n    environment:\n      DISABLE_HTTPS_HEADERS: "true"\n' > /tmp/troskovnik-docs.yml
+docker compose -p troskovnik-docs -f docker-compose.e2e.yml -f /tmp/troskovnik-docs.yml up -d --build --wait
 cd e2e && npm ci
 export BASE_URL=http://localhost:3001
 npm run docs:admin            # first: the first account registered becomes the instance admin
 # the e2e stack skips the demo seed the production entrypoint runs; run it once
-docker compose -p monize-docs -f ../docker-compose.e2e.yml exec -e DEMO_MODE=true backend node dist/database/seed.js
+docker compose -p troskovnik-docs -f ../docker-compose.e2e.yml exec -e DEMO_MODE=true backend node dist/database/seed.js
 npm run docs:screenshots                                          # showcase seed, then every picture, both themes
 npm run docs:screenshots -- docs-screenshots/warranties.spec.ts   # one page's pictures
 npm run docs:screenshots -- -g warranties-list                    # one picture, both themes
-docker compose -p monize-docs -f ../docker-compose.e2e.yml down -v
+docker compose -p troskovnik-docs -f ../docker-compose.e2e.yml down -v
 ```
 
 Three pictures need a setting the e2e stack leaves out. Under the override's `backend`
@@ -315,4 +315,4 @@ The documentation adds about 160 files.
 
 ## Licence
 
-Same spirit as the app: AGPL-3.0. Screenshots and the Monize name belong to the Monize project.
+Same spirit as the app: AGPL-3.0. Screenshots and the Troškovnik name belong to the Troškovnik project.

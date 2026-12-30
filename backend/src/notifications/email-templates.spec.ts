@@ -29,9 +29,9 @@ describe("Email Templates", () => {
     it("renders HTML with the test message", () => {
       const html = testEmailTemplate("Bob");
 
-      expect(html).toContain("Monize Test Email");
+      expect(html).toContain("Troškovnik Test Email");
       expect(html).toContain(
-        "This is a test email from Monize. If you received this, your email notifications are working correctly.",
+        "This is a test email from Troškovnik. If you received this, your email notifications are working correctly.",
       );
     });
 
@@ -70,7 +70,7 @@ describe("Email Templates", () => {
       const html = billReminderTemplate(
         "Alice",
         sampleBills,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Electric Company");
@@ -88,7 +88,7 @@ describe("Email Templates", () => {
           { ...sampleBills[0], amount: 212.5, estimated: true },
           { ...sampleBills[1], amount: null, estimated: true },
         ],
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("$212.50");
@@ -120,7 +120,7 @@ describe("Email Templates", () => {
         const html = billReminderTemplate(
           "Ala",
           polishBill,
-          "https://monize.app",
+          "https://troskovnik.local",
           undefined,
           numberFormatterFor("pl-PL", "pl"),
         );
@@ -135,7 +135,7 @@ describe("Email Templates", () => {
         const html = billReminderTemplate(
           "Alice",
           polishBill,
-          "https://monize.app",
+          "https://troskovnik.local",
           undefined,
           numberFormatterFor("en-US", "pl"),
         );
@@ -147,7 +147,7 @@ describe("Email Templates", () => {
         const html = billReminderTemplate(
           "Ala",
           polishBill,
-          "https://monize.app",
+          "https://troskovnik.local",
           undefined,
           numberFormatterFor("browser", "pl"),
         );
@@ -160,17 +160,17 @@ describe("Email Templates", () => {
       const html = billReminderTemplate(
         "Alice",
         sampleBills,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
-      expect(html).toContain('href="https://monize.app/bills"');
+      expect(html).toContain('href="https://troskovnik.local/bills"');
     });
 
     it("uses plural grammar for multiple bills", () => {
       const html = billReminderTemplate(
         "Alice",
         sampleBills,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("2 upcoming bills");
@@ -182,7 +182,7 @@ describe("Email Templates", () => {
       const html = billReminderTemplate(
         "Alice",
         singleBill,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("1 upcoming bill that needs attention");
@@ -193,7 +193,7 @@ describe("Email Templates", () => {
       const html = billReminderTemplate(
         "Alice",
         sampleBills,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Upcoming Bill Reminder");
@@ -203,7 +203,7 @@ describe("Email Templates", () => {
       const html = billReminderTemplate(
         "Alice",
         sampleBills,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Expense");
@@ -223,7 +223,7 @@ describe("Email Templates", () => {
       const html = billReminderTemplate(
         "Alice",
         incomeBills,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Income");
@@ -234,7 +234,7 @@ describe("Email Templates", () => {
       const html = billReminderTemplate(
         "Alice",
         sampleBills,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain(">Type</th>");
@@ -260,7 +260,7 @@ describe("Email Templates", () => {
       const html = billReminderTemplate(
         "Alice",
         mixedBills,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Expense");
@@ -339,16 +339,16 @@ describe("Email Templates", () => {
     it("includes the resetUrl in the reset button link", () => {
       const html = passwordResetTemplate(
         "Alice",
-        "https://monize.app/reset?token=abc123",
+        "https://troskovnik.local/reset?token=abc123",
       );
 
-      expect(html).toContain('href="https://monize.app/reset?token=abc123"');
+      expect(html).toContain('href="https://troskovnik.local/reset?token=abc123"');
     });
 
     it("includes the name in the greeting", () => {
       const html = passwordResetTemplate(
         "Bob",
-        "https://monize.app/reset?token=xyz",
+        "https://troskovnik.local/reset?token=xyz",
       );
 
       expect(html).toContain("Hi Bob,");
@@ -357,7 +357,7 @@ describe("Email Templates", () => {
     it("includes the expiration notice", () => {
       const html = passwordResetTemplate(
         "Alice",
-        "https://monize.app/reset?token=abc123",
+        "https://troskovnik.local/reset?token=abc123",
       );
 
       expect(html).toContain("This link will expire in 1 hour");
@@ -366,7 +366,7 @@ describe("Email Templates", () => {
     it("includes the safe-to-ignore notice", () => {
       const html = passwordResetTemplate(
         "Alice",
-        "https://monize.app/reset?token=abc123",
+        "https://troskovnik.local/reset?token=abc123",
       );
 
       expect(html).toContain(
@@ -377,7 +377,7 @@ describe("Email Templates", () => {
     it('falls back to "there" when name is empty', () => {
       const html = passwordResetTemplate(
         "",
-        "https://monize.app/reset?token=abc123",
+        "https://troskovnik.local/reset?token=abc123",
       );
 
       expect(html).toContain("Hi there,");
@@ -386,7 +386,7 @@ describe("Email Templates", () => {
     it("includes the Password Reset Request heading", () => {
       const html = passwordResetTemplate(
         "Alice",
-        "https://monize.app/reset?token=abc123",
+        "https://troskovnik.local/reset?token=abc123",
       );
 
       expect(html).toContain("Password Reset Request");
@@ -397,18 +397,18 @@ describe("Email Templates", () => {
     it("includes the verify url in the verify button link", () => {
       const html = emailVerificationTemplate(
         "Alice",
-        "https://monize.app/verify-email?token=abc123",
+        "https://troskovnik.local/verify-email?token=abc123",
       );
 
       expect(html).toContain(
-        'href="https://monize.app/verify-email?token=abc123"',
+        'href="https://troskovnik.local/verify-email?token=abc123"',
       );
     });
 
     it("includes the name in the greeting", () => {
       const html = emailVerificationTemplate(
         "Bob",
-        "https://monize.app/verify-email?token=xyz",
+        "https://troskovnik.local/verify-email?token=xyz",
       );
 
       expect(html).toContain("Hi Bob,");
@@ -417,7 +417,7 @@ describe("Email Templates", () => {
     it('falls back to "there" when name is empty', () => {
       const html = emailVerificationTemplate(
         "",
-        "https://monize.app/verify-email?token=abc123",
+        "https://troskovnik.local/verify-email?token=abc123",
       );
 
       expect(html).toContain("Hi there,");
@@ -426,7 +426,7 @@ describe("Email Templates", () => {
     it("includes the 24-hour expiration notice", () => {
       const html = emailVerificationTemplate(
         "Alice",
-        "https://monize.app/verify-email?token=abc123",
+        "https://troskovnik.local/verify-email?token=abc123",
       );
 
       expect(html).toContain("This link will expire in 24 hours");
@@ -435,7 +435,7 @@ describe("Email Templates", () => {
     it("escapes HTML in the verify url to prevent injection", () => {
       const html = emailVerificationTemplate(
         "Alice",
-        'https://monize.app/verify-email?token="><script>alert(1)</script>',
+        'https://troskovnik.local/verify-email?token="><script>alert(1)</script>',
       );
 
       expect(html).not.toContain("<script>alert(1)</script>");
@@ -446,37 +446,37 @@ describe("Email Templates", () => {
     it("includes the invite url in the set-password button link", () => {
       const html = accountInviteTemplate(
         "Alice",
-        "https://monize.app/reset-password?token=abc123",
+        "https://troskovnik.local/reset-password?token=abc123",
       );
 
       expect(html).toContain(
-        'href="https://monize.app/reset-password?token=abc123"',
+        'href="https://troskovnik.local/reset-password?token=abc123"',
       );
     });
 
     it("includes the name in the greeting", () => {
-      const html = accountInviteTemplate("Bob", "https://monize.app/x");
+      const html = accountInviteTemplate("Bob", "https://troskovnik.local/x");
 
       expect(html).toContain("Hi Bob,");
     });
 
     it('falls back to "there" when name is empty', () => {
-      const html = accountInviteTemplate("", "https://monize.app/x");
+      const html = accountInviteTemplate("", "https://troskovnik.local/x");
 
       expect(html).toContain("Hi there,");
     });
 
     it("mentions that an administrator created the account", () => {
-      const html = accountInviteTemplate("Alice", "https://monize.app/x");
+      const html = accountInviteTemplate("Alice", "https://troskovnik.local/x");
 
-      expect(html).toContain("An administrator has created a Monize account");
+      expect(html).toContain("An administrator has created a Troškovnik account");
       expect(html).toContain("This link will expire in 24 hours");
     });
 
     it("escapes HTML in the name to prevent injection", () => {
       const html = accountInviteTemplate(
         "<script>alert(1)</script>",
-        "https://monize.app/x",
+        "https://troskovnik.local/x",
       );
 
       expect(html).not.toContain("<script>alert(1)</script>");
@@ -531,7 +531,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Monthly Budget Summary");
@@ -539,14 +539,14 @@ describe("Email Templates", () => {
       expect(html).toContain(
         "monthly budget summary for the period that just closed",
       );
-      expect(html).toContain("-- Monize");
+      expect(html).toContain("-- Troškovnik");
     });
 
     it("includes budget name and period label", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Monthly Household");
@@ -557,7 +557,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("$4,000.00");
@@ -574,7 +574,7 @@ describe("Email Templates", () => {
         const html = budgetMonthlySummaryTemplate(
           "Alice",
           [{ ...sampleSummaries[0], totalSpent: percentUsed, percentUsed }],
-          "https://monize.app",
+          "https://troskovnik.local",
         );
         expect(html).toContain(`width: ${width}%;`);
         expect(html).toContain(`${percentUsed.toFixed(1)}% used`);
@@ -601,7 +601,7 @@ describe("Email Templates", () => {
             topCategories: [line],
           },
         ],
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("-$220.00");
@@ -614,7 +614,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("80.0% used");
@@ -624,7 +624,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       // The progress bar div has width set to percentUsed capped at 100%
@@ -644,7 +644,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         overBudgetSummary,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("width: 100%");
@@ -655,7 +655,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Over Budget");
@@ -676,7 +676,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         underBudgetSummary,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).not.toContain("Over Budget");
@@ -686,7 +686,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Top Categories");
@@ -699,7 +699,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Health Score");
@@ -719,7 +719,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         noHealthSummary,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).not.toContain("Health Score");
@@ -729,10 +729,10 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
-      expect(html).toContain('href="https://monize.app/budgets"');
+      expect(html).toContain('href="https://troskovnik.local/budgets"');
       expect(html).toContain("View Budget Dashboard");
     });
 
@@ -740,7 +740,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Hi there,");
@@ -774,7 +774,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         '<script>alert("name")</script>',
         maliciousSummary,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).not.toContain("<script>");
@@ -788,7 +788,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         '<img src=x onerror="alert(1)">',
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).not.toContain("<img");
@@ -815,7 +815,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         multiSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Monthly Household");
@@ -828,7 +828,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         sampleSummaries,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       // Health score of 85 >= 80, so it should use green (#059669)
@@ -847,7 +847,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         mediumHealthSummary,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("#d97706");
@@ -866,7 +866,7 @@ describe("Email Templates", () => {
       const html = budgetMonthlySummaryTemplate(
         "Alice",
         lowHealthSummary,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("#dc2626");
@@ -892,7 +892,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "Alice",
         sampleMortgages,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Hi Alice,");
@@ -902,7 +902,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "Alice",
         sampleMortgages,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Home Mortgage");
@@ -917,7 +917,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "Alice",
         sampleMortgages,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Mortgage Rate Term Reminder");
@@ -927,7 +927,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "Alice",
         sampleMortgages,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("2 mortgages");
@@ -937,7 +937,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "Alice",
         [sampleMortgages[0]],
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("1 mortgage whose current rate term ends soon");
@@ -947,7 +947,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "Alice",
         [{ name: "Home", termEndDate: "2026-04-17", daysUntilRenewal: 1 }],
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("1 day<");
@@ -958,7 +958,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "Alice",
         [{ name: "Urgent", termEndDate: "2026-05-01", daysUntilRenewal: 15 }],
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("#dc2626");
@@ -968,7 +968,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "Alice",
         [{ name: "Soon", termEndDate: "2026-06-15", daysUntilRenewal: 45 }],
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("#d97706");
@@ -978,10 +978,10 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "Alice",
         sampleMortgages,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
-      expect(html).toContain('href="https://monize.app/accounts"');
+      expect(html).toContain('href="https://troskovnik.local/accounts"');
       expect(html).toContain("View Accounts");
     });
 
@@ -989,7 +989,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         "",
         sampleMortgages,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).toContain("Hi there,");
@@ -1005,7 +1005,7 @@ describe("Email Templates", () => {
             daysUntilRenewal: 45,
           },
         ],
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).not.toContain("<script>");
@@ -1016,7 +1016,7 @@ describe("Email Templates", () => {
       const html = mortgageReminderTemplate(
         '<img src=x onerror="alert(1)">',
         sampleMortgages,
-        "https://monize.app",
+        "https://troskovnik.local",
       );
 
       expect(html).not.toContain("<img");
@@ -1162,7 +1162,7 @@ describe("Email Templates", () => {
         { firstName: "Carol", email: "carol@example.com" },
         { firstName: "Dave", email: "dave@example.com" },
       ],
-      appUrl: "https://monize.example",
+      appUrl: "https://troskovnik.example",
     };
 
     it("greets the owner and surfaces the inactivity window", () => {
@@ -1182,7 +1182,7 @@ describe("Email Templates", () => {
 
     it("links to /login on the public app URL", () => {
       const html = emergencyAccessReminderTemplate(baseData);
-      expect(html).toContain('href="https://monize.example/login"');
+      expect(html).toContain('href="https://troskovnik.example/login"');
     });
 
     it("escapes injected HTML in contact data", () => {
@@ -1215,7 +1215,7 @@ describe("Email Templates", () => {
       contactFirstName: "Carol",
       ownerFullName: "Owner One",
       message: "Bank passwords are in the safe.\nCall my lawyer.",
-      claimUrl: "https://monize.example/emergency-access/claim?token=ABC",
+      claimUrl: "https://troskovnik.example/emergency-access/claim?token=ABC",
       expiresAt: new Date("2030-01-01T00:00:00Z"),
     };
 
@@ -1228,7 +1228,7 @@ describe("Email Templates", () => {
     it("renders the claim URL", () => {
       const html = emergencyAccessGrantTemplate(baseData);
       expect(html).toContain(
-        'href="https://monize.example/emergency-access/claim?token=ABC"',
+        'href="https://troskovnik.example/emergency-access/claim?token=ABC"',
       );
     });
 

@@ -10,7 +10,7 @@
  * difference of two dated observations, and a position carried at an old close
  * contributes the same figure to both ends -- until the run in which a new close
  * arrives, which would book the whole catch-up since that old close as one
- * period's market move. That is the 94% "movement" in kenlasko/monize#1391.
+ * period's market move. That is the 94% "movement" in Agro1967/troskovnik#1391.
  *
  * So the baseline records, per held security, the close that valued it and the
  * date that close was struck on. When a close that was already older than the
@@ -18,7 +18,7 @@
  * late price: the baseline is restated at the new close (the jump is removed
  * from the movement and named), and the baseline still advances. Nothing is
  * withheld on account of a carried close, so a holding priced by hand never
- * silences the alert (kenlasko/monize#1435).
+ * silences the alert (Agro1967/troskovnik#1435).
  */
 import { addDaysYMD } from "../common/date-utils";
 import { roundMoney, sumMoney } from "../common/round.util";

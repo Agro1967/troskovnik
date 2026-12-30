@@ -1,3 +1,5 @@
+import type { HelpLanguage } from "../help.constants";
+
 /** One page in the help manifest. */
 export interface HelpPageSummary {
   /** File name of the page in `website/docs/` without `.md`; `index` is the landing page. */
@@ -16,6 +18,8 @@ export interface HelpPageSummary {
 export interface HelpManifest {
   version: string;
   available: boolean;
+  /** Resolved language when one was requested, including the fallback. */
+  language?: HelpLanguage;
   pages: HelpPageSummary[];
 }
 
@@ -51,6 +55,8 @@ export interface HelpImage {
 
 /** Response of `GET /help/pages/:slug`. */
 export interface HelpPage {
+  /** Resolved language when one was requested, including the fallback. */
+  language?: HelpLanguage;
   slug: string;
   title: string;
   group: string;

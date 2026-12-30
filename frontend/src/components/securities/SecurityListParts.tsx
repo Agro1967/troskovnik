@@ -106,7 +106,7 @@ export type SecuritySortField =
 /**
  * Every field this list sorts by, with its position in the tier header's own
  * order. The phone's slim control header renders them all (ISIN only while its column is shown): the chosen field is
- * persisted (`monize-securities-sort-field`, set on the Securities page) and
+ * persisted (`troskovnik-securities-sort-field`, set on the Securities page) and
  * five of the ten columns are invisible at phone width (Exchange and Currency
  * below `sm`, Provider and Source below `md`, ISIN below `lg`), so a header offering fewer would
  * strand a phone on a sort order it can neither see nor undo. Favourite, Status

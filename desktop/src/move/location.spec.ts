@@ -14,8 +14,8 @@ import {
 } from "./location";
 
 const WINDOWS: DataLocation = {
-  dataDir: "D:\\Données\\Monize",
-  previousDataDir: "C:\\Users\\Zoë B\\AppData\\Local\\Monize",
+  dataDir: "D:\\Données\\Troskovnik",
+  previousDataDir: "C:\\Users\\Zoë B\\AppData\\Local\\Troskovnik",
   state: "pending",
   movedAt: "2026-11-13T10:00:00.000Z",
 };
@@ -29,8 +29,8 @@ function ini(lines: readonly string[]): Buffer {
 
 describe("the pointer file", () => {
   it("sits beside the default data folder, not in it", () => {
-    expect(locationFileFor("C:\\Users\\a\\AppData\\Local\\Monize")).toBe(
-      "C:\\Users\\a\\AppData\\Local\\Monize-location.ini",
+    expect(locationFileFor("C:\\Users\\a\\AppData\\Local\\Troskovnik")).toBe(
+      "C:\\Users\\a\\AppData\\Local\\Troskovnik-location.ini",
     );
   });
 
@@ -38,8 +38,8 @@ describe("the pointer file", () => {
     const data = serializeLocation(WINDOWS);
     expect([data[0], data[1]]).toEqual([0xff, 0xfe]);
     expect(data.subarray(2).toString("utf16le")).toBe(
-      "[location]\r\nversion=1\r\ndataDir=D:\\Données\\Monize\r\n" +
-        "previousDataDir=C:\\Users\\Zoë B\\AppData\\Local\\Monize\r\n" +
+      "[location]\r\nversion=1\r\ndataDir=D:\\Données\\Troskovnik\r\n" +
+        "previousDataDir=C:\\Users\\Zoë B\\AppData\\Local\\Troskovnik\r\n" +
         "state=pending\r\nmovedAt=2026-11-13T10:00:00.000Z\r\n",
     );
   });
@@ -67,7 +67,7 @@ describe("the pointer file", () => {
 
   it.each([
     ["version", "2"],
-    ["dataDir", "Monize"],
+    ["dataDir", "Troskovnik"],
     ["dataDir", ""],
     ["previousDataDir", "relative\\path"],
     ["state", "done"],
@@ -75,7 +75,7 @@ describe("the pointer file", () => {
   ])("refuses %s=%s rather than guessing", (key, value) => {
     const values: Record<string, string> = {
       version: "1",
-      dataDir: "D:\\Monize",
+      dataDir: "D:\\Troskovnik",
       previousDataDir: "",
       state: "confirmed",
       movedAt: "2026-11-13T10:00:00.000Z",
@@ -90,10 +90,10 @@ describe("the pointer file", () => {
   });
 
   it("knows which paths the INI format would change", () => {
-    expect(isStorablePath("D:\\Monize data")).toBe(true);
-    expect(isStorablePath(" D:\\Monize")).toBe(false);
-    expect(isStorablePath("/data/monize ")).toBe(false);
-    expect(isStorablePath('"/data/monize"')).toBe(false);
+    expect(isStorablePath("D:\\Troskovnik data")).toBe(true);
+    expect(isStorablePath(" D:\\Troskovnik")).toBe(false);
+    expect(isStorablePath("/data/troskovnik ")).toBe(false);
+    expect(isStorablePath('"/data/troskovnik"')).toBe(false);
     expect(isStorablePath("/data/mon\nize")).toBe(false);
     expect(isStorablePath("")).toBe(false);
   });
@@ -101,12 +101,12 @@ describe("the pointer file", () => {
   describe("on disk", () => {
     let dir: string;
     beforeEach(() => {
-      dir = mkdtempSync(join(tmpdir(), "monize-location-"));
+      dir = mkdtempSync(join(tmpdir(), "troskovnik-location-"));
     });
     afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
     const posixLocation: DataLocation = {
-      dataDir: "/mnt/big/Monize",
+      dataDir: "/mnt/big/Troskovnik",
       previousDataDir: null,
       state: "confirmed",
       movedAt: "2026-11-13T10:00:00.000Z",
@@ -117,13 +117,13 @@ describe("the pointer file", () => {
     });
 
     it("writes and reads back", async () => {
-      const file = join(dir, "Monize-location.ini");
+      const file = join(dir, "Troskovnik-location.ini");
       await writeLocation(file, posixLocation);
       expect(readLocationSync(file, "linux")).toEqual(posixLocation);
     });
 
     it("stops on a damaged pointer, naming the file", () => {
-      const file = join(dir, "Monize-location.ini");
+      const file = join(dir, "Troskovnik-location.ini");
       writeFileSync(file, "garbage");
       expect(() => readLocationSync(file, "linux")).toThrow(file);
     });

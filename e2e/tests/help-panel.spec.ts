@@ -4,14 +4,14 @@ import { test, expect } from '../fixtures';
 test.use({ launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] } });
 
 // A page prefetches the guide's manifest when its header mounts, and a click
-// before the answer arrives is left to the link (monize.net), by design: the
+// before the answer arrives is left to the link (troskovnik.local), by design: the
 // choice is made synchronously at click time. Go to the page and wait for the
 // manifest, so the click that follows is the one a reader makes a moment later.
 //
 // Only this document's read counts. The page being left asks for the manifest
 // too, and while a slow navigation is under way that answer arrives first; a
 // new document starts with the answer unknown, so waiting on the old read lets
-// the click through early and it opens monize.net.
+// the click through early and it opens troskovnik.local.
 async function gotoWithGuideKnown(page: Page, path: string) {
   let committed = false;
   const onNavigated = (frame: Frame) => {
@@ -79,7 +79,7 @@ test.describe('Help panel', () => {
       .poll(() => img.evaluate((el: HTMLImageElement) => (el.complete ? el.naturalWidth : 0)))
       .toBeGreaterThan(0);
     // A picture that shows in the panel needs no link to the same picture online.
-    await expect(panel.getByRole('link', { name: 'View screenshot on monize.net' })).toHaveCount(0);
+    await expect(panel.getByRole('link', { name: 'View screenshot on troskovnik.local' })).toHaveCount(0);
   });
 
   test('an internal link navigates inside the panel, and Back returns', async ({
@@ -100,14 +100,14 @@ test.describe('Help panel', () => {
     await expect(panel.getByRole('heading', { level: 2, name: 'Budgets', exact: true })).toBeVisible();
   });
 
-  test('Escape closes the panel, and the icon is still a link to monize.net', async ({
+  test('Escape closes the panel, and the icon is still a link to troskovnik.local', async ({
     authedPage: page,
   }) => {
     await gotoWithGuideKnown(page, '/budgets');
     const help = page.getByRole('link', { name: 'Help for this page' });
 
-    // The icon is still a link to the same page on monize.net.
-    await expect(help).toHaveAttribute('href', 'https://www.monize.net/docs/budgets');
+    // The icon is still a link to the same page on troskovnik.local.
+    await expect(help).toHaveAttribute('href', 'https://www.troskovnik.local/docs/budgets');
 
     await help.click();
     const panel = page.getByRole('complementary', { name: 'Help' });
@@ -134,14 +134,14 @@ test.describe('Help panel', () => {
     expect(page.url()).toMatch(/\/institutions$/);
   });
 
-  test('a Ctrl-click goes to monize.net in a new tab and leaves the panel closed', async ({
+  test('a Ctrl-click goes to troskovnik.local in a new tab and leaves the panel closed', async ({
     authedPage: page,
     context,
   }) => {
     // Nothing may reach the network: record the request the new tab makes and
     // refuse it.
     const requested: string[] = [];
-    await context.route('https://www.monize.net/**', (route) => {
+    await context.route('https://www.troskovnik.local/**', (route) => {
       requested.push(route.request().url());
       return route.abort();
     });
@@ -153,7 +153,7 @@ test.describe('Help panel', () => {
     await page.getByRole('link', { name: 'Help for this page' }).click({ modifiers: ['Control'] });
     await popup;
 
-    await expect.poll(() => requested).toContain('https://www.monize.net/docs/budgets');
+    await expect.poll(() => requested).toContain('https://www.troskovnik.local/docs/budgets');
     await expect(page.getByRole('complementary', { name: 'Help' })).toBeHidden();
     expect(page.url()).toMatch(/\/budgets$/);
   });

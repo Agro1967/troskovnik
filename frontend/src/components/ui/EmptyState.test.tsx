@@ -57,7 +57,7 @@ describe('EmptyState', () => {
       />,
     );
     const link = screen.getByRole('link', { name: 'How this works' });
-    expect(link).toHaveAttribute('href', 'https://www.monize.net/docs/budgets');
+    expect(link).toHaveAttribute('href', 'https://www.troskovnik.local/docs/budgets');
     expect(screen.getByRole('button', { name: 'New Budget' })).toBeInTheDocument();
   });
 });

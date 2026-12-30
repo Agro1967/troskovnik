@@ -54,6 +54,16 @@
       "mirrors": "backend/Dockerfile: COPY --from=builder /app/help ./help"
     },
     {
+      "from": "website/docs/sr-Latn",
+      "to": "backend/help/sr-Latn",
+      "mirrors": "backend/Dockerfile: COPY --from=builder /app/help ./help"
+    },
+    {
+      "from": "website/docs/sr-Cyrl",
+      "to": "backend/help/sr-Cyrl",
+      "mirrors": "backend/Dockerfile: COPY --from=builder /app/help ./help"
+    },
+    {
       "kind": "help-images",
       "from": "website/docs/images",
       "to": "backend/help/images",
@@ -114,15 +124,15 @@
     {
       "kind": "desktop",
       "platform": "darwin",
-      "from": "desktop/build/monizeTemplate.png",
-      "to": "shell/monizeTemplate.png",
+      "from": "desktop/build/troskovnikTemplate.png",
+      "to": "shell/troskovnikTemplate.png",
       "mirrors": "none: desktop-only; the menu bar icon on macOS, in the one colour macOS recolours to suit the bar (src/shell/icon.ts)"
     },
     {
       "kind": "desktop",
       "platform": "darwin",
-      "from": "desktop/build/monizeTemplate@2x.png",
-      "to": "shell/monizeTemplate@2x.png",
+      "from": "desktop/build/troskovnikTemplate@2x.png",
+      "to": "shell/troskovnikTemplate@2x.png",
       "mirrors": "none: desktop-only; the same icon for a Retina display, which Electron finds by its name"
     },
     {

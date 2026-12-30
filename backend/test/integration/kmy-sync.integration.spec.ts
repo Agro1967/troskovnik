@@ -16,7 +16,7 @@ import { useKmyImportHarness } from "../helpers/kmy-import-harness";
 /**
  * The KMyMoney sync against a real database (docs/specs/kmymoney-sync.md
  * section 11): a second upload of the same file adds what is new, updates what
- * KMyMoney changed and Monize did not, reports the rest, deletes nothing, and
+ * KMyMoney changed and Troškovnik did not, reports the rest, deletes nothing, and
  * writes nothing twice. The figures are the spec's worked example (5.5), not
  * the importer's output.
  */
@@ -199,9 +199,9 @@ describe("kmy sync (integration)", () => {
 
   it("applies the worked example of spec 5.5: one new, one updated, one deleted in KMyMoney, one unchanged", async () => {
     await h.runKmy(bytes(book(FIRST)));
-    // A Monize edit KMyMoney did not touch: kept silently (row 3).
+    // A Troškovnik edit KMyMoney did not touch: kept silently (row 3).
     await dataSource.query(
-      `UPDATE transactions SET description = 'edited in Monize'
+      `UPDATE transactions SET description = 'edited in Troškovnik'
         WHERE user_id = $1 AND amount = -45`,
       [userId],
     );
@@ -237,7 +237,7 @@ describe("kmy sync (integration)", () => {
         row.description,
       ]),
     ).toEqual([
-      ["2026-11-02", -45, "edited in Monize"],
+      ["2026-11-02", -45, "edited in Troškovnik"],
       ["2026-11-05", -125.4, null],
       ["2026-11-10", 2000, null],
       ["2026-11-15", -60, null],
@@ -267,7 +267,7 @@ describe("kmy sync (integration)", () => {
     expect(await h.balanceOf("Chequing")).toBeCloseTo(1769.6, 4);
   });
 
-  it("keeps Monize's version of a row both sides changed, reports it once and acknowledges it", async () => {
+  it("keeps Troškovnik's version of a row both sides changed, reports it once and acknowledges it", async () => {
     await h.runKmy(bytes(book(FIRST)));
     await dataSource.query(
       `UPDATE transactions SET amount = -121 WHERE user_id = $1 AND amount = -120`,
@@ -280,7 +280,7 @@ describe("kmy sync (integration)", () => {
         counts: { new: 1, updated: 0, conflicts: 1, deletedInKmy: 1 },
         conflicts: [
           {
-            reason: "changedInMonize",
+            reason: "changedInTroskovnik",
             date: "2026-11-05",
             amount: -121,
             kmyDate: "2026-11-05",
@@ -301,7 +301,7 @@ describe("kmy sync (integration)", () => {
     expect(await h.balanceOf("Chequing")).toBeCloseTo(1774, 4);
   });
 
-  it("reports a reconciled row and a row deleted in Monize as conflicts, and a Monize status change as a Monize edit", async () => {
+  it("reports a reconciled row and a row deleted in Troškovnik as conflicts, and a Troškovnik status change as a Troškovnik edit", async () => {
     // KMyMoney marked T2 reconciled, so the import wrote it RECONCILED.
     const reconciled: Row[] = [
       FIRST[0],
@@ -329,9 +329,9 @@ describe("kmy sync (integration)", () => {
       .map((row) => row.reason)
       .sort();
     expect(reasons).toEqual([
-      "changedInMonize",
-      "deletedInMonize",
-      "reconciledInMonize",
+      "changedInTroskovnik",
+      "deletedInTroskovnik",
+      "reconciledInTroskovnik",
     ]);
     expect(sync.result).toMatchObject({
       kmySync: { counts: { conflicts: 3, updated: 0, new: 0 } },
@@ -360,7 +360,7 @@ describe("kmy sync (integration)", () => {
     expect(await h.balanceOf("Chequing")).toBeCloseTo(-45, 4);
 
     // Made VOID in KMyMoney is not a status KMyMoney has; a reconcile flag is.
-    // A row KMyMoney marks reconciled is RECONCILED in Monize and then never
+    // A row KMyMoney marks reconciled is RECONCILED in Troškovnik and then never
     // rewritten (row 6).
     const reconciled: Row[] = [
       FIRST[0],
@@ -382,7 +382,7 @@ describe("kmy sync (integration)", () => {
     });
   });
 
-  it("reads a payee rename as no Monize edit, and a payee merge as one (4.5)", async () => {
+  it("reads a payee rename as no Troškovnik edit, and a payee merge as one (4.5)", async () => {
     const withPayee: Row[] = FIRST.map((row) =>
       row.n === 2 ? { ...row, payee: "P000001" } : row,
     );
@@ -406,7 +406,7 @@ describe("kmy sync (integration)", () => {
       kmySync: { counts: { updated: 1, conflicts: 0 } },
     });
 
-    // A merge points the row at another payee: a Monize edit.
+    // A merge points the row at another payee: a Troškovnik edit.
     const [{ id: other }]: { id: string }[] = await dataSource.query(
       `INSERT INTO payees (user_id, name) VALUES ($1, 'Utilities') RETURNING id`,
       [userId],
@@ -422,7 +422,7 @@ describe("kmy sync (integration)", () => {
     expect(afterMerge.result).toMatchObject({
       kmySync: {
         counts: { updated: 0, conflicts: 1 },
-        conflicts: [{ reason: "changedInMonize" }],
+        conflicts: [{ reason: "changedInTroskovnik" }],
       },
     });
   });
@@ -456,7 +456,7 @@ describe("kmy sync (integration)", () => {
     expect(splits.map((row) => Number(row.amount))).toEqual([-130, -50]);
   });
 
-  it("writes a mapped account's new rows in the Monize account's currency, whatever the wizard sends (6.4)", async () => {
+  it("writes a mapped account's new rows in the Troškovnik account's currency, whatever the wizard sends (6.4)", async () => {
     // First import: Chequing (ordinal 6) imported as EUR.
     await h.runKmy(bytes(book(FIRST)), {
       accounts: [{ handle: 6, include: true, currencyOverride: "EUR" }],
@@ -642,14 +642,14 @@ describe("kmy sync (integration)", () => {
       ).toEqual(sync.counts);
     });
 
-    it("turns an update the preview showed into a conflict when Monize changes the row before the commit (5.1)", async () => {
+    it("turns an update the preview showed into a conflict when Troškovnik changes the row before the commit (5.1)", async () => {
       await h.runKmy(bytes(book(FIRST)));
       expect((await preview(book(SECOND))).sync.counts).toMatchObject({
         updated: 1,
         conflicts: 0,
       });
 
-      // Edited in Monize after the preview and before the start.
+      // Edited in Troškovnik after the preview and before the start.
       await dataSource.query(
         `UPDATE transactions SET description = 'paid early' WHERE user_id = $1 AND amount = -120`,
         [userId],
@@ -658,7 +658,7 @@ describe("kmy sync (integration)", () => {
       expect(job.result).toMatchObject({
         kmySync: {
           counts: { updated: 0, conflicts: 1 },
-          conflicts: [{ reason: "changedInMonize" }],
+          conflicts: [{ reason: "changedInTroskovnik" }],
         },
       });
       expect(

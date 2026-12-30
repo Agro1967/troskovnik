@@ -58,6 +58,34 @@ describe("HelpService against the repository's website/docs", () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["sr-Latn", "Budžeti"],
+    ["sr-Cyrl", "Буџети"],
+  ])(
+    "serves every %s translation using the original anchor IDs",
+    (lang, title) => {
+      const manifest = service.getManifest(lang);
+
+      expect(manifest.language).toBe(lang);
+      expect(manifest.pages.map(({ slug }) => slug)).toEqual(slugs);
+      expect(service.getPage("budgets", lang)?.title).toBe(title);
+      expect(service.search(title, { lang }).results).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ page: "budgets", pageTitle: title }),
+        ]),
+      );
+
+      for (const slug of slugs) {
+        const page = service.getPage(slug, lang);
+        const source = service.getPage(slug);
+        expect(page?.language).toBe(lang);
+        expect(page?.toc.map(({ id, depth }) => ({ id, depth }))).toEqual(
+          source?.toc.map(({ id, depth }) => ({ id, depth })),
+        );
+      }
+    },
+  );
+
   it("matches the markdown headings to the toc ids", () => {
     const page = service.getPage("budgets");
 
@@ -72,7 +100,7 @@ describe("HelpService against the repository's website/docs", () => {
   });
   /**
    * The website's `<img>` tags for the guide's screenshots on a page, by
-   * picture: what a reader of monize.net sees, and so what the panel shows.
+   * picture: what a reader of troskovnik.local sees, and so what the panel shows.
    */
   function websitePictures(slug: string) {
     const html = fs.readFileSync(path.join(DOCS, `${slug}.html`), "utf-8");
@@ -185,7 +213,7 @@ describe("HelpService against the repository's website/docs", () => {
       ["how do I undo a split?", "transactions", "creating-a-split"],
     ])("%j answers %s#%s with its text and link", (query, page, section) => {
       const answer = service.getLlmHelp(query);
-      const url = `https://www.monize.net/docs/${page}#${section}`;
+      const url = `https://www.troskovnik.local/docs/${page}#${section}`;
       const hit = answer.sections.find((s) => s.url === url);
 
       expect(answer.available).toBe(true);

@@ -13,7 +13,7 @@ touches:
 ---
 
 ## Decided
-- A desktop spec that creates real files under the system temp folder passes `process.platform` and the host `path` module to the code under test. A spec over literal paths (`/a/Monize`, `C:\Monize`) with no filesystem access may pass `"linux"`, `"win32"` and `path.posix` / `path.win32` explicitly, and should, so both platforms' rules are proven on the Linux runner.
+- A desktop spec that creates real files under the system temp folder passes `process.platform` and the host `path` module to the code under test. A spec over literal paths (`/a/Troškovnik`, `C:\Troškovnik`) with no filesystem access may pass `"linux"`, `"win32"` and `path.posix` / `path.win32` explicitly, and should, so both platforms' rules are proven on the Linux runner.
 - A fixture's temp root is resolved with `realpathSync.native` before use.
 
 ## Watch out

@@ -70,7 +70,7 @@ describe('EmployeeOptionsPanel', () => {
     renderPanel();
     expect(screen.getByRole('link', { name: 'Learn more' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/investments#employee-stock-options',
+      'https://www.troskovnik.local/docs/investments#employee-stock-options',
     );
   });
 

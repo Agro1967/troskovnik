@@ -132,8 +132,8 @@ export function buildConsentExpiringNotification(
     severity: consentReminderSeverity(threshold),
     title: `${institutionName}: bank access ends ${within}`,
     message:
-      `Your consent for Monize to read ${institutionName} ends on ` +
-      `${localValidUntil}. Renew the connection in Monize to keep syncing.`,
+      `Your consent for Troškovnik to read ${institutionName} ends on ` +
+      `${localValidUntil}. Renew the connection in Troškovnik to keep syncing.`,
     data: {
       connectionId: connection.connectionId,
       institutionName,
@@ -160,8 +160,8 @@ export function buildConsentExpiredNotification(
     severity: NotificationSeverity.CRITICAL,
     title: `${institutionName}: bank access has ended`,
     message:
-      `Your consent for Monize to read ${institutionName} has ended. ` +
-      "Renew the connection in Monize to resume syncing.",
+      `Your consent for Troškovnik to read ${institutionName} has ended. ` +
+      "Renew the connection in Troškovnik to resume syncing.",
     data: {
       connectionId: connection.connectionId,
       institutionName,
@@ -208,14 +208,14 @@ export interface BankSyncImportedFacts extends BankConnectionFacts {
   /** How many bank accounts of the connection synced. */
   accounts: number;
   /**
-   * The Monize accounts the notice opens the Transactions page on: the ones the
+   * The Troškovnik accounts the notice opens the Transactions page on: the ones the
    * sync imported into, else every one it synced (`importedAccountIds`).
    */
   accountIds: readonly string[];
 }
 
 /**
- * The Monize accounts an import notice is about: those a synced bank account
+ * The Troškovnik accounts an import notice is about: those a synced bank account
  * imported into, else, when nothing was imported, every one that synced. Each
  * once, in the order the sync reached them.
  */
@@ -374,7 +374,7 @@ export function notificationAccountLabel(
 
 /**
  * The failure code a notification carries. A provider that rejects the
- * application credentials (`unauthorized`) and credentials Monize cannot read
+ * application credentials (`unauthorized`) and credentials Troškovnik cannot read
  * (`credentials`) are one repair for the reader, so they are one code.
  */
 export function notificationFailureCode(code: string): string {

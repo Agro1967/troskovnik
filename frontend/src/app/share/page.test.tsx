@@ -118,7 +118,7 @@ const VIEWER_ID = 'user-1';
 
 function signIn(id: string | null) {
   useAuthStore.setState({
-    user: id ? ({ id, email: 'reader@monize.test' } as User) : null,
+    user: id ? ({ id, email: 'reader@troskovnik.test' } as User) : null,
     isAuthenticated: id !== null,
   });
 }
@@ -300,7 +300,7 @@ describe('share review screen', () => {
 
     await renderPage();
 
-    expect(await screen.findByText(/did not reach monize/i)).toBeInTheDocument();
+    expect(await screen.findByText(/did not reach troskovnik/i)).toBeInTheDocument();
     // Nothing is read from the stash on this path: there is nothing in it.
     expect(mocks.readSharedBundle).not.toHaveBeenCalled();
   });

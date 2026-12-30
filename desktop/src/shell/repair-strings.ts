@@ -4,59 +4,59 @@
  * own file only for size.
  */
 export const REPAIR_TEXT = {
-  splashTitle: "The database is damaged",
+  splashTitle: "Baza podataka je oštećena",
   splashDetail:
-    "Monize cannot open its database. Nothing has been deleted. Choose " +
-    "Repair to see which backup there is and to start again from it.",
+    "Troškovnik ne može da otvori svoju bazu podataka. Ništa nije obrisano. Izaberite " +
+    "Popravi da vidite koja rezervna kopija postoji i da počnete ponovo od nje.",
   /** The last move's old folder is still there: going back comes first. */
   splashDetailGoBack:
-    "Monize cannot open the database in the folder your data was moved to. " +
-    "Nothing has been deleted. Go back to the previous folder when Monize " +
-    "asks; choose Retry to be asked again.",
-  button: "Repair...",
+    "Troškovnik ne može da otvori bazu podataka u fascikli u koju su premešteni vaši podaci. " +
+    "Ništa nije obrisano. Vratite se na prethodnu fasciklu kada Troškovnik " +
+    "pita; izaberite Pokušaj ponovo da vas pita ponovo.",
+  button: "Popravi...",
 
-  confirmTitle: "Start again with a new database?",
+  confirmTitle: "Početi ispočetka sa novom bazom podataka?",
   confirmDetail: (backup: string) =>
-    "Monize puts the damaged database aside and starts with an empty one. " +
-    "You then sign up again and restore your data from a backup.\n\n" +
+    "Troškovnik odlaže oštećenu bazu podataka i počinje sa praznom. " +
+    "Zatim se ponovo registrujete i vraćate podatke iz rezervne kopije.\n\n" +
     `${backup}\n\n` +
-    "Nothing is deleted: the damaged database stays in the data folder, so it " +
-    "can still be looked at later.",
+    "Ništa se ne briše: oštećena baza podataka ostaje u fascikli sa podacima, pa " +
+    "može da se pogleda i kasnije.",
   newestBackup: (file: string, users: number) =>
-    `Newest automatic backup:\n${file}\n\n` +
-    "Anything entered after it will be missing. If it is encrypted, you need " +
-    "the password you had when it was made." +
+    `Najnovija automatska rezervna kopija:\n${file}\n\n` +
+    "Sve što je uneto posle nje nedostajaće. Ako je šifrovana, potrebna vam je " +
+    "lozinka koju ste imali kada je napravljena." +
     (users > 1
-      ? ` There are backups for ${users} users; each restores their own.`
+      ? ` Postoje rezervne kopije za ${users} korisnika; svako vraća svoju.`
       : ""),
   noBackup: (folder: string) =>
-    `Monize found no complete automatic backup in ${folder}. Unless you have ` +
-    "a backup somewhere else, choose Cancel and ask for help first.",
-  confirmStart: "Start with a new database",
+    `Troškovnik nije našao nijednu potpunu automatsku rezervnu kopiju u ${folder}. Ako nemate ` +
+    "rezervnu kopiju na drugom mestu, izaberite Otkaži i prvo potražite pomoć.",
+  confirmStart: "Počni sa novom bazom podataka",
 
-  failedTitle: "The damaged database could not be put aside",
+  failedTitle: "Oštećena baza podataka nije mogla da se odloži",
 
-  doneTitle: "Monize is running with a new, empty database",
+  doneTitle: "Troškovnik radi sa novom, praznom bazom podataka",
   doneDetail: (backup: string | null, aside: string, lanWasOn: boolean) =>
-    "To bring your data back:\n\n" +
-    "1. Sign up again. The first account becomes the administrator.\n" +
-    "2. Open Settings, Backup & Restore, and choose Restore from Backup.\n" +
-    `3. Choose ${backup === null ? "your backup file" : `this file:\n${backup}`}\n\n` +
+    "Da biste vratili svoje podatke:\n\n" +
+    "1. Ponovo se registrujte. Prvi nalog postaje administrator.\n" +
+    "2. Otvorite Podešavanja, Rezervne kopije i vraćanje, pa izaberite Vrati iz rezervne kopije.\n" +
+    `3. Izaberite ${backup === null ? "svoj fajl rezervne kopije" : `ovaj fajl:\n${backup}`}\n\n` +
     (lanWasOn
-      ? "Other devices on your network can no longer connect. Turn that on " +
-        "again only after you have signed up: the first person to sign up " +
-        "becomes the administrator.\n\n"
+      ? "Drugi uređaji na vašoj mreži više ne mogu da se povežu. Ponovo to uključite " +
+        "tek pošto se registrujete: prva osoba koja se registruje " +
+        "postaje administrator.\n\n"
       : "") +
-    `The damaged database is now in:\n${aside}`,
-  showBackup: "Show the backup file",
+    `Oštećena baza podataka je sada u:\n${aside}`,
+  showBackup: "Prikaži fajl rezervne kopije",
 
   syncedTitle: (service: string) =>
-    `Your Monize data is in a folder that ${service} keeps in sync`,
+    `Vaši podaci Troškovnika su u fascikli koju ${service} sinhronizuje`,
   syncedDetail: (dir: string, service: string) =>
-    `${dir}\n\n${service} copies the database's files one at a time while they ` +
-    "change, which can damage the database so that Monize no longer starts. " +
-    "Move the data to a folder that is not synced. To keep a copy in " +
-    `${service}, copy the backup files there instead.`,
-  syncedMove: "Move data folder...",
-  syncedLater: "Not now",
+    `${dir}\n\n${service} kopira fajlove baze podataka jedan po jedan dok se ` +
+    "menjaju, što može da ošteti bazu tako da Troškovnik više ne može da se pokrene. " +
+    "Premestite podatke u fasciklu koja se ne sinhronizuje. Da biste zadržali kopiju u " +
+    `${service}, umesto toga tamo kopirajte fajlove rezervnih kopija.`,
+  syncedMove: "Premesti fasciklu sa podacima...",
+  syncedLater: "Ne sada",
 } as const;

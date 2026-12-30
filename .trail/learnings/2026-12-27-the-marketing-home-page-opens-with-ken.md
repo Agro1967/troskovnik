@@ -17,7 +17,7 @@ touches:
 ---
 
 ## Decided
-On 2026-12-26 Ken asked for a new first section on the marketing home page. Ken did not like its look, and wanted it to show the overall functionality and to say that Monize replaces Quicken as well as Microsoft Money. So the headline names both, the picture is the whole dashboard, and a row of functions sits under it on the first screen. The Money import's balance check moved to the section about switching.
+On 2026-12-26 Ken asked for a new first section on the marketing home page. Ken did not like its look, and wanted it to show the overall functionality and to say that Troškovnik replaces Quicken as well as Microsoft Money. So the headline names both, the picture is the whole dashboard, and a row of functions sits under it on the first screen. The Money import's balance check moved to the section about switching.
 
 ## Tried and ruled out
 - Leading with the balance check: it proves the import, but it reads as a table of zeros and leaves Quicken users out.

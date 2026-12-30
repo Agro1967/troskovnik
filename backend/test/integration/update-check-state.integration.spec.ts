@@ -32,7 +32,7 @@ describe("update check window (real PostgreSQL)", () => {
 
   const RELEASE = {
     tag_name: "v99.0.0",
-    name: "Monize 99.0.0",
+    name: "Troškovnik 99.0.0",
     html_url: "https://example.test/releases/99",
     published_at: "2026-01-01T00:00:00Z",
     draft: false,

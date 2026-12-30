@@ -11,9 +11,9 @@ plan keeps only what the spec does not: the ground truth the tests assert and th
 
 ## Goal
 
-A person who keeps using KMyMoney uploads their whole `.kmy` file again whenever they like. Monize
+A person who keeps using KMyMoney uploads their whole `.kmy` file again whenever they like. Troškovnik
 recognises it by its `kmm-id`, adds the transactions it has not seen, updates the ones KMyMoney changed
-that nobody changed in Monize, reports the rest, and deletes nothing (issue #2977).
+that nobody changed in Troškovnik, reports the rest, and deletes nothing (issue #2977).
 
 ## Ground truth
 
@@ -24,7 +24,7 @@ importer's output. The two rows below are not in the spec; the worked example's 
 | Scenario | Expected |
 |---|---|
 | `sample-synthetic.xml` imported, then uploaded again unchanged | second job: every count 0 except `unchanged`; balances identical |
-| Spec 5.5 with T...002 edited to -121.00 in Monize first | Chequing 1774.00 (= 1835.00 - 1.00 - 60.00); one `changedInMonize` conflict; a third upload reports nothing |
+| Spec 5.5 with T...002 edited to -121.00 in Troškovnik first | Chequing 1774.00 (= 1835.00 - 1.00 - 60.00); one `changedInTroskovnik` conflict; a third upload reports nothing |
 
 ## Reviewed decisions (allowlist and guard entries this plan adds)
 

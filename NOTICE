@@ -1,0 +1,4 @@
+Troškovnik is a fork of Monize (https://github.com/kenlasko/monize), which is
+licensed under the GNU Affero General Public License version 3 (see LICENSE).
+This fork modifies the original: Serbian translation (Latin and Cyrillic),
+the RSD currency, NBS exchange rates and Serbian bank statement import.

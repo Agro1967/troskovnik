@@ -19,7 +19,7 @@ touches:
 ---
 
 ## Decided
-The "Getting the most out of Monize" tour now visits each feature (Settings > Payee Lookup, the payee and category forms, New Transaction, Rules). Review of that change found four traps, each now handled:
+The "Getting the most out of Troškovnik" tour now visits each feature (Settings > Payee Lookup, the payee and category forms, New Transaction, Rules). Review of that change found four traps, each now handled:
 - A step takes one `requires`. Payee Lookup needed "owner" and "not the demo", so a combined requirement `ownerSettings` was added rather than a list of requirements.
 - A step's `anchorTimeoutMs` replaces the engine's 10s post-navigation wait. A short timeout plus `fallbackWhenMissing` on a step that navigates loses the race with a slow page load (Settings shows a full-page spinner first). Use the short timeout only for anchors whose absence is a known state, such as a form that cannot open without an account.
 - A dialog the reader opens during a tour step sits at z-50, under the tour overlay (z-60), unless the Modal is `elevated`.

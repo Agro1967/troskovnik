@@ -149,7 +149,8 @@
     byId("never").hidden = !view.prompting;
   }
 
-  const bridge = (window as unknown as { monizeBackup?: Bridge }).monizeBackup;
+  const bridge = (window as unknown as { troskovnikBackup?: Bridge })
+    .troskovnikBackup;
   if (bridge === undefined) return;
 
   async function refresh(): Promise<void> {

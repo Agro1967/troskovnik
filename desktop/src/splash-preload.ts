@@ -2,17 +2,17 @@ import { contextBridge, ipcRenderer, IpcRendererEvent } from "electron";
 
 /**
  * The splash page's preload: four channels and nothing else. The page gets
- * `window.monizeSplash` with `onView`, `retry`, `repair` and `quit`; it never sees
+ * `window.troskovnikSplash` with `onView`, `retry`, `repair` and `quit`; it never sees
  * `ipcRenderer` itself. Sandboxed, so the channel names are a copy of
  * `shell/splash-channels.ts`, held equal by `splash-preload.spec.ts`.
  */
 
-export const SPLASH_API_NAME = "monizeSplash";
+export const SPLASH_API_NAME = "troskovnikSplash";
 export const SPLASH_CHANNELS = {
-  view: "monize-splash:view",
-  retry: "monize-splash:retry",
-  repair: "monize-splash:repair",
-  quit: "monize-splash:quit",
+  view: "troskovnik-splash:view",
+  retry: "troskovnik-splash:retry",
+  repair: "troskovnik-splash:repair",
+  quit: "troskovnik-splash:quit",
 } as const;
 
 export interface SplashApi {

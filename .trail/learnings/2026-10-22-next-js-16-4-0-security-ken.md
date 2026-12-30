@@ -1,5 +1,5 @@
 ---
-title: Next.js 16.4.0 security insight on monize
+title: Next.js 16.4.0 security insight on troskovnik
 author: Ken
 date: 2026-10-22
 branch: main

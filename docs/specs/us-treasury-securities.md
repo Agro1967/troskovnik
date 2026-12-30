@@ -7,7 +7,7 @@ uses are specified in `docs/specs/bond-marketable-primitives.md`; adding a
 country follows `docs/backend/bond-adapters.md`, whose section 7 this document
 supersedes.
 
-Origin: discussion kenlasko/monize#1908. The author asked for Treasury bills; a
+Origin: discussion Agro1967/troskovnik#1908. The author asked for Treasury bills; a
 reply asked for every US Treasury security. This adapter covers every security
 Treasury sells at auction (bills, notes, bonds, TIPS, FRNs), shipped in PR
 #2024 (merge 66d89ae2e), and the savings bonds (I and EE), shipped in PR #2896

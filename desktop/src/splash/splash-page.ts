@@ -106,8 +106,8 @@ function render(view: SplashViewData): void {
 }
 
 function start(): void {
-  const bridge = (window as unknown as { monizeSplash?: SplashBridge })
-    .monizeSplash;
+  const bridge = (window as unknown as { troskovnikSplash?: SplashBridge })
+    .troskovnikSplash;
   if (bridge === undefined) return;
   byId("retry").addEventListener("click", () => bridge.retry());
   byId("repair").addEventListener("click", () => bridge.repair());

@@ -22,7 +22,7 @@ touches:
 ---
 
 ## Decided
-- Issue #3076 (Ken): a persisted switch on its own row (localStorage `monize-reports-income-vs-expenses-include-realized`) adds realized capital gains and losses to the Income vs Expenses report; the dashboard widget has the same option in its server-stored widget config (`includeRealizedGains`). With it on, the account picker offers investment accounts.
+- Issue #3076 (Ken): a persisted switch on its own row (localStorage `troskovnik-reports-income-vs-expenses-include-realized`) adds realized capital gains and losses to the Income vs Expenses report; the dashboard widget has the same option in its server-stored widget config (`includeRealizedGains`). With it on, the account picker offers investment accounts.
 - The server answers it: `includeRealizedGains` on GET /built-in-reports/income-vs-expenses. `BuiltInReportsService` reads the sales from `InvestmentTransactionsService.getRealizedGains` (same replay as the Realized Gains report, resolves a brokerage's linked cash account) and passes them to `IncomeReportsService` as `realizedSales`; `withRealizedResult` folds per-period gains / losses / totalResult as FxAggregates and window totals that are null while any sale's gain is unknown.
 - A sale has no category group, so a category-group filter or the By group view does not ask for realized gains, and a hint beside the switch says so.
 - A categorized trading fee on a sale is both an expense and inside the realized gain (INV-CHARGE-006). The total result is NOT netted for it; the existing TradingChargesNote under the cards discloses the overlap.

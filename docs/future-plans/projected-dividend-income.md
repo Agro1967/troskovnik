@@ -13,7 +13,7 @@ specification `docs/financial-calculation-contract.md` section 9 asks for.
 
 ## 1. Where this comes from, and what is true today
 
-Every dividend surface Monize has looks backwards over the ledger:
+Every dividend surface Troškovnik has looks backwards over the ledger:
 `DividendIncomeReport`, `DividendYieldGrowthReport` (which infers a payment
 frequency from the gaps between past dividends, in the browser),
 `InvestmentIncomePanel`, and the `dividends` field of `SecurityDetailService`.

@@ -31,7 +31,7 @@ codec tests; they contain no real personal financial data.
 `sample-money99.mny` is a Money 99 (Spanish locale) file with fabricated data, built by
 the author of the community converter
 [catrucho/Money-import](https://github.com/catrucho/Money-import) and contributed
-to Monize with their permission. It is the only Jet 3 fixture: banking rows, a
+to Troškovnik with their permission. It is the only Jet 3 fixture: banking rows, a
 split, transfers, a loan with its payment history, scheduled bills, a voided row,
 one row of every investment action Money 99 offers short of interest and short
 sales, and employee stock option events. Money 99's own account list for it is
@@ -76,7 +76,7 @@ Its trades are numbered as Money 99's are, not as Money Plus's
 (`model/mny-money2000.ts`), and the split rewrote the earlier fund purchase in
 place (3.125 at 32.00 became 6.25 at 16.00), as Money 99 does.
 
-`sample-cd-redemption.mny` was purpose-built for Monize with synthetic data and
+`sample-cd-redemption.mny` was purpose-built for Troškovnik with synthetic data and
 contains no personal financial data. Its "Sample 3-month CD" activity is a
 5,000 purchase, three reinvested-interest
 transactions of 20 each, and a 5,061 redemption comprising 5,060 of proceeds
@@ -99,7 +99,7 @@ integration suite assert: Test Brokerage A (Cash) 19,798.05, B (Cash)
 TSTK and no option, B and C nothing; the grant has 75 options outstanding.
 
 `sample-moneyplus-regression.mny` was built in Money Plus Sunset by rvenunes for
-[discussion #3337](https://github.com/kenlasko/monize/discussions/3337) with
+[discussion #3337](https://github.com/Agro1967/troskovnik/discussions/3337) with
 fictional accounts, securities and amounts, its base currency BRL with accounts
 in BRL and USD. It holds 25 of Money Plus's activities over stocks, indexes,
 funds, money market funds, CDs, bonds and options, trades paid from and into
@@ -141,11 +141,11 @@ crashed the PR #192 proof of concept, and it is the fixture that guards
 The five `money20*.mny` files are Apache License 2.0, Copyright the
 jackcess-encrypt authors. See <https://www.apache.org/licenses/LICENSE-2.0>.
 They are retained here under that licence. `sample-cd-redemption.mny` is part of
-Monize and is licensed under the repository's AGPL-3.0-only licence, as is
+Troškovnik and is licensed under the repository's AGPL-3.0-only licence, as is
 `sample-money99.mny`, `sample-money99-investments.mny` and
 `sample-moneyplus-options.mny`, contributed for that purpose.
 `sample-moneyplus-regression.mny` and its two reports are held under the same
-licence, offered by their author in discussion #3337 for Monize's regression
+licence, offered by their author in discussion #3337 for Troškovnik's regression
 suite. `sample-money2000-de.mny` and `sample-money2000-de-investments.mny`
 were attached to issue #2975 by their author for debugging and regression
 testing, and are held under the same licence.

@@ -7,124 +7,124 @@ import { systemWords } from "./system-words";
  */
 
 const FIREWALL_WINDOWS =
-  "Windows may ask whether to allow Monize through its firewall: allow it " +
-  "on private networks. On a standard Windows account, that needs an " +
-  "administrator's password.";
+  "Windows će možda pitati da li da dozvoli Troškovniku prolaz kroz zaštitni " +
+  "zid: dozvoli ga na privatnim mrežama. Na običnom Windows nalogu za to je " +
+  "potrebna lozinka administratora.";
 const FIREWALL_MAC =
-  "macOS may ask whether Monize may find devices on your local network, and " +
-  "whether it may accept incoming network connections: allow both.";
+  "macOS će možda pitati sme li Troškovnik da traži uređaje na tvojoj lokalnoj " +
+  "mreži i sme li da prima dolazne mrežne veze: dozvoli oba.";
 
 export function lanTextFor(platform: NodeJS.Platform) {
   const { computer, trayIcon, trayMenu } = systemWords(platform);
   return {
-    trayAccess: "Allow other devices on my network",
-    traySetup: "Set up another device...",
+    trayAccess: "Dozvoli drugim uređajima na mojoj mreži",
+    traySetup: "Podesi drugi uređaj...",
 
-    enableTitle: "Allow other devices on your network?",
+    enableTitle: "Dozvoliti drugim uređajima na tvojoj mreži?",
     enableMessage:
-      "Phones, tablets and other computers on your home network will be able " +
-      "to open Monize and sign in with your Monize account. Nothing outside " +
-      "your home network can connect, and every connection is encrypted.",
+      "Telefoni, tableti i drugi računari na tvojoj kućnoj mreži moći će da " +
+      "otvore Troškovnik i prijave se svojim Troškovnik nalogom. Niko van " +
+      "kućne mreže ne može da se poveže, a svaka veza je šifrovana.",
     enableDetail:
       `${platform === "darwin" ? FIREWALL_MAC : FIREWALL_WINDOWS}\n\n` +
-      "Each device trusts Monize once, by installing Monize's certificate; the " +
-      `next window shows how. A device can reach Monize only while ${computer} is ` +
-      "on and Monize is running.",
-    enableAllow: "Allow",
-    cancel: "Cancel",
+      "Svaki uređaj veruje Troškovniku jednom, instaliranjem Troškovnikovog " +
+      "sertifikata; sledeći prozor pokazuje kako. Uređaj može da dođe do " +
+      `Troškovnika samo dok je ${computer} uključen i dok Troškovnik radi.`,
+    enableAllow: "Dozvoli",
+    cancel: "Otkaži",
 
-    failedTitle: "Monize could not open itself to your network",
+    failedTitle: "Troškovnik se nije mogao otvoriti prema tvojoj mreži",
     failedDetail:
-      `Monize keeps working on ${computer} as before. The logs say what happened; ` +
-      `you can try again from ${trayIcon}.`,
+      "Troškovnik i dalje radi kao i ranije. Dnevnici pokazuju šta se desilo; " +
+      `ponovo možeš da pokušaš ovde: ${trayIcon}.`,
 
-    setupTitle: "Set up another device",
+    setupTitle: "Podesi drugi uređaj",
     setupIntro:
-      "Do this once on each phone, tablet or computer you want to use Monize on. " +
-      `The device must be on the same network as ${computer}.`,
-    stepCertificate: "1. Install Monize's certificate on the device",
+      "Uradi ovo jednom na svakom telefonu, tabletu ili računaru na kome želiš da koristiš Troškovnik. " +
+      "Uređaj mora biti na istoj mreži na kojoj je i Troškovnik.",
+    stepCertificate: "1. Instaliraj Troškovnikov sertifikat na uređaj",
     stepCertificateBody:
-      "Scan this code with the device's camera and download the file, or save " +
-      "the certificate and send it to the device yourself. It lets the device " +
-      `check that it is talking to ${computer}; it cannot be used for any website ` +
-      "on the internet.",
-    saveCertificate: "Save certificate...",
+      "Skeniraj ovaj kôd kamerom uređaja i preuzmi datoteku, ili sačuvaj " +
+      "sertifikat i sam ga pošalji na uređaj. Pomoću njega uređaj proverava " +
+      "da razgovara sa pravim Troškovnikom; ne može se koristiti ni za jedan sajt " +
+      "na internetu.",
+    saveCertificate: "Sačuvaj sertifikat...",
     fingerprint:
-      "Fingerprint (SHA-256), to compare with what the device shows:",
-    platformsHeading: "Installing it",
+      "Otisak (SHA-256), da ga uporediš sa onim što prikazuje uređaj:",
+    platformsHeading: "Kako se instalira",
     platforms: [
       {
-        name: "iPhone and iPad",
+        name: "iPhone i iPad",
         steps:
-          "Open the downloaded file from Settings (Profile Downloaded) and " +
-          "install it. Then turn it on under Settings > General > About > " +
-          "Certificate Trust Settings.",
+          "Otvori preuzetu datoteku iz Podešavanja (Profil preuzet) i " +
+          "instaliraj je. Zatim je uključi u Podešavanja > Opšte > Informacije > " +
+          "Podešavanja poverenja sertifikata.",
       },
       {
         name: "Android",
         steps:
-          "Open Settings and search for “CA certificate” (usually under " +
-          "Security > Encryption & credentials > Install a certificate), then " +
-          "choose the downloaded monize-root.crt. Chrome then trusts it. " +
-          "Firefox needs one more setting: in Firefox, open Settings > About " +
-          "Firefox and tap the Firefox logo five times, then go back to " +
-          "Settings > Secret Settings, turn on “Use third party CA " +
-          "certificates”, and close and reopen Firefox.",
+          "Otvori Podešavanja i potraži „CA certificate“ (obično pod " +
+          "Bezbednost > Šifrovanje i akreditivi > Instaliraj sertifikat), pa " +
+          "izaberi preuzeti troskovnik-root.crt. Chrome mu tada veruje. " +
+          "Firefox traži još jedno podešavanje: u Firefoxu otvori Podešavanja > O " +
+          "Firefoxu i pet puta dodirni Firefox logotip, pa se vrati na " +
+          "Podešavanja > Tajna podešavanja, uključi „Use third party CA " +
+          "certificates“, a zatim zatvori i ponovo otvori Firefox.",
       },
       {
         name: "Windows",
         steps:
-          "Open the file and choose Install Certificate, Current User, then " +
-          "Trusted Root Certification Authorities. Firefox keeps its own list: " +
-          "import the file in its settings under Certificates.",
+          "Otvori datoteku i izaberi Install Certificate, Current User, pa " +
+          "Trusted Root Certification Authorities. Firefox ima sopstveni spisak: " +
+          "uvezi datoteku u njegovim podešavanjima pod Certificates.",
       },
       {
         name: "Mac",
         steps:
-          "Open the file to add it to Keychain Access, then open it there and " +
-          "set Trust to Always Trust.",
+          "Otvori datoteku da bi se dodala u Keychain Access, pa je tamo otvori i " +
+          "postavi Trust na Always Trust.",
       },
     ],
-    stepOpen: "2. Open Monize on the device",
+    stepOpen: "2. Otvori Troškovnik na uređaju",
     stepOpenBody:
-      "Scan this code, or type the first address into the device's browser. " +
-      "Sign in as usual; from the browser's menu you can then install Monize " +
-      "as an app.",
-    otherAddresses: "If that address does not open, try one of these:",
-    warningHeading: "If the browser warns that the connection is not secure",
+      "Skeniraj ovaj kôd ili ukucaj prvu adresu u pregledač uređaja. " +
+      "Prijavi se kao i obično; iz menija pregledača zatim možeš da instaliraš " +
+      "Troškovnik kao aplikaciju.",
+    otherAddresses: "Ako se ta adresa ne otvara, probaj neku od ovih:",
+    warningHeading: "Ako pregledač upozori da veza nije bezbedna",
     warningBody:
-      "Do not choose “Accept the risk”, “Proceed” or “Continue to the site”. " +
-      "The warning means the device does not trust Monize's certificate yet: " +
-      "go back to step 1 and finish installing it. A browser you let past the " +
-      "warning remembers that, and keeps calling Monize not secure even after " +
-      "the certificate is installed.",
+      "Ne biraj „Prihvati rizik“, „Nastavi“ niti „Idi na sajt“. " +
+      "Upozorenje znači da uređaj još ne veruje Troškovnikovom sertifikatu: " +
+      "vrati se na korak 1 i završi instalaciju. Pregledač kome dozvoliš da " +
+      "prođe upozorenje to pamti i nastavlja da Troškovnik naziva nebezbednim " +
+      "čak i kad je sertifikat instaliran.",
     warningRecovery:
-      "Already let it past? Clear all of that browser's data, then open the " +
-      "address again. On Android: Settings > Apps > the browser > Storage > " +
-      "Clear storage. The browser's own “Clear browsing data” is not always " +
-      "enough. Clearing storage also removes the browser's bookmarks, open " +
-      "tabs and saved passwords on that device, unless they are synced.",
+      "Već si dozvolio prolaz? Obriši sve podatke tog pregledača, pa ponovo " +
+      "otvori adresu. Na Androidu: Podešavanja > Aplikacije > pregledač > " +
+      "Skladište > Obriši skladište. Pregledačevo „Obriši podatke pregledanja“ " +
+      "nije uvek dovoljno. Brisanje skladišta uklanja i obeleživače, otvorene " +
+      "kartice i sačuvane lozinke pregledača na tom uređaju, osim ako su sinhronizovani.",
     noMdnsName: (reason: string) =>
-      `The name monize.local could not be set up on this network (${reason}), so use an address below.`,
-    replaceHeading: `If ${computer} was compromised`,
+      `Ime troskovnik.local nije moglo da se podesi na ovoj mreži (${reason}), zato koristi neku od adresa ispod.`,
+    replaceHeading: `Ako je ${computer} bio kompromitovan`,
     replaceBody:
-      "Replacing the certificate makes every device you have set up stop " +
-      "trusting Monize until you install the new one on it.",
-    replaceButton: "Replace certificate...",
+      "Zamenom sertifikata svaki uređaj koji si podesio prestaje da veruje " +
+      "Troškovniku dok na njega ne instaliraš novi.",
+    replaceButton: "Zameni sertifikat...",
 
-    replaceTitle: "Replace Monize's certificate?",
+    replaceTitle: "Zameniti Troškovnikov sertifikat?",
     replaceMessage:
-      "Every device you have set up stops trusting Monize until you install " +
-      `the new certificate on it. Do this only if ${computer} was compromised, or ` +
-      "if you no longer trust a device that has the old one.",
-    replaceConfirm: "Replace",
+      "Svaki uređaj koji si podesio prestaje da veruje Troškovniku dok na njega " +
+      `ne instaliraš novi sertifikat. Uradi ovo samo ako je ${computer} bio kompromitovan, ili ` +
+      "ako više ne veruješ uređaju koji ima stari.",
+    replaceConfirm: "Zameni",
 
-    saveTitle: "Save Monize's certificate",
-    saveFileName: "monize-root.crt",
-    saveFilter: "Certificate",
+    saveTitle: "Sačuvaj Troškovnikov sertifikat",
+    saveFileName: "troskovnik-root.crt",
+    saveFilter: "Sertifikat",
     notRunning:
-      "Other devices cannot reach Monize right now. Turn on “Allow other " +
-      `devices on my network” in ${trayMenu}.`,
+      "Drugi uređaji trenutno ne mogu da dođu do Troškovnika. Uključi „Dozvoli " +
+      `drugim uređajima na mojoj mreži“. Opcija je ovde: ${trayMenu}.`,
   } as const;
 }
 

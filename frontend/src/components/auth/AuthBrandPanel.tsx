@@ -18,7 +18,7 @@ export const AUTH_BRAND_SLIDES = [
 ] as const;
 
 /** The index of the slide shown last. A cookie: localStorage is pinned before login. */
-export const AUTH_BRAND_SLIDE_COOKIE = 'monize-auth-slide';
+export const AUTH_BRAND_SLIDE_COOKIE = 'troskovnik-auth-slide';
 
 /** How soon after a panel goes away a new one still counts as the same visit. */
 const SAME_VISIT_MS = 1000;
@@ -76,9 +76,9 @@ export function AuthBrandPanel({ showScreenshot = false }: AuthBrandPanelProps) 
       <Guilloche className="ui-auth-guilloche pointer-events-none absolute hidden" />
       <div className="ui-auth-brand-mark relative flex items-center gap-3">
         <span className="ui-auth-brand-puck flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1">
-          <Image src="/icons/monize-logo-transparent.svg" alt="" width={32} height={32} priority />
+          <Image src="/icons/troskovnik-logo-transparent.svg" alt="" width={32} height={32} priority />
         </span>
-        <span className="text-xl font-bold tracking-tight">Monize</span>
+        <span className="text-xl font-bold tracking-tight">Troškovnik</span>
       </div>
       <div className="relative mt-12 max-w-xl xl:mt-16">
         <p className="ui-auth-brand-title text-3xl font-extrabold leading-tight tracking-tight xl:text-4xl">

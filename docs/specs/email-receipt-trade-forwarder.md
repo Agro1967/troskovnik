@@ -13,7 +13,7 @@ once).
 
 ## 1. Problem
 
-Two people's brokerage emails can arrive in one Monize mailbox, and Monize
+Two people's brokerage emails can arrive in one Troškovnik mailbox, and Troškovnik
 cannot tell whose account a trade belongs to. The broker prints "Account: RRSP"
 for both, and an account rule can match only that text and the trade's
 currency.
@@ -40,7 +40,7 @@ X-Forwarded-For: sandi@example.com shared-mailbox@example.com
 
 and leaves From, Subject and Date as the sender wrote them. The first address is
 the Gmail account that forwarded the email. Headers from one email per person,
-checked on 2026-12-18, both followed this pattern. Monize did not store the
+checked on 2026-12-18, both followed this pattern. Troškovnik did not store the
 header before this change.
 
 A profile whose rules hold no `forwardedBy` and no `ignore` behaves as it did.
@@ -66,13 +66,13 @@ A profile whose rules hold no `forwardedBy` and no `ignore` behaves as it did.
    or a profile with no rules.
 6. **The header must be for this mailbox.** A header counts only when its last
    address is the mailbox's own login (`autoForwarderOf`). A login with no `@`
-   (Gmail accepts `monizemorley` for `monizemorley@gmail.com`) is only a name, so
+   (Gmail accepts `troskovnikmorley` for `troskovnikmorley@gmail.com`) is only a name, so
    it is compared with the part of the header's address before the `@`; a login
    that is a whole address must match the whole address. A header
    for another mailbox, no header, or a first part that is no address gives no
    forwarder. **Forwarding through more than one person is not supported.** An
    email with more than one `X-Forwarded-For` header, or a header that lists
-   more than two addresses, records no forwarder, and Monize chooses no account
+   more than two addresses, records no forwarder, and Troškovnik chooses no account
    for it: no rule with `forwardedBy` applies and the default account is not
    used (a rule without `forwardedBy` still applies, as to any email). Choose
    the mailbox as the forwarding address in every person's Gmail directly.
@@ -105,7 +105,7 @@ A profile whose rules hold no `forwardedBy` and no `ignore` behaves as it did.
 
 Examples 1 to 7 use these four rules, in this order:
 
-| Account text | Forwarded by | Monize account |
+| Account text | Forwarded by | Troškovnik account |
 |---|---|---|
 | RRSP | dan@example.com | Dan RRSP |
 | RRSP | sandi@example.com | Sandi RRSP |
@@ -226,7 +226,7 @@ extra one first.
   for an email someone forwarded by hand (`forwarded_by`), and, when there is
   none, for the automatic forwarder (`auto_forwarded_by`). The rules only look at
   the automatic one.
-- **Forwarding through more than one person** is not supported. Monize records
+- **Forwarding through more than one person** is not supported. Troškovnik records
   no forwarder and chooses no account for such an email (rule 6); it waits for
   you. Have every person forward straight to the mailbox.
 - **The AI chat does not show the forwarder.** The review inbox shows who
@@ -241,7 +241,7 @@ extra one first.
   `forwardedBy` address and ignore rule unchanged; check the rules after any
   revision all the same.
 
-## 6. What changes in Monize
+## 6. What changes in Troškovnik
 
 | Part | Change |
 |---|---|

@@ -87,7 +87,7 @@ describe("DesktopShellService", () => {
 
     const backup = {
       userId: ADMIN,
-      filename: "monize-backup-daily-2026-12-28.mzbe",
+      filename: "troskovnik-backup-daily-2026-12-28.mzbe",
       complete: true,
       fingerprint: "f",
     };

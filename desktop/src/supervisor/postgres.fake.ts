@@ -84,12 +84,12 @@ export function createWorld(
   const path = pathFor(platform);
   const home =
     platform === "win32"
-      ? "C:\\Users\\First Last\\AppData\\Local\\Monize"
-      : "/home/first last/.local/share/Monize";
+      ? "C:\\Users\\First Last\\AppData\\Local\\Troškovnik"
+      : "/home/first last/.local/share/Troškovnik";
   const resources =
     platform === "win32"
-      ? "C:\\Program Files\\Monize\\resources\\postgres\\bin"
-      : "/opt/Monize/resources/postgres/bin";
+      ? "C:\\Program Files\\Troškovnik\\resources\\postgres\\bin"
+      : "/opt/Troškovnik/resources/postgres/bin";
   let clock = Date.parse("2026-11-13T10:00:00.000Z");
   let nextPid = 5000;
 
@@ -98,9 +98,9 @@ export function createWorld(
       binDir: resources,
       dataDir: path.join(home, "pgdata"),
       port: 5433,
-      superuser: "monize",
+      superuser: "troskovnik",
       password: PASSWORD,
-      database: "monize",
+      database: "troskovnik",
       serverLogFile: path.join(home, "logs", "postgres.log"),
       log: (line) => world.logs.push(line),
       onStatus: (status) => world.statuses.push(status),

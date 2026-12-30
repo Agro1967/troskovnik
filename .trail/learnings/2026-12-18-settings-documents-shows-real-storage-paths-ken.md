@@ -17,7 +17,7 @@ touches:
 
 ## Decided
 - Ken (2026-12-18): the Settings > Documents library lists every file a user uploaded, and the Path column shows the real location (host or container path for the local provider, s3://bucket/key for S3) only to administrators. Other users see the provider name (Database / Local folder / S3) with no path.
-- Ken (2026-12-18): docker-compose dev and prod now pass ATTACHMENT_HOST_DIR into the backend environment (same default as the volume mount, ./monize/attachments) so the page can show the host path. The backend only displays it; nothing reads or writes there.
+- Ken (2026-12-18): docker-compose dev and prod now pass ATTACHMENT_HOST_DIR into the backend environment (same default as the volume mount, ./troskovnik/attachments) so the page can show the host path. The backend only displays it; nothing reads or writes there.
 - The library routes are session-only (@NoPat), because they list shared-group and shared-entry names that every shared-expenses route refuses to a personal access token.
 - Summary bases: by type and by attached-to count documents (a visible file plus its scan original, bytes include the original); by storage location counts every stored file, originals included, because an original can sit in another backend mid-relocation.
 

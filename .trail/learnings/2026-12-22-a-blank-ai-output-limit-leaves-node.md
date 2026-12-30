@@ -19,7 +19,7 @@ touches:
 ---
 
 ## Decided
-- A blank "Max output tokens" field means 4096 for every provider except Ollama and Ollama Cloud. Monize never sent those a limit, so they get one only when somebody sets it (Ken's choice on #3211).
+- A blank "Max output tokens" field means 4096 for every provider except Ollama and Ollama Cloud. Troškovnik never sent those a limit, so they get one only when somebody sets it (Ken's choice on #3211).
 - The column has no CHECK, like the other budget columns: the range lives in the DTO, and an out-of-range stored value reads as the default. A CHECK would make restoring such a row fail.
 - Insights, forecast and trivia leave the size out so the answering provider's limit applies, per attempt. Calls with a small fixed answer name theirs, and no budget raises or lowers it.
 - A request over 4096 tokens runs under one abort at the provider call budget, because job leases are sized from that value.

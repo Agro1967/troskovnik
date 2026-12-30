@@ -1,13 +1,13 @@
 {
   "test": {
-    "subject": "Monize probni imejl",
-    "heading": "Monize probni imejl",
+    "subject": "Troškovnik probni imejl",
+    "heading": "Troškovnik probni imejl",
     "greeting": "Zdravo {{ name }},",
-    "body": "Ovo je probni imejl od Monize. Ako ste ga primili, vaša imejl obaveštenja rade ispravno."
+    "body": "Ovo je probni imejl od Troškovnik. Ako ste ga primili, vaša imejl obaveštenja rade ispravno."
   },
   "billReminder": {
-    "subjectOne": "Monize: 1 predstojeći račun zahteva pažnju",
-    "subjectMany": "Monize: predstojećih računa koji zahtevaju pažnju: {{ count }}",
+    "subjectOne": "Troškovnik: 1 predstojeći račun zahteva pažnju",
+    "subjectMany": "Troškovnik: predstojećih računa koji zahtevaju pažnju: {{ count }}",
     "heading": "Podsetnik o predstojećem računu",
     "greeting": "Zdravo {{ name }},",
     "introOne": "Imate 1 predstojeći račun koji zahteva pažnju:",
@@ -25,8 +25,8 @@
     "button": "Pogledaj račune i uplate"
   },
   "mortgageReminder": {
-    "subject": "Monize: 1 period hipotekarne stope uskoro ističe",
-    "subjectPlural": "Monize: periodi hipotekarne stope koji uskoro ističu: {{ count }}",
+    "subject": "Troškovnik: 1 period hipotekarne stope uskoro ističe",
+    "subjectPlural": "Troškovnik: periodi hipotekarne stope koji uskoro ističu: {{ count }}",
     "heading": "Podsetnik o periodu hipotekarne stope",
     "greeting": "Zdravo {{ name }},",
     "introOne": "Imate 1 hipoteku čiji tekući period stope uskoro ističe. Obratite se kreditoru pre isteka da dogovorite sledeću stopu ili obnovu:",
@@ -45,8 +45,8 @@
     "info": "Informacija"
   },
   "budgetAlertImmediate": {
-    "subject": "Monize: Upozorenje - {{ title }}",
-    "subjectPlural": "Monize: upozorenja koja zahtevaju pažnju: {{ count }}",
+    "subject": "Troškovnik: Upozorenje - {{ title }}",
+    "subjectPlural": "Troškovnik: upozorenja koja zahtevaju pažnju: {{ count }}",
     "heading": "Upozorenje",
     "greeting": "Zdravo {{ name }},",
     "intro": "Vaš budžet zahteva pažnju:",
@@ -56,7 +56,7 @@
     "button": "Pogledaj budžet"
   },
   "budgetWeeklyDigest": {
-    "subject": "Monize: Vaš nedeljni pregled budžeta",
+    "subject": "Troškovnik: Vaš nedeljni pregled budžeta",
     "heading": "Nedeljni pregled budžeta",
     "greeting": "Zdravo {{ name }},",
     "intro": "Evo vašeg nedeljnog pregleda budžeta za: <strong>{{ budgets }}</strong>",
@@ -74,8 +74,8 @@
     "button": "Pogledaj kontrolnu tablu budžeta"
   },
   "budgetMonthlySummary": {
-    "subject": "Monize: Mesečni pregled budžeta - {{ period }}",
-    "subjectPlural": "Monize: Mesečni pregled budžeta za {{ count }} budžeta",
+    "subject": "Troškovnik: Mesečni pregled budžeta - {{ period }}",
+    "subjectPlural": "Troškovnik: Mesečni pregled budžeta za {{ count }} budžeta",
     "heading": "Mesečni pregled budžeta",
     "greeting": "Zdravo {{ name }},",
     "intro": "Evo vašeg mesečnog pregleda budžeta za period koji je upravo završen:",
@@ -89,10 +89,10 @@
     "button": "Pogledaj kontrolnu tablu budžeta"
   },
   "oidcLink": {
-    "subject": "Monize: Potvrdite povezivanje SSO naloga",
+    "subject": "Troškovnik: Potvrdite povezivanje SSO naloga",
     "heading": "Povežite svoj SSO nalog",
     "greeting": "Zdravo {{ name }},",
-    "intro": "Neko je pokušao da se prijavi putem SSO sa imejlom koji se poklapa sa vašim postojećim Monize nalogom. Da biste povezali SSO identitet sa ovim nalogom, kliknite na dugme ispod:",
+    "intro": "Neko je pokušao da se prijavi putem SSO sa imejlom koji se poklapa sa vašim postojećim Troškovnik nalogom. Da biste povezali SSO identitet sa ovim nalogom, kliknite na dugme ispod:",
     "button": "Potvrdi povezivanje naloga",
     "disclaimer": "Ako niste vi pokrenuli ovaj zahtev, slobodno zanemarite ovaj imejl. Veza ističe za 1 sat."
   },
@@ -100,11 +100,11 @@
     "subject": "Nalog je privremeno zaključan",
     "heading": "Nalog je privremeno zaključan",
     "greeting": "Zdravo {{ name }},",
-    "body1": "Vaš Monize nalog je privremeno zaključan zbog više neuspelih pokušaja prijave. Ovo je bezbednosna mera za zaštitu vašeg naloga.",
+    "body1": "Vaš Troškovnik nalog je privremeno zaključan zbog više neuspelih pokušaja prijave. Ovo je bezbednosna mera za zaštitu vašeg naloga.",
     "body2": "Zaključavanje će isteći automatski. Ako se niste vi pokušali prijaviti, preporučujemo da odmah resetujete lozinku."
   },
   "passwordReset": {
-    "subject": "Monize resetovanje lozinke",
+    "subject": "Troškovnik resetovanje lozinke",
     "heading": "Zahtev za resetovanje lozinke",
     "greeting": "Zdravo {{ name }},",
     "intro": "Primili smo zahtev za resetovanje vaše lozinke. Kliknite na dugme ispod da postavite novu lozinku:",
@@ -112,69 +112,69 @@
     "disclaimer": "Ova veza ističe za 1 sat. Ako niste tražili resetovanje lozinke, slobodno zanemarite ovaj imejl."
   },
   "emailVerification": {
-    "subject": "Potvrdite svoj Monize imejl",
+    "subject": "Potvrdite svoj Troškovnik imejl",
     "heading": "Potvrdite svoju imejl adresu",
     "greeting": "Zdravo {{ name }},",
-    "intro": "Hvala što ste se registrovali na Monize. Potvrdite svoju imejl adresu da biste aktivirali nalog i prijavili se:",
+    "intro": "Hvala što ste se registrovali na Troškovnik. Potvrdite svoju imejl adresu da biste aktivirali nalog i prijavili se:",
     "button": "Potvrdi imejl",
-    "disclaimer": "Ova veza ističe za 24 sata. Ako niste napravili Monize nalog, slobodno zanemarite ovaj imejl."
+    "disclaimer": "Ova veza ističe za 24 sata. Ako niste napravili Troškovnik nalog, slobodno zanemarite ovaj imejl."
   },
   "emailChangeConfirm": {
-    "subject": "Potvrdite svoj novi Monize imejl",
+    "subject": "Potvrdite svoj novi Troškovnik imejl",
     "heading": "Potvrdite svoju novu imejl adresu",
     "greeting": "Zdravo {{ name }},",
-    "intro": "Podnet je zahtev da se ova adresa koristi za Monize nalog. Vaš imejl se neće promeniti dok ga ne potvrdite klikom na dugme ispod:",
+    "intro": "Podnet je zahtev da se ova adresa koristi za Troškovnik nalog. Vaš imejl se neće promeniti dok ga ne potvrdite klikom na dugme ispod:",
     "button": "Potvrdi promenu imejla",
     "disclaimer": "Ova veza ističe za 24 sata. Ako niste tražili ovu promenu, slobodno zanemarite ovaj imejl."
   },
   "emailChangeNotice": {
-    "subject": "Zatražena promena Monize imejla",
+    "subject": "Zatražena promena Troškovnik imejla",
     "heading": "Zatražena promena imejla",
     "greeting": "Zdravo {{ name }},",
-    "body1": "Podnet je zahtev da se imejl adresa vašeg Monize naloga promeni u {{ email }}. Promena stupa na snagu tek kada se potvrdi sa te adrese.",
+    "body1": "Podnet je zahtev da se imejl adresa vašeg Troškovnik naloga promeni u {{ email }}. Promena stupa na snagu tek kada se potvrdi sa te adrese.",
     "body2": "Ako niste vi podneli ovaj zahtev, odmah promenite lozinku i pregledajte uređaje prijavljene na vaš nalog."
   },
   "accountInvite": {
-    "subject": "Vaš Monize nalog je spreman",
-    "heading": "Vaš Monize nalog je spreman",
+    "subject": "Vaš Troškovnik nalog je spreman",
+    "heading": "Vaš Troškovnik nalog je spreman",
     "greeting": "Zdravo {{ name }},",
-    "intro": "Administrator vam je napravio Monize nalog. Kliknite na dugme ispod da postavite lozinku i prijavite se:",
+    "intro": "Administrator vam je napravio Troškovnik nalog. Kliknite na dugme ispod da postavite lozinku i prijavite se:",
     "button": "Postavite lozinku",
     "disclaimer": "Ova veza ističe za 24 sata. Ako ovo niste očekivali, slobodno zanemarite ovaj imejl."
   },
   "delegateInvite": {
-    "subject": "Pozvani ste u Monize",
-    "heading": "Pozvani ste u Monize",
+    "subject": "Pozvani ste u Troškovnik",
+    "heading": "Pozvani ste u Troškovnik",
     "greeting": "Zdravo {{ name }},",
-    "intro": "{{ owner }} vas je pozvao da pristupite njegovom Monize nalogu kao delegat. Kliknite na dugme ispod da postavite lozinku i počnete:",
+    "intro": "{{ owner }} vas je pozvao da pristupite njegovom Troškovnik nalogu kao delegat. Kliknite na dugme ispod da postavite lozinku i počnete:",
     "button": "Postavite lozinku",
     "disclaimer": "Ova veza ističe za 24 sata. Ako ovu pozivnicu niste očekivali, slobodno zanemarite ovaj imejl."
   },
   "emergencyAccessReminder": {
-    "subjectOne": "Monize: vaš nalog je neaktivan 1 dan",
-    "subjectMany": "Monize: vaš nalog je neaktivan {{ daysSinceLogin }} dana",
-    "heading": "Monize podsetnik o hitnom pristupu",
+    "subjectOne": "Troškovnik: vaš nalog je neaktivan 1 dan",
+    "subjectMany": "Troškovnik: vaš nalog je neaktivan {{ daysSinceLogin }} dana",
+    "heading": "Troškovnik podsetnik o hitnom pristupu",
     "greeting": "Zdravo {{ name }},",
     "grantPhraseToday": "danas",
     "grantPhraseFutureOne": "za 1 dan",
     "grantPhraseFutureMany": "za {{ count }} dana",
-    "bodyOne": "Niste se prijavili u Monize <strong>1 dan</strong>. Ako ostanete neaktivni, vaši određeni kontakti za hitne slučajeve dobiće potpun pristup vašem nalogu {{ grantPhrase }}.",
-    "bodyMany": "Niste se prijavili u Monize <strong>{{ daysSinceLogin }} dana</strong>. Ako ostanete neaktivni, vaši određeni kontakti za hitne slučajeve dobiće potpun pristup vašem nalogu {{ grantPhrase }}.",
+    "bodyOne": "Niste se prijavili u Troškovnik <strong>1 dan</strong>. Ako ostanete neaktivni, vaši određeni kontakti za hitne slučajeve dobiće potpun pristup vašem nalogu {{ grantPhrase }}.",
+    "bodyMany": "Niste se prijavili u Troškovnik <strong>{{ daysSinceLogin }} dana</strong>. Ako ostanete neaktivni, vaši određeni kontakti za hitne slučajeve dobiće potpun pristup vašem nalogu {{ grantPhrase }}.",
     "contactsLabel": "Određeni kontakti:",
     "button": "Prijavite se sada",
     "footer": "Prijavom se tajmer resetuje. Ako više ne želite ovu funkciju, možete je isključiti u Podešavanja → Hitni pristup."
   },
   "emergencyAccessGrant": {
-    "subject": "Dobili ste hitni pristup Monize nalogu korisnika {{ owner }}",
+    "subject": "Dobili ste hitni pristup Troškovnik nalogu korisnika {{ owner }}",
     "heading": "Hitni pristup odobren",
     "greeting": "Zdravo {{ name }},",
-    "body": "<strong>{{ owner }}</strong> vas je ranije odredio kao kontakt za hitne slučajeve na svom Monize nalogu. Pošto se dugo nije prijavljivao, sada vam se odobrava potpun pristup da preuzmete nalog.",
+    "body": "<strong>{{ owner }}</strong> vas je ranije odredio kao kontakt za hitne slučajeve na svom Troškovnik nalogu. Pošto se dugo nije prijavljivao, sada vam se odobrava potpun pristup da preuzmete nalog.",
     "claimIntro": "Da biste preuzeli pristup, kliknite na vezu ispod i postavite novu lozinku. Bićete prijavljeni kao vlasnik naloga.",
     "button": "Preuzmi hitni pristup",
     "expiry": "Ova veza važi do <strong>{{ expiry }}</strong> i može se iskoristiti samo jednom. Ako je ovaj imejl primilo više kontakata, nalog preuzima onaj ko prvi zatraži."
   },
   "emergencyAccessGrantRevoked": {
-    "subject": "Monize: hitni pristup je odobren dok ste bili odsutni",
+    "subject": "Troškovnik: hitni pristup je odobren dok ste bili odsutni",
     "heading": "Hitni pristup je odobren dok ste bili odsutni",
     "greeting": "Zdravo {{ name }},",
     "body1": "Pošto je vaš nalog bio neaktivan, vaši određeni kontakti za hitne slučajeve dobili su veze za preuzimanje naloga. Sada ste se ponovo prijavili, pa su <strong>te veze opozvane</strong> i zaštita je ponovo aktivirana.",
@@ -182,39 +182,39 @@
     "button": "Pregledaj hitni pristup"
   },
   "providerOutage": {
-    "subject": "Monize: {{ provider }} ne odgovara",
+    "subject": "Troškovnik: {{ provider }} ne odgovara",
     "heading": "Dobavljač tržišnih podataka nije dostupan",
     "greeting": "Zdravo {{ name }},",
-    "intro": "Monize ne može da dopre do <strong>{{ provider }}</strong> od {{ since }} ({{ duration }}). Zahtevi ka njemu su za sada obustavljeni i ponavljaju se u sve dužim razmacima.",
+    "intro": "Troškovnik ne može da dopre do <strong>{{ provider }}</strong> od {{ since }} ({{ duration }}). Zahtevi ka njemu su za sada obustavljeni i ponavljaju se u sve dužim razmacima.",
     "labelFailures": "Neuspeli pokušaji",
     "labelLastError": "Poslednja greška",
     "labelLastSuccess": "Poslednji uspešan odgovor",
     "valueNever": "nikad",
     "valueUnknown": "nepoznato",
-    "impact": "Cene, grafikoni i poređenja sa indeksima koji zavise od ovog dobavljača mogu nedostajati ili biti zastareli dok ponovo ne odgovori. Ništa evidentirano u Monize nije izgubljeno.",
+    "impact": "Cene, grafikoni i poređenja sa indeksima koji zavise od ovog dobavljača mogu nedostajati ili biti zastareli dok ponovo ne odgovori. Ništa evidentirano u Troškovnik nije izgubljeno.",
     "whatToCheck": "Ako sam dobavljač radi, proverite odlazni mrežni pristup i DNS ovog servera -- kontejner koji ne može da razreši ili dosegne dobavljača otkazuje upravo ovako.",
     "throttleNote": "Dobićete još jedan imejl kada se oporavi. Upozorenja o istom dobavljaču šalju se najviše jednom na {{ hours }} sati, pa dobavljač koji stalno prekida ne može da vam napuni sanduče.",
     "durationMinutes": "{{ minutes }} min",
     "durationHoursMinutes": "{{ hours }} h {{ minutes }} min"
   },
   "providerRecovery": {
-    "subject": "Monize: {{ provider }} ponovo odgovara",
+    "subject": "Troškovnik: {{ provider }} ponovo odgovara",
     "heading": "Dobavljač tržišnih podataka ponovo odgovara",
     "greeting": "Zdravo {{ name }},",
     "intro": "<strong>{{ provider }}</strong> je ponovo odgovorio u {{ restoredAt }}. Prekid je trajao {{ duration }}.",
     "backfill": "Cene i istorija indeksa propušteni tokom prekida preuzimaju se pri sledećem zakazanom osvežavanju; nije potrebna nikakva radnja."
   },
   "systemAlert": {
-    "subject": "Monize: {{ title }}",
+    "subject": "Troškovnik: {{ title }}",
     "heading": "Sistemsko upozorenje",
     "greeting": "Zdravo {{ name }},",
-    "intro": "Problem na vašoj Monize instalaciji zahteva pažnju administratora.",
+    "intro": "Problem na vašoj Troškovnik instalaciji zahteva pažnju administratora.",
     "footer": "Ovo upozorenje se prikazuje i u zvonu obaveštenja u aplikaciji. Podiže se najviše jednom po pojavi, bez obzira na to koliko je replika servera to primetilo."
   },
   "notificationImmediate": {
-    "subject": "Imate novo Monize obaveštenje",
-    "eyebrow": "Monize obaveštenje",
-    "button": "Otvori u Monize",
+    "subject": "Imate novo Troškovnik obaveštenje",
+    "eyebrow": "Troškovnik obaveštenje",
+    "button": "Otvori u Troškovnik",
     "footer": "Primate ovo jer je trenutni imejl uključen za ovu vrstu obaveštenja. Promenite to u Podešavanja, Obaveštenja."
   },
   "notificationCopy": {
@@ -260,11 +260,11 @@
     },
     "security": {
       "oauthTitle": "Povezana nova aplikacija: {{ clientName }}",
-      "oauthMessage": "Aplikaciji {{ clientName }} upravo je odobren pristup vašem Monize nalogu. Ako to niste bili vi, odmah promenite lozinku: time se opoziva pristup svih povezanih aplikacija.",
-      "oauthConnectedTitle": "Nova aplikacija povezana sa vašim Monize nalogom",
+      "oauthMessage": "Aplikaciji {{ clientName }} upravo je odobren pristup vašem Troškovnik nalogu. Ako to niste bili vi, odmah promenite lozinku: time se opoziva pristup svih povezanih aplikacija.",
+      "oauthConnectedTitle": "Nova aplikacija povezana sa vašim Troškovnik nalogom",
       "oauthConnectedMessage": "Aplikaciji koja se naziva {{ clientName }} odobren je pristup, a njene autorizacije idu na {{ destination }}. Ako to niste bili vi, opozovite je u Podešavanjima, Povezane aplikacije.",
       "relayTitle": "Nova veza je odgovorila u vašem AI ćaskanju",
-      "relayMessage": "Veza koja ranije nije odgovarala u vašem Monize AI ćaskanju upravo je preuzela upit. Ako niste povezali ovog asistenta, promenite lozinku."
+      "relayMessage": "Veza koja ranije nije odgovarala u vašem Troškovnik AI ćaskanju upravo je preuzela upit. Ako niste povezali ovog asistenta, promenite lozinku."
     },
     "payrollDeduction": {
       "resetTitle": "{{ category }}: potvrdite maksimum za narednu godinu",
@@ -303,7 +303,7 @@
       },
       "smtpFailure": {
         "title": "Isporuka imejla ne uspeva",
-        "message": "Monize nije mogao da pošalje imejl: {{ error }}. Obaveštenja i podsetnici se ne isporučuju."
+        "message": "Troškovnik nije mogao da pošalje imejl: {{ error }}. Obaveštenja i podsetnici se ne isporučuju."
       },
       "providerOutage": {
         "title": "{{ provider }} ne odgovara",
@@ -347,9 +347,9 @@
       "expiringTitleToday": "{{ institution }}: pristup banci ističe danas",
       "expiringTitleOneDay": "{{ institution }}: pristup banci ističe u roku od 1 dana",
       "expiringTitleDays": "{{ institution }}: pristup banci ističe u roku od {{ days }} dana",
-      "expiringMessage": "Vaša saglasnost da Monize čita {{ institution }} ističe {{ date }}. Obnovite vezu u Monize da nastavite sa sinhronizacijom.",
+      "expiringMessage": "Vaša saglasnost da Troškovnik čita {{ institution }} ističe {{ date }}. Obnovite vezu u Troškovnik da nastavite sa sinhronizacijom.",
       "expiredTitle": "{{ institution }}: pristup banci je istekao",
-      "expiredMessage": "Vaša saglasnost da Monize čita {{ institution }} je istekla. Obnovite vezu u Monize da nastavite sa sinhronizacijom.",
+      "expiredMessage": "Vaša saglasnost da Troškovnik čita {{ institution }} je istekla. Obnovite vezu u Troškovnik da nastavite sa sinhronizacijom.",
       "failedTitle": "{{ institution }}: sinhronizacija nije uspela",
       "failedMessage": "Dnevna sinhronizacija {{ institution }} nije uspela za: {{ accounts }}. Otvorite podešavanja sinhronizacije banke da vidite zašto.",
       "failedCredentialsMessage": "Dnevna sinhronizacija {{ institution }} nije mogla da počne jer kredencijali za sinhronizaciju banke nedostaju ili su odbijeni. Proverite ih u podešavanjima sinhronizacije banke.",
@@ -414,18 +414,18 @@
     },
     "shared": {
       "title": "Zajednički troškovi",
-      "message": "Zajednička grupa ima novost. Otvorite Monize da je pregledate."
+      "message": "Zajednička grupa ima novost. Otvorite Troškovnik da je pregledate."
     }
   },
   "backupOffsite": {
-    "copySubject": "Monize rezervna kopija {{ filename }}",
-    "copyHeading": "Vaša Monize rezervna kopija je u prilogu",
-    "copyIntro": "Ovo je automatska {{ tier }} rezervna kopija vašeg Monize naloga za {{ date }}. Fajl je u prilogu ovog imejla.",
-    "copyEncrypted": "Prilog je šifrovan vašom lozinkom za Monize rezervne kopije. Ne može se otvoriti bez te lozinke, a Monize je ne može povratiti -- čuvajte lozinku na nekom drugom mestu, a ne u ovom sandučetu.",
-    "copyRestore": "Da biste je vratili, otvorite Monize, idite na Podešavanja, Rezervne kopije i vraćanje, otpremite ovaj fajl i unesite lozinku za rezervne kopije.",
+    "copySubject": "Troškovnik rezervna kopija {{ filename }}",
+    "copyHeading": "Vaša Troškovnik rezervna kopija je u prilogu",
+    "copyIntro": "Ovo je automatska {{ tier }} rezervna kopija vašeg Troškovnik naloga za {{ date }}. Fajl je u prilogu ovog imejla.",
+    "copyEncrypted": "Prilog je šifrovan vašom lozinkom za Troškovnik rezervne kopije. Ne može se otvoriti bez te lozinke, a Troškovnik je ne može povratiti -- čuvajte lozinku na nekom drugom mestu, a ne u ovom sandučetu.",
+    "copyRestore": "Da biste je vratili, otvorite Troškovnik, idite na Podešavanja, Rezervne kopije i vraćanje, otpremite ovaj fajl i unesite lozinku za rezervne kopije.",
     "copyVerify": "SHA-256 iznad odnosi se na priložene bajtove, pa kasnije možete proveriti da je kopija koju ste sačuvali ona koju je ovaj imejl isporučio.",
-    "tooLargeSubject": "Monize rezervna kopija {{ filename }} bila je prevelika za slanje imejlom",
-    "tooLargeHeading": "Vaša Monize rezervna kopija nije poslata imejlom",
+    "tooLargeSubject": "Troškovnik rezervna kopija {{ filename }} bila je prevelika za slanje imejlom",
+    "tooLargeHeading": "Vaša Troškovnik rezervna kopija nije poslata imejlom",
     "tooLargeIntro": "Današnja rezervna kopija je {{ size }}, što premašuje ograničenje od {{ limit }} koje ova instalacija dozvoljava za rezervnu kopiju poslatu imejlom (BACKUP_EMAIL_MAX_BYTES).",
     "tooLargeNoBytes": "Ništa nije priloženo uz ovaj imejl i ne nudi se veza za preuzimanje -- veza bi zahtevala kredencijal koji može čitati vaše rezervne kopije iz skladišta, a ova funkcija ga ne drži.",
     "tooLargeUnaffected": "Sama rezervna kopija je normalno zapisana. Kopija na ovom serveru nije pogođena, kao ni kopija na vašem S3 odredištu ako ga imate uključenog.",

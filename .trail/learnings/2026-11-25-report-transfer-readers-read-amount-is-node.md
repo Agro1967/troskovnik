@@ -24,5 +24,5 @@ touches:
 ## Tried and ruled out
 - Nothing; the task list's instructions held.
 ## Watch out
-- The worktree had no `backend/node_modules`; `npm ci` first. Integration specs run against `docker run mirror.gcr.io/library/postgres:18-alpine` with `DATABASE_PORT` set and `npm run pretest:integration` to create `monize_test`.
+- The worktree had no `backend/node_modules`; `npm ci` first. Integration specs run against `docker run mirror.gcr.io/library/postgres:18-alpine` with `DATABASE_PORT` set and `npm run pretest:integration` to create `troskovnik_test`.
 - `trail check` reports ~13 keyword-overlap conflicts (provisional legs in totals, split transfer accounts); none apply.

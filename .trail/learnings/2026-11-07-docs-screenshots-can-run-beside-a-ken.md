@@ -21,7 +21,7 @@ touches:
 ---
 
 ## Decided
-- When the dev stack already holds ports 3000/3001, run the documented docs-capture stack (project `monize-docs`) on 13000-13002 through a compose override instead of stopping the dev stack, and point Playwright at BASE_URL=http://localhost:13001.
+- When the dev stack already holds ports 3000/3001, run the documented docs-capture stack (project `troskovnik-docs`) on 13000-13002 through a compose override instead of stopping the dev stack, and point Playwright at BASE_URL=http://localhost:13001.
 
 ## Tried and ruled out
 - A plain `ports:` entry in the override file: compose merges port lists, so the base file's 3000/3001 bindings stay and the stack fails to start. Use `ports: !override [...]`.
@@ -32,4 +32,4 @@ touches:
 
 In the code: docker-compose.e2e.yml (ports at backend 3000, api-lb 3002, frontend 3001), website/README.md "Screenshots", e2e/playwright.docs.config.ts. Override used:
 services: backend: ports: !override ["13000:3000"], environment: DEMO_MODE "false", PUBLIC_APP_URL/CORS_ORIGIN http://localhost:13001; api-lb: ports: !override ["13002:80"]; frontend: ports: !override ["13001:3000"], environment: DISABLE_HTTPS_HEADERS "true", PUBLIC_APP_URL http://localhost:13001.
-Command: docker compose -p monize-docs -f docker-compose.e2e.yml -f <override> up -d --build --wait
+Command: docker compose -p troskovnik-docs -f docker-compose.e2e.yml -f <override> up -d --build --wait

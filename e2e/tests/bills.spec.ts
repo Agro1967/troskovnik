@@ -131,7 +131,7 @@ test.describe('Bills & Deposits', () => {
     }).toPass({ timeout: 10000 });
 
     // Exact matching so short labels like "Mon" don't collide with
-    // "Monize" / "Monthly Net".
+    // "Troškovnik" / "Monthly Net".
     await expect(page.getByText('Sun', { exact: true })).toBeVisible();
     await expect(page.getByText('Mon', { exact: true })).toBeVisible();
     await expect(page.getByText('Sat', { exact: true })).toBeVisible();

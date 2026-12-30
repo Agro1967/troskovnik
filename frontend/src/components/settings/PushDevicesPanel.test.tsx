@@ -137,13 +137,13 @@ describe('PushDevicesPanel', () => {
 
   describe('inside a native shell', () => {
     afterEach(() => {
-      delete window.__MONIZE_SHELL__;
-      delete window.__MONIZE_SHELL_NOTIFICATIONS__;
+      delete window.__TROSKOVNIK_SHELL__;
+      delete window.__TROSKOVNIK_SHELL_NOTIFICATIONS__;
     });
 
     it('says notifications appear on this PC when the desktop app shows them natively', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.0.0' };
-      window.__MONIZE_SHELL_NOTIFICATIONS__ = { publish: vi.fn() };
+      window.__TROSKOVNIK_SHELL__ = { kind: 'electron', version: '1.0.0' };
+      window.__TROSKOVNIK_SHELL_NOTIFICATIONS__ = { publish: vi.fn() };
 
       render(<PushDevicesPanel />);
 
@@ -154,12 +154,12 @@ describe('PushDevicesPanel', () => {
       expect(
         screen.queryByRole('button', { name: /enable on this device/i }),
       ).toBeNull();
-      expect(screen.queryByText(/not available in the Monize desktop window/i)).toBeNull();
+      expect(screen.queryByText(/not available in the Troškovnik desktop window/i)).toBeNull();
     });
 
     it('says the same where push is off on the server', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.0.0' };
-      window.__MONIZE_SHELL_NOTIFICATIONS__ = { publish: vi.fn() };
+      window.__TROSKOVNIK_SHELL__ = { kind: 'electron', version: '1.0.0' };
+      window.__TROSKOVNIK_SHELL_NOTIFICATIONS__ = { publish: vi.fn() };
       mockGetConfig.mockResolvedValue({ enabled: false, configured: false, publicKey: null });
 
       render(<PushDevicesPanel />);
@@ -170,12 +170,12 @@ describe('PushDevicesPanel', () => {
     });
 
     it('says why in place of Enable in the Electron window', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.0.0' };
+      window.__TROSKOVNIK_SHELL__ = { kind: 'electron', version: '1.0.0' };
 
       render(<PushDevicesPanel />);
 
       expect(
-        await screen.findByText(/not available in the Monize desktop window/i),
+        await screen.findByText(/not available in the Troškovnik desktop window/i),
       ).toHaveTextContent(/Open in browser/);
       expect(
         screen.queryByRole('button', { name: /enable on this device/i }),
@@ -184,12 +184,12 @@ describe('PushDevicesPanel', () => {
     });
 
     it('says why in place of Enable in the Android app', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'capacitor', version: '' };
+      window.__TROSKOVNIK_SHELL__ = { kind: 'capacitor', version: '' };
 
       render(<PushDevicesPanel />);
 
       expect(
-        await screen.findByText(/not available in the Monize Android app yet/i),
+        await screen.findByText(/not available in the Troškovnik Android app yet/i),
       ).toBeInTheDocument();
       expect(
         screen.queryByRole('button', { name: /enable on this device/i }),
@@ -197,7 +197,7 @@ describe('PushDevicesPanel', () => {
     });
 
     it('still offers Enable for a malformed flag', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron' };
+      window.__TROSKOVNIK_SHELL__ = { kind: 'electron' };
 
       render(<PushDevicesPanel />);
 
@@ -709,7 +709,7 @@ describe('PushDevicesPanel', () => {
         configured: false,
         keyUnreadable: false,
       },
-      /not available on this Monize instance/i,
+      /not available on this Troškovnik instance/i,
     ],
     [
       'the key pair cannot be read',
@@ -809,7 +809,7 @@ describe('PushDevicesPanel', () => {
     render(<PushDevicesPanel />);
 
     expect(
-      await screen.findByText(/Notifications are blocked for Monize/i),
+      await screen.findByText(/Notifications are blocked for Troškovnik/i),
     ).toBeInTheDocument();
 
     mockGetPushSupport.mockReturnValue({ supported: true });
@@ -826,7 +826,7 @@ describe('PushDevicesPanel', () => {
     mockGetPushSupport.mockReturnValue({ supported: false, reason: 'denied' });
 
     render(<PushDevicesPanel />);
-    await screen.findByText(/Notifications are blocked for Monize/i);
+    await screen.findByText(/Notifications are blocked for Troškovnik/i);
 
     const readsWhileVisible = mockGetPushSupport.mock.calls.length;
     const visibility = vi
@@ -871,7 +871,7 @@ describe('PushDevicesPanel', () => {
     render(<PushDevicesPanel />);
 
     expect(
-      await screen.findByText(/blocked for Monize in this browser/i),
+      await screen.findByText(/blocked for Troškovnik in this browser/i),
     ).toBeInTheDocument();
   });
 
@@ -891,7 +891,7 @@ describe('PushDevicesPanel', () => {
   });
 
   it.each([
-    ['denied', /blocking notifications for Monize/i],
+    ['denied', /blocking notifications for Troškovnik/i],
     ['dismissed', /Choose Allow when the browser asks/i],
   ])('reports a %s permission in its own words', async (reason, expected) => {
     mockEnable.mockRejectedValue(
@@ -1212,7 +1212,7 @@ describe('PushDevicesPanel and a browser-rotated subscription', () => {
       await waitFor(() => expect(mockListDevices).toHaveBeenCalledTimes(1));
 
       listeners.get('message')?.({
-        data: { type: 'monize-push-subscription-changed' },
+        data: { type: 'troskovnik-push-subscription-changed' },
       } as unknown as Event);
 
       await waitFor(() => expect(mockListDevices).toHaveBeenCalledTimes(2));
@@ -1235,7 +1235,7 @@ describe('PushDevicesPanel and a browser-rotated subscription', () => {
       await waitFor(() => expect(mockListDevices).toHaveBeenCalledTimes(1));
 
       listeners.get('message')?.({
-        data: { type: 'monize-offline-strings' },
+        data: { type: 'troskovnik-offline-strings' },
       } as unknown as Event);
 
       await new Promise((resolve) => setTimeout(resolve, 0));

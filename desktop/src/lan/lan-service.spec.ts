@@ -115,7 +115,7 @@ describe("createLanService", () => {
   }
 
   beforeEach(async () => {
-    root = mkdtempSync(join(tmpdir(), "monize-lan-service-"));
+    root = mkdtempSync(join(tmpdir(), "troskovnik-lan-service-"));
     await writeConfig(join(root, "config.json"), CONFIG);
     fakes = {
       proxyOptions: null,
@@ -137,19 +137,19 @@ describe("createLanService", () => {
     expect(lan.status).toMatchObject({
       kind: "on",
       port: 3382,
-      label: "monize",
+      label: "troskovnik",
       mdnsProblem: null,
       urls: [
-        "https://monize.local:3382",
+        "https://troskovnik.local:3382",
         "https://desktop-1.local:3382",
         "https://192.168.1.23:3382",
       ],
-      downloadUrls: ["http://192.168.1.23:3382/monize-root.crt"],
+      downloadUrls: ["http://192.168.1.23:3382/troskovnik-root.crt"],
     });
     expect((await readConfig(join(root, "config.json")))?.lan).toEqual({
       enabled: true,
       port: 3382,
-      hostname: "monize",
+      hostname: "troskovnik",
     });
     await lan.stop();
   });
@@ -160,7 +160,7 @@ describe("createLanService", () => {
     const options = fakes.proxyOptions as LanProxyOptions;
     expect(options.upstreamPort).toBe(PORTS.frontend);
     expect(options.upstreamOrigin).toBe("http://127.0.0.1:3380");
-    expect(options.isAllowedHost("monize.local:3382")).toBe(true);
+    expect(options.isAllowedHost("troskovnik.local:3382")).toBe(true);
     expect(options.isAllowedHost("192.168.1.23:3382")).toBe(true);
     expect(options.isAllowedHost("evil.example:3382")).toBe(false);
     expect(options.isAllowedPeer("192.168.1.77")).toBe(true);
@@ -190,7 +190,7 @@ describe("createLanService", () => {
     expect((await readConfig(join(root, "config.json")))?.lan).toEqual({
       enabled: false,
       port: 3382,
-      hostname: "monize",
+      hostname: "troskovnik",
     });
   });
 
@@ -198,22 +198,22 @@ describe("createLanService", () => {
     await service({
       enabled: false,
       port: 3382,
-      hostname: "monize",
+      hostname: "troskovnik",
     }).startIfEnabled();
     expect(fakes.proxyOptions).toBeNull();
-    const lan = service({ enabled: true, port: 3390, hostname: "monize-2" });
+    const lan = service({ enabled: true, port: 3390, hostname: "troskovnik-2" });
     await lan.startIfEnabled();
     expect(lan.status).toMatchObject({
       kind: "on",
       port: 3390,
-      label: "monize-2",
+      label: "troskovnik-2",
     });
     await lan.stop();
   });
 
   it("still serves the addresses when the mDNS name cannot be had", async () => {
     fakes.mdnsFails = true;
-    const lan = service({ enabled: false, port: 3382, hostname: "monize" });
+    const lan = service({ enabled: false, port: 3382, hostname: "troskovnik" });
     await lan.enable();
     expect(lan.status).toMatchObject({
       kind: "on",
@@ -225,7 +225,7 @@ describe("createLanService", () => {
     );
     // The name claimed before is kept for the next try.
     expect((await readConfig(join(root, "config.json")))?.lan?.hostname).toBe(
-      "monize",
+      "troskovnik",
     );
     await lan.stop();
   });

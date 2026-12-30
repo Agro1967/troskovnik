@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileHasSignature, peHasSignature } from "./lib/pe.mjs";
 import { buildBlockMap, rewriteUpdateInfo } from "./lib/update-info.mjs";
 
-const FILE = "Monize-Setup-1.21.1-beta.4761.exe";
+const FILE = "Troskovnik-Setup-1.21.1-beta.4761.exe";
 const OLD =
   "7oKelpCaR5b+F1rpiWczDD3ZoTiCRo6IzNhp+sQWsgcKIBkPwhSg/HMl4iXZAuQt69bLGQAY83/atzWyr5Rl+g==";
 const NEW = crypto.createHash("sha512").update("signed").digest("base64");
@@ -48,7 +48,7 @@ test("rewriteUpdateInfo refuses an installer that did not change", () => {
 test("rewriteUpdateInfo refuses a feed for another file or of another shape", () => {
   const args = { file: FILE, sha512: NEW, size: 1 };
   assert.throws(
-    () => rewriteUpdateInfo(FEED, { ...args, file: "Monize-Setup-1.0.0.exe" }),
+    () => rewriteUpdateInfo(FEED, { ...args, file: "Troskovnik-Setup-1.0.0.exe" }),
     /one files entry/,
   );
   assert.throws(
@@ -106,7 +106,7 @@ test("peHasSignature finds a certificate table inside the file and nothing else"
 });
 
 test("fileHasSignature reads only the headers but checks against the file's size", () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "monize-sign-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "troskovnik-sign-test-"));
   const file = path.join(dir, "big.exe");
   const image = Buffer.alloc(0x3000);
   fakePe({ offset: 0x2000, size: 0x1000 }).copy(image);
@@ -117,7 +117,7 @@ test("fileHasSignature reads only the headers but checks against the file's size
 });
 
 test("electron-builder's blockmap function still resolves and hashes the whole file", async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "monize-blockmap-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "troskovnik-blockmap-test-"));
   const file = path.join(dir, "installer.exe");
   const bytes = crypto.randomBytes(200_000);
   fs.writeFileSync(file, bytes);

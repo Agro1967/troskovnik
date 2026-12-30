@@ -1,5 +1,5 @@
 ---
-title: "The SSO button names the identity provider from a setting, because Monize cannot detect which product it is"
+title: "The SSO button names the identity provider from a setting, because Troškovnik cannot detect which product it is"
 author: Ken
 date: 2026-12-21
 branch: feat/oidc-provider-name

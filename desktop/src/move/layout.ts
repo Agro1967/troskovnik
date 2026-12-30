@@ -19,7 +19,7 @@ export const PROFILE_KEY_FILE = `${PROFILE_DIR}/Local State`;
 export const TOMBSTONE_FILE = "moved-elsewhere.json";
 
 /** In a copy that is not committed yet; holds the id of the move that made it. */
-export const STAGING_MARKER = ".monize-move";
+export const STAGING_MARKER = ".troskovnik-move";
 
 /** The shell's and its children's log files. */
 export const LOGS_DIR = "logs";
@@ -30,7 +30,7 @@ export const PGDATA_DIR = "pgdata";
 export const POSTMASTER_PID = `${PGDATA_DIR}/postmaster.pid`;
 
 /**
- * Everything Monize itself creates at the top of a data folder. Deleting an
+ * Everything Troškovnik itself creates at the top of a data folder. Deleting an
  * old copy removes these and nothing else, so a file the person put there
  * stays. `pgdata.initdb-password` is the PostgreSQL runner's, left only by a
  * first run that was killed.
@@ -58,7 +58,7 @@ export const OWNED_TOP_LEVEL = [
  * A cluster the PostgreSQL runner put aside (`supervisor/postgres-datadir.ts`):
  * one that was damaged, or a first run that was interrupted. It is a copy of
  * the data like `pgdata`, so what deletes that deletes these; the uninstaller
- * looks for the same names (`un.MonizeRemoveSetAside`).
+ * looks for the same names (`un.TroskovnikRemoveSetAside`).
  */
 export function isSetAsideDatabase(name: string): boolean {
   return /^pgdata\.(?:damaged|incomplete)-\d{8}T\d{9}Z$/.test(name);

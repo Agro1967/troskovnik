@@ -21,7 +21,7 @@ touches:
 - CodeQL's default setup analyzes spec files, and js/incomplete-sanitization (high) fails the PR's CodeQL check on `str.replace(/\./g, "\\.")` used to build a `new RegExp(...)`: it escapes dots but not backslashes. In a test, compare with `startsWith` / `stringContaining` instead of building a pattern; in source, use the backend's `escapeRegExp`.
 
 ## Tried and ruled out
-- Guessing the alert from the check name: the check-run annotations at api.github.com/repos/kenlasko/monize/check-runs/<id>/annotations (public, no auth) name the rule and line directly.
+- Guessing the alert from the check name: the check-run annotations at api.github.com/repos/Agro1967/troskovnik/check-runs/<id>/annotations (public, no auth) name the rule and line directly.
 
 ## Watch out
 - Local Bearer runs do not catch this class; only CodeQL does.

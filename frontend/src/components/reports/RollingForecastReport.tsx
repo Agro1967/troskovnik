@@ -30,8 +30,8 @@ import { builtInReportsApi } from '@/lib/built-in-reports';
 import { exportCsvSections } from '@/lib/csv-export';
 import type { ForecastCell } from '@/types/annual-forecast';
 
-const INCLUDE_REALIZED_STORAGE_KEY = 'monize-reports-annual-forecast-include-realized';
-const COMPARE_BUDGET_STORAGE_KEY = 'monize-reports-annual-forecast-compare-budget';
+const INCLUDE_REALIZED_STORAGE_KEY = 'troskovnik-reports-annual-forecast-include-realized';
+const COMPARE_BUDGET_STORAGE_KEY = 'troskovnik-reports-annual-forecast-compare-budget';
 const NO_COMPLETENESS = { missingCurrencies: [], excludedCount: 0 };
 
 /**

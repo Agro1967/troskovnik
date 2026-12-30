@@ -31,13 +31,13 @@ const helpEntries: React.ComponentProps<typeof MobileNavDrawer>['helpEntries'] =
     {
       key: 'reportIssue',
       label: 'Report an issue',
-      href: 'https://github.com/kenlasko/monize/issues/new',
+      href: 'https://github.com/Agro1967/troskovnik/issues/new',
       Icon: InformationCircleIcon,
     },
     {
       key: 'discussions',
       label: 'Discussions',
-      href: 'https://github.com/kenlasko/monize/discussions',
+      href: 'https://github.com/Agro1967/troskovnik/discussions',
       Icon: InformationCircleIcon,
     },
   ],
@@ -83,7 +83,7 @@ describe('MobileNavDrawer', () => {
 
   it('renders the brand, Dashboard, nav, AI, Tools and Settings entries', () => {
     renderDrawer();
-    expect(screen.getByText('Monize')).toBeInTheDocument();
+    expect(screen.getByText('Troškovnik')).toBeInTheDocument();
     expect(screen.getByText('Dashboard')).toBeInTheDocument();
     expect(screen.getByText('Transactions')).toBeInTheDocument();
     expect(screen.getByText('Accounts')).toBeInTheDocument();
@@ -117,12 +117,12 @@ describe('MobileNavDrawer', () => {
       const reportIssue = screen.getByText('Report an issue').closest('a');
       expect(reportIssue).toHaveAttribute(
         'href',
-        'https://github.com/kenlasko/monize/issues/new',
+        'https://github.com/Agro1967/troskovnik/issues/new',
       );
       expect(reportIssue).toHaveAttribute('target', '_blank');
       expect(screen.getByText('Discussions').closest('a')).toHaveAttribute(
         'href',
-        'https://github.com/kenlasko/monize/discussions',
+        'https://github.com/Agro1967/troskovnik/discussions',
       );
     });
 
@@ -181,7 +181,7 @@ describe('MobileNavDrawer', () => {
 
   it('navigates to the dashboard from the brand button', () => {
     const { onNavigate } = renderDrawer();
-    fireEvent.click(screen.getByText('Monize'));
+    fireEvent.click(screen.getByText('Troškovnik'));
     expect(onNavigate).toHaveBeenCalledWith('/dashboard');
   });
 

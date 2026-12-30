@@ -78,7 +78,7 @@ INV-LOAN-002's entry names the missing source scan while its row said `--`.
 | INV-IMPORT-003 category collision | supporting | -- | required | **required** | -- | -- | -- | -- |
 | INV-IMPORT-004 possible duplicate needs a decision | required | -- | **required** | supporting | -- | -- | -- | -- |
 | INV-IMPORT-005 KMyMoney transaction written once per sync file | supporting | -- | required | required (not yet met) | -- | **required (not yet met)** | -- | optional |
-| INV-IMPORT-006 sync never overwrites a Monize change | required | -- | required | **required (not yet met)** | -- | -- | -- | optional |
+| INV-IMPORT-006 sync never overwrites a Troškovnik change | required | -- | required | **required (not yet met)** | -- | -- | -- | optional |
 | INV-IMPORT-007 an import never invents a tax meaning | required | -- | **required** | -- | -- | -- | -- | -- |
 | INV-IMPORT-008 import verified against the file's own figures | **required** | required | supporting | -- | -- | -- | -- | -- |
 | INV-BANKSYNC-001 imported at most once | supporting | -- | **required** | required | supporting | -- | -- | -- |
@@ -649,7 +649,7 @@ a time, with a back-off, never compose's parallel pull.
   `net-worth.service.spec.ts` are the ones that bite.
 - `npm test` in `backend/` runs `test:unit && test:integration` -- the two CI
   commands above, in that order, never concurrently. The integration suites share
-  one `monize_test` and rebuild its schema (`synchronize` + `dropSchema`), so a
+  one `troskovnik_test` and rebuild its schema (`synchronize` + `dropSchema`), so a
   second Jest worker is a race rather than a speedup: the parallel config pins
   `roots: ["<rootDir>/src"]` and `test/jest-integration.json` pins `maxWorkers: 1`, both
   asserted by `backend/src/common/jest-config.guard.spec.ts`. The default command

@@ -41,7 +41,7 @@ const NOTES: ReleaseNotes = {
   version: '1.12.1',
   intro: 'Intro paragraph.',
   sections: [],
-  releaseUrl: 'https://github.com/kenlasko/monize/releases/tag/v1.12.1',
+  releaseUrl: 'https://github.com/Agro1967/troskovnik/releases/tag/v1.12.1',
 };
 
 async function renderHost() {

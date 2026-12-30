@@ -13,7 +13,7 @@ import vm from 'node:vm';
 
 const swSource = readFileSync(resolve(__dirname, '../../public/sw.js'), 'utf8');
 
-const ORIGIN = 'https://monize.test';
+const ORIGIN = 'https://troskovnik.test';
 
 type Listener = (event: unknown) => unknown;
 
@@ -170,13 +170,13 @@ describe('service worker push handling', () => {
 
     await sw.dispatchPush({
       type: 'TEST',
-      title: 'Monize test notification',
+      title: 'Troškovnik test notification',
       body: 'Push notifications are working on this device.',
       target: '/settings',
     });
 
     expect(sw.shown).toHaveLength(1);
-    expect(sw.shown[0].title).toBe('Monize test notification');
+    expect(sw.shown[0].title).toBe('Troškovnik test notification');
     expect(sw.shown[0].options.body).toBe(
       'Push notifications are working on this device.',
     );
@@ -329,7 +329,7 @@ describe('service worker push handling', () => {
 
     await sw.dispatchPush({ title: 'a', body: 'b' });
 
-    expect(sw.shown[0].options.tag).toBe('monize');
+    expect(sw.shown[0].options.tag).toBe('troskovnik');
   });
 
   // A push with no readable payload still has to produce a notification: the
@@ -346,7 +346,7 @@ describe('service worker push handling', () => {
       await sw.dispatchPush(payload, { malformed });
 
       expect(sw.shown).toHaveLength(1);
-      expect(sw.shown[0].title).toBe('Monize');
+      expect(sw.shown[0].title).toBe('Troškovnik');
       expect(sw.shown[0].options.data.target).toBe('/');
     },
   );
@@ -356,7 +356,7 @@ describe('service worker push handling', () => {
 
     await sw.dispatchPush({ title: 42, body: '', target: '/x' });
 
-    expect(sw.shown[0].title).toBe('Monize');
+    expect(sw.shown[0].title).toBe('Troškovnik');
     expect(sw.shown[0].options.body).toContain('notification');
   });
 
@@ -543,7 +543,7 @@ describe('service worker subscription rotation', () => {
       options: { applicationServerKey: KEY },
     });
 
-    expect(sw.posted).toEqual([{ type: 'monize-push-subscription-changed' }]);
+    expect(sw.posted).toEqual([{ type: 'troskovnik-push-subscription-changed' }]);
   });
 
   // Firefox -- where Web Push is most used -- fires this event with no
@@ -577,7 +577,7 @@ describe('service worker subscription rotation', () => {
     await sw.dispatchSubscriptionChange(oldSub, newSub);
 
     expect(sw.resubscribe).not.toHaveBeenCalled();
-    expect(sw.posted).toEqual([{ type: 'monize-push-subscription-changed' }]);
+    expect(sw.posted).toEqual([{ type: 'troskovnik-push-subscription-changed' }]);
   });
 
   // A failed resubscribe is exactly when the page needs to know: the panel is
@@ -592,7 +592,7 @@ describe('service worker subscription rotation', () => {
       options: { applicationServerKey: KEY },
     });
 
-    expect(sw.posted).toEqual([{ type: 'monize-push-subscription-changed' }]);
+    expect(sw.posted).toEqual([{ type: 'troskovnik-push-subscription-changed' }]);
   });
 
   it('does not reject when resubscribing fails', async () => {

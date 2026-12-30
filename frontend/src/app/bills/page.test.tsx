@@ -1772,7 +1772,7 @@ describe('BillsPage', () => {
     });
 
     it('says a type filter in a chip while the panel is closed, and Clear all resets it', async () => {
-      localStorage.setItem('monize-bills-filter-type', '"deposits"');
+      localStorage.setItem('troskovnik-bills-filter-type', '"deposits"');
       render(<BillsPage />);
       await waitFor(() => expect(screen.getByTestId('scheduled-transaction-list')).toBeInTheDocument());
 
@@ -1787,7 +1787,7 @@ describe('BillsPage', () => {
     });
 
     it('says when no schedule matches, and brings every one back', async () => {
-      localStorage.setItem('monize-bills-name-search', '"nothing is called this"');
+      localStorage.setItem('troskovnik-bills-name-search', '"nothing is called this"');
       render(<BillsPage />);
       expect(await screen.findByText('No bills or deposits match these filters')).toBeInTheDocument();
 
@@ -1796,18 +1796,18 @@ describe('BillsPage', () => {
     });
 
     it('shows the bill a link names even when the saved filters would hide it', async () => {
-      localStorage.setItem('monize-bills-filter-type', '"deposits"');
+      localStorage.setItem('troskovnik-bills-filter-type', '"deposits"');
       nav.searchParams = new URLSearchParams('highlight=st-1');
       render(<BillsPage />);
       await waitFor(() => expect(screen.getByTestId('scheduled-transaction-list')).toBeInTheDocument());
 
       expect(screen.getByText('Rent')).toBeInTheDocument();
       // The reader's filter is left as they saved it.
-      expect(localStorage.getItem('monize-bills-filter-type')).toBe('"deposits"');
+      expect(localStorage.getItem('troskovnik-bills-filter-type')).toBe('"deposits"');
     });
 
     it('removes the type filter from its chip', async () => {
-      localStorage.setItem('monize-bills-filter-type', '"bills"');
+      localStorage.setItem('troskovnik-bills-filter-type', '"bills"');
       render(<BillsPage />);
       await waitFor(() => expect(screen.getByTestId('scheduled-transaction-list')).toBeInTheDocument());
 
@@ -1836,7 +1836,7 @@ describe('BillsPage', () => {
 
       expect(mockExportToCsv).toHaveBeenCalledTimes(1);
       const [filename, headers, rows] = mockExportToCsv.mock.calls[0];
-      expect(filename).toMatch(/^Monize_Bills_\d{4}-\d{2}-\d{2}_\d{6}\.csv$/);
+      expect(filename).toMatch(/^Troskovnik_Bills_\d{4}-\d{2}-\d{2}_\d{6}\.csv$/);
       expect(headers[0]).toBe('Name');
       expect(rows.map((r: unknown[]) => r[0])).toEqual(['Salary']);
     });

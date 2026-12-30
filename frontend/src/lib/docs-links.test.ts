@@ -15,7 +15,7 @@ import { DOCS_LINKS, docsUrl, helpTarget, isGuideUrl, type DocsLink } from './do
  */
 const SRC = join(__dirname, '..');
 const DOCS = join(SRC, '..', '..', 'website', 'docs');
-const WIKI = /github\.com\/kenlasko\/monize\/wiki/;
+const WIKI = /github\.com\/kenlasko\/troskovnik\/wiki/;
 
 function generatedPage(page: string): string {
   return join(DOCS, `${page || 'index'}.html`);
@@ -31,9 +31,9 @@ function sourceFiles(dir: string): string[] {
 
 describe('docsUrl', () => {
   it('links the landing page and a section on a page', () => {
-    expect(docsUrl('home')).toBe('https://www.monize.net/docs/');
-    expect(docsUrl('dashboard')).toBe('https://www.monize.net/docs/dashboard');
-    expect(docsUrl('institutions')).toBe('https://www.monize.net/docs/accounts#financial-institutions');
+    expect(docsUrl('home')).toBe('https://www.troskovnik.local/docs/');
+    expect(docsUrl('dashboard')).toBe('https://www.troskovnik.local/docs/dashboard');
+    expect(docsUrl('institutions')).toBe('https://www.troskovnik.local/docs/accounts#financial-institutions');
   });
 });
 
@@ -76,31 +76,31 @@ describe('every documentation link resolves to a page the help manifest lists', 
 
 describe('isGuideUrl', () => {
   it('resolves a page with a section', () => {
-    expect(isGuideUrl('https://www.monize.net/docs/budgets#rollover-rules')).toEqual({
+    expect(isGuideUrl('https://www.troskovnik.local/docs/budgets#rollover-rules')).toEqual({
       page: 'budgets',
       section: 'rollover-rules',
     });
   });
 
   it('resolves a page with no section', () => {
-    expect(isGuideUrl('https://www.monize.net/docs/budgets')).toEqual({ page: 'budgets' });
+    expect(isGuideUrl('https://www.troskovnik.local/docs/budgets')).toEqual({ page: 'budgets' });
   });
 
   it('resolves the landing page', () => {
-    expect(isGuideUrl('https://www.monize.net/docs')).toEqual({ page: 'index' });
-    expect(isGuideUrl('https://www.monize.net/docs/')).toEqual({ page: 'index' });
+    expect(isGuideUrl('https://www.troskovnik.local/docs')).toEqual({ page: 'index' });
+    expect(isGuideUrl('https://www.troskovnik.local/docs/')).toEqual({ page: 'index' });
   });
 
   it('falls through on an unrelated URL', () => {
-    expect(isGuideUrl('https://github.com/kenlasko/monize')).toBeNull();
+    expect(isGuideUrl('https://github.com/Agro1967/troskovnik')).toBeNull();
   });
 
   it('falls through on a lookalike host', () => {
-    expect(isGuideUrl('https://www.monize.net.evil.com/docs/budgets')).toBeNull();
+    expect(isGuideUrl('https://www.troskovnik.local.evil.com/docs/budgets')).toBeNull();
   });
 
   it('falls through on a path that merely starts with the same letters', () => {
-    expect(isGuideUrl('https://www.monize.net/docsish/budgets')).toBeNull();
+    expect(isGuideUrl('https://www.troskovnik.local/docsish/budgets')).toBeNull();
   });
 
   it('falls through on a relative string that is not a guide path', () => {
@@ -112,7 +112,7 @@ describe('isGuideUrl', () => {
   });
 
   it('lands on the page, not a section, for a malformed %-escape in the fragment', () => {
-    expect(isGuideUrl('https://www.monize.net/docs/budgets#50%')).toEqual({
+    expect(isGuideUrl('https://www.troskovnik.local/docs/budgets#50%')).toEqual({
       page: 'budgets',
     });
   });

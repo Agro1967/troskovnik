@@ -143,7 +143,7 @@ describe('DangerZoneSection', () => {
       { downgraded: false, left: null },
       { downgraded: true, left: 'me@example.com' },
     ])('leaves $left as the remembered sign-in email when downgraded is $downgraded', async ({ downgraded, left }) => {
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.2.3' };
+      window.__TROSKOVNIK_SHELL__ = { kind: 'electron', version: '1.2.3' };
       window.localStorage.setItem(REMEMBERED_SIGN_IN_EMAIL_KEY, 'me@example.com');
       (userSettingsApi.deleteAccount as ReturnType<typeof vi.fn>).mockResolvedValue({ downgraded });
 
@@ -156,7 +156,7 @@ describe('DangerZoneSection', () => {
 
       await waitFor(() => expect(authState.logout).toHaveBeenCalled());
       expect(window.localStorage.getItem(REMEMBERED_SIGN_IN_EMAIL_KEY)).toBe(left);
-      delete window.__MONIZE_SHELL__;
+      delete window.__TROSKOVNIK_SHELL__;
     });
 
     // Only the header sign-out holds a device. A deleted or downgraded account
@@ -348,8 +348,8 @@ describe('DangerZoneSection', () => {
     });
 
     it('clears saved filters after the data is deleted, keeping display settings (#3063)', async () => {
-      window.localStorage.setItem('monize-bills-payee-ids', '["old-payee"]');
-      window.localStorage.setItem('monize-theme', '"dark"');
+      window.localStorage.setItem('troskovnik-bills-payee-ids', '["old-payee"]');
+      window.localStorage.setItem('troskovnik-theme', '"dark"');
       (userSettingsApi.deleteData as ReturnType<typeof vi.fn>).mockResolvedValue({ deleted: { payees: 1 } });
 
       render(<DangerZoneSection user={localUser} />);
@@ -358,14 +358,14 @@ describe('DangerZoneSection', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Confirm Delete Data' }));
 
       await waitFor(() => {
-        expect(window.localStorage.getItem('monize-bills-payee-ids')).toBeNull();
+        expect(window.localStorage.getItem('troskovnik-bills-payee-ids')).toBeNull();
       });
-      expect(window.localStorage.getItem('monize-theme')).toBe('"dark"');
-      window.localStorage.removeItem('monize-theme');
+      expect(window.localStorage.getItem('troskovnik-theme')).toBe('"dark"');
+      window.localStorage.removeItem('troskovnik-theme');
     });
 
     it('keeps saved filters when deleting data fails', async () => {
-      window.localStorage.setItem('monize-bills-payee-ids', '["kept"]');
+      window.localStorage.setItem('troskovnik-bills-payee-ids', '["kept"]');
       (userSettingsApi.deleteData as ReturnType<typeof vi.fn>).mockRejectedValue(new Error('nope'));
 
       render(<DangerZoneSection user={localUser} />);
@@ -374,8 +374,8 @@ describe('DangerZoneSection', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Confirm Delete Data' }));
 
       await waitFor(() => expect(toast.error).toHaveBeenCalled());
-      expect(window.localStorage.getItem('monize-bills-payee-ids')).toBe('["kept"]');
-      window.localStorage.removeItem('monize-bills-payee-ids');
+      expect(window.localStorage.getItem('troskovnik-bills-payee-ids')).toBe('["kept"]');
+      window.localStorage.removeItem('troskovnik-bills-payee-ids');
     });
 
     it('hides data delete form when Cancel is clicked', () => {

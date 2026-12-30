@@ -48,11 +48,11 @@ question 4 is settled there.
 
 ### N0. Windows spike
 
-Throwaway scripts in the scratch space, run with Monize.exe's own Node
+Throwaway scripts in the scratch space, run with Troskovnik.exe's own Node
 (`ELECTRON_RUN_AS_NODE=1`), nothing committed but the amendment.
 
 - Bind UDP 5353 with `reuseAddr` beside Windows' responder, join the group on
-  each adapter, and answer a query for `monize.local` from an iPhone, an
+  each adapter, and answer a query for `troskovnik.local` from an iPhone, an
   Android phone and another Windows PC. Record what the firewall prompt offers
   and whether one approval covers both the TCP listener and the UDP socket.
 - Issue a name-constrained root and a server certificate with a candidate
@@ -71,14 +71,14 @@ layer's checks.
 ### N8. Acceptance checklist
 
 1. With the feature off: no listener but loopback (`netstat -ano`), no UDP
-   5353 socket owned by Monize.exe, no firewall prompt.
-2. Turn it on: the firewall prompt appears once; `https://monize.local:3382`
+   5353 socket owned by Troskovnik.exe, no firewall prompt.
+2. Turn it on: the firewall prompt appears once; `https://troskovnik.local:3382`
    opens on an iPhone and on an Android phone after the root is installed from
    the setup window, with no warning.
 3. On the phone: sign in, install the app, receive a push notification, use it
    with the PC's IP changed (DHCP renewal or a static change), and confirm it
    still works without re-trusting anything.
-4. A second Monize PC on the same network claims `monize-2.local`, and keeps
+4. A second Troškovnik PC on the same network claims `troskovnik-2.local`, and keeps
    it after a restart.
 5. A request with a foreign `Host`, and one from a public source address
    (simulated), are refused.
@@ -104,7 +104,7 @@ records where the build departed from the plan.
 | N1 | 6f49cc1fc | Config, bootstrap and port specs. A version 1 file stays version 1 until the feature is used |
 | N2 | 19c51c00f | Certificate specs over real TLS handshakes: a device holding the root trusts the chain; the Name Constraints refuse `bank.example` and a public IP, which an unconstrained control root accepts |
 | N3 | 40cac8777 | Real-socket proxy specs (Host, Origin, peers, Secure cookies, redirects, streaming, plain-HTTP download). `dev-boot --lan` against the real backend and frontend: login page 200, LAN-origin login 401, foreign origin 403, unknown Host 421, cookies Secure |
-| N4 | 4afb191e9 | mDNS specs on a simulated multi-subnet network (claim, conflict to `monize-2`, per-subnet answers, goodbye), and one over a real UDP socket |
+| N4 | 4afb191e9 | mDNS specs on a simulated multi-subnet network (claim, conflict to `troskovnik-2`, per-subnet answers, goodbye), and one over a real UDP socket |
 | N5 | 1f064d090 | Service, tray, preload and view specs; the setup page rendered in light and dark through the Playwright image with no console error |
 | N6 | d6d1c3a87 | Move and packaging specs, the uninstaller's list included |
 | N7 | aff96dd26 | `docs:build`, `docs:check`, the help bundle spec, the docs manifest check |

@@ -179,7 +179,7 @@ describe("FrankfurterV2FxProvider", () => {
       await provider.fetchLatest("USD", ["CAD"]);
 
       const headers = askedInit().headers as Record<string, string>;
-      expect(headers["User-Agent"]).toContain("Monize");
+      expect(headers["User-Agent"]).toContain("Troskovnik");
       expect(headers.Accept).toBe("application/json");
       expect(timeoutSpy).toHaveBeenCalledWith(FRANKFURTER_V2_LATEST_TIMEOUT_MS);
     });
@@ -622,7 +622,7 @@ describe("FrankfurterV2FxProvider", () => {
       },
     );
 
-    it("the compiled-in list is the 219 fiat codes scope=all listed, retired ones included, and covers every code Monize knows", () => {
+    it("the compiled-in list is the 219 fiat codes scope=all listed, retired ones included, and covers every code Troškovnik knows", () => {
       expect(FRANKFURTER_V2_FALLBACK_CURRENCIES).toHaveLength(219);
       expect(new Set(FRANKFURTER_V2_FALLBACK_CURRENCIES).size).toBe(219);
       expect([...FRANKFURTER_V2_FALLBACK_CURRENCIES].sort()).toEqual(

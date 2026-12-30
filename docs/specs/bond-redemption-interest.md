@@ -6,7 +6,7 @@ engine. Written before the implementation (`docs/financial-calculation-contract.
 section 9). Country-agnostic engine work plus the Polish adapter; no US adapter.
 
 Requested by the owner on 2026-10-12 after a report in discussion
-kenlasko/monize#1650: a US Treasury bill bought at 23,530.00 and redeemed at its
+Agro1967/troskovnik#1650: a US Treasury bill bought at 23,530.00 and redeemed at its
 24,000.00 face value shows 470.00 as a capital gain, while for tax purposes it is
 interest. The same defect exists for the Polish retail bonds in this branch: a
 redemption of EDO at 147.05 per bond (EDO0423) entered as `REDEEM` books 47.05
@@ -34,7 +34,7 @@ per bond of capitalised interest as a capital gain.
   i dyskonta od papierow wartosciowych"; secondary sources (PKO BP, the issuer's
   agents) state the tax at an early redemption is computed on the interest less
   the fee. https://lexlege.pl/ustawa-o-podatku-dochodowym-od-osob-fizycznych/art-30a/
-  Monize computes no tax (spec `polish-retail-bonds.md` 2.0): it only puts the
+  Troškovnik computes no tax (spec `polish-retail-bonds.md` 2.0): it only puts the
   interest in the interest column.
 
 Both jurisdictions agree on the one rule the engine needs: what a bond pays

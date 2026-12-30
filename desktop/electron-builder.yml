@@ -5,18 +5,18 @@
 
 # Also the AppUserModelID the shell sets at run time: src/shell/app-id.ts holds
 # the same string and src/shell/app-id.spec.ts fails when the two differ.
-appId: com.monize.desktop
-productName: Monize
-copyright: Copyright (C) Monize contributors. Licensed under AGPL-3.0-only.
+appId: com.troskovnik.desktop
+productName: Troskovnik
+copyright: Copyright (C) Troskovnik contributors. Licensed under AGPL-3.0-only.
 
 # electron-builder writes the description into the installer's (and the
 # uninstaller's) FileDescription, which is the name Task Manager shows for the
-# running setup. Monize.exe's own FileDescription is productName, so this
+# running setup. Troskovnik.exe's own FileDescription is productName, so this
 # changes only the setup programs. The template also puts the description on
 # the shortcuts and in "Installed apps"; build/installer.nsh redefines it there.
 # src/packaging.spec.ts holds this value.
 extraMetadata:
-  description: Monize Setup
+  description: Troskovnik Setup
 
 directories:
   output: release
@@ -58,7 +58,7 @@ extraResources:
 # there is nothing to rebuild against Electron's headers.
 npmRebuild: false
 
-# electron-builder signs nothing itself. CI signs Monize.exe and the
+# electron-builder signs nothing itself. CI signs Troskovnik.exe and the
 # installer through SignPath after electron-builder has run, and rebuilds the
 # installer in between (README.md, "Code signing"). A local build stays
 # unsigned, so this stays false.
@@ -73,9 +73,9 @@ forceCodeSigning: false
 compression: normal
 
 protocols:
-  - name: Monize
+  - name: Troskovnik
     schemes:
-      - monize
+      - troskovnik
 
 win:
   target:
@@ -95,14 +95,17 @@ nsis:
   packElevateHelper: false
   allowToChangeInstallationDirectory: true
   include: build/installer.nsh
-  artifactName: Monize-Setup-${version}.${ext}
-  uninstallDisplayName: Monize
-  shortcutName: Monize
+  # Serbian (Latin) installer UI; LCID 2074.
+  language: "2074"
+  multiLanguageInstaller: false
+  artifactName: Troskovnik-Setup-${version}.${ext}
+  uninstallDisplayName: Troskovnik
+  shortcutName: Troskovnik
   createDesktopShortcut: true
   createStartMenuShortcut: true
   runAfterFinish: true
-  # electron-builder's own switch removes %APPDATA%\Monize (roaming), never
-  # %LOCALAPPDATA%\Monize, and only for one-click installers; it stays off so
+  # electron-builder's own switch removes %APPDATA%\Troskovnik (roaming), never
+  # %LOCALAPPDATA%\Troskovnik, and only for one-click installers; it stays off so
   # that the "Remove my data" choice in build/installer.nsh is the only thing
   # that deletes anything the person owns.
   deleteAppDataOnUninstall: false
@@ -130,12 +133,12 @@ mac:
   extendInfo:
     # Shown by macOS when "Allow other devices on my network" is turned on.
     NSLocalNetworkUsageDescription: >-
-      Monize announces its address so that other devices on your home network
+      Troskovnik announces its address so that other devices on your home network
       can open it. It does this only while you allow other devices.
 
 dmg:
-  artifactName: Monize-${version}-${arch}.${ext}
-  title: Monize ${version}
+  artifactName: Troskovnik-${version}-${arch}.${ext}
+  title: Troskovnik ${version}
   # LZFSE: about as small as the default and several times quicker to unpack,
   # which is the time the copy to Applications takes.
   format: ULFO
@@ -145,5 +148,5 @@ dmg:
 # updater (task D8) and the release job (task C2).
 publish:
   provider: github
-  owner: kenlasko
-  repo: monize
+  owner: Agro1967
+  repo: troskovnik

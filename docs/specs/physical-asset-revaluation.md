@@ -1,6 +1,6 @@
 # Physical asset revaluations in financial reports
 
-The **Update Value** action records the difference between the old and new values of a physical asset. The register, account balance and net worth use that difference. A report of income, expenses, savings or cash movement should count zero for this entry, whether the appraisal went up or down. [Discussion #2534](https://github.com/kenlasko/monize/discussions/2534)
+The **Update Value** action records the difference between the old and new values of a physical asset. The register, account balance and net worth use that difference. A report of income, expenses, savings or cash movement should count zero for this entry, whether the appraisal went up or down. [Discussion #2534](https://github.com/Agro1967/troskovnik/discussions/2534)
 
 It shipped in PRs #2585 and #2587, with the recent transactions resource fix (ce1152c50) and the budget lines (885f1e95e); the task list was closed in ce9df0a0a with every case below passing against PostgreSQL. The plan and its task list are retired, and this document is kept as the specification the code is held to.
 

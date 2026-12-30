@@ -23,7 +23,7 @@ import { demoUserExistsOn } from "@/db-demo-check";
  * calls.
  */
 describe("demo seed lifecycle lock (real PostgreSQL)", () => {
-  const DEMO_EMAIL = "demo@monize.com";
+  const DEMO_EMAIL = "demo@troskovnik.com";
 
   let first: Client;
   let second: Client;
@@ -35,9 +35,9 @@ describe("demo seed lifecycle lock (real PostgreSQL)", () => {
     new Client({
       host: process.env.DATABASE_HOST || "localhost",
       port: parseInt(process.env.DATABASE_PORT || "5432", 10),
-      user: process.env.DATABASE_USER || "monize_user",
-      password: process.env.DATABASE_PASSWORD || "monize_password",
-      database: process.env.DATABASE_NAME || "monize_test",
+      user: process.env.DATABASE_USER || "troskovnik_user",
+      password: process.env.DATABASE_PASSWORD || "troskovnik_password",
+      database: process.env.DATABASE_NAME || "troskovnik_test",
     });
 
   const holders = async (): Promise<number> => {

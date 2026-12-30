@@ -197,7 +197,7 @@ describe("Shared group live filters", () => {
       screen.getByRole("link", { name: "How this works" }),
     ).toHaveAttribute(
       "href",
-      "https://www.monize.net/docs/shared-expenses#recording-an-expense",
+      "https://www.troskovnik.local/docs/shared-expenses#recording-an-expense",
     );
     await act(async () =>
       fireEvent.change(screen.getByLabelText("Search descriptions and notes"), {

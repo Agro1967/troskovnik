@@ -33,7 +33,7 @@ Every user-owned table carries a row-level-security policy; the app emits per-tr
 
    Keep the `(SELECT app_current_user_id())` initplan form; a bare call relies on SQL-function inlining and evaluates per row on a sequential scan.
 
-2. **No migration names a role.** `GRANT ... TO monize_app` or any `CREATE/ALTER/DROP ROLE` crash-loops every deployment where the role does not exist; the role and its grants are provisioned idempotently by db-init (`backend/src/common/db/app-role.ts`), and new tables get grants through `ALTER DEFAULT PRIVILEGES`. The `role-or-grant-statement` rule in `backend/scripts/migration-lint.mjs` enforces it. `PUBLIC` is permitted: a keyword that always resolves, needed because `CREATE FUNCTION` grants `EXECUTE` to `PUBLIC` implicitly and the revoke belongs in the creating transaction.
+2. **No migration names a role.** `GRANT ... TO troskovnik_app` or any `CREATE/ALTER/DROP ROLE` crash-loops every deployment where the role does not exist; the role and its grants are provisioned idempotently by db-init (`backend/src/common/db/app-role.ts`), and new tables get grants through `ALTER DEFAULT PRIVILEGES`. The `role-or-grant-statement` rule in `backend/scripts/migration-lint.mjs` enforces it. `PUBLIC` is permitted: a keyword that always resolves, needed because `CREATE FUNCTION` grants `EXECUTE` to `PUBLIC` implicitly and the revoke belongs in the creating transaction.
 
 ## Idempotency is a CI gate
 

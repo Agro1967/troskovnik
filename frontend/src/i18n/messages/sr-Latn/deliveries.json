@@ -86,7 +86,7 @@
     },
     "empty": {
       "title": "Još se ne prati nijedan paket",
-      "description": "Monize sam prati kupovinu čim joj odgovara e-poruka o slanju u tvom sandučetu. Zadrži broj porudžbine u polju Ref # transakcije da bi ga e-poruke pronašle."
+      "description": "Troškovnik sam prati kupovinu čim joj odgovara e-poruka o slanju u tvom sandučetu. Zadrži broj porudžbine u polju Ref # transakcije da bi ga e-poruke pronašle."
     },
     "summary": {
       "label": "Pregled isporuka",

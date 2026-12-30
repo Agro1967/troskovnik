@@ -25,7 +25,7 @@ discussion, never applied although the work shipped).
   existing transactions", sees a preview of every change, and confirms. The
   change is recorded in action history and can be undone.
 - **The user rarely types an expression.** The visual editor is the primary
-  mode. It uses the pickers Monize already has (accounts, payees, categories,
+  mode. It uses the pickers Troškovnik already has (accounts, payees, categories,
   tags, amounts, dates), so the user never sees an id.
 - **The same engine serves the AI assistant and MCP.** A model can list, draft,
   test and save rules through the same action path the other writes use, and a
@@ -296,7 +296,7 @@ With `onlyIfEmpty: true` a rule does not replace steps 1 and 2. With
 ### 6.5 The AI review queue (prepared now, used by later features)
 
 A rule can ask an AI to look at a row, for example "split this Allegro
-purchase by the items in the order". Monize does not always have an AI
+purchase by the items in the order". Troškovnik does not always have an AI
 provider; the user may work only through the MCP relay, on their own
 subscription, and the relay's prompt queue expires within minutes when no
 agent answers. So a review request is a durable row:

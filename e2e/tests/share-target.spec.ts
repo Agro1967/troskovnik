@@ -227,7 +227,7 @@ test.describe('Web Share Target', { tag: '@chromium-only' }, () => {
     ).toHaveCount(0);
   });
 
-  test('a file Monize cannot use is listed with its reason, not dropped', async ({
+  test('a file Troškovnik cannot use is listed with its reason, not dropped', async ({
     authedPage: page,
   }) => {
     await page.goto('/dashboard');

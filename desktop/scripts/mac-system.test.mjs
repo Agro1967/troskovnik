@@ -10,18 +10,18 @@ import {
   readProcesses,
 } from "./lib/mac-system.mjs";
 
-const APP = "/Applications/Monize.app";
+const APP = "/Applications/Troskovnik.app";
 
 test("readProcesses goes by the program each process runs, spaces and all", () => {
-  const main = `${APP}/Contents/MacOS/Monize`;
-  const helper = `${APP}/Contents/Frameworks/Monize Helper.app/Contents/MacOS/Monize Helper`;
+  const main = `${APP}/Contents/MacOS/Troskovnik`;
+  const helper = `${APP}/Contents/Frameworks/Troskovnik Helper.app/Contents/MacOS/Troskovnik Helper`;
   const text = [
     "p1\nR0\nftxt\nn/sbin/launchd",
     `p501\nR1\nftxt\nn${main}\nftxt\nn/usr/lib/dyld`,
     `p502\nR501\nftxt\nn${helper}\nftxt\nn${APP}/Contents/Resources/x.node`,
     // Something else that has one of the application's files open.
     `p503\nR1\nftxt\nn/usr/bin/tail\nftxt\nn${main}`,
-    "p504\nR1\nftxt\nn/Applications/Monize.app.old/Contents/MacOS/Monize",
+    "p504\nR1\nftxt\nn/Applications/Troskovnik.app.old/Contents/MacOS/Troskovnik",
     "",
   ].join("\n");
   assert.deepEqual(readProcesses(text, APP), [
@@ -46,7 +46,7 @@ test("readDockPids lists the applications in the Dock only", () => {
     ' 1) "Finder" ASN:0x0-0x1: ',
     '    bundleID="com.apple.finder"',
     '    pid = 300 type="Foreground" flavor=3',
-    ' 2) "Monize Helper" ASN:0x0-0x2: ',
+    ' 2) "Troskovnik Helper" ASN:0x0-0x2: ',
     '    pid = 301 type="UIElement" flavor=3',
   ].join("\n");
   assert.deepEqual(readDockPids(text), [300]);

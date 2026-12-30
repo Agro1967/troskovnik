@@ -46,7 +46,7 @@ import { ReplicaCensusService } from "@/common/cluster/replica-census.service";
  * of copying the env-var defaults, so a config change lives in one place.
  *
  * **`dropSchema` means suites using this cannot run concurrently.** Every suite
- * drops and rebuilds the schema of the one shared `monize_test` database, so a
+ * drops and rebuilds the schema of the one shared `troskovnik_test` database, so a
  * second worker starting up pulls the tables out from under a running suite --
  * which surfaces as "connection terminated" from an unrelated spec rather than
  * as anything resembling its cause. `test/jest-e2e.json` therefore pins
@@ -57,9 +57,9 @@ export const INTEGRATION_TYPEORM_OPTIONS: TypeOrmModuleOptions = {
   type: "postgres",
   host: process.env.DATABASE_HOST || "localhost",
   port: parseInt(process.env.DATABASE_PORT || "5432"),
-  username: process.env.DATABASE_USER || "monize_user",
-  password: process.env.DATABASE_PASSWORD || "monize_password",
-  database: process.env.DATABASE_NAME || "monize_test",
+  username: process.env.DATABASE_USER || "troskovnik_user",
+  password: process.env.DATABASE_PASSWORD || "troskovnik_password",
+  database: process.env.DATABASE_NAME || "troskovnik_test",
   entities: [__dirname + "/../../src/**/*.entity{.ts,.js}"],
   synchronize: true,
   dropSchema: true,
@@ -445,7 +445,7 @@ export async function createTestUserDirect(
  * the other's job. `owner` builds the schema, installs the policies and the
  * enable, and seeds -- it is the table owner, so RLS never filters it, which is
  * what makes a fixture writable at all. The module's own connection is the
- * unprivileged `monize_app` role, exactly as `RLS_MODE=enforce` configures the
+ * unprivileged `troskovnik_app` role, exactly as `RLS_MODE=enforce` configures the
  * runtime, so every service call through `withScopedDb` is filtered by the same
  * policies that ship.
  *

@@ -151,7 +151,7 @@ export type RestoreRunFailureReason = 'refused' | 'abandoned' | 'stalled' | 'err
  * One restore and how it ended. The restore route answers with this as soon as
  * the file is validated and the person re-authenticated; the client polls it
  * until `status` is no longer `running`, so a proxy that closes a long request
- * in front of Monize cannot hide the outcome.
+ * in front of Troškovnik cannot hide the outcome.
  */
 export interface RestoreRun {
   id: string;
@@ -273,7 +273,7 @@ export interface StoredBackup {
   modifiedAt: string;
   /** Size in bytes. */
   size: number;
-  /** True for an encrypted Monize envelope, which needs its password to restore. */
+  /** True for an encrypted Troškovnik envelope, which needs its password to restore. */
   encrypted: boolean;
   /**
    * The newest off-site copy status for each destination this artifact has
@@ -409,7 +409,7 @@ export interface BackupEncryptionStatus {
 // user for the password the backup was originally made with.
 export const BACKUP_PASSWORD_REQUIRED_CODE = 'BACKUP_PASSWORD_REQUIRED';
 
-// Encrypted Monize backups begin with the ASCII magic "MZBE" (see the backend
+// Encrypted Troškovnik backups begin with the ASCII magic "MZBE" (see the backend
 // backup-crypto.util envelope format). Sniffing the first four bytes lets the
 // restore UI show a backup-password field only when one is actually needed.
 const MZBE_MAGIC = [0x4d, 0x5a, 0x42, 0x45];
@@ -539,7 +539,7 @@ export const backupApi = {
     keepOriginalUuids?: boolean;
   }): Promise<RestoreRun> => {
     // Three accepted file shapes:
-    //   *.mzbe       -> Monize encrypted envelope, sent as-is
+    //   *.mzbe       -> Troškovnik encrypted envelope, sent as-is
     //   *.gz/*.json.gz -> already gzipped, sent as-is
     //   anything else -> assume raw JSON, gzip it client-side
     const ext = params.file.name.toLowerCase();

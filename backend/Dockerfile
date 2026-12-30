@@ -33,6 +33,8 @@ COPY docs/release-notes ./release-notes
 # screenshots as WebP (the e2e stack serves these; the dev stack mounts the
 # PNGs over ./help and the help API falls back to them)
 COPY website/docs/*.md website/docs/nav.json website/docs/search-index.json ./help/
+COPY website/docs/sr-Latn ./help/sr-Latn/
+COPY website/docs/sr-Cyrl ./help/sr-Cyrl/
 COPY --from=help-images /images ./help/images/
 
 EXPOSE 3000
@@ -66,6 +68,8 @@ COPY docs/release-notes ./release-notes
 # Copy the user guide (needed by production stage for in-app help; its
 # screenshots come straight from the help-images stage)
 COPY website/docs/*.md website/docs/nav.json website/docs/search-index.json ./help/
+COPY website/docs/sr-Latn ./help/sr-Latn/
+COPY website/docs/sr-Cyrl ./help/sr-Cyrl/
 
 # `nest build` type-checks the whole backend in one tsc process, which now
 # needs more than the ~2 GB heap Node defaults to on an 8 GB host (WSL,
@@ -97,10 +101,10 @@ FROM mirror.gcr.io/library/node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366
 ARG GIT_SHA
 ARG BUILD_DATE
 ARG VERSION
-LABEL org.opencontainers.image.title="Monize Backend" \
-      org.opencontainers.image.description="Backend for Monize, a self-hosted personal finance app" \
-      org.opencontainers.image.source="https://github.com/kenlasko/monize" \
-      org.opencontainers.image.url="https://github.com/kenlasko/monize" \
+LABEL org.opencontainers.image.title="Troskovnik Backend" \
+      org.opencontainers.image.description="Backend for Troskovnik, a self-hosted personal finance app" \
+      org.opencontainers.image.source="https://github.com/Agro1967/troskovnik" \
+      org.opencontainers.image.url="https://github.com/Agro1967/troskovnik" \
       org.opencontainers.image.authors="ken.lasko@gmail.com" \
       org.opencontainers.image.vendor="Ken Lasko" \
       org.opencontainers.image.revision="${GIT_SHA}" \

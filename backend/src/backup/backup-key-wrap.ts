@@ -52,7 +52,7 @@ export interface WrappedBackupKey {
  */
 export type BackupEncryptionInput = string | WrappedBackupKey;
 
-const FILE_KEY_INFO = Buffer.from("monize-backup-v3-file-key", "ascii");
+const FILE_KEY_INFO = Buffer.from("troskovnik-backup-v3-file-key", "ascii");
 
 /** The first six header bytes, sealed into the wrap so it cannot change version or KDF. */
 function wrapAad(): Buffer {

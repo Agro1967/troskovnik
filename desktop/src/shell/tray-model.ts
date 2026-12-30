@@ -39,7 +39,7 @@ export type TrayEntry =
 
 /**
  * The launch-at-login item: `null` when it is not offered at all (see
- * `login-item.ts`), else whether the system will start Monize at sign-in.
+ * `login-item.ts`), else whether the system will start Troškovnik at sign-in.
  */
 export type LoginItemState = { readonly enabled: boolean } | null;
 
@@ -151,10 +151,10 @@ export function trayMenuModel(state: TrayState): readonly TrayEntry[] {
 }
 
 /**
- * The same menu offered inside the window: the window's "Monize" menu bar
+ * The same menu offered inside the window: the window's "Troškovnik" menu bar
  * entry and the popup the page's Help menu asks for
  * (`docs/frontend/shell-contract.md`, "The shell menu"). One model, so an item
- * added to the tray reaches the window too; only "Open Monize" is left out,
+ * added to the tray reaches the window too; only "Open Troškovnik" is left out,
  * since the reader is already in it.
  */
 export function windowMenuModel(state: TrayState): readonly TrayEntry[] {

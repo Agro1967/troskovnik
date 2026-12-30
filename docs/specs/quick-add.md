@@ -1,6 +1,6 @@
 # Quick Add
 
-A one-line entry for a new transaction on the Transactions page. The reader types a sentence such as `84.37 loblaws groceries` and Monize reads it as a set of fields shown as chips. Any chip can be clicked to change it. The reader saves the entry as shown, or opens the full New Transaction form with the fields filled in. The reading is programmatic: no model, no provider, nothing leaves the server.
+A one-line entry for a new transaction on the Transactions page. The reader types a sentence such as `84.37 loblaws groceries` and Troškovnik reads it as a set of fields shown as chips. Any chip can be clicked to change it. The reader saves the entry as shown, or opens the full New Transaction form with the fields filled in. The reading is programmatic: no model, no provider, nothing leaves the server.
 
 This document specifies it. It shipped in PR #2301 (merge 2be22f256): the server reading in 2e6884bfc (`backend/src/transactions/quick-add/`) and the dialog, Full Form hand-off and palette row in a2a3048da (`frontend/src/components/transactions/quick-add/`), released in 1.22. It touches INV-CACHE-001 and INV-MONEY-001 (see Invariants touched). The plan is retired and this document is kept as the specification the code is held to; source comments cite it by its section headings, which are unchanged. What is still open is recorded under Follow-ups at the end.
 
@@ -17,7 +17,7 @@ These were agreed with the maintainer before the plan was written.
 - **On a phone the + button opens Quick Add by default**, and the dialog's "Full Form" button opens the New Transaction form. So Quick Add costs no extra tap and the full form costs one.
 - **The reader chooses what the + opens.** Settings, Preferences, Mobile Navigation offers "The + button opens" with Quick Add (the default) or the New Transaction form. It governs the + wherever it starts a new transaction: on the Transactions page, and on a page whose + has no action of its own, which goes to the Transactions page and opens the chosen one there. A page whose + does something else (a new bill) is unchanged.
 - **Payments, deposits and transfers.** A split, an investment transaction, an entry in a foreign currency, a cross-currency transfer and a transfer to another owner's account are made in the full form; Quick Add reads the line, says why it cannot save it, and hands it to the full form.
-- **Every supported language.** The reader can type in the language of their Monize locale; English words are always understood as well.
+- **Every supported language.** The reader can type in the language of their Troškovnik locale; English words are always understood as well.
 - **Voice is the phone keyboard's dictation.** Nothing is built for speech; the text box accepts what the keyboard's microphone types.
 - **Not while acting for someone else.** The button is hidden while acting as a delegate and the endpoint does not allow delegates. Accounts the reader can reach only through a joint grant are not offered. Both go to the full form, which already handles them.
 

@@ -30,7 +30,7 @@ In the code: `frontend/src/components/filters/` is the kit, `frontend/src/compon
 ## Tried and ruled out
 - Running the panel to the top of the window, as the help panel does: at 1440 pixels it squeezed the app header until its icons were cut off. The panel hangs below the header instead.
 - Leaving the register alone beside the panel: at 1440 pixels Amount slid under the pinned row actions. Normal density now gives back side padding below 1536 pixels of register, and long account and category names are cut short below 1180.
-- Not built, because each needs Ken's go-ahead or stored data Monize lacks: saved views, account holder, detailed tax treatment, and counts beside each choice.
+- Not built, because each needs Ken's go-ahead or stored data Troškovnik lacks: saved views, account holder, detailed tax treatment, and counts beside each choice.
 
 ## Watch out
 - Anything drawn beside the docked panel must measure the page, not the window. A `lg:` rule still counts the panel's 376 pixels as its own; use a container query.

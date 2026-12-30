@@ -7,8 +7,8 @@
 import { createElement as h, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-export const SITE = 'https://monize.net';
-const REPO = 'https://github.com/kenlasko/monize';
+export const SITE = 'https://troskovnik.local';
+const REPO = 'https://github.com/Agro1967/troskovnik';
 
 export const pageUrl = (slug) => `/docs/${slug === 'index' ? '' : slug}`;
 
@@ -111,8 +111,8 @@ function header() {
     h(
       'a',
       { className: 'brand', href: '/' },
-      h('img', { className: 'logo', src: '/assets/img/monize-logo.svg', alt: '', width: 30, height: 30 }),
-      h('span', null, 'Monize'),
+      h('img', { className: 'logo', src: '/assets/img/troskovnik-logo.svg', alt: '', width: 30, height: 30 }),
+      h('span', null, 'Troškovnik'),
     ),
     h('a', { className: 'dlabel', href: '/docs/' }, 'Docs'),
     h(
@@ -132,7 +132,7 @@ function header() {
       'nav',
       { className: 'dnav', 'aria-label': 'Site' },
       h('a', { href: '/' }, 'Home'),
-      h('a', { href: 'https://demo.monize.net', rel: 'noopener' }, 'Live demo'),
+      h('a', { href: 'https://demo.troskovnik.local', rel: 'noopener' }, 'Live demo'),
       h('a', { href: REPO, rel: 'noopener' }, 'GitHub'),
     ),
     h(
@@ -159,13 +159,13 @@ function footer() {
       h(
         'div',
         { className: 'wrap' },
-        h('span', null, 'Monize is released under the AGPL-3.0 licence.'),
+        h('span', null, 'Troškovnik is released under the AGPL-3.0 licence.'),
         h(
           'span',
           null,
-          h('a', { href: '/' }, 'monize.net'),
+          h('a', { href: '/' }, 'troskovnik.local'),
           ' · ',
-          h('a', { href: 'https://demo.monize.net', rel: 'noopener' }, 'Live demo'),
+          h('a', { href: 'https://demo.troskovnik.local', rel: 'noopener' }, 'Live demo'),
           ' · ',
           h('a', { href: REPO, rel: 'noopener' }, 'GitHub'),
         ),
@@ -217,7 +217,7 @@ function footer() {
 /** One complete HTML document for a page. */
 export function renderShell({ page, nav, group, summary, prev, next }) {
   const isLanding = page.slug === 'index';
-  const title = isLanding ? 'Monize documentation' : `${page.title} - Monize documentation`;
+  const title = isLanding ? 'Troškovnik documentation' : `${page.title} - Troškovnik documentation`;
   const url = `${SITE}${pageUrl(page.slug)}`;
   const toc = page.toc.filter((t) => t.depth === 2 || t.depth === 3);
 
@@ -254,9 +254,9 @@ export function renderShell({ page, nav, group, summary, prev, next }) {
       h('meta', { name: 'description', content: summary }),
       h('meta', { name: 'theme-color', content: '#4fa091' }),
       h('link', { rel: 'canonical', href: url }),
-      h('link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/monize-logo.svg' }),
+      h('link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/troskovnik-logo.svg' }),
       h('meta', { property: 'og:type', content: 'article' }),
-      h('meta', { property: 'og:site_name', content: 'Monize' }),
+      h('meta', { property: 'og:site_name', content: 'Troškovnik' }),
       h('meta', { property: 'og:title', content: title }),
       h('meta', { property: 'og:description', content: summary }),
       h('meta', { property: 'og:url', content: url }),

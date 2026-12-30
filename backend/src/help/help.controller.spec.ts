@@ -21,7 +21,12 @@ describe("HelpController", () => {
     version: "1.2.3",
     available: true,
     pages: [
-      { slug: "index", title: "Monize Documentation", summary: "", group: "" },
+      {
+        slug: "index",
+        title: "Troškovnik Documentation",
+        summary: "",
+        group: "",
+      },
       {
         slug: "budgets",
         title: "Budgets",
@@ -36,7 +41,7 @@ describe("HelpController", () => {
     group: "Core features",
     markdown: "# Budgets\n\n## Overview\n",
     toc: [{ depth: 2, id: "overview", heading: "Overview" }],
-    onlineUrl: "https://www.monize.net/docs/budgets",
+    onlineUrl: "https://www.troskovnik.local/docs/budgets",
     images: {},
   };
   const picture = {
@@ -85,7 +90,15 @@ describe("HelpController", () => {
 
   it("returns a page by slug", () => {
     expect(controller.getPage("budgets")).toEqual(page);
-    expect(mockService.getPage).toHaveBeenCalledWith("budgets");
+    expect(mockService.getPage).toHaveBeenCalledWith("budgets", undefined);
+  });
+
+  it("passes the requested language to the manifest and page", () => {
+    controller.getManifest("sr-Latn");
+    controller.getPage("budgets", "sr-Cyrl");
+
+    expect(mockService.getManifest).toHaveBeenCalledWith("sr-Latn");
+    expect(mockService.getPage).toHaveBeenCalledWith("budgets", "sr-Cyrl");
   });
 
   it("is a 404 for a slug the guide does not have", () => {
@@ -122,16 +135,18 @@ describe("HelpController", () => {
     }
   });
   describe("search", () => {
-    it("searches with the query, context and limit", () => {
+    it("searches with the query, context, limit and language", () => {
       const result = controller.search({
         q: "budgets",
         context: "dashboard",
         limit: 5,
+        lang: "sr-Cyrl",
       });
 
       expect(mockService.search).toHaveBeenCalledWith("budgets", {
         contextPage: "dashboard",
         limit: 5,
+        lang: "sr-Cyrl",
       });
       expect(result.results[0].page).toBe("budgets");
     });
@@ -149,6 +164,12 @@ describe("HelpController", () => {
 
     it("accepts a bare query with no context or limit", async () => {
       expect(await validationErrors({ q: "budgets" })).toEqual([]);
+    });
+
+    it("accepts lang with strict query whitelisting", async () => {
+      expect(await validationErrors({ q: "рачуни", lang: "sr-Cyrl" })).toEqual(
+        [],
+      );
     });
 
     it("requires a non-empty query", async () => {

@@ -1403,13 +1403,13 @@ describe('SecurityBondCard: indexation, scenarios and the interest chart (spec 1
     it('says the price is the person\'s own when a held series trades, and says nothing otherwise', async () => {
       get.mockResolvedValue(response({ marketPriceRequired: true }));
       await mount();
-      expect(screen.getByText('Monize writes no price for it', { exact: false })).toBeInTheDocument();
+      expect(screen.getByText('Troškovnik writes no price for it', { exact: false })).toBeInTheDocument();
     });
 
     it('does not ask for a price when the flag is false or absent', async () => {
       get.mockResolvedValue(response({ marketPriceRequired: false }));
       await mount();
-      expect(screen.queryByText('Monize writes no price for it', { exact: false })).not.toBeInTheDocument();
+      expect(screen.queryByText('Troškovnik writes no price for it', { exact: false })).not.toBeInTheDocument();
     });
 
     it('shows a partial-data notice naming the cause when valuationComplete is false', async () => {
@@ -1690,7 +1690,7 @@ describe('SecurityBondCard: a program-linked security (spec bond-program-securit
     expect(within(onSale).getByText('No series is on sale today.')).toBeInTheDocument();
     expect(within(onSale).getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/investments#on-sale-now',
+      'https://www.troskovnik.local/docs/investments#on-sale-now',
     );
   });
 

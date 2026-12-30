@@ -27,8 +27,8 @@
     "dismissAriaLabel": "Odbaci HTTPS upozorenje"
   },
   "updateBanner": {
-    "availableWithVersion": "Dostupan je Monize v{version}",
-    "availableGeneric": "Dostupna je nova verzija aplikacije Monize",
+    "availableWithVersion": "Dostupan je Troškovnik v{version}",
+    "availableGeneric": "Dostupna je nova verzija aplikacije Troškovnik",
     "runningVersion": "(pokrenuta v{version})",
     "releaseNotes": "Beleške o izdanju",
     "dismiss": "Odbaci",
@@ -168,25 +168,25 @@
     "collapsedTitleWithContext": "{title} – {context}"
   },
   "bootSplash": {
-    "loading": "Učitava se Monize",
+    "loading": "Učitava se Troškovnik",
     "slowMessage": "Ovo traje duže nego što se očekivalo. Proveri vezu.",
     "reload": "Ponovo učitaj aplikaciju"
   },
   "offlineFallback": {
     "title": "Povezivanje nije uspelo",
-    "message": "Monize nije mogao da dopre do servera. Proveri vezu i pokušaj ponovo.",
+    "message": "Troškovnik nije mogao da dopre do servera. Proveri vezu i pokušaj ponovo.",
     "retry": "Pokušaj ponovo"
   },
   "pushBanner": {
     "enableTitle": "Uključiti obaveštenja?",
-    "enableBody": "Monize te na ovom uređaju može podsetiti na račune i budžetska ograničenja, čak i kada je aplikacija zatvorena. Pregledač će tražiti dozvolu.",
+    "enableBody": "Troškovnik te na ovom uređaju može podsetiti na račune i budžetska ograničenja, čak i kada je aplikacija zatvorena. Pregledač će tražiti dozvolu.",
     "enableButton": "Uključi",
     "enabling": "Uključuje se…",
-    "installIosTitle": "Prvo dodaj Monize na početni ekran.",
-    "installIosBody": "Na iPhone-u i iPad-u obaveštenja rade samo iz instalirane aplikacije. Dodirni Deli, zatim Dodaj na početni ekran, pa odatle otvori Monize.",
-    "blockedTitle": "Obaveštenja su blokirana za Monize.",
-    "blockedBody": "Dozvoli ih u podešavanjima sajta u pregledaču za ovu stranicu. Monize ne može sam ponovo da pita.",
-    "blockedIosBody": "Otvori iOS podešavanja, zatim Obaveštenja, pa Monize i tamo ih dozvoli. Ako Monize nije na spisku, ukloni ga sa početnog ekrana i dodaj ponovo.",
+    "installIosTitle": "Prvo dodaj Troškovnik na početni ekran.",
+    "installIosBody": "Na iPhone-u i iPad-u obaveštenja rade samo iz instalirane aplikacije. Dodirni Deli, zatim Dodaj na početni ekran, pa odatle otvori Troškovnik.",
+    "blockedTitle": "Obaveštenja su blokirana za Troškovnik.",
+    "blockedBody": "Dozvoli ih u podešavanjima sajta u pregledaču za ovu stranicu. Troškovnik ne može sam ponovo da pita.",
+    "blockedIosBody": "Otvori iOS podešavanja, zatim Obaveštenja, pa Troškovnik i tamo ih dozvoli. Ako Troškovnik nije na spisku, ukloni ga sa početnog ekrana i dodaj ponovo.",
     "dismiss": "Ne sada"
   }
 }

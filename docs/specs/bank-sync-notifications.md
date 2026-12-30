@@ -142,7 +142,7 @@ Written by the daily cron after each user's run, once per connection:
   (unreadable or refused credentials; `unauthorized` is reported as this),
   `refused` and `unexpected`.
 
-`BANK_SYNC_IMPORTED` opens the Transactions page on the Monize accounts the
+`BANK_SYNC_IMPORTED` opens the Transactions page on the Troškovnik accounts the
 sync imported into (every account it synced when it imported nothing):
 `target = /transactions?accountId=<id>` for one account (the deep link an
 open Transactions page also applies), `/transactions?accountIds=<ids>` for

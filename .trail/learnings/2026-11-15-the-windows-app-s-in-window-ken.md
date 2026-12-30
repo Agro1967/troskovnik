@@ -24,7 +24,7 @@ touches:
 ## Decided
 The tray's items are reachable inside the window two ways, both built by the
 main process from the tray's own model and handlers: the menu bar (Alt, then
-the "Monize" menu) and a "Desktop app menu" entry in the page's Help menu that
+the "Troškovnik" menu) and a "Desktop app menu" entry in the page's Help menu that
 asks the shell to pop the native menu up at the pointer. The page's request
 carries no data and receives nothing, so the bridge stays one-way like the
 notification bridge, menu state (update progress, the login tick) never has to
@@ -48,6 +48,6 @@ be synced to the page, and new tray items show up in the window for free.
 
 In the code: desktop/src/window-menus.ts, windowMenuModel in
 desktop/src/shell/tray-model.ts, desktop/src/shell/ipc-sender.ts,
-__MONIZE_SHELL_MENU__ / monize:shell-menu in desktop/src/preload.ts,
+__TROSKOVNIK_SHELL_MENU__ / troskovnik:shell-menu in desktop/src/preload.ts,
 offersShellMenu/openShellMenu in frontend/src/lib/shell.ts,
 docs/frontend/shell-contract.md "The shell menu".

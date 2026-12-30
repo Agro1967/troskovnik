@@ -31,4 +31,4 @@ Storing it as dashboardWidgetConfig['dashboard-hero'].maskHeadline: that syncs t
 src/test/ui-conventions.test.ts bans any `role="tooltip"` literal outside InfoTooltip, even inside a CSS selector string. To tell a tap on the partial-total popover (portalled, but React bubbles its clicks) from a tap on the figure, check event.currentTarget.contains(target) instead.
 Masked, the figure drops its red colour: the colour alone says the net worth is negative.
 
-In the code: frontend/src/store/heroMaskStore.ts (key monize-hero-mask, listed in persisted-storage.guard.test.ts), frontend/src/components/dashboard/hero-parts.tsx (HeroHeadline, HeroHeadlineMaskContext), DashboardHero.tsx, DashboardHeroSettingsModal.tsx.
+In the code: frontend/src/store/heroMaskStore.ts (key troskovnik-hero-mask, listed in persisted-storage.guard.test.ts), frontend/src/components/dashboard/hero-parts.tsx (HeroHeadline, HeroHeadlineMaskContext), DashboardHero.tsx, DashboardHeroSettingsModal.tsx.

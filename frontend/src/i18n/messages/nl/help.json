@@ -28,7 +28,7 @@
     "title": "Help",
     "back": "Terug",
     "forward": "Vooruit",
-    "openOnline": "Openen op monize.net",
+    "openOnline": "Openen op troskovnik.local",
     "pin": "Zet het helppaneel vast zodat het open blijft als je naar een andere pagina gaat",
     "unpin": "Maak het helppaneel los",
     "expand": "Helppaneel vergroten",
@@ -44,15 +44,15 @@
     },
     "error": {
       "heading": "De help kon niet worden geladen",
-      "body": "De handleiding is niet geladen. Probeer het opnieuw of lees deze pagina op monize.net.",
+      "body": "De handleiding is niet geladen. Probeer het opnieuw of lees deze pagina op troskovnik.local.",
       "retry": "Opnieuw proberen"
     },
     "search": "Doorzoek de handleiding",
     "tour": {
       "prompt": "Deze pagina heeft een rondleiding."
     },
-    "version": "Handleiding voor Monize {version}",
-    "latestOnline": "De nieuwste handleiding staat op monize.net"
+    "version": "Handleiding voor Troškovnik {version}",
+    "latestOnline": "De nieuwste handleiding staat op troskovnik.local"
   },
   "search": {
     "title": "Doorzoek de handleiding",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Schermafbeelding",
-    "viewScreenshot": "Schermafbeelding bekijken op monize.net",
+    "viewScreenshot": "Schermafbeelding bekijken op troskovnik.local",
     "callout": {
       "note": "Opmerking",
       "tip": "Tip",

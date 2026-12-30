@@ -331,7 +331,7 @@ describe('BackupRestoreSection', () => {
       expect(toast.success).toHaveBeenCalledWith('Backup downloaded successfully');
     });
 
-    expect(capturedDownload).toBe(`monize-backup-${getLocalDateString()}.json.gz`);
+    expect(capturedDownload).toBe(`troskovnik-backup-${getLocalDateString()}.json.gz`);
     expect(capturedDownload).not.toContain('2099-12-31');
 
     isoSpy.mockRestore();
@@ -377,7 +377,7 @@ describe('BackupRestoreSection', () => {
       expect(toast.success).toHaveBeenCalledWith('Backup downloaded successfully');
     });
 
-    expect(capturedDownload).toBe('monize-backup-2026-07-18.json.gz');
+    expect(capturedDownload).toBe('troskovnik-backup-2026-07-18.json.gz');
 
     vi.useRealTimers();
   });
@@ -1449,7 +1449,7 @@ describe('BackupRestoreSection', () => {
     });
 
     it('finds the restore after the answer was lost and follows it', async () => {
-      // A proxy in front of Monize closed the request; the server went on.
+      // A proxy in front of Troškovnik closed the request; the server went on.
       vi.mocked(backupApi.restoreBackup).mockRejectedValue(
         axiosFailure({ status: 504, data: 'Gateway Timeout' }),
       );
@@ -1874,7 +1874,7 @@ describe('BackupRestoreSection', () => {
 
   describe('restoring from the automatic backups on the server', () => {
     const storedBackup = {
-      filename: 'monize-backup-daily-2026-04-15.mzbe',
+      filename: 'troskovnik-backup-daily-2026-04-15.mzbe',
       modifiedAt: '2026-04-15T02:00:00.000Z',
       size: 2048,
       encrypted: true,

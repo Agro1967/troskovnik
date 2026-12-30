@@ -6,7 +6,7 @@ Paths beginning with `src/`, `test/` or `scripts/`, and layer configuration file
 
 ## The parallel config cannot see `test/`, and `npm test` serializes the two suites
 
-`test/integration/*` rebuilds the schema of the one shared `monize_test`
+`test/integration/*` rebuilds the schema of the one shared `troskovnik_test`
 database (`synchronize` + `dropSchema`), so two Jest workers running any two of
 those suites race each other -- `pg_type_typname_nsp_index` conflicts, or a
 "connection terminated" reported by whichever spec was innocent. The root Jest
@@ -17,7 +17,7 @@ specs are owned by `test/jest-integration.json`, which finds
 `npm test` runs `test:unit` then `test:integration` (through
 `backend/scripts/test-chain.mjs`) so the default command runs everything without ever
 running the two in parallel. That makes `npm test` require a reachable
-PostgreSQL (`pretest:integration` creates `monize_test` if it is missing);
+PostgreSQL (`pretest:integration` creates `troskovnik_test` if it is missing);
 `npm run test:unit` is the offline path.
 `src/common/jest-config.guard.spec.ts` fails if any of those facts stops being
 true.
@@ -97,7 +97,7 @@ Repair them or delete them -- what they must not stay is present, cited, and dea
 
 ## An integration suite that wants RLS enforced needs two connections
 
-`createIntegrationModule(modules)` builds the schema as the table **owner**, and the owner bypasses row-level security -- so a suite built that way observes each service's own `WHERE user_id = $1` and nothing about the policies. `createEnforcedIntegrationModule(modules)` (`test/helpers/integration-setup.ts`) is the opt-in: the owner connection it returns as `owner` builds the schema, applies the policies **and** the enable migration, and seeds; the module's own connection is the unprivileged `monize_app` role, exactly as `RLS_MODE=enforce` configures the runtime, and the mode is set for the harness's lifetime and restored by `close()`.
+`createIntegrationModule(modules)` builds the schema as the table **owner**, and the owner bypasses row-level security -- so a suite built that way observes each service's own `WHERE user_id = $1` and nothing about the policies. `createEnforcedIntegrationModule(modules)` (`test/helpers/integration-setup.ts`) is the opt-in: the owner connection it returns as `owner` builds the schema, applies the policies **and** the enable migration, and seeds; the module's own connection is the unprivileged `troskovnik_app` role, exactly as `RLS_MODE=enforce` configures the runtime, and the mode is set for the harness's lifetime and restored by `close()`.
 
 Two rules follow. Seed through `owner`: a fixture written through the module's connection has to satisfy the same `WITH CHECK` as the code under test, which makes the fixture evidence of the thing it was meant to be independent of. And assert once, early, that the harness is actually enforcing -- a query outside any scoped transaction must return zero rows. At `RLS_MODE=off` no identity GUC is emitted and every policied query returns nothing, which reads as a scoping bug in every assertion at once rather than as a misconfigured suite; the floor assertion says which it is. `calendar-read-models.integration.spec.ts` is the pattern.
 

@@ -1,5 +1,5 @@
 /**
- * Every place the app links into the user documentation at monize.net/docs.
+ * Every place the app links into the user documentation at troskovnik.local/docs.
  *
  * The documentation is `website/docs/<page>.md` in this repository, and a
  * section's anchor is its heading's GitHub-style slug. A help link names a
@@ -8,7 +8,7 @@
  * the docs without updating its entry fails a test instead of leaving a help
  * link that lands at the top of the wrong page.
  */
-export const DOCS_BASE_URL = 'https://www.monize.net/docs';
+export const DOCS_BASE_URL = 'https://www.troskovnik.local/docs';
 
 interface DocsTarget {
   /** File name of the page in `website/docs/`, without `.md`; `''` is the landing page. */
@@ -163,13 +163,13 @@ export function helpTarget(link: DocsLink): HelpTarget {
 const DOCS_BASE = new URL(DOCS_BASE_URL);
 
 /**
- * Recognise a link into the user documentation at monize.net -- the shape
+ * Recognise a link into the user documentation at troskovnik.local -- the shape
  * release notes and the assistant's answers already write (`docsUrl(...)`,
  * or a link the model composed in the same shape) -- and resolve it to a
  * target the help panel can open. `ReleaseNotesMarkdown` and
  * `AssistantMarkdown` use this to open such a link in the panel on a plain
  * click. Anything else -- a different site, a lookalike host
- * (`www.monize.net.evil.com`), or a URL that fails to parse -- is `null` and
+ * (`www.troskovnik.local.evil.com`), or a URL that fails to parse -- is `null` and
  * the link is left to the browser. Deliberately not checked against
  * `DOCS_LINKS` or the manifest's page set here: that would need either an
  * ambiguous reverse lookup or a network read inside a synchronous click

@@ -1,4 +1,4 @@
-# Monize desktop on macOS
+# Troškovnik desktop on macOS
 
 What differs from the Windows application this package is mostly about
 ([README.md](README.md)). The plan is `docs/future-plans/macos-app.md`.
@@ -13,14 +13,14 @@ cd backend && npm ci && npm run build && cd ..
 cd frontend && npm ci && npm run build && cd ..
 cd desktop && npm ci
 npm run lint && npm test
-npm run dist:mac                       # release/Monize-<version>-arm64.dmg
+npm run dist:mac                       # release/Troskovnik-<version>-arm64.dmg
 node scripts/smoke-install-mac.mjs     # installs it, runs it, removes it again
 ```
 
-The smoke test refuses to start when `/Applications/Monize.app` exists, uses a
+The smoke test refuses to start when `/Applications/Troskovnik.app` exists, uses a
 data folder of its own, and never touches the real one.
 
-Each release and each beta carries the image, `Monize-<version>-arm64.dmg`,
+Each release and each beta carries the image, `Troskovnik-<version>-arm64.dmg`,
 unless all four tries at the macOS build failed or got no runner. "Re-run failed
 jobs" on the run then tries again. A beta is out by then, and is replaced with
 one that has the image. A release is held as a draft and published when the
@@ -31,7 +31,7 @@ What people read is the guide, `website/docs/macos.md`. To build one from a bran
 gh workflow run "CI Pipeline" --ref <branch> -f branch_desktop=macos
 ```
 
-The image is the run's `monize-macos-disk-image` artifact, kept for 7 days. It
+The image is the run's `troskovnik-macos-disk-image` artifact, kept for 7 days. It
 downloads as a `.zip` holding the `.dmg`, and only to someone signed in to
 GitHub. When GitHub has no macOS runner free, the job is cancelled after 15
 minutes without having started, and the next of four tries begins. When all
@@ -44,7 +44,7 @@ four miss, re-run the failed jobs.
   (`scripts/lib/slim-mac-postgres.mjs`). The package holds Apple Silicon and
   Intel code and up to three copies of each library. What ships is one
   processor and one copy, and without the modules that load a library no Mac
-  has (PL/Perl, PL/Python, PL/Tcl and their kin; Monize uses none). A program
+  has (PL/Perl, PL/Python, PL/Tcl and their kin; Troškovnik uses none). A program
   or library in that state fails the staging instead.
 - **It is started with `LC_ALL=C`** (`src/supervisor/postgres-os.ts`). An
   application opened from Finder has no locale variables, and the server then
@@ -58,7 +58,7 @@ four miss, re-run the failed jobs.
   `main.log` says so.
 - **The backend and frontend run from the helper program** inside the bundle
   (`childExecPath` in `src/electron-main.ts`), or each would have a Dock icon.
-- **Opened from the disk image, Monize offers to move itself** to Applications.
+- **Opened from the disk image, Troškovnik offers to move itself** to Applications.
 - **Words** for Windows and the Mac come from one table,
   `src/shell/system-words.ts`; `src/shell/strings.spec.ts` fails when a Mac text
   mentions Windows.
@@ -71,9 +71,9 @@ who made them. For a person that means three things, and testers should be told:
 
 - The first start is refused. System Settings, Privacy & Security, Open Anyway
   allows it. The same again after each update.
-- Monize does not update itself. It says when there is a new version and opens
+- Troškovnik does not update itself. It says when there is a new version and opens
   the download.
-- After an update macOS may ask to let Monize use "Monize Safe Storage" in the
+- After an update macOS may ask to let Troškovnik use "Troškovnik Safe Storage" in the
   keychain. That item locks the passwords in `config.json`; answer Always
   Allow.
 
@@ -103,40 +103,40 @@ Needs an Apple Developer Program membership.
 
 About twenty minutes, on a Mac with an M1 or later and macOS 13 or later. Note
 the macOS version, and for anything that goes wrong, a screenshot and the files
-in `~/Library/Application Support/Monize/logs`. They hold no passwords, but
+in `~/Library/Application Support/Troškovnik/logs`. They hold no passwords, but
 look through them before posting them publicly.
 
 **Install**
 
-1. Open the downloaded `.dmg` and drag Monize onto Applications.
-2. Open Monize. macOS refuses. In System Settings, Privacy & Security, choose
+1. Open the downloaded `.dmg` and drag Troškovnik onto Applications.
+2. Open Troškovnik. macOS refuses. In System Settings, Privacy & Security, choose
    Open Anyway, and open it again. Did any message say "damaged"?
-3. How long until the sign-in page appeared? Is there one Monize icon in the
+3. How long until the sign-in page appeared? Is there one Troškovnik icon in the
    Dock, and one in the menu bar that is readable in light and dark mode?
 4. Did macOS ask about the keychain? Choose Always Allow.
 
 **Use**
 
 5. Create an account, add a bank account and a few transactions. Restart the
-   Mac, open Monize: everything is there and no new question appears.
-6. Close the window. The menu bar icon stays; its menu opens Monize again, and
+   Mac, open Troškovnik: everything is there and no new question appears.
+6. Close the window. The menu bar icon stays; its menu opens Troškovnik again, and
    so does the Dock icon.
 7. Copy, paste, undo and Command-W work. Command-Q quits, and the menu bar icon
    goes away within a minute.
-8. Turn on "Start Monize when I sign in", sign out and in: Monize is in the menu
+8. Turn on "Start Troškovnik when I sign in", sign out and in: Troškovnik is in the menu
    bar without a window.
 9. Add a bill due tomorrow that is not posted automatically, and close the
    window. Does a "Payment reminder" notification appear within two minutes?
 10. Menu bar icon, "Allow other devices on my network": macOS asks for
-    permission; then open Monize from a phone with the steps shown.
-11. "Move data folder" to another folder, then open Monize and check the data.
+    permission; then open Troškovnik from a phone with the steps shown.
+11. "Move data folder" to another folder, then open Troškovnik and check the data.
 
 **Update**, when there is a second build
 
-12. Quit Monize, drag the new version onto Applications and replace the old one.
+12. Quit Troškovnik, drag the new version onto Applications and replace the old one.
     Repeat steps 2 and 4. Is all the data there?
 
 **Remove**
 
-13. Quit Monize and drag it to the Trash. Reinstalled, it finds the data again.
-    To remove the data too, delete `~/Library/Application Support/Monize`.
+13. Quit Troškovnik and drag it to the Trash. Reinstalled, it finds the data again.
+    To remove the data too, delete `~/Library/Application Support/Troškovnik`.

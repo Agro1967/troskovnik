@@ -92,7 +92,7 @@ import {
 
 /**
  * The Electron main process: the twin of `scripts/dev-boot.mjs` with a window.
- * Order matters. The data folder is resolved first (`MONIZE_DATA_DIR`, else
+ * Order matters. The data folder is resolved first (`TROSKOVNIK_DATA_DIR`, else
  * the pointer a move wrote, else the default), because the single-instance
  * lock is keyed on it; the lock is taken before anything else is done (a
  * second shell would otherwise find the first one's PostgreSQL, take it for
@@ -181,7 +181,7 @@ function stopLeftoverThenExit(paths: AppPaths): void {
 /**
  * What runs the backend and the frontend. On macOS that is the bundle's helper
  * program, the one Electron uses for its own child processes: the main
- * executable would put a second and a third Monize in the Dock.
+ * executable would put a second and a third Troškovnik in the Dock.
  */
 function childExecPath(): string {
   if (process.platform !== "darwin") return process.execPath;
@@ -239,13 +239,13 @@ function main(): void {
   app.setPath("userData", join(paths.data.dataDir, "shell"));
   if (process.platform === "darwin") {
     // Names the keychain item safeStorage keeps its key in, which macOS shows
-    // the person when it asks whether Monize may use it. Set before the
+    // the person when it asks whether Troškovnik may use it. Set before the
     // application is ready, when that item is opened.
     app.setName(APP_NAME);
   }
   if (process.platform === "win32") {
     // The id the installer's shortcuts carry, so Windows groups this window
-    // under them and attributes its notifications to Monize.
+    // under them and attributes its notifications to Troškovnik.
     app.setAppUserModelId(APP_ID);
   }
   if (!app.requestSingleInstanceLock(instanceData(launch))) {

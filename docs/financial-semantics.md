@@ -91,7 +91,7 @@ assumes one.
 
 ### Each leg has its own date, and only a changed date moves the pair
 
-A transfer entered in Monize gives both legs one date. An imported one can hold
+A transfer entered in Troškovnik gives both legs one date. An imported one can hold
 two: money leaves one account on Jan 10 and reaches the other on Jan 12, and
 each leg keeps the date its own account's file states (issue #3336). Between the
 two dates the money is in neither account, so net worth dips by the amount.
@@ -1393,7 +1393,7 @@ used to compute a balance.
 
 ### A settled installment is the bank's row re-divided
 
-A bank that posts one undivided mortgage debit never tells Monize the
+A bank that posts one undivided mortgage debit never tells Troškovnik the
 principal/interest split; `settle_loan_installment` (a transaction-rule
 structural action, `docs/specs/loan-installment-settlement.md`) re-divides
 that one row into the installment the loan core would have priced for the
@@ -1409,7 +1409,7 @@ unless the row paid exactly that.
 `LOAN_SETTLEMENT_TOLERANCE_MINOR_UNITS = 5` minor units of the account's
 currency (0.05 EUR/USD, 5 JPY, 0.005 KWD) the difference is rounding, not
 money, and lands on the interest line: a bank's own day-count or rounding
-convention differs from Monize's by a few minor units on an otherwise
+convention differs from Troškovnik's by a few minor units on an otherwise
 correct installment, and no one overpays a mortgage by five cents, so
 anything inside the tolerance is absorbed and anything outside it is money.
 Above the tolerance the excess becomes a third line, extra principal

@@ -23,6 +23,6 @@ PR #2983 (761edd069) merged WP1 to WP7 and WP9 on the design of PR #2981.
 ## WP8: e2e
 
 One spec beside `e2e/tests/import-kmy.spec.ts`: import the synthetic file, upload an edited copy
-(one transaction added, one edited, one edited in Monize first), and assert the panel's counts and
+(one transaction added, one edited, one edited in Troškovnik first), and assert the panel's counts and
 the register. Grep `e2e/` for any control a WP renamed. `e2e/CLAUDE.md` says how to write and run it;
 the panel is `frontend/src/components/import/KmySyncPanel.tsx`.

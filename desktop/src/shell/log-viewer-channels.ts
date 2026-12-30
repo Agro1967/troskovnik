@@ -4,7 +4,7 @@
  * `log-viewer-preload.spec.ts` holds the copies equal.
  */
 export const LOG_VIEWER_CHANNELS = {
-  sources: "monize-logs:sources",
-  tail: "monize-logs:tail",
-  tick: "monize-logs:tick",
+  sources: "troskovnik-logs:sources",
+  tail: "troskovnik-logs:tail",
+  tick: "troskovnik-logs:tick",
 } as const;

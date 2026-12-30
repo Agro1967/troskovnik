@@ -37,7 +37,7 @@ touches:
 
 In the code:
 - Plan: docs/future-plans/retirement-accounts.md and retirement-accounts-tasks.md; spec docs/specs/retirement-accounts.md (approval commit cce1e68ee).
-- Phase 1 branch: feat/retirement-accounts-phase1, worktree /home/ken/monize-retirement.
+- Phase 1 branch: feat/retirement-accounts-phase1, worktree /home/ken/troskovnik-retirement.
 - The suite's buckets are found from the catalog by the user_id column, so a new table joins them with no edit. The only place it can break is this seeder.
 - It shows up only in the integration run against a real database; no unit spec loads the seeder.
 

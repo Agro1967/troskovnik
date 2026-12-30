@@ -82,7 +82,7 @@ nightly ZAP scan reports such text as a leaked debug message (rule 10023).
 
 Notes for past releases live alongside this file, one Markdown file per version
 (`docs/release-notes/<version>.md`). These mirror the notes published on the
-matching [GitHub Release](https://github.com/kenlasko/monize/releases), newest
+matching [GitHub Release](https://github.com/Agro1967/troskovnik/releases), newest
 first:
 
 - [v1.24.4](1.24.4.md)

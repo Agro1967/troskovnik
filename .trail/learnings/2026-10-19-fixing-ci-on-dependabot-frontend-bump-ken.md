@@ -18,5 +18,5 @@ branch: main
 ## Watch out
 - Playwright traces in the e2e-report-shard-N artifact (data/*.zip, *-trace.network) show the exact request race; quickest way to diagnose E2E navigation aborts.
 - Any new code path that ends the session must call beginSignOut() first, like AppHeader, or the 401 interceptor races its navigation.
-- Do not run full lint/tests locally in monize (crashes WSL); single file only, after asking.
+- Do not run full lint/tests locally in troskovnik (crashes WSL); single file only, after asking.
 - Second Next 16.4 race (calendar.spec.ts, Firefox): /transactions router.replace'd to its own URL on every load; when a full-page goto cancels that RSC fetch, Next logs 'Failed to fetch RSC payload ... Falling back to browser navigation' and hard-loads /transactions over the goto. Fixed with a same-URL guard in useTransactionFilters.updateUrl. Grep trace console for that message when E2E shows NS_BINDING_ABORTED.

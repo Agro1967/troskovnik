@@ -50,7 +50,7 @@ place the egress invariants below have to be stated and enforced.
 
 ## 3. Definitions
 
-- **Artifact.** One written backup file: `monize-backup-<tier>-<date>.<ext>`,
+- **Artifact.** One written backup file: `troskovnik-backup-<tier>-<date>.<ext>`,
   `ext` one of `mzbe` (encrypted) or `json.gz` (unencrypted), per
   `backend/src/backup/backup-file-names.ts`.
 - **Complete artifact.** One whose `completeness.complete` is true, published
@@ -250,7 +250,7 @@ An append-only destination cannot overwrite, so the key must be stable for the
 same bytes and distinct for different bytes. The key is:
 
 ```text
-<BACKUP_S3_PREFIX>/<ab>/<cd>/<userId>/monize-backup-<tier>-<date>-<digest12>.mzbe
+<BACKUP_S3_PREFIX>/<ab>/<cd>/<userId>/troskovnik-backup-<tier>-<date>-<digest12>.mzbe
 ```
 
 where `<ab>/<cd>/<userId>` is the same `shardedSegments(userId)` layout the local
@@ -322,7 +322,7 @@ ever looks at again.
    `71aa...` exist off-machine; the operator's lifecycle rule decides when the
    older ages out. Neither the app nor this run deletes anything.
 4. **Plaintext deployment.** No `ENCRYPTION_KEY`; artifact is
-   `monize-backup-daily-2026-09-14.json.gz`. Not a candidate. State
+   `troskovnik-backup-daily-2026-09-14.json.gz`. Not a candidate. State
    `skipped-unencrypted`; `BACKUP_PARTIAL`-class admin alert says the off-machine
    copy was withheld because the artifact is unencrypted.
 5. **Transient S3 outage.** PutObject aborts on the deadline. Local artifact

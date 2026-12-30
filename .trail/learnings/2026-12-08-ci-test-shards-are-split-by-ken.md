@@ -40,6 +40,6 @@ Treating the failures as shard-order flakiness. Eleven suites (the Money import 
 - bcryptjs 3's require entry is a UMD bundle whose module.exports is a plain object; a spec that jest.spyOn's it must use `import bcrypt from "bcryptjs"`.
 
 In the code: backend/test/sharding/ (duration-shard.cjs, sequencer.cjs, timings-reporter.cjs, shard-timings.json), frontend/test-sharding/, backend/scripts/merge-coverage.cjs, scripts/update-test-timings.mjs (refresh: `node scripts/update-test-timings.mjs`), backend/src/common/test-sharding.guard.spec.ts, .github/workflows/ci.yml backend-unit-tests / backend-coverage / backend-integration-tests / frontend-unit-tests.
-A new own-module suite can pass in the full run and still depend on leftovers. Run it alone against a freshly created monize_test before trusting it. Of the 24 own-module suites checked, 13 already passed alone; the other 11 all failed on the same missing function.
+A new own-module suite can pass in the full run and still depend on leftovers. Run it alone against a freshly created troskovnik_test before trusting it. Of the 24 own-module suites checked, 13 already passed alone; the other 11 all failed on the same missing function.
 
 In the code: backend/test/helpers/rls-setup.ts (applyRlsPolicies), backend/test/helpers/kmy-import-harness.ts, backend/test/integration/mny-import.integration.spec.ts, backend/test/integration/mny-import-order.integration.spec.ts.

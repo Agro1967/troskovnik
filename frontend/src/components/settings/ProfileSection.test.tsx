@@ -99,7 +99,7 @@ describe('ProfileSection', () => {
     },
     { name: 'leaves another account alone', kept: 'other@example.com', saved: { email: 'new@example.com' }, left: 'other@example.com' },
   ])('the desktop sign-in email $name', async ({ kept, saved, left }) => {
-    window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.2.3' };
+    window.__TROSKOVNIK_SHELL__ = { kind: 'electron', version: '1.2.3' };
     window.localStorage.setItem(REMEMBERED_SIGN_IN_EMAIL_KEY, kept);
     (userSettingsApi.updateProfile as ReturnType<typeof vi.fn>).mockResolvedValue({ ...mockUser, ...saved });
 
@@ -110,7 +110,7 @@ describe('ProfileSection', () => {
 
     await waitFor(() => expect(mockOnUserUpdated).toHaveBeenCalled());
     expect(window.localStorage.getItem(REMEMBERED_SIGN_IN_EMAIL_KEY)).toBe(left);
-    delete window.__MONIZE_SHELL__;
+    delete window.__TROSKOVNIK_SHELL__;
   });
 
   it('shows error toast when updateProfile fails', async () => {

@@ -13,7 +13,7 @@ touches:
 ---
 
 ## Decided
-- Brokerage and cash register filters on /investments persist via useLocalStorage in useInvestmentData (keys monize-investments-brokerage-filters, monize-investments-cash-filters). Cash value is merged over EMPTY_CASH_FILTERS so an older stored shape still has all five fields.
+- Brokerage and cash register filters on /investments persist via useLocalStorage in useInvestmentData (keys troskovnik-investments-brokerage-filters, troskovnik-investments-cash-filters). Cash value is merged over EMPTY_CASH_FILTERS so an older stored shape still has all five fields.
 - The page snapshot only holds the unfiltered page-1 landing; on mount, a remembered brokerage filter skips the transactions snapshot (isUnfilteredLanding in lib/investments-page-snapshot.ts, shared with rememberTransactionsLanding).
 ## Tried and ruled out
 - Importing countActiveBrokerageFilters from InvestmentTransactionList into the hook: app/investments/page.test.tsx mocks that module without it, so 86 page tests fail.

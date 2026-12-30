@@ -29,4 +29,4 @@ touches:
 
 ## Watch out
 - Unit specs that chain `mockResolvedValueOnce` on `manager.query` (net-worth spec) are shifted by a new query; route the count read by `isProvisionalCountQuery(sql)` with `provisionalCountRows` from src/test-helpers/provisional-count-testing.ts instead.
-- Integration DB: `docker run mirror.gcr.io/library/postgres:18-alpine` with POSTGRES_USER=monize_user POSTGRES_PASSWORD=monize_password, then `DATABASE_PORT=<port> npm run test:integration -- <pattern>`.
+- Integration DB: `docker run mirror.gcr.io/library/postgres:18-alpine` with POSTGRES_USER=troskovnik_user POSTGRES_PASSWORD=troskovnik_password, then `DATABASE_PORT=<port> npm run test:integration -- <pattern>`.

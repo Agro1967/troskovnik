@@ -1,8 +1,8 @@
 # Spec: possible duplicates on bank sync and file import
 
-Status: **approved to build.** Scope from issue kenlasko/monize#2233
+Status: **approved to build.** Scope from issue Agro1967/troskovnik#2233
 ("Detect duplicate transactions on bank sync/import"), which follows
-discussion kenlasko/monize#2169 (a bill entered by hand, or posted from its
+discussion Agro1967/troskovnik#2169 (a bill entered by hand, or posted from its
 schedule, is imported again by bank sync). The maintainer agreed the matching
 rule, the four actions, holding back on an unattended sync and the scope
 (bank sync, then CSV, QIF and OFX, in one PR) on the issue.

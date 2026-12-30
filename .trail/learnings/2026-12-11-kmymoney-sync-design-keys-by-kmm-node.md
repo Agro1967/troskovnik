@@ -13,13 +13,13 @@ touches:
 ---
 
 ## Decided
-- docs/specs/kmymoney-sync.md (issue #2977, draft for approval): four Direct-RLS tables (kmy_sync_files, kmy_sync_entities, kmy_sync_transactions, kmy_sync_transaction_rows); a group = the Monize rows one KMyMoney transaction produced.
-- Change detection: a versioned source hash of the raw transaction after file and name fixes, plus a Monize fingerprint read from the DB (numerics as text) taken after the rules pass. Update only when the fingerprint matches, no row is RECONCILED, no investment row, same shape; otherwise a conflict, acknowledged on commit so it is reported once.
+- docs/specs/kmymoney-sync.md (issue #2977, draft for approval): four Direct-RLS tables (kmy_sync_files, kmy_sync_entities, kmy_sync_transactions, kmy_sync_transaction_rows); a group = the Troškovnik rows one KMyMoney transaction produced.
+- Change detection: a versioned source hash of the raw transaction after file and name fixes, plus a Troškovnik fingerprint read from the DB (numerics as text) taken after the rules pass. Update only when the fingerprint matches, no row is RECONCILED, no investment row, same shape; otherwise a conflict, acknowledged on commit so it is reported once.
 - Sync jobs record no content_sha256 and are exempt from the committed-bytes refusal; the key unique index is their retry guarantee.
 
 ## Tried and ruled out
-- Delete and re-create a changed group: loses the row ids and every Monize link to them (attachments, posted bill occurrences, shared expenses).
-- updated_at as the "edited in Monize" signal: balance and rule bookkeeping touch it.
+- Delete and re-create a changed group: loses the row ids and every Troškovnik link to them (attachments, posted bill occurrences, shared expenses).
+- updated_at as the "edited in Troškovnik" signal: balance and rule bookkeeping touch it.
 - Keying on MappedAccount.key or TRN handles: they are file ordinals and move when anything is added before them.
 
 ## Watch out

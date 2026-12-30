@@ -23,7 +23,10 @@ const getManifest = vi.fn().mockResolvedValue({
 });
 vi.mock('@/lib/help', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/help')>()),
-  helpApi: { getPage: (slug: string) => getPage(slug), getManifest: () => getManifest() },
+  helpApi: {
+    getPage: (slug: string, lang?: string) => getPage(slug, lang),
+    getManifest: (lang?: string) => getManifest(lang),
+  },
 }));
 
 import { HelpPanel } from './HelpPanel';
@@ -48,7 +51,7 @@ function pageOf(slug: string, extra: Partial<HelpPage> = {}): HelpPage {
       { depth: 2, id: 'alerts', heading: 'Alerts' },
       { depth: 2, id: 'rollover', heading: 'Rollover' },
     ],
-    onlineUrl: `https://www.monize.net/docs/${slug}`,
+    onlineUrl: `https://www.troskovnik.local/docs/${slug}`,
     images: {},
     ...extra,
   };
@@ -78,7 +81,7 @@ afterEach(() => {
 describe('HelpPanel: content', () => {
   it('shows the page for the current target as a complementary region', async () => {
     await renderPanel();
-    expect(getPage).toHaveBeenCalledWith('budgets');
+    expect(getPage).toHaveBeenCalledWith('budgets', undefined);
     expect(screen.getByRole('complementary', { name: 'Help' })).toBeInTheDocument();
     expect(await screen.findByRole('heading', { level: 2, name: 'budgets title' })).toBeInTheDocument();
     expect(screen.getByText('Body of budgets.')).toBeInTheDocument();
@@ -101,9 +104,9 @@ describe('HelpPanel: content', () => {
     expect(alert).toHaveTextContent('Help could not be loaded');
     expect(screen.queryByText('Body of budgets.')).not.toBeInTheDocument();
     // The way out is still the website.
-    expect(within(alert).getByRole('link', { name: 'Open on monize.net' })).toHaveAttribute(
+    expect(within(alert).getByRole('link', { name: 'Open on troskovnik.local' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/budgets',
+      'https://www.troskovnik.local/docs/budgets',
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
@@ -113,13 +116,13 @@ describe('HelpPanel: content', () => {
     expect(getPage).toHaveBeenCalledTimes(2);
   });
 
-  it('links the header to the same section on monize.net', async () => {
+  it('links the header to the same section on troskovnik.local', async () => {
     useHelpStore.setState(useHelpStore.getInitialState(), true);
     store().openAt({ page: 'budgets', section: 'alerts' });
     await renderPanel();
-    expect(screen.getByRole('link', { name: 'Open on monize.net' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Open on troskovnik.local' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/budgets#alerts',
+      'https://www.troskovnik.local/docs/budgets#alerts',
     );
   });
 
@@ -131,20 +134,34 @@ describe('HelpPanel: content', () => {
     await act(async () => {});
     expect(screen.getByText('This guide is in English.')).toBeInTheDocument();
   });
+
+  it.each([
+    ['sr-Latn', 'sr-Latn', false],
+    ['sr-Cyrl', 'sr-Cyrl', false],
+    ['sr-Cyrl', 'en', true],
+  ] as const)('requests %s and shows the English note for %s only when needed', async (locale, language, note) => {
+    getPage.mockResolvedValueOnce(pageOf('budgets', { language }));
+    renderInLocale(<HelpPanel />, { locale, messages: { help: enHelp } });
+    await act(async () => {});
+
+    expect(getPage).toHaveBeenCalledWith('budgets', locale);
+    expect(getManifest).toHaveBeenCalledWith(locale);
+    expect(screen.queryByText('This guide is in English.') !== null).toBe(note);
+  });
 });
 
 describe('HelpPanel: footer and the mapped tour', () => {
-  it('shows the manifest version and the monize.net pointer', async () => {
+  it('shows the manifest version and the troskovnik.local pointer', async () => {
     await renderPanel();
     expect(
-      await screen.findByText('Guide for Monize 1.21.0 · The latest guide is on monize.net'),
+      await screen.findByText('Guide for Troškovnik 1.21.0 · The latest guide is on troskovnik.local'),
     ).toBeInTheDocument();
   });
 
   it('omits the footer when the manifest cannot be read', async () => {
     getManifest.mockRejectedValueOnce(new Error('offline'));
     await renderPanel();
-    expect(screen.queryByText(/The latest guide is on monize\.net/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/The latest guide is on troskovnik\.net/)).not.toBeInTheDocument();
   });
 
   it('offers "Show me" on a page with a mapped tour, and starts it, closing the panel', async () => {
@@ -172,7 +189,7 @@ describe('HelpPanel: navigation', () => {
     await renderPanel();
     fireEvent.click(await screen.findByRole('link', { name: 'Reports' }));
     await act(async () => {});
-    expect(getPage).toHaveBeenLastCalledWith('reports');
+    expect(getPage).toHaveBeenLastCalledWith('reports', undefined);
     expect(await screen.findByRole('heading', { level: 2, name: 'reports title' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));

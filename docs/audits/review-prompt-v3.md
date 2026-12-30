@@ -1,4 +1,4 @@
-# Monize Universal Adversarial PR Review Protocol
+# Troškovnik Universal Adversarial PR Review Protocol
 
 **Status:** active · **Executable form:** `/audit` (`.claude/commands/audit.md`)
 
@@ -10,7 +10,7 @@ it is mandatory, so none of it may be deferred, summarised, or loaded on demand.
 
 The protocol has two sources, and they are layered deliberately:
 
-1. **`docs/audits/monize-universal-adversarial-pr-review-project-prompt.md`** — the superordinate
+1. **`docs/audits/troskovnik-universal-adversarial-pr-review-project-prompt.md`** — the superordinate
    layer, committed verbatim beside this file so the protocol can be reconciled against its own
    source rather than against anyone's account of it. The `/audit` command implements this
    document's requirements directly, section by section, in its original order and wording. It is
@@ -81,9 +81,9 @@ Read `/audit` for the authoritative text. The spine:
 - **Finding standard, severity calibration, review ledger, exact verdict**, and a re-review
   procedure that treats a previous `APPROVE` as possibly wrong.
 
-## Monize grounding
+## Troškovnik grounding
 
-The protocol is written to be repository-independent. `/audit` adds a `> **Monize.**` note under
+The protocol is written to be repository-independent. `/audit` adds a `> **Troškovnik.**` note under
 each section naming where that requirement bites here — the invariant index and contract set, the
 consumer surfaces that have been missed before (AI executor, MCP tools, dashboard, budgets,
 reports, CSV/PDF, `frontend/src/types/*`), the `withScopedDb` and RLS-context rules, the FX and
@@ -99,7 +99,7 @@ These notes add targets. They never grant an exemption from a protocol requireme
 strings drawn from all 34 sections, checked whitespace-insensitively, 0 missing.
 
 Re-run that reconciliation after any edit, against
-`docs/audits/monize-universal-adversarial-pr-review-project-prompt.md` — the source is in the
+`docs/audits/troskovnik-universal-adversarial-pr-review-project-prompt.md` — the source is in the
 repository precisely so this check needs no external file. A paraphrase that drops a list item is
 the failure mode this document exists to prevent.
 
@@ -110,7 +110,7 @@ the failure mode this document exists to prevent.
 - Keep the vertical `text` blocks vertical — they are read as structure, not prose.
 - Never let a lens become optional, and never let `APPROVE` precede the approval challenge and the
   merge gate.
-- Prefer adding to a `> **Monize.**` note over rewriting a requirement.
+- Prefer adding to a `> **Troškovnik.**` note over rewriting a requirement.
 
 ## Deliberate deviations from the source
 
@@ -120,7 +120,7 @@ decisions rather than drift. No substantive requirement is among them.
 
 | Source wording | `/audit` wording | Why |
 |---|---|---|
-| "…in `kenlasko/monize`" | "in the `monize` repository" | Correct for this remote (`WMP/monize`) as well as upstream. |
+| "…in `Agro1967/troskovnik`" | "in the `troskovnik` repository" | Correct for this remote (`WMP/troskovnik`) as well as upstream. |
 | "these project instructions" | "these instructions" | The protocol ships as a slash command, not as Claude Project instructions. |
 | "Once these project instructions are active…" | "Once this protocol is in place…" | Same reason. |
 | The three "Review PR #NNNN. Apply the full project review protocol…" examples | The same three, phrased as `/audit <n>` invocations | The invocation surface is the command; the priority hints are preserved verbatim. |

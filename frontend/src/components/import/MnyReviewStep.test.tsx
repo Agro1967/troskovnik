@@ -378,7 +378,7 @@ describe('MnyReviewStep', () => {
     expect(defaultProps.onBack).toHaveBeenCalled();
   });
 
-  it('cannot untick the cash side Monize adds to an investment pair', () => {
+  it('cannot untick the cash side Troškovnik adds to an investment pair', () => {
     // It has no Money handle of its own, so there is nothing to exclude.
     render(
       <MnyReviewStep
@@ -752,7 +752,7 @@ describe('MnyReviewStep with a KMyMoney import', () => {
     );
   });
 
-  describe('names too long for Monize (issue #2313)', () => {
+  describe('names too long for Troškovnik (issue #2313)', () => {
     const sepa = `SEPA-LASTSCHRIFT ${'Mandatsreferenz MR-0042 '.repeat(15)}`.trim();
     const shortened = sepa.slice(0, 255).trimEnd();
     const nameFixes = {
@@ -780,12 +780,12 @@ describe('MnyReviewStep with a KMyMoney import', () => {
       render(<MnyReviewStep {...withFixes(shortened)} />);
 
       expect(
-        screen.getByRole('heading', { name: '1 name is too long for Monize' }),
+        screen.getByRole('heading', { name: '1 name is too long for Troškovnik' }),
       ).toBeInTheDocument();
       expect(screen.getByText('Payee')).toBeInTheDocument();
       expect(screen.getByText(sepa)).toBeInTheDocument();
       const input = screen.getByRole('textbox', {
-        name: 'Payee: name in Monize',
+        name: 'Payee: name in Troškovnik',
       });
       expect(input).toHaveValue(shortened);
       expect(input).toHaveAttribute('maxLength', '255');
@@ -796,7 +796,7 @@ describe('MnyReviewStep with a KMyMoney import', () => {
       render(<MnyReviewStep {...withFixes(shortened)} />);
 
       fireEvent.change(
-        screen.getByRole('textbox', { name: 'Payee: name in Monize' }),
+        screen.getByRole('textbox', { name: 'Payee: name in Troškovnik' }),
         { target: { value: 'Stadtwerke' } },
       );
 
@@ -842,7 +842,7 @@ describe('MnyReviewStep with a KMyMoney import', () => {
     it('shows nothing when every name fits', () => {
       render(<MnyReviewStep {...props} />);
 
-      expect(screen.queryByText(/too long for Monize/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/too long for Troškovnik/)).not.toBeInTheDocument();
     });
   });
 });

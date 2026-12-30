@@ -65,12 +65,12 @@ describe("the recovery key reminder", () => {
     );
   });
 
-  it("keeps its file among what Monize owns in a data folder, so it moves and is removed with the data", () => {
+  it("keeps its file among what Troškovnik owns in a data folder, so it moves and is removed with the data", () => {
     expect(OWNED_TOP_LEVEL).toContain(RECOVERY_REMINDER_FILE);
   });
 
   it("never carries the key: the text says where to find it, not what it is", () => {
-    expect(TEXT.recoveryReminderMessage).toContain("Show recovery key");
-    expect(TEXT.recoveryReminderMessage).toContain("Export recovery key");
+    expect(TEXT.recoveryReminderMessage).toContain("Prikaži ključ za oporavak");
+    expect(TEXT.recoveryReminderMessage).toContain("Izvezi ključ za oporavak");
   });
 });

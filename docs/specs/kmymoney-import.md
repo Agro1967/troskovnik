@@ -49,7 +49,7 @@ Import a KMyMoney file end to end, preserving:
 
 - complete banking and investment transaction history, every split, every transfer pair exactly linked;
 - split transactions, including transactions that mix transfers and categories;
-- the category tree at its full depth (Monize categories nest to any depth);
+- the category tree at its full depth (Troškovnik categories nest to any depth);
 - investment purchases, sales, dividends, interest, reinvestments, added and removed shares and stock
   splits, with the executed total as the fact and the price derived from it (INV-TRADE-001);
 - securities moved between brokerage accounts as linked TRANSFER_OUT / TRANSFER_IN pairs, carrying their
@@ -74,14 +74,14 @@ the loan's rate history, original amount and term from its account KVPs (section
 - Budgets, saved reports, online jobs, online-banking settings, payee reference numbers, payee bank
   identifiers (IBAN/BIC, national account numbers) and link patterns, the KMyMoney matching keys that
   fall outside the translatable subset of section 5.5.1 (each is named in a warning), account numbers
-  and IBANs, cost centers, VAT settings, the asset-account hierarchy (Monize accounts are flat),
+  and IBANs, cost centers, VAT settings, the asset-account hierarchy (Troškovnik accounts are flat),
   schedule weekend rules and auto-enter.
 - Merging a first import into a populated profile with transaction-level dedupe (same as Money:
   entity-level find-or-create by name, file-level duplicate refusal by content hash, optional
   start-fresh wipe). A later upload of the same file syncs by KMyMoney id: added, updated in place
-  where Monize did not change it, reported otherwise, nothing deleted (`docs/specs/kmymoney-sync.md`,
+  where Troškovnik did not change it, reported otherwise, nothing deleted (`docs/specs/kmymoney-sync.md`,
   INV-IMPORT-005 and INV-IMPORT-006).
-- A password dialog. KMyMoney's only encryption is GPG over the whole file, which Monize does not
+- A password dialog. KMyMoney's only encryption is GPG over the whole file, which Troškovnik does not
   decrypt.
 - Writing KMyMoney files.
 
@@ -103,7 +103,7 @@ All from the reference; the ones that drive a decision are restated so this docu
 | A stock split is a single-split transaction whose `shares` is the multiplier, applied to the running balance and rounded to the security's `saf` | R7.4, R15.2; KMyMoney's user manual: "in a 3:2 split, enter 1.5" | SPLIT with quantity = shares (5.7.5) |
 | A price `from -> to` means 1 `from` is worth `price` units of `to` | R9 | Rate orientation (5.9) |
 | Schedules carry an occurrence code and multiplier; the template transaction's post date is the next due date | R11 | Cadence table (5.10) |
-| A payee's matching rule is its own name (contained or exact) or a list of PCRE2 regular expressions searched anywhere in an imported payee text, case-insensitive per payee; the longest match among all payees wins | R10.1 | Translated to Monize payee aliases where exactly equivalent, otherwise named in a warning and skipped (5.5.1) |
+| A payee's matching rule is its own name (contained or exact) or a list of PCRE2 regular expressions searched anywhere in an imported payee text, case-insensitive per payee; the longest match among all payees wins | R10.1 | Translated to Troškovnik payee aliases where exactly equivalent, otherwise named in a warning and skipped (5.5.1) |
 
 ## 4. Architecture decisions
 
@@ -175,7 +175,7 @@ drive the report.
 **K9. Errors are typed.** Every reader failure is a `KmyImportError`, a subclass of the existing
 `MnyImportError` (made generic over its code type), so `MnyImportJobService.runClaimed` treats it as a
 non-retryable parse failure with no change, and the controller maps its code to a localized 400. A
-failure of the mapper on a file the reader accepted is Monize's own defect: `parseKmyBytes` wraps it in
+failure of the mapper on a file the reader accepted is Troškovnik's own defect: `parseKmyBytes` wraps it in
 `KmyMappingFailedError` (`kmyMappingFailed`), which the controller answers with a localized 500 and the
 job records as its error key, not retryable (the same bytes fail the same way).
 
@@ -200,7 +200,7 @@ a KMyMoney stock split is the share movement itself (R7.4): KMyMoney's own balan
 Each becomes a SPLIT row with the multiplier as its quantity.
 
 **K13. Payee matching becomes payee aliases, written after the rule pass.** A KMyMoney matching rule and
-a Monize payee alias say the same thing ("an imported payee text like this belongs to this payee"), so
+a Troškovnik payee alias say the same thing ("an imported payee text like this belongs to this payee"), so
 each rule becomes aliases where the translation is exactly equivalent (section 5.5.1) and is otherwise
 named in a warning and skipped; nothing that would match differently is imported silently. The aliases,
 the default categories and the contact details are written by one shared writer inside the import's
@@ -263,7 +263,7 @@ The filter is KMyMoney's `validateUtf8AndXML` (R2.1), run as a stream filter (`K
 gives exactly the result of one pass over the whole document: a lead byte is held back until the next
 byte decides whether it is dropped, replaced or emitted, so its three states never lose a byte at a
 chunk boundary (KMyMoney's own copy runs per read and cannot remove a lead byte that ended the previous
-chunk; Monize's result can only be cleaner). Truth table, state
+chunk; Troškovnik's result can only be cleaner). Truth table, state
 `F` = FirstChar, `L` = LeadInCharSeen, `S` = SequenceCharSeen, initial `F`:
 
 | Byte class | State in | Output | State out |
@@ -411,7 +411,7 @@ for a payee without the new fields, so the Money path stays behaviour-identical:
 
 ### 5.1 File-level
 
-| KMyMoney | Monize | Rule |
+| KMyMoney | Troškovnik | Rule |
 |---|---|---|
 | `KEYVALUEPAIRS/PAIR[kmm-baseCurrency]` | base currency | the file's; else the user's `preferredCurrency`. Never a literal |
 | `FILEINFO/FIXVERSION` | review summary | decoded per R2.3 (`date` attr, then `id`, empty means 5, 2 means 3, absent means 12) |
@@ -424,7 +424,7 @@ for a payee without the new fields, so the Money path stays behaviour-identical:
 
 #### 5.2.1 Type map (every value of R5.2)
 
-| `type` | KMyMoney | Monize | Notes |
+| `type` | KMyMoney | Troškovnik | Notes |
 |---|---|---|---|
 | 0 | Unknown | not imported | `unknownAccountType`; its splits import as legs of other rows where possible, else the transaction is `unusableTransaction` |
 | 1 | Checkings | CHEQUING | |
@@ -432,7 +432,7 @@ for a payee without the new fields, so the Money path stays behaviour-identical:
 | 3 | Cash | CASH | |
 | 4 | CreditCard | CREDIT_CARD | credit limit = absolute value of `maxCreditAbsolute` (R13.2, sign unresolved in R19.2) |
 | 5 | Loan | LOAN | money owed; loan terms per 5.11 |
-| 6 | CertificateDep | SAVINGS | Monize has no deposit type |
+| 6 | CertificateDep | SAVINGS | Troškovnik has no deposit type |
 | 7 | Investment | INVESTMENT, `INVESTMENT_BROKERAGE` side of a pair | 5.2.2 |
 | 8 | MoneyMarket | SAVINGS | |
 | 9 | Asset | ASSET | |
@@ -440,7 +440,7 @@ for a payee without the new fields, so the Money path stays behaviour-identical:
 | 11 | Currency | ASSET | `currencyTradingAccount` |
 | 12 | Income | category (`isIncome` true) | 5.4 |
 | 13 | Expense | category (`isIncome` false) | 5.4 |
-| 14 | AssetLoan | ASSET | `assetLoanAsAsset`: Monize has no "money owed to you" loan |
+| 14 | AssetLoan | ASSET | `assetLoanAsAsset`: Troškovnik has no "money owed to you" loan |
 | 15 | Stock | no account; a holding of its parent investment account | 5.7 |
 | 16 | Equity | no account | opening balances (5.3), otherwise a category (5.4) |
 | any type, currency is a CRYPTO code | CRYPTO | INV-CRYPTO-001: a coin is the currency of a CRYPTO account only; the writer would refuse anything else and roll the import back |
@@ -450,7 +450,7 @@ for a payee without the new fields, so the Money path stays behaviour-identical:
 |---|---|---|
 | `name` | `name`, trimmed | unique within the import case-insensitively by ` (2)`, ` (3)` suffixes, `duplicateAccountName`; empty means `Account` |
 | `moneyName` | `name` as written | the review table shows "named X in KMyMoney" when it differs |
-| `currencyCode` | `currency` | an id not matching `^[A-Z]{3}$` cannot be a Monize code: the account is not imported, `unsupportedCurrencyCode`; an id defined nowhere in `CURRENCIES` but three letters is used as it is (Monize creates it as this user's own currency); an empty id is the base currency |
+| `currencyCode` | `currency` | an id not matching `^[A-Z]{3}$` cannot be a Troškovnik code: the account is not imported, `unsupportedCurrencyCode`; an id defined nowhere in `CURRENCIES` but three letters is used as it is (Troškovnik creates it as this user's own currency); an empty id is the base currency |
 | `openingBalance` | 5.3 | |
 | `closed`, `closedDate` | KVP `mm-closed` = `yes`, `mm-closed-date` | applied after every row (the shared `applyDeferredClosures`) |
 | `favourite` | KVP `PreferredAccount` = `yes` | |
@@ -464,7 +464,7 @@ for a payee without the new fields, so the Money path stays behaviour-identical:
 
 #### 5.2.2 Investment accounts and the brokerage cash account
 
-Monize models an investment account as a linked pair, `INVESTMENT_CASH` plus `INVESTMENT_BROKERAGE`,
+Troškovnik models an investment account as a linked pair, `INVESTMENT_CASH` plus `INVESTMENT_BROKERAGE`,
 both type INVESTMENT, the brokerage side's balance always 0 (the Money pair, built the same way by
 `backend/src/import/mny/map/map-reference.ts`, named with `cashSuffix()` / `brokerageSuffix()` from
 `backend/src/accounts/account-name.util.ts`).
@@ -492,7 +492,7 @@ split is in any other account is funded from there (5.7.3), which is correct wit
 
 ### 5.3 Opening balances
 
-A KMyMoney opening balance is a transaction (R5.6). For each Monize account key `K` (an ordinary
+A KMyMoney opening balance is a transaction (R5.6). For each Troškovnik account key `K` (an ordinary
 account, or a pair's cash side, which collects both the brokerage account and the type-7 account
 itself):
 
@@ -506,14 +506,14 @@ itself):
 | Example | Splits | Result |
 |---|---|---|
 | Checking opened 2024-01-01 with 5000 | Checking +5000, Opening Balances -5000 | `openingBalance` 5000, no row |
-| Credit card opened owing 500 | Card -500, Opening Balances +500 | `openingBalance` -500 (Monize stores a liability negative, as KMyMoney does) |
+| Credit card opened owing 500 | Card -500, Opening Balances +500 | `openingBalance` -500 (Troškovnik stores a liability negative, as KMyMoney does) |
 | Second "balance adjustment" on 2024-06-01 against Opening Balances | Checking +12.34, Opening Balances -12.34 | a row of +12.34, category "Opening Balances" (income-type, see 5.4) |
 | Investment opened with 1000 cash (KMyMoney puts it on the brokerage account) | Brokerage +1000, Opening Balances (USD) -1000 | the pair's cash side `openingBalance` 1000 |
 | Opening balance dated after a purchase in the same account | | not folded: imported as a row, so the running balance before it stays what KMyMoney showed |
 
 ### 5.4 Categories
 
-| KMyMoney | Monize | Rule |
+| KMyMoney | Troškovnik | Rule |
 |---|---|---|
 | type 12/13 account | category | `name` per level; `isIncome` = type 12; parent = the nearest ancestor that is itself a type 12/13 account (the `AStd::Income`/`AStd::Expense` roots become top level). Depth is preserved |
 | type 16 account used outside a folded opening balance | top-level category named after the equity account, `isIncome` true (equity is credit-normal, like income) | `equitySplitAsCategory` (count of splits) |
@@ -530,13 +530,13 @@ Category KVPs `Tax`, `VatRate`, `VatAccount`, `CostCenter` are not imported.
 
 ### 5.5 Payees, tags, cost centers
 
-| KMyMoney | Monize | Rule |
+| KMyMoney | Troškovnik | Rule |
 |---|---|---|
 | `PAYEE` | payee | `name` trimmed; find-or-create by name (shared writer); referenced-only by default |
 | payee matching: `matchingenabled`, `usingmatchkey`, `matchignorecase`, `matchkey` | payee aliases (`payee_aliases`) | 5.5.1 |
 | payee `defaultaccountid` | the payee's default category (`payees.default_category_id`) | 5.5.2 |
 | payee `notes`, `email`, `ADDRESS` (`street`, `city`, `state`, `zip`, `telephone`) | the payee's `notes`, `email`, `address`, `phone` | 5.5.3 |
-| payee `reference`, `payeeIdentifier` children, `idpattern` / `urltemplate` | none: Monize has no field for any of them | `payeeDetailsNotImported`, one per payee, `detail` naming the fields |
+| payee `reference`, `payeeIdentifier` children, `idpattern` / `urltemplate` | none: Troškovnik has no field for any of them | `payeeDetailsNotImported`, one per payee, `detail` naming the fields |
 | a split's payee | the row's or leg's payee | a row takes its own split's payee, else the first non-empty payee among the transaction's other splits in document order (R6.6) |
 | `TAG` | tag | `name` (100 characters); referenced only; `tagcolor`, `notes`, `closed` dropped |
 | split `TAG` children | tags of the row or leg the split becomes | a plain two-split row carries the union of both splits' tags; a transfer row its own split's; a split parent its own split's and each leg its split's |
@@ -570,7 +570,7 @@ upstream sample `test-441023.xml`). A payee created by hand starts as NameExact,
 and merging payees appends the merged names to the target's keys **unescaped** (PV), so a key
 `AMAZON.COM` is a regular expression whose `.` matches any character.
 
-**What Monize has.** `payee_aliases` (`backend/src/payees/entities/payee-alias.entity.ts`), described in
+**What Troškovnik has.** `payee_aliases` (`backend/src/payees/entities/payee-alias.entity.ts`), described in
 `database/schema.sql` as "for mapping imported payee names to canonical payees". The matcher is
 `matchesAliasPattern` (`backend/src/payees/alias-match.util.ts`): the **whole** text, case-insensitive
 (`toLowerCase` on both sides), `*` stands for any run of characters including none, no other
@@ -583,11 +583,11 @@ payee is resolved: the file import (`resolvePayee` in
 `backend/src/import/import-regular-processor.service.ts`: exact name, case-sensitive, then the first
 matching alias), bank sync (`findExistingPayee` in `backend/src/bank-sync/bank-sync-payee-lookup.ts`, the
 same two tiers) and `PayeesService.resolveByName` (assistant, MCP, a rule's `set_payee_from_text`). No
-Monize path applies an alias to rows already written.
+Troškovnik path applies an alias to rows already written.
 
 Three structural differences follow, each handled below: KMyMoney's keys are regular expressions searched
-anywhere, Monize's aliases are globs over the whole text; a KMyMoney key can be case-sensitive, an alias
-never is; KMyMoney settles a text two payees match by the longer match, Monize takes an exact payee name
+anywhere, Troškovnik's aliases are globs over the whole text; a KMyMoney key can be case-sensitive, an alias
+never is; KMyMoney settles a text two payees match by the longer match, Troškovnik takes an exact payee name
 first, then whichever alias it reads first, and refuses overlapping aliases when they are created.
 
 **The translatable subset.** A key translates only when the whole key is, in this grammar:
@@ -607,7 +607,7 @@ key, compiled case-insensitively, finds a match in T (a search for `x` is a text
 anchor removes the star on its side; `.*` and `.*?` cover any run without a line break; PCRE2 reads a
 backslash before any character that is not an ASCII letter or digit as that character). A text with a
 line break is the one accepted difference (`.` and `$` treat it specially in PCRE2, `*` does not); no
-file import, bank sync or statement payee text Monize writes contains one. Everything else is outside the
+file import, bank sync or statement payee text Troškovnik writes contains one. Everything else is outside the
 subset even where a translation exists in theory: `.` on its own, `+`, `?`, `|`, groups, classes,
 counted repetition, every backslash-letter or backslash-digit escape (`\d`, `\b`, `\s`, `\w`, `\0`),
 `\Q...\E`, inline options, and `^` or `$` anywhere but the ends. A key KMyMoney itself could not compile
@@ -616,12 +616,12 @@ is outside it too (it never matched there).
 **Truth table.** N is the payee name as written in the file (not trimmed: KMyMoney builds the pattern
 from it), "ic" is `matchignorecase`.
 
-| Mode | Key shape | Monize | Warning |
+| Mode | Key shape | Troškovnik | Warning |
 |---|---|---|---|
-| Disabled | none | no alias | `payeeMatchingDisabled`: Monize's exact-name tier cannot be turned off, so a later import whose payee text is exactly N still links to the payee |
+| Disabled | none | no alias | `payeeMatchingDisabled`: Troškovnik's exact-name tier cannot be turned off, so a later import whose payee text is exactly N still links to the payee |
 | Name | escape(N), searched | glob `*N*`, then the checks below | per the checks |
 | NameExact, ic, N has a cased letter | `^escape(N)$` | glob `N`, then the checks | per the checks |
-| NameExact, not ic, or N has no cased letter | `^escape(N)$` | no alias: Monize's exact-name tier (whole text, case-sensitive) is the same rule | none |
+| NameExact, not ic, or N has no cased letter | `^escape(N)$` | no alias: Troškovnik's exact-name tier (whole text, case-sensitive) is the same rule | none |
 | Key | inside the subset | its glob, then the checks | per the checks |
 | Key | `^$` | nothing: KMyMoney never matches an empty payee text | none |
 | Key | outside the subset | not imported | `payeeMatchKeyNotImported`, detail `untranslatable` |
@@ -630,12 +630,12 @@ The checks, in order, on the glob g of payee P (the first that applies decides):
 
 | # | Condition | Result | Detail |
 |---|---|---|---|
-| 1 | the key or N holds a literal `*` | not imported, `payeeMatchKeyNotImported` (a Monize glob has no escape) | `literalStar` |
+| 1 | the key or N holds a literal `*` | not imported, `payeeMatchKeyNotImported` (a Troškovnik glob has no escape) | `literalStar` |
 | 2 | g is only `*` | not imported, `payeeMatchKeyNotImported` (it would be every payee text's alias) | `matchesEverything` |
 | 3 | g holds `<` or `>` | not imported, `payeeMatchKeyNotImported` (the API strips them, so no such alias can exist) | `angleBracket` |
-| 4 | g starts or ends with a whitespace character | not imported, `payeeMatchKeyNotImported` (Monize trims an alias) | `edgeWhitespace` |
+| 4 | g starts or ends with a whitespace character | not imported, `payeeMatchKeyNotImported` (Troškovnik trims an alias) | `edgeWhitespace` |
 | 5 | g is longer than 255 characters | not imported, `payeeMatchKeyNotImported` | `tooLong` |
-| 6 | g holds a character whose `toLowerCase()` has a different length (`İ`) | not imported, `payeeMatchKeyNotImported` (Monize's lowercasing and PCRE2's caseless match disagree on it) | `caseFolding` |
+| 6 | g holds a character whose `toLowerCase()` has a different length (`İ`) | not imported, `payeeMatchKeyNotImported` (Troškovnik's lowercasing and PCRE2's caseless match disagree on it) | `caseFolding` |
 | 7 | g has no `*`, equals P's trimmed name, and the key is case-sensitive or g has no cased letter | not written, no warning: the exact-name tier already is this rule | |
 | 8 | the key is case-sensitive and g has a cased letter (`c.toLowerCase() !== c.toUpperCase()`) | imported, `payeeMatchCaseWidened`: it now also matches other capitalizations | |
 | 9 | otherwise | imported | |
@@ -643,16 +643,16 @@ The checks, in order, on the glob g of payee P (the first that applies decides):
 A `payeeMatchKeyNotImported` or `payeeMatchCaseWidened` warning has `subject` = `<payee name>: <key as written>`
 (the samples the review shows) and `detail` = the reason in the table. One warning per key.
 
-**Collisions** (between different Monize payees; deterministic order: payee handle, then key order):
+**Collisions** (between different Troškovnik payees; deterministic order: payee handle, then key order):
 
 | Collision | Result | Warning |
 |---|---|---|
 | g equals, ignoring case, an alias already accepted for another payee, or `matchesAliasPattern` holds in either direction (exactly `createAlias`'s refusal) | the later g is not imported | `payeeMatchKeyConflict`, subject `<payee>: <g>`, detail `<other payee>: <other alias>` |
 | g has no `*` and equals, ignoring case, the name of another written or existing payee | not imported (the other payee's name would win for that exact text anyway, and the two disagree on case) | `payeeMatchKeyConflict`, detail `<other payee> (name)` |
-| no conflict, but some text matches g and an alias of another payee (`aliasesCanOverlap`) | both imported | `payeeMatchKeyOverlap` on the later one: KMyMoney gives such a text to the longer match, Monize to either |
-| two KMyMoney payees land on one Monize payee (`writePayees` reuses a name ignoring case) | their aliases are one set: no collision | |
+| no conflict, but some text matches g and an alias of another payee (`aliasesCanOverlap`) | both imported | `payeeMatchKeyOverlap` on the later one: KMyMoney gives such a text to the longer match, Troškovnik to either |
+| two KMyMoney payees land on one Troškovnik payee (`writePayees` reuses a name ignoring case) | their aliases are one set: no collision | |
 
-Within one Monize payee, duplicates ignoring case collapse, and an alias another alias of the same payee
+Within one Troškovnik payee, duplicates ignoring case collapse, and an alias another alias of the same payee
 subsumes (`matchesAliasPattern(narrow, broad)`) is not written: the payee is the same either way. This
 runs after the collision pass, so a narrow alias survives when its broad sibling was refused.
 
@@ -669,15 +669,15 @@ n aliases with w wildcard ones costs O(w x n) pair tests.
 
 #### 5.5.2 Default category
 
-| `defaultaccountid` names | Monize | Warning |
+| `defaultaccountid` names | Troškovnik | Warning |
 |---|---|---|
 | nothing (attribute absent or empty) | none | |
 | a type 12 or 13 account (income or expense category) | `defaultCategoryHandle` = that account's handle; the category and its ancestors are written even under `referencedOnlyCategories`, because a written payee references it | |
 | a type 16 account (equity) | the equity category of 5.4, created for the same reason | |
-| an asset, liability or stock account (KMyMoney's payee view offers them), or an id the file does not define | none: Monize's default category is a category only | `payeeDefaultCategoryNotImported`, subject the payee, detail the account name or the id |
+| an asset, liability or stock account (KMyMoney's payee view offers them), or an id the file does not define | none: Troškovnik's default category is a category only | `payeeDefaultCategoryNotImported`, subject the payee, detail the account name or the id |
 | a payee already carrying another default category from an earlier payee of the same name, ignoring case | the first by handle kept | `payeeDefaultCategoryNotImported`, detail `sameName` |
 
-Monize applies a payee's default category when a later imported or synced row resolves to that payee
+Troškovnik applies a payee's default category when a later imported or synced row resolves to that payee
 without a category, and in the transaction form, which is what KMyMoney does with it (STR uses it when
 an imported transaction has no split of its own). The import's own rows already carry their categories;
 no writer and no rule reads a payee's default category while the import runs (the file import's rule
@@ -688,7 +688,7 @@ pass does not either, see `.trail/learnings/2026-10-30-bank-sync-rule-chosen-pay
 Each field is validated against the payee DTO bounds (`backend/src/payees/dto/create-payee.dto.ts`), so a
 payee the import writes can be saved again from its edit form unchanged:
 
-| KMyMoney | Monize | Rule | Not imported when (`payeeDetailsNotImported`, detail names the field) |
+| KMyMoney | Troškovnik | Rule | Not imported when (`payeeDetailsNotImported`, detail names the field) |
 |---|---|---|---|
 | `notes` | `notes` | `sanitizeHtmlString` (`backend/src/common/decorators/sanitize-html.decorator.ts`), trimmed; empty is none | longer than 500 characters |
 | `email` | `email` | trimmed; empty is none | not an address by class-validator's `isEmail` (the DTO's own check), or longer than 255 |
@@ -730,7 +730,7 @@ query.
 
 #### 5.5.5 Worked examples
 
-| Payee in the file | Matching attributes | Monize | Warning |
+| Payee in the file | Matching attributes | Troškovnik | Warning |
 |---|---|---|---|
 | Big Org (sample `test-441023.xml`) | Key, ic, `^THE\ AMERICAN\ CHE\ CONS\ PAY$` | alias `THE AMERICAN CHE CONS PAY` | |
 | City Power (reference section 18) | Key, ic, `CITY POWER` + line feed | alias `*CITY POWER*`; default category Electricity | |
@@ -747,7 +747,7 @@ query.
 | Sale | Key, ic, `SALE \*50%` | not imported | `payeeMatchKeyNotImported`, `literalStar` |
 | Amazon | Key, not ic, `^Amazon$` | none (check 7) | |
 | Coffee (handle 3), then Starbucks Reserve (handle 4) | Key, ic, `STARBUCKS`; Key, ic, `^STARBUCKS RESERVE` | `*STARBUCKS*` on Coffee; `STARBUCKS RESERVE*` refused (`*starbucks*` matches its text) | `payeeMatchKeyConflict`, `Starbucks Reserve: STARBUCKS RESERVE*`, `Coffee: *STARBUCKS*` |
-| Amazon (handle 5), then Prime Video (handle 6) | Name, ic; Key, ic, `PRIME` | `*Amazon*` and `*PRIME*`, both kept | `payeeMatchKeyOverlap` on `*PRIME*`: "AMAZON PRIME" goes to Amazon in KMyMoney (6 characters against 5) and to either in Monize |
+| Amazon (handle 5), then Prime Video (handle 6) | Name, ic; Key, ic, `PRIME` | `*Amazon*` and `*PRIME*`, both kept | `payeeMatchKeyOverlap` on `*PRIME*`: "AMAZON PRIME" goes to Amazon in KMyMoney (6 characters against 5) and to either in Troškovnik |
 
 ### 5.6 Transactions (non-investment)
 
@@ -757,7 +757,7 @@ A split with an empty `account` refuses the file, as KMyMoney's reader does (4.3
 (types 1-11, 14, and 7 itself), `C` the splits on income/expense accounts, `E` on equity accounts,
 `S` on stock accounts. A transaction with any `S` split goes to 5.7.
 
-| `A` | `C`+`E` | Monize shape | Example |
+| `A` | `C`+`E` | Troškovnik shape | Example |
 |---|---|---|---|
 | 0 | any | not imported, `unusableTransaction` | a reclassification between two categories |
 | 1 | 0 | one row, no category, `singleSplitTransaction` | KMyMoney's "uncategorized" one-split row |
@@ -772,7 +772,7 @@ KMyMoney (R6.1), `duplicateTransactionId`. A split on a type-0 or unimported acc
 currency) is treated like a split on an account the user excluded (5.6.6). A split on an account in
 no class (a type KMyMoney does not write) is left out of every shape, and so of the balance that decides
 between a plain row and a split row: its value appears as the uncategorized leg of 5.6.3 with
-`unbalancedTransaction`, never inside a category's amount. Two `A` splits that map to one Monize account
+`unbalancedTransaction`, never inside a category's amount. Two `A` splits that map to one Troškovnik account
 are not a transfer from the account to itself: in the two-split shape each becomes its own unlinked row
 (as KMyMoney's ledger lists them), and in a split row the split on the parent's own account becomes its
 own row with an uncategorized leg balancing it; both raise `sameAccountTransferUnlinked`.
@@ -806,7 +806,7 @@ parent).
 
 A transfer row and a transfer counterpart each keep their own split's `shares`, in their own account's
 currency. In a transfer pair (5.6.1, two `A` splits) the positive (receiving) row carries `exchangeRate = roundFxRate(|positive.amount| /
-|negative.amount|)`, the receiving currency per unit of the sending currency, as Monize's own
+|negative.amount|)`, the receiving currency per unit of the sending currency, as Troškovnik's own
 `createTransfer` stores the implied rate on the destination leg; the sending row carries 1. Same
 currency: 1 on both. Zero on both sides: 1. Zero on one side only: the file's own price for the pair (`KmyRateLookup`, under the same `resolveFxRate` rule and 45-day bound as 5.7.3), else the receiving row carries no rate (null), never 1, and the transfer is named in `crossCurrencyTransferRateMissing` (the date, the two accounts as KMyMoney names them and the currency pair in the detail). A split row's transfer leg: 5.6.4.1.
 
@@ -824,7 +824,7 @@ Decision (review item m2): the **counterpart row** carries the rate, in both dir
 row and its legs keep 1 and the parent's currency. The rate is the counterpart's currency per unit of the
 parent's, `roundFxRate(|o.shares| / |legRational(o)|)`: the split's own `shares` over its value in the
 parent's currency (4.7), exact before the one rounding, so neither the leg's 4-place rounding nor a 5.6.3
-residual moved onto it changes it. This is the row shape Monize itself writes: `TransactionSplitService`
+residual moved onto it changes it. This is the row shape Troškovnik itself writes: `TransactionSplitService`
 creates every transfer counterpart of a split, whichever way the line moves money, with `exchangeRate` =
 received over sent from the line's stated target amount (or the market rate parent to target), and the
 parent row in its own currency at 1. The two-split transfer pair keeps 5.6.4's receiving-leg rule, which is
@@ -845,7 +845,7 @@ Groceries 70) gives the counterpart +33 at 1.1 too. Leg rounding: commodity USD,
 
 #### 5.6.5 Status, dates, numbers, memos
 
-| KMyMoney (per split) | Monize (per row or counterpart) |
+| KMyMoney (per split) | Troškovnik (per row or counterpart) |
 |---|---|
 | `reconcileflag` 0 | UNRECONCILED |
 | 1 | CLEARED |
@@ -867,7 +867,7 @@ category leg. Balances of the included side are unchanged.
 
 #### 5.6.7 Worked examples
 
-| KMyMoney splits (shares; commodity = account currency) | Monize |
+| KMyMoney splits (shares; commodity = account currency) | Troškovnik |
 |---|---|
 | Checking -120.50, Groceries +100.50 (tag household, memo Food), Bank Fees +20.00 | split row Checking -120.5000: legs Groceries -100.5000 (tag household, memo Food), Bank Fees -20.0000 |
 | Checking -500, Loan +400 (`Amortization`), Interest +100 | split row Checking -500: transfer leg to Loan -400 (counterpart Loan +400, `isTransfer`, linked to the parent), category leg Interest -100 |
@@ -897,7 +897,7 @@ For a transaction with at least one split on a stock account:
 All amounts in the transaction commodity (the security's trading currency) unless named; `sumF` = sum of
 `F.value`; `gross` = `-sum(I.value)`. "Cash" is `A.shares` in `A`'s account currency.
 
-| KMyMoney activity | Monize action | quantity | totalAmount (fact) | commission | price (derived) | cash | income category |
+| KMyMoney activity | Troškovnik action | quantity | totalAmount (fact) | commission | price (derived) | cash | income category |
 |---|---|---|---|---|---|---|---|
 | BuyShares | BUY | `S.shares` | `S.value + sumF` | `sumF` | `derivePriceFromTotal` = `S.value / S.shares` | `A.shares` | null |
 | SellShares | SELL | `-S.shares` | `-S.value - sumF` | `sumF` | `(total + commission) / quantity` = `-S.value / -S.shares` | `A.shares` | null |
@@ -967,7 +967,7 @@ shares, imports as cash only (5.7.6) with `investmentImportedAsCash`.
 | none | null | null | 1 |
 | on the pair's cash account (or the type-7 account itself) | the cash key | null | `|A.shares| / |A.value|`, 1 when equal currencies |
 | on any other imported asset/liability account | that account's key | the same key | as above |
-| on an equity account | null (no Monize account) | null | 1, `tradeFundedFromEquity`: the position and its cost basis import, the cash side does not exist in Monize |
+| on an equity account | null (no Troškovnik account) | null | 1, `tradeFundedFromEquity`: the position and its cost basis import, the cash side does not exist in Troškovnik |
 
 `investmentWritesOwnCashRow` is then true exactly when `A` is on an imported account and `A.shares` is not
 0, so the shared writer writes one cash row of `A.shares` in that account, `computeExpectedBalances`
@@ -981,7 +981,7 @@ exactly -459.09 EUR.
 
 When the transaction commodity is not the security's trading currency (a trading currency changed after
 the fact), the amounts are converted to the trading currency at the file's own price for that pair on the
-date, chosen by Monize's rule for a rate for a date (INV-FX-001): `resolveFxRate`
+date, chosen by Troškovnik's rule for a rate for a date (INV-FX-001): `resolveFxRate`
 (`backend/src/common/time-series/fx-rate-resolver.ts`) over the file's currency prices, the newest
 observation on or before the date within `FX_MAX_RATE_AGE_DAYS` (45 days), either direction, a tie to the
 direct pair, never one struck after the date (`buildRateLookup` in `kmy-map-prices.ts`; the resolver picks
@@ -1012,7 +1012,7 @@ B. Rows: TRANSFER_OUT 10 (A), TRANSFER_IN 10 (B), linked. Holdings: A 0, B 10 wi
 
 Unpaired (a transfer in from a broker outside the file, or a different date or quantity): the rows stay
 ADD_SHARES / REMOVE_SHARES with no cost, exactly what KMyMoney records (value 0). Every unpaired
-ADD_SHARES raises `sharesAddedWithoutCost`, because Monize then reports every later sale drawn on those
+ADD_SHARES raises `sharesAddedWithoutCost`, because Troškovnik then reports every later sale drawn on those
 shares with an unknown gain, which the user should know before trusting a realised-gain report.
 
 #### 5.7.5 Stock splits
@@ -1021,10 +1021,10 @@ SPLIT rows use `S.shares` as the ratio: `2/1` is a 2-for-1, `1/10` a 1-for-10 re
 balance multiplies by it, R15.2; its manual says "in a 3:2 split, enter 1.5"). Two known divergences,
 each reported per split so a holdings difference arrives explained:
 
-| Case | KMyMoney | Monize | Warning |
+| Case | KMyMoney | Troškovnik | Warning |
 |---|---|---|---|
 | ratio not exact at 8 places, 300 shares, ratio `1/3` | 100 | 300 x 0.33333333 = 99.99999900 | `stockSplitRatioRounded` (detail: ratio, stored ratio) |
-| result not a multiple of the security's `saf`, 7 shares, ratio `3/2`, `saf` 1, rounding method 7 | round(10.5) to even = 10 | 10.5 | `stockSplitRoundingDiffers` (detail: KMyMoney's and Monize's count) |
+| result not a multiple of the security's `saf`, 7 shares, ratio `3/2`, `saf` 1, rounding method 7 | round(10.5) to even = 10 | 10.5 | `stockSplitRoundingDiffers` (detail: KMyMoney's and Troškovnik's count) |
 | price history around the split suggests the inverse ratio | | | `stockSplitRatioSuspicious` (below) |
 
 `stockSplitRatioSuspicious`: when the file holds a price for the security within 31 days before the
@@ -1114,7 +1114,7 @@ order and 15 the other way, which a random id decided before (`mny-import-order.
 
 #### 5.7.9 Worked example (the reference's section 18)
 
-| KMyMoney | Monize row | Holding after (EXC in "Brokerage Account - Brokerage") |
+| KMyMoney | Troškovnik row | Holding after (EXC in "Brokerage Account - Brokerage") |
 |---|---|---|
 | T8: Brokerage cash -505, Example Corp `Buy` +10 shares / 500 value, Bank Fees +5 | BUY qty 10, total 505, commission 5, price 50, cash -505 in "Brokerage Account - Cash" | 10, cost 505 |
 | T9: cash +7.50, `Dividend` 0/0, Dividends -7.50 | DIVIDEND total 7.50, price 7.5, cash +7.50, category Dividends | 10, cost 505 |
@@ -1125,7 +1125,7 @@ Cash side: transfer in 1000 - 505 + 7.50 + 145 = 647.50 USD, the reference's exp
 
 ### 5.8 Securities
 
-| KMyMoney | Monize | Rule |
+| KMyMoney | Troškovnik | Rule |
 |---|---|---|
 | `SECURITY` referenced by an imported holding | security | others are not imported (counted); KMyMoney's `CURRENCIES` are never securities |
 | `symbol` | `symbol` | trimmed; unique within the import by `-2` suffixes within 20 characters (`duplicateSecuritySymbol`); empty gets `placeholderSymbol(name)` with `skipPriceUpdates` (`generatedSecuritySymbol`); find-or-create by symbol (shared writer) |
@@ -1140,7 +1140,7 @@ Cash side: transfer in 1000 - 505 + 7.50 + 145 = 647.50 USD, the reference's exp
 `PRICEPAIR from=F to=T` with `PRICE date price` means one `F` is worth `price` `T` (R9). At most one per
 pair and date; a later duplicate wins.
 
-| Pair | Monize | Rule |
+| Pair | Troškovnik | Rule |
 |---|---|---|
 | security to its trading currency | `security_prices` (security, date, close) | only for imported securities; source `kmy_import`; the shared writer's `(security, date)` upsert (the file wins, as for Money) |
 | security to another currency | none | `priceCurrencyMismatch` (count) |
@@ -1149,7 +1149,7 @@ pair and date; a later duplicate wins.
 | currency to security, unknown ids | none | KMyMoney's writer never writes them (R9) |
 
 Orientation: the mapper emits `(from = F, to = T, rate = price)`; `canonicalRateRow` inverts it when
-Monize stores the pair the other way round. Example: `EUR -> USD 11573/10000` becomes the stored row
+Troškovnik stores the pair the other way round. Example: `EUR -> USD 11573/10000` becomes the stored row
 `(EUR, USD, 1.1573000000)`, and `resolveFxRate` answers 1.1573 for EUR to USD and 0.8640802... for USD to
 EUR. A `USD -> EUR` price on another date is stored as `(EUR, USD, 1/price)`.
 
@@ -1169,7 +1169,7 @@ no asset/liability split, or an unknown occurrence (`unusableBill`).
 longer than the true interval (so no occurrence is missed), `approximate` true and
 `billFrequencyApproximated`, the Money convention.
 
-| Base | `m` | Monize |
+| Base | `m` | Troškovnik |
 |---|---|---|
 | Once (1) | any | ONCE |
 | Daily (2) | 1 | DAILY |
@@ -1196,7 +1196,7 @@ longer than the true interval (so no occurrence is missed), `approximate` true a
 
 | Field | Rule |
 |---|---|
-| `nextDueDate` | the template's `postdate`; with `lastDayInMonth`, the last day of that month; if empty or not after `lastPayment`, the first occurrence after `lastPayment` stepped from `startDate` by R11.4's rules (Monthly `addMonths(m)` then restore the start day where the month has it). Weekend adjustment is not applied (KMyMoney's processing days come from app settings, R11.3); a `weekendOption` other than MoveNothing raises `scheduleWeekendRuleDropped` (count). A next due date more than one cycle before `asOf` raises `scheduleOverdue`: KMyMoney shows it overdue, and so will Monize |
+| `nextDueDate` | the template's `postdate`; with `lastDayInMonth`, the last day of that month; if empty or not after `lastPayment`, the first occurrence after `lastPayment` stepped from `startDate` by R11.4's rules (Monthly `addMonths(m)` then restore the start day where the month has it). Weekend adjustment is not applied (KMyMoney's processing days come from app settings, R11.3); a `weekendOption` other than MoveNothing raises `scheduleWeekendRuleDropped` (count). A next due date more than one cycle before `asOf` raises `scheduleOverdue`: KMyMoney shows it overdue, and so will Troškovnik |
 | `endDate` | `endDate`, null when empty |
 | `accountKey`, `amount`, `currencyCode` | the first asset/liability split (R11.1); its `shares` |
 | `isTransfer`, `transferAccountKey` | type 4 (Transfer) or any two-asset-split template: the second asset/liability split's account |
@@ -1206,7 +1206,7 @@ longer than the true interval (so no occurrence is missed), `approximate` true a
 | `name` | `name` |
 | `handle`, `seriesKey` | the schedule handle |
 | `status` (raw, review diagnostics only) | the schedule `type` (1 Bill, 2 Deposit, 4 Transfer, 5 LoanPayment) |
-| auto-enter, fixed/estimate, `paymentType`, recorded `PAYMENTS` | not imported; `autoEnter` 1 raises `scheduleAutoEnterNotImported` (count). Monize writes every imported schedule with `auto_post` false, so an overdue schedule never posts by itself the moment it lands |
+| auto-enter, fixed/estimate, `paymentType`, recorded `PAYMENTS` | not imported; `autoEnter` 1 raises `scheduleAutoEnterNotImported` (count). Troškovnik writes every imported schedule with `auto_post` false, so an overdue schedule never posts by itself the moment it lands |
 
 Loan payments (type 5, or any template with an auto-calc split, R2.3 fix 9): the amortization and
 interest amounts are computed by KMyMoney at entry time and are not in the file. The schedule becomes a
@@ -1221,7 +1221,7 @@ Example (the reference's section 18): `SCH000001` "Electricity", Bill, Monthly x
 
 ### 5.11 Loans
 
-KMyMoney stores loan terms as account KVPs (R5.9); Monize's model for an imported loan is
+KMyMoney stores loan terms as account KVPs (R5.9); Troškovnik's model for an imported loan is
 `MappedLoanTerms`, filled from two sources and merged per account key.
 
 **Inferred from payments and bills.** The shared `mapLoans` is called over the KMyMoney model exactly as
@@ -1230,7 +1230,7 @@ leg plus an interest leg give the interest category, the SPLIT booking mode, the
 a selected loan schedule, the payment amount, frequency and start date.
 
 **Read from the account's KVPs** (`backend/src/import/kmy/map/kmy-loan-terms.ts`), for a type 5 (Loan)
-account that imports as a Monize LOAN:
+account that imports as a Troškovnik LOAN:
 
 | `MappedLoanTerms` field | KMyMoney source | Rule |
 |---|---|---|
@@ -1239,9 +1239,9 @@ account that imports as a Monize LOAN:
 | `amortizationMonths` | `term` and the loan-payment schedule | `term` is a count of payments (R5.9) and the schedule is the one the `schedule` KVP names. Months = round(term x 12 / payments per year), with payments per year 12/m (monthly), 1/m (yearly), 52/m (weekly) or 24/m (half-month), m the normalized multiplier. A missing or unknown schedule, a daily or once occurrence, a term that is not a positive integer, or a result outside 1 to 1,200 is null and named in `loanTermsNotImported` |
 
 KMyMoney's `term` goes to `amortizationMonths`, not `termMonths`: it is the whole life of the loan, which
-is Monize's amortization period, and `termMonths` is a mortgage's renewal term, which KMyMoney does not
+is Troškovnik's amortization period, and `termMonths` is a mortgage's renewal term, which KMyMoney does not
 record. `final-payment`, `fixed-interest`, `interest-calculation`, `compoundingFrequency`,
-`interest-nextchange` and the change-frequency keys have no Monize field and are not imported.
+`interest-nextchange` and the change-frequency keys have no Troškovnik field and are not imported.
 
 `withKmyLoanTerms` merges the two: an account with KVP terms and no `mapLoans` entry gets one whose
 inferred fields are all null and whose `paymentsObserved` is 0, so it raises no
@@ -1288,10 +1288,10 @@ WP4 writes; they avoid `--` (frontend rule).
 
 | Code | Raised when | Row | User-facing sentence (en) |
 |---|---|---|---|
-| unknownAccountType (existing) | type 0, unknown, or unreachable | | {count} accounts have a type Monize does not recognize, or are not reachable from KMyMoney's account tree, and were skipped. |
+| unknownAccountType (existing) | type 0, unknown, or unreachable | | {count} accounts have a type Troškovnik does not recognize, or are not reachable from KMyMoney's account tree, and were skipped. |
 | duplicateAccountName (existing) | name collision | | {count} accounts shared a name with another and were renamed. |
 | unknownCurrency (existing) | empty trading currency, or an account currency not defined in the file | | {count} items named a currency the file does not define and use the base currency. |
-| unsupportedCurrencyCode | currency id is not three letters | | {count} accounts use a currency code that is not three letters, which Monize cannot store, and were not imported. |
+| unsupportedCurrencyCode | currency id is not three letters | | {count} accounts use a currency code that is not three letters, which Troškovnik cannot store, and were not imported. |
 | unusableTransaction (existing) | no post date, or no asset or liability split | yes | {count} transactions had no usable date or did not touch any account, and were skipped. |
 | singleSplitTransaction | one split, not investment | yes | {count} transactions have only one split (KMyMoney shows them uncategorized) and were imported without a category. |
 | unbalancedTransaction | sum of values not 0 | yes | {count} transactions do not balance (KMyMoney marks them as erroneous); the difference was imported as an uncategorized split so the account balance stays as KMyMoney shows it. |
@@ -1299,22 +1299,22 @@ WP4 writes; they avoid `--` (frontend rule).
 | transferAcrossExcludedAccount (existing) | other side excluded | yes | {count} transfers pointed at an account you left out and were imported as ordinary transactions. |
 | unknownPayeeReference | payee id not defined | yes | {count} transactions named a payee the file does not define and were imported without a payee. |
 | equitySplitAsCategory | equity split outside an opening balance | yes | {count} transactions moved money to or from an equity account; each was imported with that equity account as a category. |
-| accountHierarchyFlattened | asset/liability account under another | | {count} accounts were nested under other accounts in KMyMoney; Monize lists accounts side by side. |
+| accountHierarchyFlattened | asset/liability account under another | | {count} accounts were nested under other accounts in KMyMoney; Troškovnik lists accounts side by side. |
 | assetLoanAsAsset | type 14 | | {count} loans you made to others were imported as asset accounts. |
 | currencyTradingAccount | type 11 | | {count} currency trading accounts were imported as asset accounts. |
 | brokerageAccountNotFound | no cash account found for an investment account | | {count} investment accounts have no brokerage account in the file, so an empty cash account was created for each. Trades paid from other accounts still move those accounts. |
 | brokerageCurrencyMismatch | name-matched cash account in another currency | | {count} brokerage accounts use a different currency from their investment account and were kept as separate accounts. |
 | stockAccountWithoutInvestment | stock account with no investment ancestor | yes | {count} investment transactions belong to a holding outside any investment account and were imported for their cash only. |
-| securityNotImported | crypto trading currency | | {count} securities are priced in a cryptocurrency, which Monize does not support for securities; their trades were imported for their cash only. |
+| securityNotImported | crypto trading currency | | {count} securities are priced in a cryptocurrency, which Troškovnik does not support for securities; their trades were imported for their cash only. |
 | investmentImportedAsCash | 5.7.6 | yes | {count} investment transactions could not be imported as trades and were imported for their cash only. |
 | investmentExtraAssetSplit | extra asset split | yes | {count} investment transactions also moved money in a further account; that movement was imported as its own transaction. |
 | investmentSharesOnIncomeAction | dividend/interest with shares | yes | {count} dividend or interest transactions also changed the number of shares; the change was imported as added or removed shares. |
 | multipleStockSplits | two stock splits in one transaction | yes | {count} investment transactions moved more than one security; the extra securities were imported as added or removed shares, without cost. |
 | splitActionInMultiSplit | `Split` inside a multi-split | yes | {count} stock splits were recorded inside another transaction; as in KMyMoney, they were imported as added or removed shares. |
 | tradeFundedFromEquity | `A` on equity | yes | {count} trades were paid from an equity account; the shares and their cost were imported, without a cash movement. |
-| sharesAddedWithoutCost | unpaired ADD_SHARES | yes | {count} share additions have no cost in KMyMoney, so gains on selling those shares cannot be calculated. Edit them in Monize to add the cost if you know it. |
-| stockSplitRatioRounded | ratio not exact at 8 places | yes | {count} stock split ratios have more decimal places than Monize stores; share counts after them may differ from KMyMoney by a tiny fraction. |
-| stockSplitRoundingDiffers | KMyMoney rounded the result | yes | {count} stock splits left a fraction of a share that KMyMoney rounded away and Monize keeps. Check the holding against your statement. |
+| sharesAddedWithoutCost | unpaired ADD_SHARES | yes | {count} share additions have no cost in KMyMoney, so gains on selling those shares cannot be calculated. Edit them in Troškovnik to add the cost if you know it. |
+| stockSplitRatioRounded | ratio not exact at 8 places | yes | {count} stock split ratios have more decimal places than Troškovnik stores; share counts after them may differ from KMyMoney by a tiny fraction. |
+| stockSplitRoundingDiffers | KMyMoney rounded the result | yes | {count} stock splits left a fraction of a share that KMyMoney rounded away and Troškovnik keeps. Check the holding against your statement. |
 | stockSplitRatioSuspicious | price history disagrees | yes | {count} stock splits look inverted compared with the prices around them. Check the split ratio against your statement. |
 | priceCurrencyMismatch | security price in another currency | | {count} prices were recorded in a currency other than the security's and were not imported. |
 | unusedCurrencyRatesSkipped | rate for an unused currency | | {count} exchange rates are for currencies none of your accounts or securities use and were not imported. |
@@ -1322,38 +1322,38 @@ WP4 writes; they avoid `--` (frontend rule).
 | crossCurrencyTradeUnconverted (existing) | commodity not convertible | yes | {count} trades were recorded in a currency other than the security's and the file has no rate to convert them; their amounts were imported unconverted. Check the price of each. |
 | duplicateSecuritySymbol (existing) | | | {count} securities share a symbol with another; the later ones were renamed so they stay separate. |
 | generatedSecuritySymbol (existing) | | | {count} securities have no symbol in KMyMoney, so a placeholder was generated and price updates left off. |
-| loanInterestRateNotImported | 5.11: an AssetLoan with `ir-` KVPs (its latest rate), or a loan's `ir-` value that does not parse or lies outside 0 to 100 (that value) | | {count} loans have an interest rate in KMyMoney that was not imported. Enter it on the loan account in Monize. |
+| loanInterestRateNotImported | 5.11: an AssetLoan with `ir-` KVPs (its latest rate), or a loan's `ir-` value that does not parse or lies outside 0 to 100 (that value) | | {count} loans have an interest rate in KMyMoney that was not imported. Enter it on the loan account in Troškovnik. |
 | loanTermsNotImported | 5.11: a loan's `loan-amount` or `term` that could not be read or converted (`detail` names the KVP and its value) | | {count} loans have a term or original amount in KMyMoney that could not be read, so it was not imported. |
 | investmentCategoryNotHeld | 5.7.2: a category an investment row cannot hold, at mapping time (`detail` `income` or `fee`) or after the categories are merged (`detail` names `income`, `fee`) | yes | {count} investment transactions have a category in KMyMoney that the transaction cannot hold, so it was left off: a fee or tax takes only an Expense category, and a distribution one Income category. The amounts were imported unchanged. |
 | loanInterestCategoryUnclear (existing) | from `mapLoans` | | as Money's copy, with KMyMoney named |
 | loanScheduleSimplified | loan schedule | | {count} loan payment schedules split each payment into principal and interest when it is entered; they were imported as one transfer of the payment amount. |
 | investmentScheduleNotImported | template on a stock account | | {count} scheduled investment transactions were not imported. |
 | unusableBill (existing) | | | {count} schedules had no account, no usable date or an unrecognized recurrence, and were skipped. |
-| billFrequencyApproximated (existing) | | | {count} schedules repeat at an interval Monize cannot express exactly, so the closest shorter one was used. |
-| scheduleAutoEnterNotImported | `autoEnter` 1 | | {count} schedules are entered automatically in KMyMoney; in Monize they wait for you to post them. |
-| scheduleWeekendRuleDropped | weekend option set | | {count} schedules move their due date off weekends in KMyMoney; Monize keeps the date as scheduled. |
-| scheduleOverdue | next due over a cycle ago | | {count} schedules are overdue in KMyMoney and arrive overdue in Monize. Post or skip the missed occurrences. |
-| costCentersNotImported | | | {count} splits have a cost center; Monize has no cost centers, so they were not imported. |
-| budgetsNotImported | | | {count} budgets were not imported. Monize creates budgets from your history instead. |
+| billFrequencyApproximated (existing) | | | {count} schedules repeat at an interval Troškovnik cannot express exactly, so the closest shorter one was used. |
+| scheduleAutoEnterNotImported | `autoEnter` 1 | | {count} schedules are entered automatically in KMyMoney; in Troškovnik they wait for you to post them. |
+| scheduleWeekendRuleDropped | weekend option set | | {count} schedules move their due date off weekends in KMyMoney; Troškovnik keeps the date as scheduled. |
+| scheduleOverdue | next due over a cycle ago | | {count} schedules are overdue in KMyMoney and arrive overdue in Troškovnik. Post or skip the missed occurrences. |
+| costCentersNotImported | | | {count} splits have a cost center; Troškovnik has no cost centers, so they were not imported. |
+| budgetsNotImported | | | {count} budgets were not imported. Troškovnik creates budgets from your history instead. |
 | reportsNotImported | | | {count} saved reports were not imported. |
 | onlineJobsNotImported | | | {count} online transfer orders were not imported. |
-| onlineBankingNotImported | | | {count} accounts have online banking settings in KMyMoney; they were not read, and you can set up bank sync in Monize. |
+| onlineBankingNotImported | | | {count} accounts have online banking settings in KMyMoney; they were not read, and you can set up bank sync in Troškovnik. |
 | accountNumbersNotImported | | | {count} accounts have an account number or IBAN, which was not imported. |
-| payeeDetailsNotImported | 5.5, 5.5.3 | | {count} payees have details Monize has no place for (a reference number, bank account identifiers, a link pattern), or contact details Monize could not read; those details were not imported. |
-| payeeMatchingDisabled | 5.5.1, Disabled | | {count} payees have matching turned off in KMyMoney. Monize has no such setting: a later import or bank sync whose payee is exactly one of these names still links to it. |
-| payeeMatchKeyNotImported | 5.5.1, outside the subset or checks 1 to 6 | | {count} payee matching rules use a pattern Monize cannot reproduce exactly and were not imported. Add an alias to the payee in Monize if you still want one. |
-| payeeMatchCaseWidened | 5.5.1, check 8 | | {count} payee matching rules are case-sensitive in KMyMoney. Monize aliases ignore case, so these also match the same name in other capitals. |
-| payeeMatchKeyConflict | 5.5.1 collisions; also post-import (5.5.4) | | {count} payee matching rules clash with an alias or the name of another payee, which Monize does not allow, and were not imported. |
-| payeeMatchKeyOverlap | 5.5.1 collisions; also post-import (5.5.4) | | {count} payee aliases can match the same payee name as an alias of another payee. KMyMoney picks the payee with the longer match; Monize may pick either. Check these aliases in Monize. |
-| payeeDefaultCategoryNotImported | 5.5.2 | | {count} payees have a default category Monize cannot use (an account rather than a category, one missing from the file, or a different one from another payee of the same name), so they were imported without it. |
-| payeeDetailsKept (post-import) | 5.5.4 | | {count} payees already existed in Monize with their own default category or contact details, which were kept; the KMyMoney values were not used. |
-| originalNameCut | 5.13 | | {count} names were too long for Monize and too long to keep whole in the payee's notes or the account's description, which hold at most 500 characters; only the start of the name was kept there. |
+| payeeDetailsNotImported | 5.5, 5.5.3 | | {count} payees have details Troškovnik has no place for (a reference number, bank account identifiers, a link pattern), or contact details Troškovnik could not read; those details were not imported. |
+| payeeMatchingDisabled | 5.5.1, Disabled | | {count} payees have matching turned off in KMyMoney. Troškovnik has no such setting: a later import or bank sync whose payee is exactly one of these names still links to it. |
+| payeeMatchKeyNotImported | 5.5.1, outside the subset or checks 1 to 6 | | {count} payee matching rules use a pattern Troškovnik cannot reproduce exactly and were not imported. Add an alias to the payee in Troškovnik if you still want one. |
+| payeeMatchCaseWidened | 5.5.1, check 8 | | {count} payee matching rules are case-sensitive in KMyMoney. Troškovnik aliases ignore case, so these also match the same name in other capitals. |
+| payeeMatchKeyConflict | 5.5.1 collisions; also post-import (5.5.4) | | {count} payee matching rules clash with an alias or the name of another payee, which Troškovnik does not allow, and were not imported. |
+| payeeMatchKeyOverlap | 5.5.1 collisions; also post-import (5.5.4) | | {count} payee aliases can match the same payee name as an alias of another payee. KMyMoney picks the payee with the longer match; Troškovnik may pick either. Check these aliases in Troškovnik. |
+| payeeDefaultCategoryNotImported | 5.5.2 | | {count} payees have a default category Troškovnik cannot use (an account rather than a category, one missing from the file, or a different one from another payee of the same name), so they were imported without it. |
+| payeeDetailsKept (post-import) | 5.5.4 | | {count} payees already existed in Troškovnik with their own default category or contact details, which were kept; the KMyMoney values were not used. |
+| originalNameCut | 5.13 | | {count} names were too long for Troškovnik and too long to keep whole in the payee's notes or the account's description, which hold at most 500 characters; only the start of the name was kept there. |
 | unparsableNumber | reader | | {count} numbers in the file could not be read and were taken as zero. |
 | autoCalcInPostedSplit | reader | yes | {count} posted transactions carried a placeholder amount meant only for schedules; it was taken as zero. |
 | mappedBalanceDiffers | 6.3, preview time | | {count} accounts would end with a balance that differs from the one computed from the file. Do not import until this is explained. |
 | holdingsReplayDiffers | 6.3, preview time | | {count} holdings would end with a share count that differs from the one computed from the file. |
 | investmentTransactionUnclassified | 5.7.7 | yes | {count, plural, one {# transaction with a share movement fits} other {# transactions with a share movement fit}} no investment activity. {count, plural, one {Its cash and categories were} other {Their cash and categories were}} imported as a split transaction and the shares as a purchase or sale at the value the file records. Check each.|
-| sameAccountTransferUnlinked | 5.6.2/5.6.4, two splits of one transaction on one Monize account | yes | {count, plural, one {# transaction moves} other {# transactions move}} money from an account to itself. Each side was imported as its own entry rather than as a transfer. |
+| sameAccountTransferUnlinked | 5.6.2/5.6.4, two splits of one transaction on one Troškovnik account | yes | {count, plural, one {# transaction moves} other {# transactions move}} money from an account to itself. Each side was imported as its own entry rather than as a transfer. |
 | reconciliationHistoryNotImported | 5.2, an account with `lastreconciled` or reconciliation history (detail: the latest statement date) | | {count, plural, one {# account has} other {# accounts have}} a reconciliation history in KMyMoney. Each entry keeps its reconciled state and date, but the statement dates and balances were not imported. |
 | securityTransferInferred | 5.7.4, every paired removal and addition (detail: the two brokerage accounts) | yes | {count, plural, one {# removal and addition of the same shares on the same day was} other {# removals and additions of the same shares on the same day were}} imported as a transfer between brokerage accounts, carrying the cost. Check that each was a transfer and not a sale and a gift. |
 | sharesRounded | 5.7.2, a share count finer than 8 places (detail: the file's figure) | yes | {count, plural, one {# share count has} other {# share counts have}} more than eight decimal places and {count, plural, one {was} other {were}} rounded to eight. |
@@ -1364,7 +1364,7 @@ WP4 writes; they avoid `--` (frontend rule).
 ### 5.13 Names longer than their column
 
 Issue #2313. A KMyMoney name has no length limit (a payee created from a SEPA direct debit carries the
-whole remittance text); the Monize columns a name is written to are `VARCHAR(255)`: `payees.name` (and
+whole remittance text); the Troškovnik columns a name is written to are `VARCHAR(255)`: `payees.name` (and
 `transactions.payee_name`, `scheduled_transactions.payee_name`), `accounts.name`, `categories.name`,
 `securities.name`, `scheduled_transactions.name` and `accounts.institution`, and `tags.name` is
 `VARCHAR(100)`. An INSERT of a longer name failed the whole import.
@@ -1375,7 +1375,7 @@ anything else is mapped, so every place a name is copied to reads the same repla
 | Element | `kind` | `handle` | Bound |
 |---|---|---|---|
 | payee | `payee` | payee ordinal | 255 |
-| asset or liability account (types in `MONIZE_TYPE`) | `account` | account ordinal | 255 |
+| asset or liability account (types in `TROSKOVNIK_TYPE`) | `account` | account ordinal | 255 |
 | investment account (type 7) | `account` | account ordinal | 255 less " - " and the longest pair suffix (this locale's and the English words) |
 | income, expense or equity account | `category` | account ordinal | 255 |
 | security | `security` | security ordinal | 255 |
@@ -1407,7 +1407,7 @@ anything else is mapped, so every place a name is copied to reads the same repla
   after the file's own text and a blank line, within the 500 characters the payee and account DTOs
   accept, so the row still saves from its edit form unchanged. The file's own text is never cut; when
   the name does not fit beside it, its start is kept and `originalNameCut` names the payee or account.
-  An existing Monize payee keeps its own notes (`payeeDetailsKept`). Categories, securities, schedules,
+  An existing Troškovnik payee keeps its own notes (`payeeDetailsKept`). Categories, securities, schedules,
   institutions and tags have no imported notes field, so their whole name appears only in the preview.
   The review table's "named X in KMyMoney" (`moneyName`) is the file's name, cut at
   `KMY_NAME_FIX_ORIGINAL_CHARS`.
@@ -1424,7 +1424,7 @@ anything else is mapped, so every place a name is copied to reads the same repla
 ### 6.1 Expectations computed from the raw file
 
 Computed by `kmy-file-expectations.ts` from the **raw model** (after KMyMoney's own level-0 repair,
-5.1) and the account and security identity only (which Monize account a KMyMoney account becomes, its
+5.1) and the account and security identity only (which Troškovnik account a KMyMoney account becomes, its
 currency, which holding a stock account is), never from mapped rows and never through the mapper's
 amount logic: no `sharesOf`, no sign helper, no split classification, no opening-balance fold, no row
 builder. `kmy-file-expectations.guard.spec.ts` holds its imports to that list. The point is that a
@@ -1458,7 +1458,7 @@ commission taken off each trade -- are each caught: `kmy-file-summary.spec.ts`).
   split (`totalAmount` and `commission` are each rounded once). Compared per transaction, because a net
   over the holding lets an error on a buy cancel one on a sale. Differences raise `tradeAmountsDiffer`.
 - **What is not verified: cost basis.** A KMyMoney file stores no cost basis to compare with. The amount
-  invested above is not Monize's cost basis and is never compared with it: a sale removes basis at average
+  invested above is not Troškovnik's cost basis and is never compared with it: a sale removes basis at average
   cost, not at its proceeds; a stock split and an added-shares row change the basis without a value; a
   trade converted at the file's rate (5.7.3) has its value in another currency. So the check proves the
   trade rows' totals and commissions are what the file recorded, and the canonical holdings rebuild is
@@ -1539,7 +1539,7 @@ dated after it as a discrepancy.
 | Bills panel | keep, copy | heading "Scheduled transactions to create", KMyMoney explainer; the unsupported note never shows |
 | Options card (six toggles) | keep | KMyMoney hints for unused payees and categories (KMyMoney seeds its category tree from a template), price history and start fresh |
 | Wipe confirmation dialog | keep | neutral copy |
-| Names too long for Monize | new | shown when `nameFixes` lists any: each name as KMyMoney has it (with its length) beside an input holding the name the import will use, `maxLength` at the entry's bound, a character counter, "Enter a name." on a blank one; **Start import** is disabled while any is blank; `omitted` is counted under the list (5.13) |
+| Names too long for Troškovnik | new | shown when `nameFixes` lists any: each name as KMyMoney has it (with its length) beside an input holding the name the import will use, `maxLength` at the entry's bound, a character counter, "Enter a name." on a blank one; **Start import** is disabled while any is blank; `omitted` is counted under the list (5.13) |
 | Notes (warnings panel) | keep | `kmyWarnings.*`, "Review in KMyMoney" footer; out-of-scope items (budgets, reports, ...) appear here as warnings |
 | Progress | keep | heading "Importing your KMyMoney file"; same phases ("Scheduled bills" phase label reused) |
 | Verification report | keep, copy | "From KMyMoney file", "Shares in KMyMoney", holdings explainer saying the figures are KMyMoney's own balance computation; a secondary "import rows sum to X" line under the expected figure when the backend's `mappedDiffers` is true (the frontend applies no tolerance of its own); each line formatted in its own `currencyCode`, the file's base currency when absent; `kmyComplete.asOf` above the table naming `fileAsOf`; download name strips `.kmy` / `.xml`; "Payee aliases" and "Default categories" count tiles when `payeeAliasesCreated` / `payeeDefaultCategoriesSet` are above zero, like the conditional tag and securities tiles |
@@ -1677,7 +1677,7 @@ export interface MappedPayeeContact {
 export interface MappedPayee {
   readonly handle: number;
   readonly name: string;
-  /** Monize alias globs, translated and collision-checked within the file (5.5.1). Absent: none. */
+  /** Troškovnik alias globs, translated and collision-checked within the file (5.5.1). Absent: none. */
   readonly aliases?: readonly string[];
   /** Handle in MappedCategories.byHandle of the default category (5.5.2). Absent or null: none. */
   readonly defaultCategoryHandle?: number | null;
@@ -1734,10 +1734,10 @@ payee amendment's two preview counts and three result counts.
 | kmyNoFile | No KMyMoney file was uploaded. |
 | kmyFileTooLarge | That KMyMoney file is larger than the {{ limit }} MB import limit. |
 | kmyXmlTooLarge | That KMyMoney file is larger than the {{ limit }} MB import limit once uncompressed. |
-| kmyTooManyRecords | That KMyMoney file holds more records than Monize imports from one file. |
-| kmyMappingFailed | Monize could not convert this KMyMoney file. This is a fault in Monize, not in your file, and nothing was saved. Please report it. |
+| kmyTooManyRecords | That KMyMoney file holds more records than Troškovnik imports from one file. |
+| kmyMappingFailed | Troškovnik could not convert this KMyMoney file. This is a fault in Troškovnik, not in your file, and nothing was saved. Please report it. |
 | kmyNotAKmyMoneyFile | That file is not a KMyMoney file. Choose the .kmy or .xml file KMyMoney saves. If your KMyMoney data is in an SQL database, open it in KMyMoney and use File, Save As to save it as a .kmy file first. |
-| kmyEncryptedFile | That KMyMoney file is encrypted with GPG, which Monize cannot open. In KMyMoney, turn off encryption (Settings, Configure KMyMoney, Encryption) and save the file again, or decrypt a copy with gpg -d, then import that. |
+| kmyEncryptedFile | That KMyMoney file is encrypted with GPG, which Troškovnik cannot open. In KMyMoney, turn off encryption (Settings, Configure KMyMoney, Encryption) and save the file again, or decrypt a copy with gpg -d, then import that. |
 | kmySqliteDatabase | That is a KMyMoney SQL database. Open it in KMyMoney, choose File, Save As, pick the KMyMoney (.kmy) format, and import the saved file. |
 | kmyAnonymizedFile | That is an anonymized KMyMoney file: KMyMoney scrambles every amount and replaces the names when it writes one, so it cannot be imported. Import your original .kmy file instead. |
 | kmyLegacyBinaryFile | That file uses the binary format of KMyMoney 0.8 or earlier. Open it in a current KMyMoney and save it again, then import the result. |
@@ -1758,20 +1758,20 @@ Reused unchanged (format-neutral): `mnyJobNotFound`, `mnyImportAlreadyRunning`, 
 | account with no opening-balance transaction | `openingBalance` 0 | an empty account holds zero |
 | trade with no cash split | no cash row | nothing moved |
 | price absent on a trade | derived from the total | INV-TRADE-001 |
-| ADD_SHARES cost | none (price null, total 0) | KMyMoney recorded none; Monize reports gains drawn on them as unknown, never as free shares |
+| ADD_SHARES cost | none (price null, total 0) | KMyMoney recorded none; Troškovnik reports gains drawn on them as unknown, never as free shares |
 | exchange rate a transfer implies | stored on the receiving leg; for a split row's transfer leg, on the counterpart in either direction (5.6.4.1) | a rate the file holds is not looked up |
-| a cross-currency transfer whose amounts imply no rate and whose pair the file does not price within `FX_MAX_RATE_AGE_DAYS` before its date | null on the receiving leg (a split row's transfer leg: on its counterpart, 5.6.4.1), `crossCurrencyTransferRateMissing` | never 1 (FIN-002); that leg is where Monize stores a transfer's rate (5.6.4), so the user enters it there |
+| a cross-currency transfer whose amounts imply no rate and whose pair the file does not price within `FX_MAX_RATE_AGE_DAYS` before its date | null on the receiving leg (a split row's transfer leg: on its counterpart, 5.6.4.1), `crossCurrencyTransferRateMissing` | never 1 (FIN-002); that leg is where Troškovnik stores a transfer's rate (5.6.4), so the user enters it there |
 | rate needed for a trade in a commodity other than the trading currency | the file's own price for the pair through `resolveFxRate` (on or before the date, at most `FX_MAX_RATE_AGE_DAYS` old), else unconverted with a warning | never 1, never a silent relabel (FIN-002) |
 | security price history before the first trade | imported | it is the user's file |
 | exchange rate for an unused currency | not imported | it would create currencies nobody uses |
 | a schedule's next due date in the past | kept | it is what KMyMoney shows |
 | reconcile date empty | null | never reconciled |
-| entry date | not imported | Monize has no field; KMyMoney substitutes today for an empty one, which is not data |
-| a payee's default "category" is an account, or an id the file does not define | none, `payeeDefaultCategoryNotImported` | a Monize default category is a category |
+| entry date | not imported | Troškovnik has no field; KMyMoney substitutes today for an empty one, which is not data |
+| a payee's default "category" is an account, or an id the file does not define | none, `payeeDefaultCategoryNotImported` | a Troškovnik default category is a category |
 | a payee phone number without a country code, and no region in the user's preferences | not imported, `payeeDetailsNotImported` | a guessed region stores a plausible wrong number (`backend/src/common/phone-number.util.ts`) |
-| an existing Monize payee already has a default category or a contact field | kept, `payeeDetailsKept` | it is the user's own data; the import only fills what is empty |
-| a matching key Monize cannot express exactly | not imported, named in `payeeMatchKeyNotImported` | an alias that matches differently would assign later rows to the wrong payee without anyone noticing |
-| a loan rate, original amount or term the file holds in a form Monize cannot read (5.11) | null, named in `loanInterestRateNotImported` or `loanTermsNotImported` | never 0 or a default term: a 0 % rate or a 300-month default would price every installment wrong |
+| an existing Troškovnik payee already has a default category or a contact field | kept, `payeeDetailsKept` | it is the user's own data; the import only fills what is empty |
+| a matching key Troškovnik cannot express exactly | not imported, named in `payeeMatchKeyNotImported` | an alias that matches differently would assign later rows to the wrong payee without anyone noticing |
+| a loan rate, original amount or term the file holds in a form Troškovnik cannot read (5.11) | null, named in `loanInterestRateNotImported` or `loanTermsNotImported` | never 0 or a default term: a 0 % rate or a 300-month default would price every installment wrong |
 | a loan with one payment amount and several rates | each rate row's `new_payment_amount` null | the file does not say what was paid at each rate; null keeps the account's payment, the honest reading of one stated payment |
 | a loan account that already has a rate, an original amount, an amortization period or rate history | kept | it is the user's own data; the import only fills what is empty |
 
@@ -1853,7 +1853,7 @@ rules when the reference was written, never from the importer's output. The inve
 side are worked through in 5.7.9, the bill in 5.10.3 and the payee aliases in 5.5.5; this table is the
 whole set the integration spec reproduces with every verification delta 0.
 
-| Monize account or object | Expected |
+| Troškovnik account or object | Expected |
 |---|---|
 | Checking (CHEQUING, USD) | opening 5,000.00; final 2,804.50 |
 | EUR Savings (SAVINGS, EUR) | 1,000.00 |
@@ -1959,14 +1959,14 @@ question 2).
 
 ### 14.5 Equity as accounts
 
-Monize has no equity account type. Equity splits outside opening balances become an income-type
+Troškovnik has no equity account type. Equity splits outside opening balances become an income-type
 category, which keeps every asset and liability balance exact and shows the movement in reports.
 
 ### 14.6 Payee matching as transaction rules
 
 A transaction rule with an `import` trigger, a `payeeText` condition (`contains`, `startsWith`, `eq` or
 the `matches` glob) and a `set_payee` action could express a KMyMoney Name or Key rule too. Rejected: an
-alias is the construct Monize already has for "this imported name is that payee" and is read by every
+alias is the construct Troškovnik already has for "this imported name is that payee" and is read by every
 path that resolves an imported payee (file import, bank sync, assistant, MCP); a rule is a heavier
 object the user manages in a separate list (priority, trigger, actions), runs after payee resolution,
 and does not bring the chosen payee's default category on the file import
@@ -1975,7 +1975,7 @@ would also run inside every later import's write transaction. The rules' operato
 PCRE2 than the alias glob (`normalize` lowercases them too), so they would not widen the translatable
 subset.
 
-### 14.7 Approximating the keys Monize cannot express
+### 14.7 Approximating the keys Troškovnik cannot express
 
 Importing `AMAZON.COM` as the literal alias `*AMAZON.COM*`, or a case-sensitive key as is, matches a
 different set of texts than KMyMoney did, and the difference shows up months later as rows assigned to

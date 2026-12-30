@@ -55,7 +55,7 @@ export interface AccountBalanceAsOf {
   currencyCode: string;
   balance: number;
   /**
-   * How many provisional transfer amounts (Monize's estimates, awaiting the
+   * How many provisional transfer amounts (Troškovnik's estimates, awaiting the
    * other account's own import) are inside `balance`: non-VOID legs dated on
    * or before `asOfDate`. `balance` is unchanged by them; the count is what a
    * reader is told about it (`docs/specs/provisional-amounts.md`

@@ -1,6 +1,12 @@
 import apiClient from './api';
 import { dedupe } from './apiCache';
 
+export type HelpLocale = 'sr-Latn' | 'sr-Cyrl';
+
+export function helpLocale(locale: string): HelpLocale | undefined {
+  return locale === 'sr-Latn' || locale === 'sr-Cyrl' ? locale : undefined;
+}
+
 /** One page in the help manifest. */
 export interface HelpPageSummary {
   /** File name of the page in `website/docs/` without `.md`; `index` is the landing page. */
@@ -14,6 +20,7 @@ export interface HelpPageSummary {
 /** Response of the public `GET /help`. `pages` is in reading order, landing page first. */
 export interface HelpManifest {
   version: string;
+  language?: HelpLocale | 'en';
   /** False when the server has no bundled guide; `pages` is then empty. */
   available: boolean;
   pages: HelpPageSummary[];
@@ -47,6 +54,7 @@ export interface HelpImage {
 /** Response of the public `GET /help/pages/:slug`. */
 export interface HelpPage {
   slug: string;
+  language?: HelpLocale | 'en';
   title: string;
   group: string;
   /** The page's Markdown as written for the website. */
@@ -100,22 +108,26 @@ const HELP_TTL_MS = 30 * 60_000;
  * cached: a consumer shows an error state, not an empty page.
  */
 export const helpApi = {
-  getManifest: (): Promise<HelpManifest> =>
+  getManifest: (lang?: HelpLocale): Promise<HelpManifest> =>
     dedupe(
-      'help:manifest',
+      `help:manifest:${lang ?? 'en'}`,
       async () => {
-        const response = await apiClient.get<HelpManifest>('/help');
+        const response = await apiClient.get<HelpManifest>(
+          '/help',
+          lang ? { params: { lang } } : undefined,
+        );
         return response.data;
       },
       HELP_TTL_MS,
     ),
 
-  getPage: (slug: string): Promise<HelpPage> =>
+  getPage: (slug: string, lang?: HelpLocale): Promise<HelpPage> =>
     dedupe(
-      `help:page:${slug}`,
+      `help:page:${lang ?? 'en'}:${slug}`,
       async () => {
         const response = await apiClient.get<HelpPage>(
           `/help/pages/${encodeURIComponent(slug)}`,
+          lang ? { params: { lang } } : undefined,
         );
         return response.data;
       },
@@ -129,13 +141,14 @@ export const helpApi = {
    */
   search: async (
     q: string,
-    options: { context?: string | null; limit?: number } = {},
+    options: { context?: string | null; limit?: number; lang?: HelpLocale } = {},
   ): Promise<HelpSearchAnswer> => {
     const response = await apiClient.get<HelpSearchAnswer>('/help/search', {
       params: {
         q,
         ...(options.context ? { context: options.context } : {}),
         ...(options.limit ? { limit: options.limit } : {}),
+        ...(options.lang ? { lang: options.lang } : {}),
       },
     });
     return response.data;

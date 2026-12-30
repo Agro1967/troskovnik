@@ -1,6 +1,6 @@
 # Spec: email receipts, matching and proposal arithmetic
 
-Status: **proposed, awaiting maintainer approval** (kenlasko/monize#930). The
+Status: **proposed, awaiting maintainer approval** (Agro1967/troskovnik#930). The
 design is [`../future-plans/email-receipts.md`](../future-plans/email-receipts.md).
 
 Related: INV-RULE-001 (a proposal never moves money), INV-RECEIPT-001 to 006,

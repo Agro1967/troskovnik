@@ -162,7 +162,7 @@ Steps:
    accept any `path.isAbsolute` entry. On POSIX `path.delimiter` is `:` and
    `isAbsolute` is the leading slash, so behaviour there is unchanged.
 4. Add specs that run the same assertions through `path.win32` with
-   `C:\Monize\backups` as the base, and the traversal cases
+   `C:\Troškovnik\backups` as the base, and the traversal cases
    (`..\..\Windows`, a drive change `D:\x`, a UNC path) still refused.
 
 **Acceptance:**
@@ -210,7 +210,7 @@ files in prose without a path.
 Contents (plan section 3), each as a short section with the rule and the
 reason:
 
-1. **Announcing a shell.** `window.__MONIZE_SHELL__` is `{ kind: 'electron' |
+1. **Announcing a shell.** `window.__TROSKOVNIK_SHELL__` is `{ kind: 'electron' |
    'capacitor', version: string }` or absent. Electron sets it from its
    preload before any page script runs (`contextIsolation` on, a
    `contextBridge` exposure). One page helper, `detectShell()`, reads the
@@ -220,8 +220,8 @@ reason:
 2. **Capabilities, not kinds.** The page asks `canReceivePush`,
    `opensExternalLinksNatively`, `supportsDeepLinks`, derived from `kind` in
    one helper the page owns, so a new shell kind changes one file.
-3. **Deep links.** The `monize://` scheme and the routes that accept it
-   (initially `monize://open/<path>` mapped onto the app's own routes).
+3. **Deep links.** The `troskovnik://` scheme and the routes that accept it
+   (initially `troskovnik://open/<path>` mapped onto the app's own routes).
 4. **External links.** A shell that opens links natively intercepts
    navigations to foreign origins; the page keeps using ordinary anchors.
 5. **Notifications.** Web Push in a browser; a native bridge in Electron; FCM
@@ -253,7 +253,7 @@ This task lands before any desktop code exists, so it also creates the
 smallest valid workspace the matrices can run against:
 
 ```text
-desktop/package.json      name "monize-desktop", private, version from backend/package.json, scripts lint/typecheck/test
+desktop/package.json      name "troskovnik-desktop", private, version from backend/package.json, scripts lint/typecheck/test
 desktop/tsconfig.json     strict, target es2022, module commonjs, outDir dist
 desktop/jest.config.cjs   ts-jest, testMatch src/**/*.spec.ts, no passWithNoTests
 desktop/src/version.spec.ts   asserts the three manifests carry one version
@@ -286,9 +286,9 @@ put in it.
 Files (all new, under `desktop/`):
 
 ```text
-src/app-paths.ts        resources dir (process.resourcesPath, or desktop/staging in dev) and the data dir (%LOCALAPPDATA%\Monize, overridable by MONIZE_DATA_DIR for tests)
+src/app-paths.ts        resources dir (process.resourcesPath, or desktop/staging in dev) and the data dir (%LOCALAPPDATA%\Troškovnik, overridable by TROSKOVNIK_DATA_DIR for tests)
 src/app-config.ts       config.json: { version, ports, dataDir, secrets: { encrypted base64 } }, read/write, first-run creation
-src/secrets.ts          generate 48-byte random strings; wrap/unwrap with electron safeStorage; a plaintext fallback only when MONIZE_INSECURE_SECRETS=1 (dev and CI smoke)
+src/secrets.ts          generate 48-byte random strings; wrap/unwrap with electron safeStorage; a plaintext fallback only when TROSKOVNIK_INSECURE_SECRETS=1 (dev and CI smoke)
 src/ports.ts            pick: try the default, probe upward on EADDRINUSE, persist; never change a persisted port that is still free
 src/logger.ts           one rotating file per process under logs/, JSON lines, the only place the package writes to stdout
 src/env.ts              compose the backend and frontend child environments from config (plan section 6), pure
@@ -312,7 +312,7 @@ Steps:
    secret is non-empty.
 
 **Acceptance:** the desktop `test` script is green on Linux with
-`MONIZE_INSECURE_SECRETS=1`; a config written by one run is read back
+`TROSKOVNIK_INSECURE_SECRETS=1`; a config written by one run is read back
 identically by the next; a persisted port that is busy on a later run is
 moved and the new value persisted; a config missing a secret fails closed.
 
@@ -366,7 +366,7 @@ Steps:
    origin. `setWindowOpenHandler` and `will-navigate` send any origin other
    than the frontend's to `shell.openExternal` (F1 rule 4). Close hides to the
    tray; Quit from the tray exits.
-3. `preload.ts`: exposes `window.__MONIZE_SHELL__ = { kind: 'electron',
+3. `preload.ts`: exposes `window.__TROSKOVNIK_SHELL__ = { kind: 'electron',
    version }` through `contextBridge` (F1 rule 1), nothing else.
 4. `tray.ts`: Open, Open in browser (`shell.openExternal` on the frontend
    origin, D10), Show logs (opens the logs directory), Show recovery key
@@ -391,7 +391,7 @@ line as an exact version; moved to 18.x by amendment 20 of the plan).
 Steps:
 1. On first run: `initdb` into `pgdata` with `--auth=scram-sha-256`,
    `--encoding=UTF8`, `--locale=C`, the generated superuser password, user
-   `monize`. Then start, create database `monize` owned by `monize`, stop.
+   `troskovnik`. Then start, create database `troskovnik` owned by `troskovnik`, stop.
    db-init applies `schema.sql` on the first backend boot and that file
    creates the four extensions (plan section 4).
 2. On every run: if `postmaster.pid` exists and its process is gone, delete
@@ -453,26 +453,26 @@ Files: `desktop/electron-builder.yml`, `desktop/build/installer.nsh`,
 desktop README (the build steps).
 
 Steps:
-1. `electron-builder.yml`: `appId com.monize.desktop`, `productName Monize`,
+1. `electron-builder.yml`: `appId com.troskovnik.desktop`, `productName Troškovnik`,
    `win.target nsis`, `nsis` with `oneClick: false`, `perMachine: false`,
    `allowToChangeInstallationDirectory: true`, `include build/installer.nsh`,
-   `artifactName Monize-Setup-${version}.${ext}`; `extraResources` mapping
+   `artifactName Troskovnik-Setup-${version}.${ext}`; `extraResources` mapping
    `staging/backend`, `staging/frontend` and `staging/postgres` to
    `resources/`; `asar: true` for the shell only; `publish` provider
-   `github`, owner `kenlasko`, repo `monize`.
+   `github`, owner `kenlasko`, repo `troskovnik`.
 2. `installer.nsh`: on install, stop a running instance (by window class or
    mutex) before copying; on uninstall, a checkbox "Remove my data
-   (%LOCALAPPDATA%\Monize)" unticked by default, honoured only when ticked.
+   (%LOCALAPPDATA%\Troškovnik)" unticked by default, honoured only when ticked.
 3. `dist` script: typecheck, bundle the main process, run `stage.mjs`, then
    `electron-builder --win --publish never`.
 
 **Acceptance (manual, on a clean Windows 11 VM, written into the PR):**
-- `Monize-Setup-<v>.exe` installs without an elevation prompt and without a
+- `Troskovnik-Setup-<v>.exe` installs without an elevation prompt and without a
   Firewall prompt.
 - First launch shows the splash, then the login page; registering the first
   user makes them admin.
 - Create an account and a transaction; trigger a manual backup from
-  Settings; the file appears under `%LOCALAPPDATA%\Monize\backups` (proves
+  Settings; the file appears under `%LOCALAPPDATA%\Troškovnik\backups` (proves
   B1).
 - Quit, relaunch: data present, no re-migration messages beyond "nothing
   pending".
@@ -490,7 +490,7 @@ Steps:
    Node 24; `npm ci` and `npm run build` in `backend/` and `frontend/`;
    `npm ci` in `desktop/`; the `dist` script with `--publish never`.
 2. `smoke-install.ps1`: silent install (`/S`), launch with
-   `MONIZE_INSECURE_SECRETS=1` and a temp `MONIZE_DATA_DIR`, poll
+   `TROSKOVNIK_INSECURE_SECRETS=1` and a temp `TROSKOVNIK_DATA_DIR`, poll
    `http://127.0.0.1:3380/api/v1/health/live` until 200 within a bound,
    `POST /api/v1/auth/register` a user, `GET` the accounts list as that user,
    quit through a `--quit` flag the main process honours, assert no stray
@@ -531,8 +531,8 @@ confirm installs it, and the next launch runs `db-migrate` against the same
 Files: `.github/workflows/ci.yml` (the `release` job and `prepare-release`).
 
 Steps:
-1. The `desktop-windows` job uploads `Monize-Setup-<v>.exe`, `latest.yml`
-   and `Monize-Setup-<v>.exe.blockmap` as one artifact when the run is a
+1. The `desktop-windows` job uploads `Troskovnik-Setup-<v>.exe`, `latest.yml`
+   and `Troskovnik-Setup-<v>.exe.blockmap` as one artifact when the run is a
    release dispatch.
 2. The `release` job downloads it and passes the three files to the existing
    `gh release create` call. The Android plan's CI task attaches its APK to
@@ -589,7 +589,7 @@ update over a signed install.
 **Built (2026-11-16).** SignPath, with a test certificate until the
 Foundation grants the release one. The build differs from the steps above:
 electron-builder signs nothing, because SignPath signs only files it fetches
-from the run's own artifacts. CI signs Monize.exe, rebuilds the installer
+from the run's own artifacts. CI signs Troskovnik.exe, rebuilds the installer
 around it with `--prepackaged`, signs the installer, then rewrites the
 blockmap and `latest.yml` to match it (`desktop/README.md`, "Code signing").
 The uninstaller is not signed. There is no `signtool verify /pa` step: it
@@ -600,7 +600,7 @@ Acceptance is open: it needs the release certificate.
 ## F2: The page honours the shell contract
 
 Files:
-- `frontend/src/lib/shell.ts` (new: reads `window.__MONIZE_SHELL__`, exposes
+- `frontend/src/lib/shell.ts` (new: reads `window.__TROSKOVNIK_SHELL__`, exposes
   the capability helpers of F1 rule 2; + test)
 - `frontend/src/components/layout/PushEnableBanner.tsx` (+ test)
 - the push settings panel and its test

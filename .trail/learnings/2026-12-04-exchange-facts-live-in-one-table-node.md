@@ -27,5 +27,5 @@ touches:
 
 ## Watch out
 - Yahoo's listing currency is keyed by exact-case code (Frankfurt/Paris/Tokyo) and excludes US venues (suffix ""), so a dotted US symbol still gets null.
-- mapMsnExchangeToMonize returns the upper-cased first key (FRANKFURT, not Frankfurt): pre-existing, kept for the pure refactor.
+- mapMsnExchangeToTroskovnik returns the upper-cased first key (FRANKFURT, not Frankfurt): pre-existing, kept for the pure refactor.
 - tsc over the backend needs NODE_OPTIONS=--max-old-space-size=4096.

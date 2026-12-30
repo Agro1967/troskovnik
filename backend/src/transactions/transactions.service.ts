@@ -530,7 +530,7 @@ export interface LlmTransactionRow {
   originalCurrencyCode?: string;
   exchangeRate?: number;
   /**
-   * `true` on a provisional transfer leg: its amount is Monize's estimate
+   * `true` on a provisional transfer leg: its amount is Troškovnik's estimate
    * until the other account's file is imported or the amount is confirmed
    * (`docs/specs/provisional-amounts.md`). Absent on a confirmed row
    * and on a split line, which is never provisional.
@@ -6050,7 +6050,7 @@ export class TransactionsService {
   ): Promise<string[]> {
     // The receiving leg of a split transfer is one line of the split, not a
     // whole transfer: remove that line and re-total the parent, leaving the
-    // parent and its other lines in place (kenlasko/monize#2366).
+    // parent and its other lines in place (Agro1967/troskovnik#2366).
     const parentSplit =
       await this.splitService.getTransferSplitByLinkedTransaction(
         transactionId,

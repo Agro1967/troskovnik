@@ -493,7 +493,7 @@ export function buildPortfolioNotification(
     title: "Investment value moved",
     message:
       `Your investments are ${moved} ${percent} from ${baselineDate} to ` +
-      `${today} (excluding deposits and withdrawals). Open Monize for the details.`,
+      `${today} (excluding deposits and withdrawals). Open Troškovnik for the details.`,
     data: {
       changePercent: fire.changePercent,
       direction: fire.direction,

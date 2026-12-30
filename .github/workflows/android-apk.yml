@@ -1,6 +1,6 @@
 name: Android APK (manual)
 
-# Builds the debug-signed Android APK (a thin WebView shell around a Monize server) and uploads it.
+# Builds the debug-signed Android APK (a thin WebView shell around a Troskovnik server) and uploads it.
 on:
   workflow_dispatch:
   push:
@@ -20,6 +20,6 @@ jobs:
         run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: monize-android-apk
+          name: troskovnik-android-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

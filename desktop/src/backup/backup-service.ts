@@ -124,7 +124,7 @@ export interface BackupService {
   dismiss(): Promise<void>;
   /** Back every account up, changed or not, then copy. */
   backUpNow(): Promise<void>;
-  /** Whether closing Monize should make a backup first. */
+  /** Whether closing Troškovnik should make a backup first. */
   readonly backsUpOnExit: boolean;
   /**
    * Back up the accounts whose data changed since their last backup, then
@@ -137,7 +137,7 @@ export interface BackupService {
 
 const STATUS_TIMEOUT_MS = 30_000;
 const RUN_TIMEOUT_MS = 60 * 60_000;
-/** After the boot, so that opening Monize is not slowed down by it. */
+/** After the boot, so that opening Troškovnik is not slowed down by it. */
 export const CATCH_UP_DELAY_MS = 60_000;
 /** The server makes the weekly and monthly files just after the daily one. */
 export const SETTLE_DELAY_MS = 10_000;

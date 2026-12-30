@@ -4,7 +4,7 @@ Specification of how the Money UI style enters and edits a transaction the
 way Microsoft Money did: straight into the register (Inline), or in a
 transaction form docked beside it (Form), with a split's lines in a popup
 either way. Agreed with the maintainer in the session that built the Money
-style (2026-12-20), under discussion kenlasko/monize#2946, it shipped from
+style (2026-12-20), under discussion Agro1967/troskovnik#2946, it shipped from
 branch `feat/ui-style-money` in stages, one commit each with its tests: the
 plan (0b5431ca9), one model under the transaction form (5246ccc92), the
 toggle, docked form and split dialog (9ad1a4b0e, the sticky offset in
@@ -25,7 +25,7 @@ tabs). The decisions, in the maintainer's words where they gave them:
 | Question | Decision |
 |---|---|
 | Where the reader chooses | A **Transaction Form** toggle button to the right of Top Line Only / All Details (`MoneyRegisterViewToggle`). Pressed is Form, released is Inline. |
-| Remembered? | Yes, per browser: one new persisted store, `monize-transaction-entry`, holding `'inline'` or `'form'`, added to `PERSISTED_STORE_KEYS` in `frontend/src/store/persisted-storage.guard.test.ts` with its reason (agreed 2026-12-20). |
+| Remembered? | Yes, per browser: one new persisted store, `troskovnik-transaction-entry`, holding `'inline'` or `'form'`, added to `PERSISTED_STORE_KEYS` in `frontend/src/store/persisted-storage.guard.test.ts` with its reason (agreed 2026-12-20). |
 | Scope | Money style, the Transactions page, desktop. Phones, other screens and the other three styles keep today's dialog. |
 | Inline row | Microsoft Money's fields (Num, Date, Payee, Payment, Deposit; Category; Tags in Money's "Properties" place; Memo) with Enter, Split, Cancel, and **More**, which opens the full form for whatever the row cannot hold. Rows that need the full form open it directly. |
 | Form layout | The Money layout of the second picture, not today's form moved: Withdrawal / Deposit / Transfer tabs, New, Amount and Date, Pay to, Category with Split beside it, Memo, Account and Number, Tags, Attachments, Warranties, Enter and Cancel. |
@@ -74,7 +74,7 @@ sends, stop and report it; do not route the Money layouts around it.
 
 - `frontend/src/store/transactionEntryStore.ts`: `useTransactionEntryMode()`
   returning `{ mode: 'inline' | 'form', setMode }`, persisted under
-  `monize-transaction-entry`. Default `'inline'`, as Microsoft Money's
+  `troskovnik-transaction-entry`. Default `'inline'`, as Microsoft Money's
   register opened without forms.
 - `MoneyRegisterViewToggle` gains a third, separate toggle button,
   **Transaction Form** (`aria-pressed`), after the Top Line Only / All Details
@@ -226,7 +226,7 @@ The rules this must keep, and where they are pinned, are in
 
 ## 8. Not in scope
 
-Microsoft Money's "Common Transactions" quick-fill drop-down (Monize's Recent
+Microsoft Money's "Common Transactions" quick-fill drop-down (Troškovnik's Recent
 button covers it through More), the inline block on phones, and inline or
 docked entry on any page but Transactions.
 

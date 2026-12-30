@@ -22,7 +22,7 @@ vi.mock('./SupportBackupModal', () => ({
 const getManifest = vi.fn();
 vi.mock('@/lib/help', () => ({ helpApi: { getManifest: () => getManifest() } }));
 
-const REPO_URL = 'https://github.com/kenlasko/monize';
+const REPO_URL = 'https://github.com/Agro1967/troskovnik';
 
 beforeEach(() => {
   getManifest.mockReset();
@@ -69,17 +69,17 @@ describe('HelpSection', () => {
     expect(useHelpStore.getState().history).toEqual([{ page: 'index' }]);
   });
 
-  it('is a link to monize.net that the browser follows while the guide is not known to be bundled', () => {
+  it('is a link to troskovnik.local that the browser follows while the guide is not known to be bundled', () => {
     getManifest.mockReturnValue(new Promise(() => {}));
     render(<HelpSection />);
     const tile = screen.getByRole('link', { name: /Documentation/ });
-    expect(tile).toHaveAttribute('href', 'https://www.monize.net/docs/');
+    expect(tile).toHaveAttribute('href', 'https://www.troskovnik.local/docs/');
     expect(tile).toHaveAttribute('target', '_blank');
     expect(clickAndReport(tile)).toBe(false);
     expect(useHelpStore.getState().open).toBe(false);
   });
 
-  it('falls through to monize.net when the server has no bundled guide', async () => {
+  it('falls through to troskovnik.local when the server has no bundled guide', async () => {
     getManifest.mockResolvedValue({ version: '1', available: false, pages: [] });
     render(<HelpSection />);
     await waitFor(() => expect(useHelpStore.getState().guideAvailable).toBe(false));
@@ -87,10 +87,10 @@ describe('HelpSection', () => {
     expect(useHelpStore.getState().open).toBe(false);
   });
 
-  it('keeps the guide on monize.net one click away, in a new tab', () => {
+  it('keeps the guide on troskovnik.local one click away, in a new tab', () => {
     render(<HelpSection />);
-    const link = screen.getByRole('link', { name: /Open on monize.net/ });
-    expect(link).toHaveAttribute('href', 'https://www.monize.net/docs/');
+    const link = screen.getByRole('link', { name: /Open on troskovnik.local/ });
+    expect(link).toHaveAttribute('href', 'https://www.troskovnik.local/docs/');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });

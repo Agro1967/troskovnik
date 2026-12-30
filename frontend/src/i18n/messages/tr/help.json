@@ -28,7 +28,7 @@
     "title": "Yardım",
     "back": "Geri",
     "forward": "İleri",
-    "openOnline": "monize.net adresinde aç",
+    "openOnline": "troskovnik.local adresinde aç",
     "pin": "Sayfalar arasında geçiş yaparken açık kalması için yardım panelini sabitleyin",
     "unpin": "Yardım panelinin sabitlemesini kaldır",
     "expand": "Yardım panelini genişlet",
@@ -44,15 +44,15 @@
     },
     "error": {
       "heading": "Yardım yüklenemedi",
-      "body": "Kılavuz yüklenmedi. Yeniden deneyin veya bu sayfayı monize.net adresinde okuyun.",
+      "body": "Kılavuz yüklenmedi. Yeniden deneyin veya bu sayfayı troskovnik.local adresinde okuyun.",
       "retry": "Yeniden dene"
     },
     "search": "Kılavuzda ara",
     "tour": {
       "prompt": "Bu sayfada rehberli bir tur var."
     },
-    "version": "Monize {version} kılavuzu",
-    "latestOnline": "En güncel kılavuz monize.net adresinde"
+    "version": "Troškovnik {version} kılavuzu",
+    "latestOnline": "En güncel kılavuz troskovnik.local adresinde"
   },
   "search": {
     "title": "Kılavuzda ara",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Ekran görüntüsü",
-    "viewScreenshot": "Ekran görüntüsünü monize.net adresinde görüntüle",
+    "viewScreenshot": "Ekran görüntüsünü troskovnik.local adresinde görüntüle",
     "callout": {
       "note": "Not",
       "tip": "İpucu",

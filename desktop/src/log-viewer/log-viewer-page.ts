@@ -66,7 +66,7 @@
   }
 
   async function start(): Promise<void> {
-    const bridge = (window as unknown as { monizeLogs?: Bridge }).monizeLogs;
+    const bridge = (window as unknown as { troskovnikLogs?: Bridge }).troskovnikLogs;
     if (bridge === undefined) return;
     const setup = asSetup(await bridge.listSources());
     if (setup === null) return;

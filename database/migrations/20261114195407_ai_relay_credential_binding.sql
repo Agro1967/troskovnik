@@ -1,5 +1,5 @@
 -- Bind a web-chat relay turn to the CREDENTIAL that serves it, not only to the
--- user (kenlasko/monize#2176).
+-- user (Agro1967/troskovnik#2176).
 --
 -- Before this, any credential of the user could claim the user's pending chat
 -- prompts (reading the prompt and its history) and answer them, and could

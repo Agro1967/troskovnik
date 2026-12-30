@@ -175,7 +175,7 @@ export interface Transaction extends RegisterRowFields {
   linkedTransactionId: string | null;
   linkedTransaction?: Transaction | null;
   /**
-   * The amount is Monize's estimate for this leg of a cross-currency
+   * The amount is Troškovnik's estimate for this leg of a cross-currency
    * transfer: the importer wrote it from the other account's file at the
    * historical rate, and it stays an estimate until this account's own file
    * is imported, the reader confirms it (`transactionsApi.confirmAmount`) or a

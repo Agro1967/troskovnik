@@ -28,7 +28,7 @@
     "title": "Help",
     "back": "Back",
     "forward": "Forward",
-    "openOnline": "Open on monize.net",
+    "openOnline": "Open on troskovnik.local",
     "pin": "Pin the help panel so it stays open while you move between pages",
     "unpin": "Unpin the help panel",
     "expand": "Expand the help panel",
@@ -44,15 +44,15 @@
     },
     "error": {
       "heading": "Help could not be loaded",
-      "body": "The guide did not load. Try again, or read this page on monize.net.",
+      "body": "The guide did not load. Try again, or read this page on troskovnik.local.",
       "retry": "Try again"
     },
     "search": "Search the guide",
     "tour": {
       "prompt": "This page has a guided tour."
     },
-    "version": "Guide for Monize {version}",
-    "latestOnline": "The latest guide is on monize.net"
+    "version": "Guide for Troškovnik {version}",
+    "latestOnline": "The latest guide is on troskovnik.local"
   },
   "search": {
     "title": "Search the guide",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Screenshot",
-    "viewScreenshot": "View screenshot on monize.net",
+    "viewScreenshot": "View screenshot on troskovnik.local",
     "callout": {
       "note": "Note",
       "tip": "Tip",

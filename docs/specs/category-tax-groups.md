@@ -4,7 +4,7 @@ Specification of category groups, budget marks and tax reporting: every option M
 
 ## 1. Goal
 
-Give a Monize category every option Microsoft Money's category dialog offers, except "Assign cash flow transactions": Abbreviation, Comment, Category Group, "Mark as" for budgeting and trending, and "Include on Tax Reports" with a tax form, form line and form copy. Users create and manage tax forms and lines under Tools, Taxes. The Tax Summary report is rebuilt on these fields and no longer guesses from category names. A Money `.mny` import carries all of it across.
+Give a Troškovnik category every option Microsoft Money's category dialog offers, except "Assign cash flow transactions": Abbreviation, Comment, Category Group, "Mark as" for budgeting and trending, and "Include on Tax Reports" with a tax form, form line and form copy. Users create and manage tax forms and lines under Tools, Taxes. The Tax Summary report is rebuilt on these fields and no longer guesses from category names. A Money `.mny` import carries all of it across.
 
 ## 2. What exists
 
@@ -238,7 +238,7 @@ Measured with `npm run mny:inspect -- <file> --table <T> --rows 600` on four fil
 
 ### 10.2 Mapping
 
-- **Groups.** One Monize group per distinct `lConcept` in use, named from an embedded id table. Names are translated through Monize's own i18n catalogue in the importing user's language (English source text from the table above). An existing group with the same name is reused.
+- **Groups.** One Troškovnik group per distinct `lConcept` in use, named from an embedded id table. Names are translated through Troškovnik's own i18n catalogue in the importing user's language (English source text from the table above). An existing group with the same name is reused.
 - **Mark.** `lType` 0, 1, 2 and 3 map to NEED, WANT, REGULAR_INCOME and IRREGULAR_INCOME. A mark that does not fit the imported category's type (CT-1) is dropped with a warning.
 - **Abbreviation** comes from `szAls`. A case-insensitive duplicate keeps the lowest `hcat` and warns. **Comment**: `mComment` fills `description` when it is empty.
 - **Tax.** `tax_include` = `fTax`. From `TXSRC`, the edition catalogue (10.3) supplies the form name, line number, line name and `external_ref`. One `tax_forms` row is created per form, and one `tax_form_lines` row per refnum in use. Every `TXSRC` row of a category becomes one of its tax lines (`category_tax_lines`, issue #3016), in `htxsrc` order. `txcpy` above 1 becomes `tax_form_copy` = that number. Treatment, from the first link, when the catalogue row's sign is E and its form is a withholding form (W-2, 1099-G withholding, 1099R withholding) or the category's group is one of 2, 4, 6 or 7 (state, federal, Medicare and Social Security taxes): TAX_PAID. Otherwise DEDUCTIBLE for expense categories and TAXABLE_INCOME for income. On Ken's file this gives 77 tax categories (fTax on, or a line): 29 TAXABLE_INCOME, 40 DEDUCTIBLE, and 8 TAX_PAID (Taxes : Federal Income Tax, State/Provincial, CPP/QPP Contributions, EI Premiums, Local Income Tax, Social Security Tax, State Income Tax, Medicare Tax). They use 10 forms: Schedule A 22, W-2 15, Form 2441 12, Form 1040 9, Schedule B 4, 1099-G 3, T1 General 3, 1099R 2, Schedule C 1, Schedule E 1.

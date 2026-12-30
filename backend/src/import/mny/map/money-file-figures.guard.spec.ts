@@ -6,7 +6,7 @@ import { join } from "path";
  * mapper, or a row the mapper misses is missing from both sides and they agree.
  * `money-file-figures.ts` may read Money's rows, the facts about which rows
  * Money posts, the activity codes and the shared arithmetic, and nothing that
- * decides what a row becomes in Monize.
+ * decides what a row becomes in Troškovnik.
  */
 describe("money-file-figures imports (guard)", () => {
   const source = readFileSync(join(__dirname, "money-file-figures.ts"), "utf8");

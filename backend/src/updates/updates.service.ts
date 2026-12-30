@@ -15,7 +15,7 @@ import { UpdateCheckState } from "./entities/update-check-state.entity";
 const backendPkg = require("../../package.json") as { version: string };
 
 const GITHUB_LATEST_RELEASE_URL =
-  "https://api.github.com/repos/kenlasko/monize/releases/latest";
+  "https://api.github.com/repos/Agro1967/troskovnik/releases/latest";
 const FETCH_TIMEOUT_MS = 10_000;
 
 /**
@@ -160,7 +160,7 @@ export class UpdatesService implements OnModuleInit {
       const response = await fetch(GITHUB_LATEST_RELEASE_URL, {
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "Monize-UpdateCheck",
+          "User-Agent": "Troskovnik-UpdateCheck",
         },
         signal: controller.signal,
       });

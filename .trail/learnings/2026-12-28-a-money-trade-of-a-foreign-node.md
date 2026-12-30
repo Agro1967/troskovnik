@@ -24,7 +24,7 @@ touches:
 ## Decided
 Issue #3352: Money Plus stores a rate on each transaction, from the account's currency to the file's base currency. When the security is quoted in the base currency that is the trade's own rate, so the import uses it before the file's rate table and before any market rate. It reproduces Money's own price, commission and total.
 
-The figures are divided by the rate as Monize stores it (ten places), like every other conversion, so an edit that recomputes the cash from total and rate gets the same cash back.
+The figures are divided by the rate as Troškovnik stores it (ten places), like every other conversion, so an edit that recomputes the cash from total and rate gets the same cash back.
 
 In the code: `TRN.dRateToBase`, read as `rateToBase`; `recordedTradeRate` in backend/src/import/mny/map/recorded-trade-rate.ts, used by `convertToSecurityCurrency`.
 

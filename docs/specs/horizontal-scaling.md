@@ -138,7 +138,7 @@ settings and the same resolved runtime role as the TypeORM pool
 `LISTEN` and `pg_notify()` need no privilege the runtime role lacks. The
 constraint that comes with it is not new: `DATABASE_HOST` must reach a session,
 not a transaction-mode pooler, which `db-init` and `db-migrate` already require
-for the lifecycle lock. No key prefix is needed either: several Monize
+for the lifecycle lock. No key prefix is needed either: several Troškovnik
 deployments on one PostgreSQL server are separate databases, and `NOTIFY` is
 scoped to the database. Task F1 shipped a `REDIS_URL` input to the boot matrix
 against the earlier draft; task F6 retired it. As shipped, `checkClusterBoot`
@@ -308,7 +308,7 @@ visible improvement for `single` (ID tokens survive restarts).
 `subscribe(channel, handler)`, `EVENT_BUS` token), with
 `backend/src/common/events/memory-event-bus.ts` (default) and
 `backend/src/common/events/postgres-event-bus.ts`. The PostgreSQL bus holds
-`LISTEN` on one channel per deployment (`monize_wakeups`) over the
+`LISTEN` on one channel per deployment (`troskovnik_wakeups`) over the
 `PG_LISTENER` connection from `ClusterModule`, and fans each notification out
 to local subscribers by the exact channel named inside its JSON payload
 (`{ "channel": "relay:<userId>", "payload": { ... } }`). One `LISTEN` rather

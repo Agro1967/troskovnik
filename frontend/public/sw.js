@@ -1,10 +1,10 @@
-const CACHE_NAME = 'monize-static-v3';
+const CACHE_NAME = 'troskovnik-static-v3';
 
 // Synthetic cache key for the localized offline-fallback strings. Populated
 // by OfflineFallbackSync (a postMessage handshake from the app), read by
 // buildOfflineResponse. Never served to a fetch: it is not a static asset
 // and navigations are handled separately.
-var OFFLINE_STRINGS_URL = '/__monize/offline-strings';
+var OFFLINE_STRINGS_URL = '/__troskovnik/offline-strings';
 
 // How long a navigation may hang before the offline fallback is served.
 // Without this, an unreachable or stalled server leaves the installed PWA
@@ -24,7 +24,7 @@ var OFFLINE_DEFAULT_STRINGS = {
   background: '',
   foreground: '',
   title: 'Unable to connect',
-  message: 'Monize could not reach the server. Check your connection and try again.',
+  message: 'Troškovnik could not reach the server. Check your connection and try again.',
   retry: 'Try again',
 };
 
@@ -70,11 +70,11 @@ function isStaticAsset(url) {
 // agree, the same way sw-offline.test.ts pins the boot palette.
 // ---------------------------------------------------------------------------
 
-var SHARE_CACHE_NAME = 'monize-share-v1';
+var SHARE_CACHE_NAME = 'troskovnik-share-v1';
 var SHARE_TARGET_PATH = '/share-target';
 var SHARE_PAGE_PATH = '/share';
-var SHARE_KEY_PREFIX = '/__monize/share/';
-var SHARE_NAME_HEADER = 'X-Monize-Share-Name';
+var SHARE_KEY_PREFIX = '/__troskovnik/share/';
+var SHARE_NAME_HEADER = 'X-Troskovnik-Share-Name';
 var SHARE_TARGET_FILES_FIELD = 'files';
 
 var SHARE_MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -293,7 +293,7 @@ function handleShareTarget(request) {
     })
     .catch(function () {
       // A malformed body, a storage refusal, a quota error: the user still
-      // lands on a Monize page that explains, never on a browser error page.
+      // lands on a Troškovnik page that explains, never on a browser error page.
       return shareRedirect(SHARE_PAGE_PATH + '?error=stash');
     });
 }
@@ -334,7 +334,7 @@ self.addEventListener('activate', function (event) {
 // Offline-strings handshake from the app (OfflineFallbackSync).
 self.addEventListener('message', function (event) {
   var data = event.data;
-  if (!data || data.type !== 'monize-offline-strings' || !data.payload) return;
+  if (!data || data.type !== 'troskovnik-offline-strings' || !data.payload) return;
 
   var stored = {};
   Object.keys(OFFLINE_DEFAULT_STRINGS).forEach(function (key) {
@@ -374,8 +374,8 @@ var PUSH_ICON = '/icons/icon-192x192.png';
 // frontend/scripts/build-notification-badge.mjs and held to that shape by
 // src/test/notification-badge.test.ts.
 var PUSH_BADGE = '/icons/badge-monochrome.png';
-var PUSH_FALLBACK_TITLE = 'Monize';
-var PUSH_FALLBACK_BODY = 'You have a new notification in Monize.';
+var PUSH_FALLBACK_TITLE = 'Troškovnik';
+var PUSH_FALLBACK_BODY = 'You have a new notification in Troškovnik.';
 
 // A push target is a path inside this app, never a URL. Anything else -- an
 // absolute URL, a protocol-relative '//host', a backslash Chrome normalises to
@@ -425,7 +425,7 @@ function safeNotificationPath(value) {
  * in the tag.
  */
 function collapseTag(payload) {
-  var type = pushText(payload.type, 'monize');
+  var type = pushText(payload.type, 'troskovnik');
   var key = pushText(payload.collapseKey, '');
   return key === '' ? type : type + '|' + key;
 }
@@ -532,7 +532,7 @@ function announceSubscriptionChange() {
     .matchAll({ type: 'window', includeUncontrolled: true })
     .then(function (clientList) {
       for (var i = 0; i < clientList.length; i++) {
-        clientList[i].postMessage({ type: 'monize-push-subscription-changed' });
+        clientList[i].postMessage({ type: 'troskovnik-push-subscription-changed' });
       }
     });
 }
@@ -787,7 +787,7 @@ function buildOfflineHtml(strings) {
     '</style>' +
     '</head>' +
     '<body>' +
-    '<img src="/icons/monize-logo-transparent.svg" alt="">' +
+    '<img src="/icons/troskovnik-logo-transparent.svg" alt="">' +
     '<h1>' + escapeHtml(strings.title) + '</h1>' +
     '<p>' + escapeHtml(strings.message) + '</p>' +
     '<a href="/">' + escapeHtml(strings.retry) + '</a>' +

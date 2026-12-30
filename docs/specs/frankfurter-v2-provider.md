@@ -80,7 +80,7 @@ differs.
    compiled-in list of section 3.4 grew to match.
    `crypto` (35) and `metal` (4) are dropped. A coin is priced only by the
    crypto provider (INV-CRYPTO-002), and the chain already never asks a fiat
-   provider about a claimed code. Filtering here means a coin Monize has not
+   provider about a claimed code. Filtering here means a coin Troškovnik has not
    mapped yet is not quietly priced from a blend either. The list is held for
    24 hours, as v1's is. The instance serves it with `max-age=3600`, but the
    catalogue only changes when a provider is added, so a day's lag costs
@@ -214,7 +214,7 @@ RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP STN SVC SYP SZL
 THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF
 XCD XCG XDR XOF XPF YER ZAR ZMW ZWG
 
-### 3.5 History start of Monize's currencies
+### 3.5 History start of Troškovnik's currencies
 
 These are the `start_date` values from `/currencies` on 2026-11-16. They are
 the catalogue's dates. `/coverage` gives the queryable start of a particular

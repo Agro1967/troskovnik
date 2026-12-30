@@ -14,7 +14,7 @@ open question 2, which left "an opt-in LAN toggle" to a later proposal). This
 is that proposal.
 
 When the person turns it on, a phone, a tablet or another computer on the same
-home network can open Monize at `https://monize.local:<port>`, sign in, install
+home network can open Troškovnik at `https://troskovnik.local:<port>`, sign in, install
 it as an app and receive push notifications, exactly as it can against a
 server deployment. When it is off, which is the default, nothing changes: no
 new listener, no firewall prompt, no multicast traffic.
@@ -38,8 +38,8 @@ Linux builds.
 | L3 | **HTTPS only on the network.** The LAN listener speaks TLS. The one plain-HTTP exception is the setup path in L6. | Plain HTTP would carry the password, the session cookie and every figure across the network unencrypted, and browsers treat `http://192.168.x.x` as insecure: no service worker, no installable app, no Web Push, no `crypto.subtle`. All of those work on `http://127.0.0.1`, which is why the window needs none of this. |
 | L4 | **A per-install root certificate authority, name-constrained.** On first enable the shell creates a root CA (ECDSA P-256, ten years) whose Name Constraints permit only `.local` names and the private address ranges, and issues the server certificate from it. The root's private key is wrapped with `safeStorage`, like the other secrets. | Devices trust the root once; the server certificate can then be reissued (new IP, new name, renewal) without anyone re-trusting anything. A self-signed server certificate would warn on every device and break the service worker, which refuses to register on a certificate error. The constraints mean the root cannot vouch for `bank.com` even if its key leaked; a platform that ignores them is no worse off than with an unconstrained root such as mkcert's. |
 | L5 | **The server certificate names every address the app answers on**: the mDNS name (L7), `<computername>.local`, and each current private IPv4 and IPv6 address. It is valid for 397 days, and reissued on start when it has less than 30 days left or when any of those names or addresses changed. | iOS refuses a server certificate valid for more than 825 days even from a root the person added; 397 days stays inside every platform's limit and keeps renewal routine. Reissue on change keeps the IP fallback working after the router hands out a new address. |
-| L6 | **The root certificate is exposed to the person, so they can install it on their devices.** A tray item, "Set up another device...", opens a window with: the address and a QR code for it; a QR code and a link that download the root certificate; "Save root certificate..." for sending it by AirDrop, email or USB; the root's SHA-256 fingerprint; and short steps for iOS, Android, Windows and macOS. While that window is open, and only then, the LAN listener answers one plain-HTTP path, `/monize-root.crt`, with the root certificate; every other plain-HTTP request is redirected to `https://`. | A phone has to download the root before it can trust the HTTPS address, and a download over HTTPS from an untrusted address warns first, which is confusing as the first step. The root certificate is public by nature; its private key never leaves the PC. The fingerprint on the PC screen is what the person can compare against the device's view of the certificate. The time limit keeps the plain-HTTP surface closed except during setup. |
-| L7 | **The app advertises `monize.local` itself, over mDNS.** The shell runs an mDNS responder while LAN access is on. It probes before claiming the name (RFC 6762 section 8); on a conflict it claims `monize-2.local`, then `-3`, and persists the name it won, so the origin does not change from one start to the next. It answers only A and AAAA queries for that name, and only with the address of the network adapter the query arrived on. | A name that never changes keeps cookies, the installed app, its service-worker cache and push subscriptions on one origin, and is easy to type and document. Windows' own responder answers only for the computer name (often `DESKTOP-8F3K2QX`), and not at all on a network set to "Public". Answering per adapter is what stops a phone being handed a WSL, Hyper-V, Docker or VPN address it cannot reach. |
+| L6 | **The root certificate is exposed to the person, so they can install it on their devices.** A tray item, "Set up another device...", opens a window with: the address and a QR code for it; a QR code and a link that download the root certificate; "Save root certificate..." for sending it by AirDrop, email or USB; the root's SHA-256 fingerprint; and short steps for iOS, Android, Windows and macOS. While that window is open, and only then, the LAN listener answers one plain-HTTP path, `/troskovnik-root.crt`, with the root certificate; every other plain-HTTP request is redirected to `https://`. | A phone has to download the root before it can trust the HTTPS address, and a download over HTTPS from an untrusted address warns first, which is confusing as the first step. The root certificate is public by nature; its private key never leaves the PC. The fingerprint on the PC screen is what the person can compare against the device's view of the certificate. The time limit keeps the plain-HTTP surface closed except during setup. |
+| L7 | **The app advertises `troskovnik.local` itself, over mDNS.** The shell runs an mDNS responder while LAN access is on. It probes before claiming the name (RFC 6762 section 8); on a conflict it claims `troskovnik-2.local`, then `-3`, and persists the name it won, so the origin does not change from one start to the next. It answers only A and AAAA queries for that name, and only with the address of the network adapter the query arrived on. | A name that never changes keeps cookies, the installed app, its service-worker cache and push subscriptions on one origin, and is easy to type and document. Windows' own responder answers only for the computer name (often `DESKTOP-8F3K2QX`), and not at all on a network set to "Public". Answering per adapter is what stops a phone being handed a WSL, Hyper-V, Docker or VPN address it cannot reach. |
 | L8 | **Fallback addresses.** `https://<computername>.local:<port>` and `https://<ip>:<port>` also work, and the setup window lists them. | The responder can fail to bind, the name can be lost to a conflict, and some older Android versions and some browsers do not resolve `.local` names. |
 | L9 | **The proxy checks the Host and the Origin, and gives the backend one canonical origin.** It refuses a request whose `Host` is not one of the names or addresses in L5 (DNS rebinding), and a request whose `Origin`, when present, is not `https://` plus that `Host`. A request that passes is forwarded with its `Origin` replaced by the canonical LAN origin, `https://<mdns name>:<port>`, which the backend allows through `CORS_ORIGIN`. | The backend's allowed origins are fixed when it starts, but the IP fallback can change while the app runs. The proxy has already made the exact check the backend would make, so it hands on a verified value rather than every possible spelling of the same site. |
 | L10 | **Only private peers.** The proxy closes connections from any source address outside 10/8, 172.16/12, 192.168/16, 169.254/16, fc00::/7 and fe80::/10, and loopback. | It keeps the listener a LAN listener even if someone port-forwards it on their router by mistake. Tailscale's 100.64/10 is section 11, open question 2. |
@@ -56,7 +56,7 @@ phone ──https──> LAN listener (shell main process, 0.0.0.0 and ::, port 
                    └──http──> frontend 127.0.0.1:3380 ──> backend 127.0.0.1:3381 ──> PostgreSQL 127.0.0.1:5433
 window ──http──> frontend 127.0.0.1:3380 (unchanged)
 
-mDNS responder (shell main process, UDP 5353): monize.local -> the address of the adapter the query came in on
+mDNS responder (shell main process, UDP 5353): troskovnik.local -> the address of the adapter the query came in on
 ```
 
 The proxy is Node's own `https` and `http` modules, streaming in both
@@ -99,7 +99,7 @@ under the data directory.
 
 - Root: ECDSA P-256, `basicConstraints` CA with path length 0, key usage
   `keyCertSign` and `cRLSign`, Name Constraints permitting DNS `.local` and the
-  L10 IP ranges, subject `Monize on <computername>` so the person can tell
+  L10 IP ranges, subject `Troškovnik on <computername>` so the person can tell
   roots apart on their phone.
 - Server certificate: ECDSA P-256, extended key usage `serverAuth`, the L5
   subject alternative names, 397 days.
@@ -152,7 +152,7 @@ wrong becomes an amendment to this section and a task of its own.
   - it forwards only to the frontend's loopback port;
   - it refuses an unknown `Host`, a mismatched `Origin` and a public peer;
   - it marks relayed cookies `Secure`;
-  - it answers plain HTTP only on `/monize-root.crt`, and only while setup is
+  - it answers plain HTTP only on `/troskovnik-root.crt`, and only while setup is
     open.
 - **Certificate spec**: the root has its Name Constraints and path length 0;
   the server certificate carries the expected names and validity, and is
@@ -169,13 +169,13 @@ wrong becomes an amendment to this section and a task of its own.
 
 `website/docs/windows.md` says, correctly today, that the app is reachable from
 this PC only, and its "What the Windows App Cannot Do" table has rows for
-using Monize from a phone and installing it there. Task N7 rewrites both to
+using Troškovnik from a phone and installing it there. Task N7 rewrites both to
 point at the new section. That section covers:
 
 - turning the feature on and what the firewall prompt means;
 - setting up a device, per platform, with screenshots of the setup window;
 - the addresses;
-- what to do when `monize.local` does not resolve.
+- what to do when `troskovnik.local` does not resolve.
 
 The privacy statement lists outside services. A listener and multicast on the
 home network contact no outside service, but task N7 checks the statement says
@@ -198,7 +198,7 @@ nothing this plan makes untrue.
   - Android hides the option under Encryption & credentials.
 
   The setup window's steps and the guide carry these.
-- **The PC must be on, with Monize running**, for a device to reach it. The
+- **The PC must be on, with Troškovnik running**, for a device to reach it. The
   guide says so; "Start at login" exists.
 
 ## 11. Open questions
@@ -211,7 +211,7 @@ nothing this plan makes untrue.
 3. A QR code needs a small library (`qrcode`). Default: yes, because typing an
    address and a certificate link on a phone is the main friction.
 4. If task N0 finds that UDP 5353 cannot be shared, use the native Windows API,
-   or drop `monize.local` for `<computername>.local`. To be decided with N0's
+   or drop `troskovnik.local` for `<computername>.local`. To be decided with N0's
    result.
 
 ## 12. Relationship to the installer plan
@@ -276,7 +276,7 @@ Each is a decision the build made against the text above, with its reason.
     one in its download code, must be one a phone can reach.
 12. **`tls` joins `OWNED_TOP_LEVEL` (task N6).** The move already copied it,
     but deleting the old copy, like the uninstaller's removal of a moved
-    folder, removes only what Monize owns.
+    folder, removes only what Troškovnik owns.
 13. **One UDP socket, not one per adapter (section 6).** The responder
     picks the adapter whose subnet holds the asking device, and before each
     send it sets the multicast interface to that adapter. Sends go out one

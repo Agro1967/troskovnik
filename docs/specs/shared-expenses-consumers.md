@@ -16,7 +16,7 @@ issue #1891.
 ## Two sources, with an explicit acceptance boundary
 
 The group journal answers what the participants agreed. Private transactions
-answer what the account owner accepted into Monize. `SharedReviewService` uses
+answer what the account owner accepted into Troškovnik. `SharedReviewService` uses
 `sharedReviewState` to compare each participant's current financial effect with
 the fingerprint in their accepted posting. A note-only edit does not require
 another booking. A changed share, payment, date, currency or reversal does.

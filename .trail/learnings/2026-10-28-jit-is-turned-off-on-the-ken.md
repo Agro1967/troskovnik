@@ -17,7 +17,7 @@ touches:
 ## Decided
 - `jit = off` for the runtime role is set by db-init on every startup, in its own DO block guarded on the role existing, with `insufficient_privilege` degraded to a warning. Reason: RLS subplans push register queries past the JIT cost thresholds and the compile costs ~15 s per call on an LLVM-enabled server.
 ## Tried and ruled out
-- A migration running `ALTER ROLE monize_app SET jit = off`: migration lint refuses any CREATE/ALTER/DROP ROLE, and a migration naming a role crash-loops deployments where it does not exist.
+- A migration running `ALTER ROLE troskovnik_app SET jit = off`: migration lint refuses any CREATE/ALTER/DROP ROLE, and a migration naming a role crash-loops deployments where it does not exist.
 - A migration running `ALTER DATABASE ... SET jit = off`: passes the lint but hits every role (migrator, psql, backups) and needs the migrator to own the database.
 - `-c jit=off` in the dev compose file only: fixes dev, leaves any other LLVM-enabled server exposed.
 ## Watch out

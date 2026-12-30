@@ -21,7 +21,7 @@ const NOTES: ReleaseNotes = {
     { heading: 'Reports', body: '- **One:** a.\n- **Two:** b.\n  - nested detail', children: [] },
     { heading: 'Bug Fixes', body: 'Fixed a thing.', children: [] },
   ],
-  releaseUrl: 'https://github.com/kenlasko/monize/releases/tag/v1.12.1',
+  releaseUrl: 'https://github.com/Agro1967/troskovnik/releases/tag/v1.12.1',
 };
 
 function renderModal(props: Partial<React.ComponentProps<typeof WhatsNewModal>> = {}) {

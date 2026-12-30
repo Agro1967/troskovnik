@@ -18,7 +18,7 @@ N from the day after the previous deadline to 60 days after the end of N,
 moved to the next business day when that falls on a weekend.
 
 Several rules come from the superannuation feature of the fork
-`zBeagles/monize-Aus-PC` (its `docs/specs/superannuation.md`, read at commit
+`zBeagles/troskovnik-Aus-PC` (its `docs/specs/superannuation.md`, read at commit
 `97f6fab93`): contribution kinds that feed more than one limit, a plan as a
 marker on existing accounts, unmatched transfers reported and never counted,
 and a total that is unknown rather than short when a currency cannot be
@@ -85,7 +85,7 @@ period), `docs/financial-semantics.md` section 2.
    keeps one history. Naming either half of an investment pair names the
    pair. An account is in at most one plan on any date.
 2. **The plan has a holder and a currency.** The holder is a free-text label
-   ("Ken", "Alex"): Monize has no person record, and the room belongs to a
+   ("Ken", "Alex"): Troškovnik has no person record, and the room belongs to a
    person, not to an account (a spousal RRSP uses the contributor's room, so
    it is its own plan). Limits and every figure on the page are in the plan's
    currency.

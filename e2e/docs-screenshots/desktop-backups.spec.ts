@@ -15,14 +15,14 @@ const SYSTEMS = [
     platform: "win32",
     folder: "C:\\Users\\Sam\\OneDrive",
     service: "OneDrive",
-    backupsDir: "C:\\Users\\Sam\\AppData\\Local\\Monize\\backups",
+    backupsDir: "C:\\Users\\Sam\\AppData\\Local\\Troškovnik\\backups",
   },
   {
     name: "macos-backups",
     platform: "darwin",
     folder: "/Users/sam/Library/Mobile Documents/com~apple~CloudDocs",
     service: "iCloud Drive",
-    backupsDir: "/Users/sam/Library/Application Support/Monize/backups",
+    backupsDir: "/Users/sam/Library/Application Support/Troškovnik/backups",
   },
 ] as const;
 
@@ -70,7 +70,7 @@ function viewFor(system: (typeof SYSTEMS)[number]): unknown {
     return system.platform === "win32"
       ? {
           ...view,
-          folderNote: view.folderNote.replace("/Monize", "\\Monize"),
+          folderNote: view.folderNote.replace("/Troškovnik", "\\Troškovnik"),
         }
       : view;
   } finally {
@@ -91,7 +91,7 @@ for (const system of SYSTEMS) {
     await page.addInitScript((view) => {
       const answer = () => Promise.resolve(view);
       Object.assign(window, {
-        monizeBackup: { view: answer, subscribe: () => undefined },
+        troskovnikBackup: { view: answer, subscribe: () => undefined },
       });
     }, viewFor(system));
     const html = join(DESKTOP_DIST, "backup-window/backup-window.html");

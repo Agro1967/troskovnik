@@ -14,7 +14,7 @@ schedule and reports money, so sections 4 to 9 are the specification
 
 ## 1. Where this comes from, and what is true today
 
-Every PDF Monize produces is built in the browser (`exportToPdf`,
+Every PDF Troškovnik produces is built in the browser (`exportToPdf`,
 `frontend/src/lib/pdf-export.ts`, over jsPDF and the live Recharts DOM). The
 backend has no HTML-to-PDF capability and no chart renderer beyond the
 label-less `renderPriceChart` used for push images. Of the 46 built-in

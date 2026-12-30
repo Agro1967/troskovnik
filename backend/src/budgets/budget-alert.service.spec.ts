@@ -1953,7 +1953,7 @@ describe("BudgetAlertService", () => {
 
       expect(emailService.sendMail).toHaveBeenCalledWith(
         "user@test.com",
-        "Monize: Your weekly budget summary",
+        "Troškovnik: Your weekly budget summary",
         expect.any(String),
       );
     });

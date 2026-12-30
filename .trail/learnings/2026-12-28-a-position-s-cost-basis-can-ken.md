@@ -26,4 +26,4 @@ In the code:
 - Order matters: adding before removing gave a basis of 20,500 marked unknown. Same-date rows replay in the order they were saved.
 - Removing shares leaves that security's gain blank for the period in the capital gains by period report.
 - A new basis-only action is skipped without an error by four folds, each needing its own test: `computeHoldingsMap` and `getHoldingAt` (holdings.service.ts), `replayPositionBasis` (position-basis-replay.ts) and `applyToState` (investment-report-data.service.ts).
-- Monize is average cost only. A mismatch with a FIFO or specific-lot broker after a partial sale is a method difference, and adjusting for it misstates lifetime gain.
+- Troškovnik is average cost only. A mismatch with a FIFO or specific-lot broker after a partial sale is a method difference, and adjusting for it misstates lifetime gain.

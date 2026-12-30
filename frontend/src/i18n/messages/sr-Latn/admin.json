@@ -135,9 +135,9 @@
   },
   "notificationsPage": {
     "title": "Obaveštenja",
-    "subtitle": "Kanali isporuke koje nudi ova Monize instanca i push identitet iza njih.",
+    "subtitle": "Kanali isporuke koje nudi ova Troškovnik instanca i push identitet iza njih.",
     "loading": "Učitavanje podešavanja obaveštenja...",
-    "loadUnavailable": "Monize nije mogao da pročita podešavanja obaveštenja sa servera. Osveži stranicu da pokušaš ponovo.",
+    "loadUnavailable": "Troškovnik nije mogao da pročita podešavanja obaveštenja sa servera. Osveži stranicu da pokušaš ponovo.",
     "channelsHeading": "Kanali isporuke",
     "identityHeading": "Web Push identitet",
     "perAccountNote": "Uređaji, probna obaveštenja i podešavanja po obaveštenju pripadaju svakom nalogu i uređuju se u Podešavanjima. Administrator podešava instancu i nikad ne šalje niti vidi tuđa obaveštenja.",
@@ -154,9 +154,9 @@
       },
       "webPush": {
         "name": "Push u pregledaču",
-        "description": "Obaveštenja stižu na telefon ili računar čak i kada je Monize zatvoren. Ne treba Firebase, Google Play ni Apple Developer nalog.",
+        "description": "Obaveštenja stižu na telefon ili računar čak i kada je Troškovnik zatvoren. Ne treba Firebase, Google Play ni Apple Developer nalog.",
         "toggleLabel": "Omogući push u pregledaču za ovu instancu",
-        "missingKeys": "Ova instanca nema par push ključeva. Postavi ENCRYPTION_KEY i restartuj: Monize sam generiše par pri sledećem pokretanju.",
+        "missingKeys": "Ova instanca nema par push ključeva. Postavi ENCRYPTION_KEY i restartuj: Troškovnik sam generiše par pri sledećem pokretanju.",
         "keyUnreadable": "Ova instanca ne može da dešifruje sačuvani par push ključeva, pa se ništa ne može isporučiti. Rotiraj par ključeva ispod da bi se oporavila.",
         "serverKeyMissing": "Ova instanca nema ENCRYPTION_KEY, pa ne može da otvori sačuvani par push ključeva. Postavi ENCRYPTION_KEY u okruženju i restartuj — rotiranje ne pomaže dok ključ nedostaje."
       },
@@ -164,7 +164,7 @@
         "name": "E-pošta",
         "description": "Podsetnici za obaveze, pregledi budžeta i sistemska upozorenja šalju se na adresu e-pošte svakog naloga.",
         "missingSmtp": "Nije podešen server e-pošte. Postavi SMTP promenljive okruženja da bi se e-pošta omogućila.",
-        "statusUnavailable": "Monize nije mogao da pročita status servera e-pošte."
+        "statusUnavailable": "Troškovnik nije mogao da pročita status servera e-pošte."
       },
       "ntfy": {
         "name": "ntfy i UnifiedPush",
@@ -180,7 +180,7 @@
       "rotateDescription": "Rotiranje zamenjuje par ključeva ove instance. Svaki registrovani uređaj postaje nedostupan i mora ponovo da uključi push, pa rotiraj samo ako je ključ možda bio izložen.",
       "rotateButton": "Rotiraj par ključeva",
       "rotatingButton": "Rotiranje...",
-      "missingEncryptionKey": "Ova instanca nema par push ključeva jer ENCRYPTION_KEY nije postavljen, a privatni ključ bi morao da se čuva nešifrovan. Postavi ga i restartuj: Monize sam generiše par.",
+      "missingEncryptionKey": "Ova instanca nema par push ključeva jer ENCRYPTION_KEY nije postavljen, a privatni ključ bi morao da se čuva nešifrovan. Postavi ga i restartuj: Troškovnik sam generiše par.",
       "keyUnreadable": "Ova instanca ima par push ključeva koji više ne može da dešifruje, pa se ništa ne može isporučiti. To se dešava kada se ENCRYPTION_KEY promeni nad aktivnom bazom ili kada se rezervna kopija vrati na drugu instancu. Rotiraj par ključeva da bi se oporavila; svi uređaji će se ponovo registrovati.",
       "serverKeyMissing": "Ova instanca nema postavljen ENCRYPTION_KEY, pa ne može da otvori sačuvani par push ključeva. Rotiranje ne pomaže dok ključ nedostaje: postavi ENCRYPTION_KEY u okruženju i restartuj, i push ponovo radi sa postojećim uređajima."
     },

@@ -15,7 +15,7 @@ import { kmySyncStoredId } from "./kmy-sync-keys";
 /** Ids per statement. */
 const IDS_PER_QUERY = 5000;
 
-/** kind -> KMyMoney id -> Monize id: the entities a sync file mapped (6.4). */
+/** kind -> KMyMoney id -> Troškovnik id: the entities a sync file mapped (6.4). */
 export type KmySyncEntityMap = ReadonlyMap<
   KmySyncEntityKind,
   ReadonlyMap<string, string>
@@ -143,7 +143,7 @@ export async function readKmySyncKeys(
 ): Promise<Map<string, KmySyncStoredKey>> {
   const rows = (await manager.query(
     `SELECT k.id, k.kmy_transaction_id, k.hash_version, k.source_hash,
-            k.monize_fingerprint, k.row_count, k.source_deleted_at,
+            k.troskovnik_fingerprint, k.row_count, k.source_deleted_at,
             count(r.id)::int AS rows_present
        FROM kmy_sync_transactions k
        LEFT JOIN kmy_sync_transaction_rows r ON r.sync_transaction_id = k.id
@@ -155,7 +155,7 @@ export async function readKmySyncKeys(
     kmy_transaction_id: string;
     hash_version: number | string;
     source_hash: string;
-    monize_fingerprint: string;
+    troskovnik_fingerprint: string;
     row_count: number | string;
     source_deleted_at: Date | null;
     rows_present: number | string;
@@ -168,7 +168,7 @@ export async function readKmySyncKeys(
         kmyTransactionId: row.kmy_transaction_id,
         hashVersion: Number(row.hash_version),
         sourceHash: row.source_hash,
-        monizeFingerprint: row.monize_fingerprint,
+        troskovnikFingerprint: row.troskovnik_fingerprint,
         rowCount: Number(row.row_count),
         sourceDeletedAt: row.source_deleted_at,
         rowsPresent: Number(row.rows_present),
@@ -295,7 +295,7 @@ export async function insertKmySyncKeys(
     const inserted = (await manager.query(
       `INSERT INTO kmy_sync_transactions
          (user_id, sync_file_id, kmy_transaction_id, hash_version, source_hash,
-          monize_fingerprint, row_count, synced_at)
+          troskovnik_fingerprint, row_count, synced_at)
        VALUES ${values}
        RETURNING id, kmy_transaction_id`,
       [
@@ -365,7 +365,7 @@ export async function refreshKmySyncKeys(
   for (const refresh of refreshes) {
     await manager.query(
       `UPDATE kmy_sync_transactions
-          SET hash_version = $2, source_hash = $3, monize_fingerprint = $4,
+          SET hash_version = $2, source_hash = $3, troskovnik_fingerprint = $4,
               row_count = $5, source_deleted_at = NULL,
               synced_at = CURRENT_TIMESTAMP
         WHERE id = $1`,

@@ -1,5 +1,5 @@
 ---
-title: "The transaction form shows a Delivery section only when Monize detected a package, never a manual Track delivery prompt"
+title: "The transaction form shows a Delivery section only when Troškovnik detected a package, never a manual Track delivery prompt"
 author: Ken
 date: 2026-12-19
 branch: main

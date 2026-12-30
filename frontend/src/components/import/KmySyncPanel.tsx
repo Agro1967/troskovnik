@@ -42,10 +42,10 @@ interface KmySyncPanelProps {
 }
 
 /**
- * What a KMyMoney upload does as a sync: whether Monize knows the file, the
+ * What a KMyMoney upload does as a sync: whether Troškovnik knows the file, the
  * choice a profile with unkeyed KMyMoney data needs, the counts, and every
- * transaction Monize kept in its own version or after KMyMoney deleted it, so
- * a person can bring Monize into line by hand.
+ * transaction Troškovnik kept in its own version or after KMyMoney deleted it, so
+ * a person can bring Troškovnik into line by hand.
  */
 export function KmySyncPanel({
   sync,
@@ -182,8 +182,8 @@ export function KmySyncPanel({
                 {t('kmySync.openingBalance', {
                   account: line.accountName,
                   kmyAmount: formatCurrency(line.kmyAmount, line.currencyCode),
-                  monizeAmount: formatCurrency(
-                    line.monizeAmount,
+                  troskovnikAmount: formatCurrency(
+                    line.troskovnikAmount,
                     line.currencyCode,
                   ),
                 })}
@@ -200,11 +200,11 @@ export function KmySyncPanel({
           </h4>
           <ul className="list-disc pl-5 text-sm text-muted-foreground">
             {sync.schedulesBehind.map((line) => (
-              <li key={`${line.name}-${line.monizeNextDueDate}`}>
+              <li key={`${line.name}-${line.troskovnikNextDueDate}`}>
                 {t('kmySync.scheduleBehind', {
                   name: line.name,
                   kmyDate: formatDate(line.kmyNextDueDate),
-                  monizeDate: formatDate(line.monizeNextDueDate),
+                  troskovnikDate: formatDate(line.troskovnikNextDueDate),
                 })}
               </li>
             ))}
@@ -251,7 +251,7 @@ function RowList({
               <Th className="px-3 py-2">{t('kmySync.table.account')}</Th>
               <Th className="px-3 py-2">{t('kmySync.table.payee')}</Th>
               <Th align="right" className="px-3 py-2">
-                {t('kmySync.table.monize')}
+                {t('kmySync.table.troskovnik')}
               </Th>
               <Th className="px-3 py-2">{t('kmySync.table.kmy')}</Th>
               <Th className="px-3 py-2">{t('kmySync.table.reason')}</Th>

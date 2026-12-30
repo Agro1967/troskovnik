@@ -34,6 +34,6 @@ Widening a line silently when its payee is deleted (the issue's first proposal).
 - The composite FK to payees needed a new `uq_payees_id_user UNIQUE (id, user_id)`.
 
 In the code: migration 20261214201024_category_tax_line_payees.sql; backend/src/categories/category-tax-line.types.ts (taxLineCountsRow, normalizePayeeRule); backend/src/built-in-reports/tax-summary-sections.ts (Placement.rules); frontend/src/lib/tax-summary.ts (ruleKey, drillFilters).
-Run the affected integration specs locally before pushing. A throwaway PostgreSQL 18 container on a spare port is enough; the suite builds monize_test itself.
+Run the affected integration specs locally before pushing. A throwaway PostgreSQL 18 container on a spare port is enough; the suite builds troskovnik_test itself.
 
-In the code: backend/test/integration/tax-forms.integration.spec.ts compares `taxLines` exactly. Run it with DATABASE_HOST=localhost DATABASE_PORT=55432 DATABASE_NAME=monize_test DATABASE_USER=monize_test DATABASE_PASSWORD=test_password NODE_ENV=test JWT_SECRET=<any 32+ chars>, then `npm run pretest:integration` and `npx jest --config ./test/jest-integration.json --runInBand <spec>`, using the image mirror.gcr.io/library/postgres:18-alpine.
+In the code: backend/test/integration/tax-forms.integration.spec.ts compares `taxLines` exactly. Run it with DATABASE_HOST=localhost DATABASE_PORT=55432 DATABASE_NAME=troskovnik_test DATABASE_USER=troskovnik_test DATABASE_PASSWORD=test_password NODE_ENV=test JWT_SECRET=<any 32+ chars>, then `npm run pretest:integration` and `npx jest --config ./test/jest-integration.json --runInBand <spec>`, using the image mirror.gcr.io/library/postgres:18-alpine.

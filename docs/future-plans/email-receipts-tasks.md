@@ -6,7 +6,7 @@
 
 ## How to use this list (read first, every session)
 
-- **Upstream gate.** Discussion kenlasko/monize#930 never carried the
+- **Upstream gate.** Discussion Agro1967/troskovnik#930 never carried the
   `approved-to-build` label; the list was first executed on a fork branch. The
   gate is passed: the maintainer merged the feature to `main` (PR #1497 on
   2026-10-09, then #1756, #1770 and #1771), so the remaining work is ordinary

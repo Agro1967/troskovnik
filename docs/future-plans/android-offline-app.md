@@ -1,8 +1,8 @@
-# Android app: offline-capable Monize with Google Wallet capture
+# Android app: offline-capable Troškovnik with Google Wallet capture
 
-Design for an Android application that shows the same Monize UI, keeps
+Design for an Android application that shows the same Troškovnik UI, keeps
 working without the server, syncs when the server is reachable again, and
-turns Google Wallet tap-to-pay notifications into Monize transactions. The
+turns Google Wallet tap-to-pay notifications into Troškovnik transactions. The
 task list is [`android-offline-app-tasks.md`](./android-offline-app-tasks.md).
 
 Status: **proposal**. Needs its own discussion and the `approved-to-build`
@@ -13,7 +13,7 @@ maintainer on 2026-10-19 while this document was drafted.
 
 Read from the code on 2026-10-19.
 
-- **Monize is a responsive installable PWA with no offline data.** The
+- **Troškovnik is a responsive installable PWA with no offline data.** The
   service worker (`frontend/public/sw.js`) caches static assets cache-first,
   races every navigation against a 10 s timer and answers a failure with a
   localized "Unable to connect" page (`OfflineFallbackSync` hands it the
@@ -70,7 +70,7 @@ Read from the code on 2026-10-19.
 
 ## 2. Decisions
 
-1. **The app shell is a Capacitor WebView that loads the live Monize
+1. **The app shell is a Capacitor WebView that loads the live Troškovnik
    origin** (`server.url`), not a bundled static export. 63 of 64 pages are
    client components, but the root layout, the root redirect page, the
    manifest route and `frontend/src/i18n/request.ts` read `headers()` and
@@ -109,8 +109,8 @@ Read from the code on 2026-10-19.
 ```text
 +------------------------------ Android APK (mobile/) ------------------------------+
 |  Capacitor BridgeActivity                                                          |
-|   - server.url = <user's Monize origin>, asked once, stored in SharedPreferences   |
-|   - appendUserAgent "MonizeAndroid/<versionName>"                                  |
+|   - server.url = <user's Troškovnik origin>, asked once, stored in SharedPreferences   |
+|   - appendUserAgent "TroskovnikAndroid/<versionName>"                                  |
 |   - plugins: WalletNotifications (own, Kotlin), @capacitor/network, @capacitor/app |
 |                                                                                    |
 |  NotificationListenerService (Kotlin) --> SQLite queue --> drained by the web app  |
@@ -125,7 +125,7 @@ Read from the code on 2026-10-19.
 +------------------------------------------------------------------------------------+
                       |  HTTPS, same-origin cookies, CSRF header (unchanged)
                       v
-             Monize server (Next proxy + NestJS)  -- proxy.ts: CSP branch for the native UA
+             Troškovnik server (Next proxy + NestJS)  -- proxy.ts: CSP branch for the native UA
 ```
 
 ## 4. Frontend offline layer (`frontend/src/lib/offline/`)
@@ -150,7 +150,7 @@ untouched, and a retried request re-enters the adapter with the same config.
 
 Rules, in order:
 
-1. `config.monizeOffline === 'bypass'` (module augmentation on
+1. `config.troskovnikOffline === 'bypass'` (module augmentation on
    `AxiosRequestConfig`) or a delegate context (`actingAsUserId !== null`):
    pass through. The sync engine uses the bypass so its own pulls are never
    answered from the mirror; a delegate's ledger is never mirrored in v1.
@@ -194,8 +194,8 @@ Write whitelist: `POST /transactions`, `POST /transactions/transfer`,
 
 ### 4.3 Storage
 
-One IndexedDB database per user, `monize-offline-v1-<userId>`, opened by
-`openUserDb(userId)`; a second tiny database `monize-offline-meta` holds
+One IndexedDB database per user, `troskovnik-offline-v1-<userId>`, opened by
+`openUserDb(userId)`; a second tiny database `troskovnik-offline-meta` holds
 `lastUserId` so `/auth/profile` can be served during an offline boot before
 the store knows who is signed in. Per-user databases make isolation
 structural, let `logout()` leave the outbox alone, and make account deletion a
@@ -361,14 +361,14 @@ minutes while visible, the backoff timer, and "Sync now".
 - `handleNavigation`: network-first with the existing timer. A `200`,
   non-redirected response for a pathname in `OFFLINE_DOCUMENT_ROUTES`
   (`/dashboard`, `/transactions`, `/accounts`, `/bills`, `/settings`, `/login`)
-  is stored in `monize-docs-v1` under origin plus pathname (query stripped)
+  is stored in `troskovnik-docs-v1` under origin plus pathname (query stripped)
   and the original response is returned. On rejection or timeout: the cached
   document, else the existing offline page. A redirect is never cached:
   `proxy.ts` answers a signed-out navigation with a redirect to `/login`.
   `DOC_CACHE_NAME` joins the activate keep-list, or every worker update wipes
   the documents.
-- A `monize-warm-documents` message, next to the existing
-  `monize-offline-strings` branch: routes are filtered against
+- A `troskovnik-warm-documents` message, next to the existing
+  `troskovnik-offline-strings` branch: routes are filtered against
   `OFFLINE_DOCUMENT_ROUTES` (the worker never fetches a path a message chose),
   each is fetched with credentials and stored, and the `/_next/static/`
   script and stylesheet URLs named in the HTML are fetched into the static
@@ -404,7 +404,7 @@ loads the local `www/setup.html` (plain HTML, boot colours from
 `frontend/src/lib/pwa-theme.ts`, validates an `https://` origin, stores it,
 restarts the activity); present, it builds the Capacitor config at runtime
 with that `server.url`, `allowNavigation` for that host only, and
-`appendUserAgent("MonizeAndroid/<versionName>")`. The runtime-config API is
+`appendUserAgent("TroskovnikAndroid/<versionName>")`. The runtime-config API is
 verified against the pinned version in task M1; if it is unsupported, the
 fallback is a `loadUrl` after bridge initialisation, documented.
 
@@ -417,7 +417,7 @@ section, the connectivity watcher and the login page, which defaults
 
 Capacitor injects its bridge as an inline script with no nonce, which the
 `script-src 'nonce-...' 'strict-dynamic'` policy from `proxy.ts` blocks. For a
-user agent containing `MonizeAndroid/`, `buildCspHeader` emits
+user agent containing `TroskovnikAndroid/`, `buildCspHeader` emits
 `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'` and leaves every other
 directive as it is. A spoofed user agent weakens the policy only for the
 spoofer's own browser; CSP protects the victim's. Recorded as a product
@@ -457,7 +457,7 @@ Plugin methods: `isAccessGranted()`, `openAccessSettings()`, `getPending()`,
 
 - Settings "Google Wallet" section, rendered only when `isNativeShell()`:
   permission status and "Open settings"; a card mapping table (`cardLast4` or
-  card label to a Monize account, stored in user preferences through
+  card label to a Troškovnik account, stored in user preferences through
   `frontend/src/lib/user-settings.ts`); an "Auto-create" toggle, default on;
   the last ten raw captures with their parse result.
 - `ingest.ts`: on resume and after each sync, `getPending()`; for each parsed

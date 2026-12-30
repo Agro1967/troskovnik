@@ -21,9 +21,9 @@ touches:
 ---
 
 ## Decided
-- The user guide lives in website/docs/<slug>.md (lower-case wiki page names, Home became index.md) and is served at monize.net/docs/<slug>. Pages are generated locally and committed because the site deploys to Cloudflare Pages with no build step; a frontend Vitest guard fails when a generated page drifts from its Markdown or a link/anchor does not resolve.
+- The user guide lives in website/docs/<slug>.md (lower-case wiki page names, Home became index.md) and is served at troskovnik.local/docs/<slug>. Pages are generated locally and committed because the site deploys to Cloudflare Pages with no build step; a frontend Vitest guard fails when a generated page drifts from its Markdown or a link/anchor does not resolve.
 - Rendering reuses the frontend's react-markdown + remark-gfm through renderToStaticMarkup, so no new dependency was needed.
-- Heading ids follow GitHub's slug rules so every app help link maps 1:1: github.com/kenlasko/monize/wiki/Page#anchor becomes /docs/page#anchor (page name lower-cased). The in-app links were deliberately left pointing at the wiki for a later change.
+- Heading ids follow GitHub's slug rules so every app help link maps 1:1: github.com/Agro1967/troskovnik/wiki/Page#anchor becomes /docs/page#anchor (page name lower-cased). The in-app links were deliberately left pointing at the wiki for a later change.
 - Hand-written per-page tables of contents were removed; the site generates "On this page" from ## and ### headings.
 - The "update docs with the feature" rule went into frontend/CLAUDE.md, not AGENTS.md: AGENTS.md is 12 bytes under its 26 KiB ceiling (backend/CLAUDE.md is 11 bytes under).
 

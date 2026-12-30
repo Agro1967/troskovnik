@@ -15,7 +15,7 @@ for.
 ## 1. Where this comes from
 
 Discussion #991 describes a 1200-line script that imports PKO BP statements
-through the REST API. What it does, and what Monize lacks, is general to
+through the REST API. What it does, and what Troškovnik lacks, is general to
 banks that export "a few fixed columns plus labelled fragments":
 
 - the file is WINDOWS-1250, not UTF-8;
@@ -132,7 +132,7 @@ preview says "0.05 PLN not assigned".
 
 ## 8. Open questions
 
-- **C1.** Should Monize ship a built-in PKO BP profile, or only let a user
+- **C1.** Should Troškovnik ship a built-in PKO BP profile, or only let a user
   build one? This plan says only user profiles, with a documented example in
   `docs/`, because a bank changes its export without notice.
 - **C2.** Where is the duplicate key stored: `reference_number` when the bank

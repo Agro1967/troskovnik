@@ -21,7 +21,7 @@ before changing anything here.
 
 A cryptocurrency wallet keeps satoshi-level amounts: a 2,500-sat network fee
 is `0.00002500` BTC, not zero. Bitcoin carries 8 places, most coins 8 or more;
-Monize carries up to 8. Every fiat currency keeps behaving exactly as today:
+Troškovnik carries up to 8. Every fiat currency keeps behaving exactly as today:
 the same accepted inputs, the same rounding, the same stored values, the same
 display. Nothing a fiat user does changes.
 

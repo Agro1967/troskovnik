@@ -292,7 +292,7 @@
   },
   "provisional": {
     "label": "Procenjeni iznos",
-    "tooltip": "Monize je procenio ovaj iznos po istorijskom kursu kada je uvezao drugu stranu ovog prenosa sa drugog računa. Ostaje procena dok se ne uveze fajl ovog računa ili dok ne potvrdiš iznos.",
+    "tooltip": "Troškovnik je procenio ovaj iznos po istorijskom kursu kada je uvezao drugu stranu ovog prenosa sa drugog računa. Ostaje procena dok se ne uveze fajl ovog računa ili dok ne potvrdiš iznos.",
     "confirmAction": "Potvrdi iznos",
     "confirmActionTitle": "Zadrži ovaj iznos kao stvarno primljeni ili plaćeni iznos",
     "confirmed": "Iznos je potvrđen",

@@ -17,16 +17,16 @@ describe('clearDataLocalStorage', () => {
 
   it('drops every filter and remembered value that can name a wiped record (#3063)', () => {
     const doomed = [
-      'monize-bills-payee-ids',
-      'monize-bills-category-ids',
-      'monize-bills-filter-type',
+      'troskovnik-bills-payee-ids',
+      'troskovnik-bills-category-ids',
+      'troskovnik-bills-filter-type',
       'transactions.filter.payeeIds',
       'accounts.filter.search',
-      'monize-reports-cash-flow-accounts',
-      'monize-favourite-reports',
-      'monize-last-transaction-date',
-      'monize:ai-chat-messages',
-      'monize:monte-carlo-results',
+      'troskovnik-reports-cash-flow-accounts',
+      'troskovnik-favourite-reports',
+      'troskovnik-last-transaction-date',
+      'troskovnik:ai-chat-messages',
+      'troskovnik:monte-carlo-results',
       'dashboard.topMovers.filter',
       'securityDetail:range:abc',
     ];
@@ -40,17 +40,17 @@ describe('clearDataLocalStorage', () => {
   it('keeps display settings and session keys', () => {
     const kept = [
       'auth-storage',
-      'monize-preferences',
-      'monize:logout-incomplete',
-      'monize-sign-in-email',
-      'monize-theme',
-      'monize-color-theme',
-      'monize-density',
-      'monize-transactions-density',
-      'monize-hidden-columns',
-      'monize-payees-sort-field',
-      'monize-payees-sort-dir',
-      'monize-transactions-chart-collapsed',
+      'troskovnik-preferences',
+      'troskovnik:logout-incomplete',
+      'troskovnik-sign-in-email',
+      'troskovnik-theme',
+      'troskovnik-color-theme',
+      'troskovnik-density',
+      'troskovnik-transactions-density',
+      'troskovnik-hidden-columns',
+      'troskovnik-payees-sort-field',
+      'troskovnik-payees-sort-dir',
+      'troskovnik-transactions-chart-collapsed',
       'accounts.filter.sortField',
     ];
     kept.forEach((key) => window.localStorage.setItem(key, '"x"'));
@@ -66,7 +66,7 @@ describe('clearDataLocalStorage', () => {
   });
 
   it('treats a filter as data, not display', () => {
-    expect(isKeptAfterDataWipe('monize-bills-payee-ids')).toBe(false);
-    expect(isKeptAfterDataWipe('monize-tags-density')).toBe(true);
+    expect(isKeptAfterDataWipe('troskovnik-bills-payee-ids')).toBe(false);
+    expect(isKeptAfterDataWipe('troskovnik-tags-density')).toBe(true);
   });
 });

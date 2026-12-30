@@ -19,7 +19,7 @@ touches:
 
 ## Decided
 - Bills filter fold is the shared FilterPanelHeader ("Show filters"/"Hide"); the All/Bills/Deposits selector sits at the top of the folding panel body (SEGMENTED_TOOLBAR_GROUP_CLASS + toolbarSegmentClass for full phone width).
-- filterType moved into useBillsFilters (same 'monize-bills-filter-type' key) and counts as an active filter, with a removable chip and reset by Clear, because it can be folded out of sight.
+- filterType moved into useBillsFilters (same 'troskovnik-bills-filter-type' key) and counts as an active filter, with a removable chip and reset by Clear, because it can be folded out of sight.
 - The bar above the bills table is ListTopToolbar with a new `summary` prop (count line for an unpaged list): summary + ViewModeToggle left, Export + density right, inside the list card directly above the thead. Calendar view keeps its own month toolbar.
 - Bills export is client-side: lib/bills-export.ts, English headers like the register export, next-occurrence amount/date via nextOccurrenceEffectiveAmount/nextOccurrenceDueDate, unpriced amount = empty cell.
 

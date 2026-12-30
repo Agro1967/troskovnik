@@ -52,7 +52,7 @@ function setup(over: { wanted?: boolean; ready?: boolean } = {}) {
 
 describe("createExitBackup", () => {
   it.each([{ wanted: false }, { ready: false }])(
-    "lets Monize close at once when %j",
+    "lets Troškovnik close at once when %j",
     async (over) => {
       const h = setup(over);
       h.run();

@@ -4,7 +4,7 @@ import { tokenHashesEqual } from "./crypto.util";
 
 /**
  * Per-account login throttling that a stranger cannot turn against the owner
- * (kenlasko/monize#2181).
+ * (Agro1967/troskovnik#2181).
  *
  * The password lockout (`./login-lockout`) counts every failure for an account
  * whatever IP it came from, so spreading guesses over many addresses buys an

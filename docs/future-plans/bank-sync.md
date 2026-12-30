@@ -5,7 +5,7 @@ aggregator. The first provider is Enable Banking. The specification is
 [`docs/specs/bank-sync.md`](../specs/bank-sync.md); the task list is
 [`bank-sync-tasks.md`](./bank-sync-tasks.md).
 
-Status: **partly built.** Approved in kenlasko/monize#1326. The feature is on
+Status: **partly built.** Approved in Agro1967/troskovnik#1326. The feature is on
 `main` (`backend/src/bank-sync/`, six migrations starting with
 `20260930142113_bank_sync.sql`): BS1 to BS9, BS12, BS16 and BS18 to BS20 are
 done, and a second provider, SimpleFIN, shipped in PR #1840 (spec
@@ -15,8 +15,8 @@ the backup), BS13, BS14, BS15, BS17 and BS21; see the task list.
 
 ## 1. Goal
 
-- A user who banks in the EEA connects Monize to their bank once, maps each
-  bank account to a Monize account, and stops exporting CSV files.
+- A user who banks in the EEA connects Troškovnik to their bank once, maps each
+  bank account to a Troškovnik account, and stops exporting CSV files.
 - Booked transactions arrive daily and on request, each exactly once, with the
   user's `import` rules applied.
 - Nothing about one provider leaks into the rest of the code: a second
@@ -27,7 +27,7 @@ the backup), BS13, BS14, BS15, BS17 and BS21; see the task list.
 ## 2. Assumptions (restated so a fresh session can execute this)
 
 1. **Each user registers their own Enable Banking application** and enters its
-   application id and RSA private key in Monize. Enable Banking's restricted
+   application id and RSA private key in Troškovnik. Enable Banking's restricted
    production mode (free, personal use) only reads accounts the application
    owner linked, which fits a self-hosted, one-person-per-login instance. An
    instance-wide application (environment variables) is not in this plan.
@@ -55,7 +55,7 @@ the backup), BS13, BS14, BS15, BS17 and BS21; see the task list.
    guard is needed; the client goes through `ProviderHealthService` like every
    other third-party call.
 5. **No inbound access.** The consent redirect goes through the user's
-   browser, never from the provider to Monize; the only network need is
+   browser, never from the provider to Troškovnik; the only network need is
    outbound HTTPS from the backend to `api.enablebanking.com`. The Helm chart
    and the compose files do not restrict egress, so they are unchanged.
 6. **No new dependency.** RS256 signing is `node:crypto` (`createSign`).
@@ -135,7 +135,7 @@ Compared on 2026-10-01 from the Firefly III data importer documentation
 A second provider is a new directory under `providers/`.
 
 This comparison predates the second provider: SimpleFIN has since shipped
-(PR #1840), so its row describes a provider Monize now supports.
+(PR #1840), so its row describes a provider Troškovnik now supports.
 
 | Provider | Region | Cost for personal use | Credential | Notes |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ This comparison predates the second provider: SimpleFIN has since shipped
 
 - **A `import_key` column on `transactions`.** It would put the provider's
   identity on the core table and on every transaction path. A side table keyed
-  on the Monize account gives the same guarantee and is dropped with the
+  on the Troškovnik account gives the same guarantee and is dropped with the
   feature.
 - **`TransactionsService.create` per row.** It applies rules with the `create`
   trigger, dispatches its recalculation per row, and cannot see the ledger

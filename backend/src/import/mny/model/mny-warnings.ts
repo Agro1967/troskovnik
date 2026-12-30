@@ -20,7 +20,7 @@ export const MNY_WARNING_CODES = [
   "duplicateAccountName",
   /** An account or security referenced a currency handle the file lacks. */
   "unknownCurrency",
-  /** Money's category tree ran deeper than Monize's two levels. */
+  /** Money's category tree ran deeper than Troškovnik's two levels. */
   "categoryFlattened",
   /** `CAT.lType` was outside the confirmed set; income/expense came from the tree. */
   "categoryTypeInferred",
@@ -76,7 +76,7 @@ export const MNY_WARNING_CODES = [
    * trade of the underlying at the strike plus or minus that price, with no
    * cash link) rebuilt as one EXERCISE or ASSIGNMENT with its stock leg at
    * the strike. The subject names the option and the date; the detail is
-   * Money's cost or proceeds of the stock, then Monize's, as bare figures
+   * Money's cost or proceeds of the stock, then Troškovnik's, as bare figures
    * (`map/option-exercise-pairs.ts`).
    */
   "optionExerciseRebuilt",
@@ -91,7 +91,7 @@ export const MNY_WARNING_CODES = [
   "optionSecurityTypeConflict",
   /**
    * A traded option's expiry carried a commission in Money. An expiry takes
-   * none in Monize, so it was left off; the detail is the amount
+   * none in Troškovnik, so it was left off; the detail is the amount
    * (`map/option-expiries.ts`).
    */
   "optionExpiryCommissionDropped",
@@ -111,7 +111,7 @@ export const MNY_WARNING_CODES = [
   "billTemplateMissing",
   /** A `BILL` series with no usable due date, account or recurrence code. */
   "unusableBill",
-  /** A bill recurrence Monize cannot express exactly; the next shorter period is used. */
+  /** A bill recurrence Troškovnik cannot express exactly; the next shorter period is used. */
   "billFrequencyApproximated",
   /**
    * A loan's payments name more than one non-principal category (interest plus
@@ -134,7 +134,7 @@ export const MNY_WARNING_CODES = [
   /**
    * A trade of a security quoted in another currency than its account, which
    * the file had no rate for, converted at the market rate for its date from
-   * Monize's rate history and provider instead.
+   * Troškovnik's rate history and provider instead.
    */
   "crossCurrencyTradeMarketRate",
   /**
@@ -152,24 +152,24 @@ export const MNY_WARNING_CODES = [
   "duplicateCategoryAbbreviation",
   /**
    * A category's abbreviation (`CAT.szAls`) is longer than the 20 characters
-   * Monize stores; the category imports without one.
+   * Troškovnik stores; the category imports without one.
    */
   "categoryAbbreviationTooLong",
   /**
    * A payee's abbreviation (`PAY.szAls`) is held by another payee of the file
-   * (the lowest `hpay` keeps it), or, at commit, by another Monize payee or a
+   * (the lowest `hpay` keeps it), or, at commit, by another Troškovnik payee or a
    * category (payee and category abbreviations share one namespace); the
    * payee imports without it.
    */
   "duplicatePayeeAbbreviation",
   /**
    * A payee's abbreviation (`PAY.szAls`) is longer than the 20 characters
-   * Monize stores; the payee imports without it.
+   * Troškovnik stores; the payee imports without it.
    */
   "payeeAbbreviationTooLong",
   /**
    * A payee would hold more than ten abbreviations: same-name Money payees
-   * pooling theirs, or codes from the file joining a Monize payee's own. The
+   * pooling theirs, or codes from the file joining a Troškovnik payee's own. The
    * codes past ten are left out.
    */
   "payeeAbbreviationLimit",
@@ -194,12 +194,12 @@ export const MNY_WARNING_CODES = [
   /**
    * A sale, cover, option close or redemption Money filed under its own
    * Capital Gains category, which it gives a closing trade by itself. Nothing
-   * is lost and nothing is to be corrected: Monize works the gain out from
+   * is lost and nothing is to be corrected: Troškovnik works the gain out from
    * proceeds and cost. Any other category a trade cannot hold is
    * `investmentCategoryNotHeld`.
    */
   "defaultGainCategoryNotHeld",
-  /** A KMyMoney account or security uses a currency code Monize cannot hold; its rows are skipped. */
+  /** A KMyMoney account or security uses a currency code Troškovnik cannot hold; its rows are skipped. */
   "unsupportedCurrencyCode",
   /** A transaction with a single split cannot balance and is imported as far as it can be. */
   "singleSplitTransaction",
@@ -211,7 +211,7 @@ export const MNY_WARNING_CODES = [
   "unknownPayeeReference",
   /** A split on an equity account imports as a category. */
   "equitySplitAsCategory",
-  /** KMyMoney's account tree ran deeper than Monize's account structure; the hierarchy is flattened. */
+  /** KMyMoney's account tree ran deeper than Troškovnik's account structure; the hierarchy is flattened. */
   "accountHierarchyFlattened",
   /** An asset-loan account imports as an asset. */
   "assetLoanAsAsset",
@@ -225,7 +225,7 @@ export const MNY_WARNING_CODES = [
   "stockAccountWithoutInvestment",
   /** A security was not imported, so rows that reference it are not either. */
   "securityNotImported",
-  /** An investment transaction shape Monize cannot express imports as a cash row. */
+  /** An investment transaction shape Troškovnik cannot express imports as a cash row. */
   "investmentImportedAsCash",
   /** An investment transaction carries an extra asset split that is ignored. */
   "investmentExtraAssetSplit",
@@ -241,7 +241,7 @@ export const MNY_WARNING_CODES = [
   "sharesAddedWithoutCost",
   /** A stock-split ratio was rounded to the quantity precision. */
   "stockSplitRatioRounded",
-  /** Rounding the split with the security's method gives a different share count than Monize's. */
+  /** Rounding the split with the security's method gives a different share count than Troškovnik's. */
   "stockSplitRoundingDiffers",
   /** A stock-split ratio is implausible and was imported as written. */
   "stockSplitRatioSuspicious",
@@ -251,7 +251,7 @@ export const MNY_WARNING_CODES = [
   "unusedCurrencyRatesSkipped",
   /** A loan's interest rate is not imported: an asset loan's, or one that could not be read. */
   "loanInterestRateNotImported",
-  /** A loan's payment schedule was simplified to Monize's loan model. */
+  /** A loan's payment schedule was simplified to Troškovnik's loan model. */
   "loanScheduleSimplified",
   /** A scheduled investment transaction is not imported. */
   "investmentScheduleNotImported",
@@ -273,7 +273,7 @@ export const MNY_WARNING_CODES = [
   "onlineBankingNotImported",
   /** Account numbers are not imported. */
   "accountNumbersNotImported",
-  /** Payee details with no Monize field, or contact details Monize could not read, are not imported. */
+  /** Payee details with no Troškovnik field, or contact details Troškovnik could not read, are not imported. */
   "payeeDetailsNotImported",
   /** A number could not be parsed and was read as zero. */
   "unparsableNumber",
@@ -286,9 +286,9 @@ export const MNY_WARNING_CODES = [
   "mappedBalanceDiffers",
   /** A holding's imported share count differs from KMyMoney's own replay. */
   "holdingsReplayDiffers",
-  /** A KMyMoney payee has matching turned off; Monize's exact-name tier still links its name. */
+  /** A KMyMoney payee has matching turned off; Troškovnik's exact-name tier still links its name. */
   "payeeMatchingDisabled",
-  /** A KMyMoney payee matching key Monize cannot reproduce exactly; it was not imported. */
+  /** A KMyMoney payee matching key Troškovnik cannot reproduce exactly; it was not imported. */
   "payeeMatchKeyNotImported",
   /** A case-sensitive KMyMoney matching key was imported as an alias, which ignores case. */
   "payeeMatchCaseWidened",
@@ -296,11 +296,11 @@ export const MNY_WARNING_CODES = [
   "payeeMatchKeyConflict",
   /** An imported alias can match the same text as another payee's alias. */
   "payeeMatchKeyOverlap",
-  /** A payee's default category is not a category Monize can use; it was not imported. */
+  /** A payee's default category is not a category Troškovnik can use; it was not imported. */
   "payeeDefaultCategoryNotImported",
   /** An existing payee already had its own default category or contact details; they were kept. */
   "payeeDetailsKept",
-  /** A KMyMoney name too long for Monize was replaced, and the whole name did not fit in the payee's notes or the account's description. */
+  /** A KMyMoney name too long for Troškovnik was replaced, and the whole name did not fit in the payee's notes or the account's description. */
   "originalNameCut",
   /** A KMyMoney cross-currency transfer has no exchange rate in its amounts or the file's prices. */
   "crossCurrencyTransferRateMissing",

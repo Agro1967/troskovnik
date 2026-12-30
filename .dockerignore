@@ -28,6 +28,10 @@ website/docs/*
 !website/docs/*.md
 !website/docs/nav.json
 !website/docs/search-index.json
+!website/docs/sr-Latn
+!website/docs/sr-Latn/*
+!website/docs/sr-Cyrl
+!website/docs/sr-Cyrl/*
 !website/docs/images
 website/docs/images/*
 !website/docs/images/*.png

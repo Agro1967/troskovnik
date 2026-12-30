@@ -1,0 +1,139 @@
+[
+  {
+    "group": "Početak",
+    "pages": [
+      {
+        "slug": "getting-started",
+        "summary": "Ovaj vodič te vodi kroz postavljanje aplikacije Troškovnik i uređivanje tvojih finansijskih podataka."
+      },
+      {
+        "slug": "windows",
+        "summary": "Troškovnik za Windows je ceo Troškovnik u jednom instalacionom programu: veb aplikacija, njen server i njena PostgreSQL baza podataka rade na tvom sopstvenom računaru, sa stavkom u Start meniju, ikonom u sistemskoj traci"
+      },
+      {
+        "slug": "macos",
+        "summary": "Troškovnik za macOS je ceo Troškovnik u jednoj aplikaciji: veb aplikacija, njen server i njena PostgreSQL baza podataka rade na tvom Mac računaru, iza ikone u traci menija. Ništa drugo ne mora prvo da se instalira: ni Do"
+      },
+      {
+        "slug": "importing-transactions",
+        "summary": "Ovo uputstvo obuhvata uvoz transakcija iz CSV datoteka izvezenih iz banke, OFX/QFX datoteka i Quicken QIF datoteka. Za potpuna uputstva o prelasku sa drugih programa pogledaj Uvoz iz programa Quicken , Uvoz iz programa M"
+      },
+      {
+        "slug": "importing-from-quicken",
+        "summary": "Ovo je potpuni vodič za prelazak sa programa Quicken na Troškovnik pomoću QIF izvoza. Obuhvata izvoz iz programa Quicken, pripremu podataka i uvoz u Troškovnik. Za uvoz iz drugih izvora pomoću CSV ili OFX/QFX datoteka vi"
+      },
+      {
+        "slug": "importing-from-microsoft-money",
+        "summary": "Ovo je kompletan vodič za prelazak sa programa Microsoft Money na Troškovnik i prenos tvojih finansijskih podataka. Postoje dva načina: Direktan uvoz .mny datoteke -- Troškovnik sam čita datoteku programa Microsoft Money"
+      },
+      {
+        "slug": "importing-from-kmymoney",
+        "summary": "Ovo je kompletan vodič za prelazak sa podacima o finansijama iz programa KMyMoney u Troškovnik. Uvoziš samu KMyMoney datoteku -- nije potreban nikakav QIF ni CSV izvoz. Za uvoz iz drugih izvora pomoću CSV ili OFX/QFX dat"
+      }
+    ]
+  },
+  {
+    "group": "Osnovne funkcije",
+    "pages": [
+      {
+        "slug": "dashboard",
+        "summary": "Kontrolna tabla je tvoj finansijski komandni centar -- pregled na jednoj stranici tvojih računa, potrošnje, prihoda, neto vrednosti, investicija i predstojećih obaveza. Koristi zupčanik Prilagodi pored pozdrava da urediš"
+      },
+      {
+        "slug": "accounts",
+        "summary": "Troškovnik podržava širok izbor vrsta računa kako bi predstavio tvoju kompletnu finansijsku sliku. Ova stranica obuhvata pravljenje, upravljanje i organizovanje tvojih računa."
+      },
+      {
+        "slug": "transactions",
+        "summary": "Transakcije su srž tvojih finansijskih podataka u Troškovniku. Ova stranica opisuje kreiranje, pretragu, filtriranje i upravljanje transakcijama."
+      },
+      {
+        "slug": "budgets",
+        "summary": "Troškovnik sadrži potpun planer budžeta koji analizira istoriju tvoje potrošnje i predlaže realne budžete, prati potrošnju u realnom vremenu uz projekcije brzine potrošnje, podržava prenos viška po kategoriji, grupiše ka"
+      },
+      {
+        "slug": "investments",
+        "summary": "Troškovnik nudi sveobuhvatno praćenje investicionog portfolija sa automatskim ažuriranjem cena, obračunom osnovice troška, merenjem prinosa i izveštajima o učinku."
+      },
+      {
+        "slug": "bills-and-deposits",
+        "summary": "Funkcija Obaveze i uplate omogućava ti da zakažeš ponavljajuće transakcije da nikada ne propustiš plaćanje i ne zaboraviš na redovan prihod."
+      },
+      {
+        "slug": "taxes",
+        "summary": "Alati > Porezi okuplja alate za odbitke, poreze i uplate za penziju koje pratiš tokom godine. Poreski obrasci i redovi čuva obrasce i redove u kojima se prijavljuju tvoje kategorije. Odbici od plate postavlja godišnji ma"
+      },
+      {
+        "slug": "email-receipts",
+        "summary": "Troškovnik može da čita potvrde porudžbina iz poštanskog sandučeta i pretvara ih u transakcije po stavkama: pronalazi bankovnu transakciju kojoj poruka pripada, popunjava stavke i prikazuje ti šta predlaže pre nego što s"
+      },
+      {
+        "slug": "shared-expenses",
+        "summary": "Troškovnik prati novac koji trošiš zajedno sa drugim ljudima : putovanje, zajednički stan, klub. Beležiš ko je platio svaku kupovinu i za koga je bila, a Troškovnik izračunava stanje svake osobe i najmanji broj otplata k"
+      },
+      {
+        "slug": "warranties",
+        "summary": "Troškovnik vodi evidenciju o tome šta si kupio i kada ističe garancija : kupovina, račun, uputstvo i fotografije koji je dokazuju, serijski i modelski brojevi, svi zahtevi koje si podneo i podsetnik pre nego što pokriće "
+      },
+      {
+        "slug": "deliveries",
+        "summary": "Troškovnik može da prikaže gde se nalazi ono što si kupio . Čita poruke o slanju koje stižu u tvoje poštansko sanduče za potvrde iz e-pošte (\"vaša porudžbina je poslata\", \"na isporuci\", \"isporučeno\", \"spremno za preuzima"
+      }
+    ]
+  },
+  {
+    "group": "Organizacija i izveštaji",
+    "pages": [
+      {
+        "slug": "categories-and-payees",
+        "summary": "Kategorije i primaoci su organizaciona okosnica tvojih finansijskih podataka. Kategorije razvrstavaju za šta je novac potrošen, dok primaoci beleže kome je novac otišao ili od koga je stigao."
+      },
+      {
+        "slug": "tags",
+        "summary": "Oznake pružaju fleksibilan, presečan način da obeležiš i organizuješ transakcije. Za razliku od kategorija (koje svakoj transakciji dodeljuju jednu klasifikaciju), oznake ti omogućavaju da na svaku transakciju ili podelu"
+      },
+      {
+        "slug": "rules",
+        "summary": "Pravila umesto tebe popunjavaju transakcije. Pravilo prati transakcije koje praviš i one koje uvoziš, a kada neka ispuni njegove uslove, ono postavlja kategoriju, primaoca ili opis, dodaje ili uklanja oznake, traži AI pr"
+      },
+      {
+        "slug": "reports",
+        "summary": "Troškovnik sadrži 49 ugrađenih izveštaja u 10 kategorija, kao i izrađivače prilagođenih izveštaja za tvoje transakcije i pozicije u investicijama."
+      },
+      {
+        "slug": "currency-management",
+        "summary": "Troškovnik podržava više valuta za međunarodne korisnike i za sve koji imaju račune, hartije od vrednosti ili kupovine u različitim valutama. Svaki iznos se pretvara u tvoju matičnu valutu po kursu za svoj datum."
+      }
+    ]
+  },
+  {
+    "group": "AI",
+    "pages": [
+      {
+        "slug": "ai",
+        "summary": "Troškovnik uključuje AI asistenta koji može da odgovara na pitanja o tvojim finansijama postavljena prirodnim jezikom, da generiše uvide o tvojim navikama u potrošnji i da se integriše sa spoljnim AI klijentima preko Mod"
+      }
+    ]
+  },
+  {
+    "group": "Administracija",
+    "pages": [
+      {
+        "slug": "settings-and-security",
+        "summary": "Troškovnik nudi sveobuhvatne bezbednosne funkcije i podešavanja koja možeš da prilagodiš."
+      },
+      {
+        "slug": "shared-access",
+        "summary": "Zajednički pristup omogućava ti da drugoj osobi odobriš ograničen pristup svojim računima u Troškovniku -- idealno za supružnike, članove porodice, računovođe ili knjigovođe kojima treba da vide (i po potrebi ažuriraju) "
+      },
+      {
+        "slug": "emergency-access",
+        "summary": "Pristup u hitnim slučajevima ti omogućava da odrediš jedan ili više kontakata od poverenja koji će automatski dobiti magični link za preuzimanje tvog naloga u Troškovniku ako se duže vreme ne prijaviš. Namenjen je slučaj"
+      },
+      {
+        "slug": "backup-and-restore",
+        "summary": "Troškovnik ima potpun sistem rezervnih kopija i vraćanja koji štiti tvoje finansijske podatke. Možeš da preuzmeš rezervnu kopiju kad god želiš, da vratiš podatke iz bilo koje datoteke rezervne kopije, da napraviš i vrati"
+      }
+    ]
+  }
+]

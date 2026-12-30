@@ -111,7 +111,7 @@ describe('AiReviewInbox', () => {
     expect(screen.getByText(/MCP client such as the relay agent/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/email-receipts#reviewing-and-approving-proposals',
+      'https://www.troskovnik.local/docs/email-receipts#reviewing-and-approving-proposals',
     );
   });
 

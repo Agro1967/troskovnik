@@ -110,7 +110,7 @@ describe('LoginPage', () => {
     render(<LoginPage />);
 
     await waitFor(() => {
-      expect(screen.getByText('Sign in to Monize')).toBeInTheDocument();
+      expect(screen.getByText('Sign in to Troškovnik')).toBeInTheDocument();
     });
   });
 
@@ -410,12 +410,12 @@ describe('LoginPage', () => {
   describe('the remembered sign-in email', () => {
     const user = { id: 'u1', email: 'test@example.com', role: 'user', mustChangePassword: false };
     const asDesktopApp = () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.2.3' };
+      window.__TROSKOVNIK_SHELL__ = { kind: 'electron', version: '1.2.3' };
     };
     const kept = () => window.localStorage.getItem(REMEMBERED_SIGN_IN_EMAIL_KEY);
 
     afterEach(() => {
-      delete window.__MONIZE_SHELL__;
+      delete window.__TROSKOVNIK_SHELL__;
     });
 
     /** Fills the form, leaves the box as `keep`, and submits. */
@@ -585,7 +585,7 @@ describe('LoginPage', () => {
     // Wait for demo credentials to be pre-filled by the useEffect
     await waitFor(() => {
       const emailInput = screen.getByLabelText(/email/i) as HTMLInputElement;
-      expect(emailInput.value).toBe('demo@monize.com');
+      expect(emailInput.value).toBe('demo@troskovnik.com');
     });
 
     await act(async () => {

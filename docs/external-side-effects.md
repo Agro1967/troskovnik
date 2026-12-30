@@ -100,7 +100,7 @@ safety comes from a deterministic `operationId` per (receipt, part), answered by
 `uq_attachments_upload_request`, and its refusal (the request no longer applied
 on that transaction) is the `precondition` run under the parent lock, so a
 refused write has stored no byte. The bytes come from re-reading the message in
-the mailbox, never from a copy Monize keeps, so the feature adds no object store
+the mailbox, never from a copy Troškovnik keeps, so the feature adds no object store
 and nothing to the gap register.
 
 **Database provider.** `save` opens `withScopedDb`, which joins the ambient
@@ -389,7 +389,7 @@ in it:
 
 ### The desktop app's copies in a chosen folder
 
-Monize for Windows and macOS copies finished automatic backups to a folder the
+Troškovnik for Windows and macOS copies finished automatic backups to a folder the
 person chose, often one a cloud program syncs (`desktop/src/backup/`). The
 shell does it, not the server, and INV-BACKUP-002 and INV-BACKUP-003 hold for
 it by their own means: `copyBackups` takes only `.mzbe` files, and only ones

@@ -4,13 +4,13 @@
  * `backup-preload.spec.ts` holds the copies equal.
  */
 export const BACKUP_CHANNELS = {
-  view: "monize-backup:view",
-  chooseFolder: "monize-backup:choose-folder",
-  removeFolder: "monize-backup:remove-folder",
-  save: "monize-backup:save",
-  backUpNow: "monize-backup:back-up-now",
-  openFolder: "monize-backup:open-folder",
-  later: "monize-backup:later",
-  never: "monize-backup:never",
-  changed: "monize-backup:changed",
+  view: "troskovnik-backup:view",
+  chooseFolder: "troskovnik-backup:choose-folder",
+  removeFolder: "troskovnik-backup:remove-folder",
+  save: "troskovnik-backup:save",
+  backUpNow: "troskovnik-backup:back-up-now",
+  openFolder: "troskovnik-backup:open-folder",
+  later: "troskovnik-backup:later",
+  never: "troskovnik-backup:never",
+  changed: "troskovnik-backup:changed",
 } as const;

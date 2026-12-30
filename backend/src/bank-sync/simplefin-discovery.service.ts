@@ -350,7 +350,7 @@ export class SimplefinDiscoveryService {
           await connections.save(old);
         }
       }
-      // What SimpleFIN said about no institution Monize has a row for.
+      // What SimpleFIN said about no institution Troškovnik has a row for.
       const listedIds = new Set(set.connections.map((remote) => remote.id));
       const elsewhere = [
         ...scope.global,

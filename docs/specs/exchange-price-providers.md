@@ -1,6 +1,6 @@
 # Spec: London Stock Exchange and Deutsche Börse as price providers
 
-Status: implemented alongside this document (issue kenlasko/monize#1415,
+Status: implemented alongside this document (issue Agro1967/troskovnik#1415,
 `approved-to-build`).
 
 Related: `docs/backend/securities-and-providers.md` (INV-PRICE-001, the currency

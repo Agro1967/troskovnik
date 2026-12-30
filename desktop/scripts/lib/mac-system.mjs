@@ -101,7 +101,7 @@ export function isAlive(pid) {
   }
 }
 
-/** A browser's cookies, as far as signing in to Monize needs them. */
+/** A browser's cookies, as far as signing in to Troskovnik needs them. */
 export function createHttp(timeoutMs) {
   const cookies = new Map();
   return {

@@ -28,7 +28,7 @@
     "title": "Hilfe",
     "back": "Zurück",
     "forward": "Vor",
-    "openOnline": "Auf monize.net öffnen",
+    "openOnline": "Auf troskovnik.local öffnen",
     "pin": "Hilfebereich anheften, damit er beim Seitenwechsel geöffnet bleibt",
     "unpin": "Hilfebereich lösen",
     "expand": "Hilfebereich vergrößern",
@@ -44,15 +44,15 @@
     },
     "error": {
       "heading": "Die Hilfe konnte nicht geladen werden",
-      "body": "Die Anleitung wurde nicht geladen. Versuchen Sie es erneut oder lesen Sie diese Seite auf monize.net.",
+      "body": "Die Anleitung wurde nicht geladen. Versuchen Sie es erneut oder lesen Sie diese Seite auf troskovnik.local.",
       "retry": "Erneut versuchen"
     },
     "search": "Anleitung durchsuchen",
     "tour": {
       "prompt": "Diese Seite hat eine geführte Tour."
     },
-    "version": "Anleitung für Monize {version}",
-    "latestOnline": "Die neueste Anleitung ist auf monize.net"
+    "version": "Anleitung für Troškovnik {version}",
+    "latestOnline": "Die neueste Anleitung ist auf troskovnik.local"
   },
   "search": {
     "title": "Anleitung durchsuchen",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Screenshot",
-    "viewScreenshot": "Screenshot auf monize.net ansehen",
+    "viewScreenshot": "Screenshot auf troskovnik.local ansehen",
     "callout": {
       "note": "Hinweis",
       "tip": "Tipp",

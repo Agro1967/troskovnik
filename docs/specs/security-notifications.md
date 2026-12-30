@@ -1,13 +1,13 @@
 # Spec: security notifications
 
-Status: implements upstream issue kenlasko/monize#2179. Related:
+Status: implements upstream issue Agro1967/troskovnik#2179. Related:
 `notification-preferences.md` (the delivery matrix), `ai-review-notifications.md`
 (the dedupe-key pattern), INV-NOTIFY-001 (the write door,
 `NotificationDispatchService.notify`).
 
 ## 1. Purpose
 
-Monize sent no notice when a new OAuth client got access to an account, or when
+Troškovnik sent no notice when a new OAuth client got access to an account, or when
 an MCP credential answered the AI chat relay for the first time. A person could
 not learn that somebody new could reach the account. Both events now write a
 Notification Center row through the existing dispatch seam (bell, immediate
@@ -62,7 +62,7 @@ request had none; the copy then says "an unknown address".
 
 The client name is chosen by whoever registered the client, so the notice
 leads with the destination, the one fact the server can vouch for: the title
-names no client ("New app connected to your Monize account") and the message
+names no client ("New app connected to your Troškovnik account") and the message
 says the application calls itself that name and where its authorizations go.
 A row stored before `destination` existed keeps its original keys
 (`security.oauthTitle`, `security.oauthMessage`); the email copy and the bell

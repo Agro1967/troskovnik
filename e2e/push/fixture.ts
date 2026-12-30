@@ -39,11 +39,11 @@ type ShowState = { calls: number; title: string | null; tag: string | null };
 async function showState(worker: Worker): Promise<ShowState> {
   return worker.evaluate(() => {
     const scope = self as unknown as ServiceWorkerGlobalScope & {
-      __monizeShown?: ShowState;
+      __troskovnikShown?: ShowState;
     };
-    if (scope.__monizeShown === undefined) {
+    if (scope.__troskovnikShown === undefined) {
       const state: ShowState = { calls: 0, title: null, tag: null };
-      scope.__monizeShown = state;
+      scope.__troskovnikShown = state;
       const registration = scope.registration;
       const show = registration.showNotification.bind(registration);
       registration.showNotification = (title, options) =>
@@ -53,7 +53,7 @@ async function showState(worker: Worker): Promise<ShowState> {
           state.tag = options?.tag ?? null;
         });
     }
-    return { ...scope.__monizeShown };
+    return { ...scope.__troskovnikShown };
   });
 }
 

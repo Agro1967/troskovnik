@@ -12,7 +12,7 @@ touches:
 ---
 
 ## Decided
-- A canonical exchange (SECURITY_EXCHANGES) is priced from its own listing only if yahoo-finance.service.ts has it in four places: `getYahooSymbol` (code, Yahoo display name such as SES/KSE that older lookups stored, long names), `extractExchangeFromSymbol` (suffix -> canonical code), `getCurrencyFromExchange` (keyed by that code, case-sensitive) and `matchesExchange`. MSN needs `EXCHANGE_TO_MSN` (canonical code before its long name: `mapMsnExchangeToMonize` takes the first key), `currencyFromExchange` and `countryToCurrency`.
+- A canonical exchange (SECURITY_EXCHANGES) is priced from its own listing only if yahoo-finance.service.ts has it in four places: `getYahooSymbol` (code, Yahoo display name such as SES/KSE that older lookups stored, long names), `extractExchangeFromSymbol` (suffix -> canonical code), `getCurrencyFromExchange` (keyed by that code, case-sensitive) and `matchesExchange`. MSN needs `EXCHANGE_TO_MSN` (canonical code before its long name: `mapMsnExchangeToTroskovnik` takes the first key), `currencyFromExchange` and `countryToCurrency`.
 - yahoo-finance.service.spec.ts now iterates SECURITY_EXCHANGES (minus US venues and CRYPTO) and fails on any of the four Yahoo maps missing, so the next exchange added (TASE?) is caught there.
 - BSE/NSE share tickers (.BO/.NS): only the exchange picks the suffix.
 

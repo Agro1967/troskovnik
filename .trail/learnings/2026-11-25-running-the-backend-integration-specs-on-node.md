@@ -9,7 +9,7 @@ touches:
 ---
 
 ## Decided
-- The worker has Docker, so a touched integration spec can be run locally: start `mirror.gcr.io/library/postgres:18-alpine` with `POSTGRES_DB=monize_test`, `POSTGRES_USER=monize_test`, `POSTGRES_PASSWORD=test_password` on a spare port (55432), then from `backend/` run `npx jest --config ./test/jest-integration.json --runInBand <spec name patterns>` with `DATABASE_HOST=localhost DATABASE_PORT=55432 DATABASE_NAME=monize_test DATABASE_USER=monize_test DATABASE_PASSWORD=test_password NODE_ENV=test TZ=UTC` and the CI placeholder `JWT_SECRET` from `.github/workflows/ci.yml`. Three specs took about 90 seconds. Remove the container afterwards.
+- The worker has Docker, so a touched integration spec can be run locally: start `mirror.gcr.io/library/postgres:18-alpine` with `POSTGRES_DB=troskovnik_test`, `POSTGRES_USER=troskovnik_test`, `POSTGRES_PASSWORD=test_password` on a spare port (55432), then from `backend/` run `npx jest --config ./test/jest-integration.json --runInBand <spec name patterns>` with `DATABASE_HOST=localhost DATABASE_PORT=55432 DATABASE_NAME=troskovnik_test DATABASE_USER=troskovnik_test DATABASE_PASSWORD=test_password NODE_ENV=test TZ=UTC` and the CI placeholder `JWT_SECRET` from `.github/workflows/ci.yml`. Three specs took about 90 seconds. Remove the container afterwards.
 - A resumed run on issue 2390 changed no code: the earlier run's four commits passed eslint on the changed files, both type-checks, `test:changed` (85/85), migration lint, the prefix check and the three touched integration specs.
 ## Tried and ruled out
 - Assuming the worker cannot run integration specs (an older memory said there is no database): true for a preinstalled database, not for one started in Docker.

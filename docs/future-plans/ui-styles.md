@@ -2,7 +2,7 @@
 
 > Companion task list: [`ui-styles-tasks.md`](./ui-styles-tasks.md).
 
-Status: **built; one ongoing task.** Phases 1 and 2 merged in PR #2303 (a55bf8505, 2026-11-21). Phase 3, the Money style (section 4.4), was added on `feat/ui-style-money`. What remains is UIS-10, moving the hand-rolled tables onto `TABLE_CLASS` (section 4.3), and open question 1. The source designs are the "Monize UI directions" canvas: its *Ledger* page became **Folio**, its *Contemporary* page became **Pebble**. The two styles were first built as `classic` and `modern` and renamed to `folio` and `pebble` on 2026-11-21 (the mockup file names keep the old word).
+Status: **built; one ongoing task.** Phases 1 and 2 merged in PR #2303 (a55bf8505, 2026-11-21). Phase 3, the Money style (section 4.4), was added on `feat/ui-style-money`. What remains is UIS-10, moving the hand-rolled tables onto `TABLE_CLASS` (section 4.3), and open question 1. The source designs are the "Troškovnik UI directions" canvas: its *Ledger* page became **Folio**, its *Contemporary* page became **Pebble**. The two styles were first built as `classic` and `modern` and renamed to `folio` and `pebble` on 2026-11-21 (the mockup file names keep the old word).
 
 ## 1. Goal
 
@@ -25,7 +25,7 @@ A style reaches components in this order of preference (the header of `frontend/
 |---|---|
 | Database | `user_preferences.ui_style VARCHAR(20) NOT NULL DEFAULT 'standard'` |
 | Backend | entity, DTO validation against the list, service patch, support-backup rule |
-| Frontend plumbing | `lib/ui-styles.ts` (the list), `ThemeContext` `uiStyle` / `setUiStyle`, `data-ui-style` on `<html>`, the `monize-ui-style` cookie, the server-stamped attribute in `layout.tsx`, `PreferencesLoader` sync, `UiStyleSelector` in Preferences |
+| Frontend plumbing | `lib/ui-styles.ts` (the list), `ThemeContext` `uiStyle` / `setUiStyle`, `data-ui-style` on `<html>`, the `troskovnik-ui-style` cookie, the server-stamped attribute in `layout.tsx`, `PreferencesLoader` sync, `UiStyleSelector` in Preferences |
 | Styling | `app/ui-styles.css`, `app/ui-style-fonts.ts` (Bodoni Moda, IBM Plex Sans/Mono, Bricolage Grotesque, Instrument Sans; self-hosted by next/font, `preload: false` so Standard downloads none of them), tokens and markers on the primitives above |
 
 Folio: serif display headings, Plex body with tabular figures, 2-4px corners, flat hairline cards, registers ruled top and bottom in ink with an accent-tinted band on every other row, the active section underlined in the menu.
@@ -55,7 +55,7 @@ A screen whose structure differs by style keeps ONE owner component that compute
 | Entry | `EntrySlip.dc.html`: the transaction form as a ruled slip | `ModernQuickAdd.dc.html`: the existing quick add, restyled | `TransactionForm` dialog, `quick-add/*` |
 | Vocabulary | `Vocabulary.dc.html`: figures, marks and meters | (the same pieces in Pebble dress) | `Badge`, status marks, progress meters |
 
-The mockups live in the "Monize UI directions" canvas (`project/*.dc.html`).
+The mockups live in the "Troškovnik UI directions" canvas (`project/*.dc.html`).
 
 ### 4.3 Coverage still to widen
 
@@ -63,7 +63,7 @@ About 140 `<table>` elements do not use `TABLE_CLASS` / `TH_CLASS` and miss the 
 
 ## 4.4 Phase 3: the Money style
 
-Discussion #2946 asked for a Microsoft Money look as an optional fourth style; the source design is the "Monize MS Money style" canvas. What it adds, and where:
+Discussion #2946 asked for a Microsoft Money look as an optional fourth style; the source design is the "Troškovnik MS Money style" canvas. What it adds, and where:
 
 - **Palette.** `moneyblue`, labelled **MS Money**, is Money's companion (`UI_STYLE_COMPANION_PALETTE`); the older parchment-and-green palette keeps its stored id `msmoney` but is labelled **Greenback**, since the stored id is in users' preferences and a rename would need a data migration.
 - **Shell.** `HEADER_HISTORY_VARIANTS` (Back and Forward) and `HEADER_HOME_TAB_VARIANTS` (a Home tab) in `components/layout/variants/header-controls.tsx`; `SHELL_RAIL_VARIANTS` (Common tasks: the page's own new actions from `useMobileAddActionStore`, the command palette, Reconcile, Import; then Related reports, the built-in reports `lib/money-related-reports.ts` maps the page to, where Reports is one of the reader's pages; then Related settings, the Tools pages and Settings sections `lib/money-related-settings.ts` maps the page to, each where the reader can reach it; then the page's help) in `components/layout/variants/money-shell.tsx`, rendered by `SwipeShell` inside the page wrapper so a style switch never remounts the page. The Money register has Microsoft Money's fixed columns: `TransactionList` draws no Columns menu and no header "Hide column" in the Money register and applies no hidden set there (a phone and the FX columns draw the standard table, and keep both) (the menu being the only way back), leaving the reader's set for the other styles. The rail appears from `xl`; below it Money keeps every style's menus. `SHELL_STRIP_VARIANTS` draws a strip under the tabs on a Tools page only, listing the Tools menu as the reader can reach it. A strip of every section's pages was built first and narrowed to Tools at the maintainer's request (2026-12-20): the other sections' pages are reached by the rail's tasks and related settings.

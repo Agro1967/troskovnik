@@ -34,7 +34,7 @@ Keeping "revealed" as local state in each HeroHeadline (the #3195 design): the n
 An entry stored before `hidden` existed rehydrates as hidden when its maskHeadline was on.
 ToggleSwitch puts its label only in aria-label; a settings switch needs visible text beside it (here a <label> wrapping the switch and a span, so a tap on the text flips it).
 
-In the code: frontend/src/store/heroMaskStore.ts (key monize-hero-mask), frontend/src/components/dashboard/hero-parts.tsx (HeroHeadline), DashboardHero.tsx (startVisit), DashboardHeroSettingsModal.tsx (HeroSwitch).
+In the code: frontend/src/store/heroMaskStore.ts (key troskovnik-hero-mask), frontend/src/components/dashboard/hero-parts.tsx (HeroHeadline), DashboardHero.tsx (startVisit), DashboardHeroSettingsModal.tsx (HeroSwitch).
 Find which pictures a screen appears in by grepping e2e/docs-screenshots for the component's test id or the page's spec, and retake both the .png and .light.png.
 
 In the code: e2e/docs-screenshots/dashboard.spec.ts (dashboard-header, dashboard-hero-portfolio); run in the pinned Playwright image with `npx playwright test --config playwright.docs.config.ts --project=dark --project=light docs-screenshots/dashboard.spec.ts -g "dashboard-header|dashboard-hero-portfolio"`; backend override NODE_OPTIONS=--max-old-space-size=4096; oxipng afterwards, then `npm run docs:build` in frontend/.

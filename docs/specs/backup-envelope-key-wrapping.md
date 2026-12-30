@@ -83,7 +83,7 @@ v3 (framed, key-wrapped)
 
 The frames are the v2 STREAM construction unchanged (per-frame tag, nonce
 `prefix || counter || finalFlag`, the whole header as AAD). The frame key is
-`HKDF-SHA256(dataKey, keySalt, "monize-backup-v3-file-key")`, so the same data
+`HKDF-SHA256(dataKey, keySalt, "troskovnik-backup-v3-file-key")`, so the same data
 key used for many files never meets the same GCM nonce twice. The wrap is
 sealed with the first six header bytes (magic, version, kdf) as its AAD.
 

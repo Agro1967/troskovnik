@@ -116,7 +116,7 @@ export function bootHarness(
   const supervisor = createBootSupervisor({
     postgres,
     launch: createChildLauncher({
-      execPath: "/opt/monize/Monize",
+      execPath: "/opt/troskovnik/Troškovnik",
       ...FAKE_PARENT_WATCH_DEPS,
       logger,
       spawn: spawner.spawn,

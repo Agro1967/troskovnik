@@ -11,7 +11,7 @@ const MANIFEST: HelpManifest = {
   version: '1.2.3',
   available: true,
   pages: [
-    { slug: 'index', title: 'Monize Documentation', summary: '', group: '' },
+    { slug: 'index', title: 'Troškovnik Documentation', summary: '', group: '' },
     { slug: 'budgets', title: 'Budgets', summary: 'Plan.', group: 'Core features' },
   ],
 };
@@ -22,7 +22,7 @@ const PAGE: HelpPage = {
   group: 'Core features',
   markdown: '# Budgets\n',
   toc: [{ depth: 2, id: 'overview', heading: 'Overview' }],
-  onlineUrl: 'https://www.monize.net/docs/budgets',
+  onlineUrl: 'https://www.troskovnik.local/docs/budgets',
   images: {},
 };
 
@@ -36,14 +36,14 @@ describe('helpApi', () => {
     vi.mocked(apiClient.get).mockResolvedValue({ data: MANIFEST });
 
     await expect(helpApi.getManifest()).resolves.toEqual(MANIFEST);
-    expect(apiClient.get).toHaveBeenCalledWith('/help');
+    expect(apiClient.get).toHaveBeenCalledWith('/help', undefined);
   });
 
   it('reads a page from GET /help/pages/:slug', async () => {
     vi.mocked(apiClient.get).mockResolvedValue({ data: PAGE });
 
     await expect(helpApi.getPage('budgets')).resolves.toEqual(PAGE);
-    expect(apiClient.get).toHaveBeenCalledWith('/help/pages/budgets');
+    expect(apiClient.get).toHaveBeenCalledWith('/help/pages/budgets', undefined);
   });
 
   it('encodes the slug so it cannot add a path segment', async () => {
@@ -51,7 +51,7 @@ describe('helpApi', () => {
 
     await helpApi.getPage('../etc');
 
-    expect(apiClient.get).toHaveBeenCalledWith('/help/pages/..%2Fetc');
+    expect(apiClient.get).toHaveBeenCalledWith('/help/pages/..%2Fetc', undefined);
   });
 
   it('shares one request between concurrent callers', async () => {
@@ -86,6 +86,24 @@ describe('helpApi', () => {
     await helpApi.getPage('accounts');
 
     expect(apiClient.get).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ['/help', (lang?: 'sr-Latn' | 'sr-Cyrl') => helpApi.getManifest(lang)],
+    ['/help/pages/budgets', (lang?: 'sr-Latn' | 'sr-Cyrl') => helpApi.getPage('budgets', lang)],
+  ] as const)('caches %s separately for each script and for English', async (path, read) => {
+    vi.mocked(apiClient.get)
+      .mockResolvedValueOnce({ data: { language: 'sr-Latn' } })
+      .mockResolvedValueOnce({ data: { language: 'sr-Cyrl' } })
+      .mockResolvedValueOnce({ data: { language: 'en' } });
+
+    await expect(read('sr-Latn')).resolves.toEqual({ language: 'sr-Latn' });
+    await expect(read('sr-Cyrl')).resolves.toEqual({ language: 'sr-Cyrl' });
+    await expect(read()).resolves.toEqual({ language: 'en' });
+    await expect(read('sr-Latn')).resolves.toEqual({ language: 'sr-Latn' });
+    expect(apiClient.get).toHaveBeenCalledWith(path, { params: { lang: 'sr-Latn' } });
+    expect(apiClient.get).toHaveBeenCalledWith(path, { params: { lang: 'sr-Cyrl' } });
+    expect(apiClient.get).toHaveBeenCalledTimes(3);
   });
 
   it('propagates a failure to every waiting caller and does not cache it', async () => {
@@ -132,13 +150,13 @@ describe('helpApi', () => {
       });
     });
 
-    it('passes context and limit when given', async () => {
+    it('passes context, limit and language when given', async () => {
       vi.mocked(apiClient.get).mockResolvedValue({ data: ANSWER });
 
-      await helpApi.search('budgets', { context: 'dashboard', limit: 5 });
+      await helpApi.search('буџет', { context: 'dashboard', limit: 5, lang: 'sr-Cyrl' });
 
       expect(apiClient.get).toHaveBeenCalledWith('/help/search', {
-        params: { q: 'budgets', context: 'dashboard', limit: 5 },
+        params: { q: 'буџет', context: 'dashboard', limit: 5, lang: 'sr-Cyrl' },
       });
     });
 

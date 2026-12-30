@@ -48,8 +48,8 @@ export interface AppPaths {
   readonly data: DataPaths;
 }
 
-export const DATA_DIR_ENV = "MONIZE_DATA_DIR";
-const APP_DIR_NAME = "Monize";
+export const DATA_DIR_ENV = "TROSKOVNIK_DATA_DIR";
+const APP_DIR_NAME = "Troskovnik";
 
 export class AppPathsError extends Error {
   constructor(message: string) {
@@ -75,7 +75,7 @@ export function resolveResourcesDir(input: AppPathsInput): string {
     : path.join(input.desktopRoot, "staging");
 }
 
-/** The override, normalised; undefined when `MONIZE_DATA_DIR` is not set. */
+/** The override, normalised; undefined when `TROSKOVNIK_DATA_DIR` is not set. */
 export function dataDirOverride(input: AppPathsInput): string | undefined {
   const path = pathFor(input.platform);
   const override = nonEmpty(input.env[DATA_DIR_ENV]);
@@ -91,9 +91,9 @@ export function dataDirOverride(input: AppPathsInput): string | undefined {
 }
 
 /**
- * Where the data lives when nothing says otherwise: `%LOCALAPPDATA%\Monize`
- * on Windows, `~/Library/Application Support/Monize` on macOS, else
- * `$XDG_DATA_HOME/Monize` or `~/.local/share/Monize` so the package can be
+ * Where the data lives when nothing says otherwise: `%LOCALAPPDATA%\Troškovnik`
+ * on Windows, `~/Library/Application Support/Troškovnik` on macOS, else
+ * `$XDG_DATA_HOME/Troškovnik` or `~/.local/share/Troškovnik` so the package can be
  * exercised on Linux. A relative `XDG_DATA_HOME` is ignored,
  * as the XDG specification says. The installer knows this folder, and the
  * data-folder pointer sits beside it.
@@ -105,7 +105,7 @@ export function resolveDefaultDataDir(input: AppPathsInput): string {
     if (localAppData === undefined || !path.isAbsolute(localAppData)) {
       throw new AppPathsError(
         "LOCALAPPDATA is not set to an absolute path, so there is nowhere to " +
-          `keep Monize's data. Set ${DATA_DIR_ENV} to choose a folder.`,
+          `keep Troškovnik's data. Set ${DATA_DIR_ENV} to choose a folder.`,
       );
     }
     return path.join(localAppData, APP_DIR_NAME);
@@ -128,7 +128,7 @@ export function resolveDefaultDataDir(input: AppPathsInput): string {
 /**
  * The data directory and the rule that chose it, in this order:
  *
- * 1. `MONIZE_DATA_DIR`. One launch's explicit choice (development, the smoke
+ * 1. `TROSKOVNIK_DATA_DIR`. One launch's explicit choice (development, the smoke
  *    tests), so nothing recorded on the machine may redirect it. A relative
  *    value is refused rather than resolved against the working directory.
  * 2. The data-folder pointer, written by "Move data folder".

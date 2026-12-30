@@ -1,6 +1,6 @@
 # Spec: bank sync (Open Banking / PSD2 via Enable Banking)
 
-Status: **approved to build.** Scope from discussion kenlasko/monize#1326
+Status: **approved to build.** Scope from discussion Agro1967/troskovnik#1326
 ("Open Banking / PSD2 Integration via Enable Banking", label
 `approved-to-build`, maintainer reply 2026-09-08: "I'm in favour of adding
 it. People can choose to use it or not."). The product decisions below
@@ -21,11 +21,11 @@ the cut-off date this spec implements for its own source),
 
 ## 1. What this adds
 
-A user connects Monize to a bank through a regulated aggregator (an AISP).
+A user connects Troškovnik to a bank through a regulated aggregator (an AISP).
 The first provider is Enable Banking. After the user authorizes access at
-their bank, Monize reads the list of bank accounts, the user maps each bank
-account to one Monize account, and Monize imports the **booked** transactions
-of that bank account into the Monize account: on request ("Sync now") and once
+their bank, Troškovnik reads the list of bank accounts, the user maps each bank
+account to one Troškovnik account, and Troškovnik imports the **booked** transactions
+of that bank account into the Troškovnik account: on request ("Sync now") and once
 a day.
 
 The feature is a generic *bank sync provider* concept. Enable Banking is the
@@ -41,20 +41,20 @@ in [`bank-sync-notifications.md`](./bank-sync-notifications.md).
 
 | Term | Meaning |
 |---|---|
-| Provider | An aggregator Monize talks to (`enable_banking`). |
+| Provider | An aggregator Troškovnik talks to (`enable_banking`). |
 | Credentials | The provider application a user registered: an application id and an RSA private key (PEM). One row per user and provider. |
 | Institution | A bank the provider can connect to (Enable Banking: an ASPSP, identified by name and country). |
 | Connection | One authorization of one user at one institution. It carries the provider session and its consent expiry. |
-| Bank account | One account the connection can read. It is mapped to at most one Monize account. |
-| Ledger row | One row of `bank_sync_imported_transactions`: "this provider transaction was imported into this Monize account". |
+| Bank account | One account the connection can read. It is mapped to at most one Troškovnik account. |
+| Ledger row | One row of `bank_sync_imported_transactions`: "this provider transaction was imported into this Troškovnik account". |
 | Cut-off date | `sync_from_date`: rows booked before it are never imported. |
 
 ## 3. Invariants
 
 ```text
-INV-BANKSYNC-001  A bank transaction is imported into a Monize account at most once.
+INV-BANKSYNC-001  A bank transaction is imported into a Troškovnik account at most once.
 INV-BANKSYNC-002  A provider private key never leaves the server.
-INV-BANKSYNC-003  A synced row is written in the Monize account's currency or not at all.
+INV-BANKSYNC-003  A synced row is written in the Troškovnik account's currency or not at all.
 ```
 
 Full entries are in `docs/system-invariants.md`. The mechanisms:
@@ -69,14 +69,14 @@ Full entries are in `docs/system-invariants.md`. The mechanisms:
   nothing is a duplicate and nothing else is written for it. Two concurrent syncs of the
   same account therefore converge (the second insert waits on the first one's
   index entry and returns nothing once it commits). The ledger is keyed on the
-  **Monize** account, not the connection, so disconnecting and reconnecting a
+  **Troškovnik** account, not the connection, so disconnecting and reconnecting a
   bank does not re-import the history.
 - **002**: the key is encrypted with `EncryptionService` (AES-256-GCM) into
   `bank_sync_credentials.private_key_enc`. No response type has a field for it;
   the view carries `privateKeySet: boolean`. The column is not named
   `api_key_enc`, so the backup key transport does not pick it up, and the table
   is excluded from the backup.
-- **003**: the currency of a synced row is the Monize account's currency
+- **003**: the currency of a synced row is the Troškovnik account's currency
   (`assertTransactionCurrencyMatchesAccount`). A provider row whose currency
   differs from the account's is refused and counted (`currency_mismatch`), never
   converted and never written in the account's currency with the foreign
@@ -94,14 +94,14 @@ direct RLS policy, enabled in the same file.
 | `bank_sync_accounts` | `id`, `user_id`, `connection_id`, `external_account_id`, `identification_hash`, `display_name`, `identifier_masked`, `account_identifier`, `cash_account_type`, `currency_code`, `account_id`, `sync_from_date`, `last_synced_at`, `last_success_at`, `last_sync_status`, `last_sync_error`, `last_imported_count`, `last_skipped_count`, `last_refused_count`, `bank_balance`, `bank_balance_currency`, `bank_balance_date` | `UNIQUE (connection_id, external_account_id)`; partial unique index on `account_id`; `CHECK (account_id IS NULL OR sync_from_date IS NOT NULL)`; `account_id` is `ON DELETE SET NULL`. |
 | `bank_sync_imported_transactions` | `id`, `user_id`, `account_id`, `external_key`, `transaction_id`, `booking_date`, `excluded_at`, `created_at` | `UNIQUE (account_id, external_key)`; `account_id` is `ON DELETE CASCADE`; `transaction_id` is `ON DELETE SET NULL`. |
 
-A deleted Monize transaction keeps its ledger row (with `transaction_id`
+A deleted Troškovnik transaction keeps its ledger row (with `transaction_id`
 NULL). A deleted row therefore stays deleted: the next sync does not bring it
 back. This is the intended behaviour, and the UI says so.
 
 `bank_balance` is `NUMERIC(24,8)`, the money columns' storage shape; bank sync links
 fiat accounts only, so every figure is written at four places
 (`BANK_SYNC_MONEY_DECIMALS`, `backend/src/bank-sync/bank-sync.constants.ts`). It is what the bank
-reported, shown beside the Monize balance for reconciliation. It never writes
+reported, shown beside the Troškovnik balance for reconciliation. It never writes
 `current_balance`.
 
 **Backup.** All four tables are in `INTENTIONALLY_EXCLUDED_TABLES`:
@@ -109,14 +109,14 @@ credentials and connections are secrets and sessions under this instance's
 key; bank accounts are re-created by a new connection. The ledger is excluded
 in the first release (task BS11 exports it). The consequence, and its guard: after a
 restore into a fresh instance the ledger is empty, so the link form defaults
-the cut-off date to the day after the newest transaction in the Monize
+the cut-off date to the day after the newest transaction in the Troškovnik
 account (section 7), and the form says that a date earlier than the newest
 transaction in the account may import rows that are already there.
 
 ## 5. Authorization flow
 
 ```text
-user            Monize API                     provider            bank
+user            Troškovnik API                     provider            bank
  |  connect(bank) |                               |                  |
  |--------------->| row: pending, state hash      |                  |
  |                |------ start authorization --->|                  |
@@ -164,7 +164,7 @@ user            Monize API                     provider            bank
   are added unmapped.
 - **Network access.** The redirect is a browser redirect: the bank sends the
   user's browser to the redirect URL, and the frontend posts `code` and
-  `state` to the backend. No Enable Banking server connects to Monize, so the
+  `state` to the backend. No Enable Banking server connects to Troškovnik, so the
   instance needs no inbound rule, no public address and no allowlist of
   provider IP addresses; the redirect URL only has to open in the browser the
   user authorizes with. The backend needs outbound HTTPS to
@@ -173,7 +173,7 @@ user            Monize API                     provider            bank
   operator who adds an egress policy allows that host. The provider can
   still refuse the address the backend calls from: it answers
   `UNAUTHORIZED_IP` ("Used IP address is not authorized to access the
-  resource"), which Monize reports as `ip_not_allowed`. The published
+  resource"), which Troškovnik reports as `ip_not_allowed`. The published
   documentation does not describe an application-level IP restriction, so
   the repair is to ask Enable Banking support.
 - **Disconnect.** Deletes the connection (and its bank accounts, by cascade)
@@ -181,18 +181,18 @@ user            Monize API                     provider            bank
   call is logged and does not block the local delete: the consent expires at
   the bank by itself.
 
-## 5a. Matching and creating Monize accounts
+## 5a. Matching and creating Troškovnik accounts
 
 The provider returns each bank account's full identifier (IBAN, else the
 BBAN or another scheme), its currency and its cash account type (`CACC`,
-`CARD`, `SVGS`, ...). Monize stores the identifier in
+`CARD`, `SVGS`, ...). Troškovnik stores the identifier in
 `bank_sync_accounts.account_identifier`, normalized (spaces and dashes
 removed, upper case), and the type in `cash_account_type`. The identifier has
-the same sensitivity as `accounts.account_number`, which Monize already
+the same sensitivity as `accounts.account_number`, which Troškovnik already
 stores; `identifier_masked` stays the value shown in lists.
 
 **Automatic link.** After a callback or a re-authorization, every unlinked
-bank account with an identifier is compared with the user's own Monize
+bank account with an identifier is compared with the user's own Troškovnik
 accounts that are open, not investment brokerage, not linked to another bank
 account and in the same currency (or the bank account's currency is
 unknown). An account number matches when, normalized the same way, it equals
@@ -209,12 +209,12 @@ from the provider first (`GET /accounts/{uid}/details`, outside any
 transaction), stores the identifier, then matches. Both the callback and this
 route answer `{ connection, linked: [{ bankAccountId, accountId }],
 suggestions: [{ bankAccountId, accountIds }] }`; two bank accounts that would
-take the same Monize account both become suggestions. The account view
+take the same Troškovnik account both become suggestions. The account view
 returns `accountIdentifier` to its owner (the accounts API already returns
 `account_number`), so the new-account form can prefill it.
 
 **Create from the bank account.** The account picker offers "Create a new
-account". It opens Monize's own account form, prefilled from the bank
+account". It opens Troškovnik's own account form, prefilled from the bank
 account: the name (the bank's account label, else the masked identifier), the
 currency, the account number (the identifier) and the type (`CARD` a credit
 card, `SVGS` a savings account, `LOAN` a loan, otherwise a chequing account).
@@ -236,7 +236,7 @@ refusals. Truth table (the first matching line wins):
 | date after today (server date) + 1 day | refused `future_date` |
 | amount not matching `^\d{1,16}(\.\d{1,8})?$` after trimming | refused `invalid_amount` |
 | direction neither credit nor debit | refused `unknown_direction` |
-| currency differs from the Monize account's | refused `currency_mismatch` |
+| currency differs from the Troškovnik account's | refused `currency_mismatch` |
 | otherwise | planned |
 
 For a planned row:
@@ -307,7 +307,7 @@ Default cut-off when a bank account is linked (`readLinkDefaults`, also
 served to the link dialog by `GET /bank-sync/accounts/:id/link-defaults` as
 `{ newestTransactionDate, defaultSyncFromDate }`, so the dialog and the link
 use one definition): the day after the newest
-non-VOID transaction in the Monize account, or today minus 89 days for an
+non-VOID transaction in the Troškovnik account, or today minus 89 days for an
 empty account (one day inside the 90 days many banks serve after the first
 hour of a consent; Enable Banking FAQ). The user may choose another date.
 
@@ -333,10 +333,10 @@ Steps:
 4. **Plan** with `planBankImport` (section 6).
 5. **Write**, one `withScopedDb` transaction:
    - lock the `bank_sync_accounts` row `FOR UPDATE` and re-check it is still
-     linked to the same Monize account with the same cut-off date (a re-link or
+     linked to the same Troškovnik account with the same cut-off date (a re-link or
      a new cut-off during the fetch refuses the whole write with 409: nothing
      is written and `last_success_at` does not move);
-   - lock the Monize account for a balance write, re-read it, refuse when it is
+   - lock the Troškovnik account for a balance write, re-read it, refuse when it is
      closed, is an investment brokerage account, or its currency changed since
      the rows were planned;
    - load the `import` rules once;
@@ -397,7 +397,7 @@ answers one row per provider row:
 | `transactionDate`, `amount`, `currencyCode`, `payeeText`, `description`, `referenceNumber` | as the planner produced them |
 | `payeeName`, `categoryName`, `tagNames` | what the payee lookup and the `import` rules would give (`previewForRow`), with the default category of a payee the rules chose, as the write gives it |
 
-and a summary: the counts per outcome, the Monize account's current balance,
+and a summary: the counts per outcome, the Troškovnik account's current balance,
 the balance after the import (current balance plus the sum of the `new` rows,
 in scaled integers), and the bank's reported balance with the difference when
 both are known and in the same currency. The answer also carries
@@ -410,7 +410,7 @@ refuses with 409 when the fingerprint differs ("the bank's data changed since
 the preview; preview again"), so what is written is exactly what was shown.
 
 **When the preview is shown.** A bank account needs its preview while it is
-linked and `last_success_at` is NULL: after it is linked, or after its Monize
+linked and `last_success_at` is NULL: after it is linked, or after its Troškovnik
 account or cut-off date changed (the link clears `last_success_at`); and while
 `held_duplicate_count` is above zero: the last write held possible duplicates
 back for a decision ([`import-duplicate-review.md`](./import-duplicate-review.md)
@@ -446,11 +446,11 @@ key (section 6) and a changed description would re-import rows:
   upper-case hyphenated code (`^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$`, for example
   `CARD-PAYMENT`, `TRANSFER-IN`, `MOBILE-PAYMENT-POS-NO-CARD-TX-CODE`).
 
-Monize has no transaction type column; its only structural type is the
+Troškovnik has no transaction type column; its only structural type is the
 transfer. So:
 
 - a transfer between two of the user's own synced accounts becoming a
-  Monize transfer stays task BS14 (it needs both legs matched);
+  Troškovnik transfer stays task BS14 (it needs both legs matched);
 - every other operation type becomes a **tag**, when the connection's
   `tag_operation_type` setting is on (default on). The label comes from the
   **source profile** chosen by the connection's provider, country and
@@ -546,7 +546,7 @@ at 05:17 UTC when they never chose one. `daily-sync-schedule.ts` is the one
 place that turns the setting into an instant; the cron, `GET` and
 `PUT /bank-sync/schedule` all read it.
 
-**A missed sync is caught up (issue #3207).** Monize for Windows is not a
+**A missed sync is caught up (issue #3207).** Troškovnik for Windows is not a
 server that is always on, so the job does not depend on the process being up at
 the chosen minute. `BankSyncCronService` looks every five minutes
 (`2-59/5 * * * *`, UTC) and once 60 seconds after a start, and syncs a user
@@ -588,7 +588,7 @@ does sync again tonight.
 
 Three limits, all accepted. A chosen time runs once per local **date**: someone
 who travels west and meets the same date and time again is not synced twice. And
-the claim is one per run, not per account: a run cut off part-way (Monize closed
+the claim is one per run, not per account: a run cut off part-way (Troškovnik closed
 within its few seconds) leaves the accounts it had not reached until the next
 occurrence or a sync by hand, and that sync's window still covers them. And
 changing the time and back while a sync is owed loses that sync in one case:
@@ -641,7 +641,7 @@ currency.
   is then checked on its own (section 6).
 - A balance the provider did not return is `null` and shown as "not reported
   by the bank", never `0`.
-- The Monize-versus-bank difference is shown only when both balances are known
+- The Troskovnik-versus-bank difference is shown only when both balances are known
   and in the same currency.
 - A provider that did not answer is reported as unavailable (the breaker in
   `ProviderHealthService`), never as "no new transactions".

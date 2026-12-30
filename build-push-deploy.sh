@@ -1,13 +1,13 @@
 #!/bin/sh
-# This script builds and deploys the Monize backend and frontend to my private Kubernetes registry
-# then restarts the Monize workloads to use the new images.
+# This script builds and deploys the Troskovnik backend and frontend to my private Kubernetes registry
+# then restarts the Troskovnik workloads to use the new images.
 # Usage: ./build-push-deploy.sh [backend|frontend]...   (default: both)
 # THIS IS NOT INTENDED FOR PUBLIC USE. DO NOT USE THIS AS A TEMPLATE FOR YOUR OWN PROJECTS.
 
 set -e
 
-REGISTRY=registry.laskonet.com/monize
-NAMESPACE=monize
+REGISTRY=registry.laskonet.com/troskovnik
+NAMESPACE=troskovnik
 
 usage() {
 	echo "Usage: $0 [backend|frontend]...   (default: both)" >&2
@@ -55,14 +55,14 @@ for component in $COMPONENTS; do
 done
 
 for component in $COMPONENTS; do
-	workload=monize-$component
+	workload=troskovnik-$component
 	kind=$(workload_kind "$workload")
 	echo "Restarting $kind/$workload..."
 	kubectl rollout restart -n "$NAMESPACE" "$kind/$workload"
 done
 
 for component in $COMPONENTS; do
-	workload=monize-$component
+	workload=troskovnik-$component
 	kind=$(workload_kind "$workload")
 	echo "Waiting for $kind/$workload to roll out..."
 	kubectl rollout status -n "$NAMESPACE" "$kind/$workload" --timeout=5m

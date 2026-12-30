@@ -1,6 +1,6 @@
 apiVersion: v2
-name: monize
-description: Helm chart for the Monize personal finance application (backend + frontend)
+name: troskovnik
+description: Helm chart for the Troskovnik personal finance application (backend + frontend)
 type: application
 # version is the release version: the release job's version-bump commit sets
 # it alongside the package.json files. publish-chart packages with
@@ -10,12 +10,12 @@ type: application
 version: 1.24.3
 appVersion: "latest"
 kubeVersion: ">=1.27.0-0"
-home: https://github.com/kenlasko/monize
-icon: https://raw.githubusercontent.com/kenlasko/monize/main/frontend/public/icons/monize-logo.svg
+home: https://github.com/Agro1967/troskovnik
+icon: https://raw.githubusercontent.com/Agro1967/troskovnik/main/frontend/public/icons/troskovnik-logo.svg
 sources:
-  - https://github.com/kenlasko/monize
+  - https://github.com/Agro1967/troskovnik
 keywords:
-  - monize
+  - troskovnik
   - finance
   - budget
   - personal-finance
@@ -27,13 +27,13 @@ annotations:
   artifacthub.io/license: AGPL-3.0-only
   artifacthub.io/links: |
     - name: Documentation
-      url: https://github.com/kenlasko/monize/tree/main/helm
+      url: https://github.com/Agro1967/troskovnik/tree/main/helm
     - name: Issues
-      url: https://github.com/kenlasko/monize/issues
+      url: https://github.com/Agro1967/troskovnik/issues
   # The release job rewrites the ":latest" tags below to the release version
   # before packaging, so Artifact Hub scans the images this chart version pins.
   artifacthub.io/images: |
-    - name: monize-backend
-      image: ghcr.io/kenlasko/monize-backend:latest
-    - name: monize-frontend
-      image: ghcr.io/kenlasko/monize-frontend:latest
+    - name: troskovnik-backend
+      image: ghcr.io/agro1967/troskovnik-backend:latest
+    - name: troskovnik-frontend
+      image: ghcr.io/agro1967/troskovnik-frontend:latest

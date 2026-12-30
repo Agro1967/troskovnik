@@ -28,4 +28,4 @@ touches:
 ## Watch out
 - Adding a field to `CategorySpending` breaks six hand-built fixtures in budgets/*.spec.ts (tsc --noEmit covers src specs).
 - currency-detail.integration.spec.ts does a toEqual on the whole usage summary.
-- Integration DB: `docker run -p 55496:5432 -e POSTGRES_USER=monize_user -e POSTGRES_PASSWORD=monize_password mirror.gcr.io/library/postgres:18-alpine`, then `DATABASE_PORT=55496 npm run test:integration -- <pattern>`; node_modules is not installed in a fresh worktree (`npm ci`).
+- Integration DB: `docker run -p 55496:5432 -e POSTGRES_USER=troskovnik_user -e POSTGRES_PASSWORD=troskovnik_password mirror.gcr.io/library/postgres:18-alpine`, then `DATABASE_PORT=55496 npm run test:integration -- <pattern>`; node_modules is not installed in a fresh worktree (`npm ci`).

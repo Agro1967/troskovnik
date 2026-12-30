@@ -296,7 +296,7 @@ endpoint is added ([`pickup-orders.md`](./pickup-orders.md) section 8).
 | Situation | Shown |
 |---|---|
 | A step the emails skipped (in transit with no "ready to ship") | the step is drawn as passed, with no time |
-| A pickup order before its first pickup email, or ready for pickup with no email that says it was collected | see [`pickup-orders.md`](./pickup-orders.md) section 10; Monize never marks an order collected on its own |
+| A pickup order before its first pickup email, or ready for pickup with no email that says it was collected | see [`pickup-orders.md`](./pickup-orders.md) section 10; Troškovnik never marks an order collected on its own |
 | A delivery whose transaction's payee is unknown | the transaction's own payee name, else a dash |
 | An event whose email was deleted | the event and its time, with no "view email" link |
 | Status unreadable, a basis exists, AI off | no event; the email appears nowhere (a person starts tracking by hand) |
@@ -310,7 +310,7 @@ endpoint is added ([`pickup-orders.md`](./pickup-orders.md) section 8).
   own row (`PebbleRegister`), and Pebble's side panel lists it as Delivery.
 - **Transaction edit form**: `DeliveryProgress` at the top, one stepper per
   package (dots joined by lines, the time under each reached step; a pickup order draws its own steps, [`pickup-orders.md`](./pickup-orders.md) section 9), with
-  "Update status" and "Stop tracking". It appears only once Monize has matched
+  "Update status" and "Stop tracking". It appears only once Troškovnik has matched
   a delivery to the transaction (section 6); a transaction with none shows no
   delivery section at all, neither an empty state nor a "Track delivery"
   action (maintainer, 2026-12-18). `POST /deliveries` stays for the API.

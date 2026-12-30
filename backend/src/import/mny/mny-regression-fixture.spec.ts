@@ -26,7 +26,7 @@ describe("the Money Plus regression file against Money's own reports", () => {
   const register = readMoneyRegister();
   const reported = readMoneyInvestments();
 
-  /** Money's label for each activity in the file, as Monize's action. */
+  /** Money's label for each activity in the file, as Troškovnik's action. */
   const ACTION: Record<string, InvestmentAction> = {
     Buy: InvestmentAction.BUY,
     Sell: InvestmentAction.SELL,
@@ -55,7 +55,7 @@ describe("the Money Plus regression file against Money's own reports", () => {
     Expire: InvestmentAction.EXPIRATION,
   };
   /**
-   * Rows Monize records under another action on purpose: a bond sale carrying
+   * Rows Troškovnik records under another action on purpose: a bond sale carrying
    * accrued interest is a redemption, and the option leg of an exercise is an
    * exercise (`docs/specs/stock-options.md`).
    */

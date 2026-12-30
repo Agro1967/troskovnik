@@ -19,4 +19,4 @@ When changing what the in-app help panel renders (screenshots, links, captions),
 
 In the code:
 - e2e/tests/help-panel.spec.ts — "a screenshot loads in the panel from the backend, as WebP" asserts on the panel's screenshot markup
-- `gh api repos/kenlasko/monize/check-runs/<job-id>/annotations --jq '.[] | "\(.path):\(.start_line) \(.message)"'`
+- `gh api repos/Agro1967/troskovnik/check-runs/<job-id>/annotations --jq '.[] | "\(.path):\(.start_line) \(.message)"'`

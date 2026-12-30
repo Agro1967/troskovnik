@@ -127,7 +127,7 @@ export class NbsFxProvider implements FxRateProvider {
     try {
       const res = await fetch(`${BASE_URL}/${path}`, {
         signal: AbortSignal.timeout(TIMEOUT_MS),
-        headers: { "User-Agent": "Monize" },
+        headers: { "User-Agent": "Troskovnik" },
       });
       if (!res.ok) return null;
       return await res.json();

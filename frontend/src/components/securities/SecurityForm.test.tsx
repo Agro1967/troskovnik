@@ -1961,7 +1961,7 @@ describe('SecurityForm', () => {
       );
       expect(country.value).toBe('OTHER');
       const link = screen.getByRole('link', { name: 'GitHub' });
-      expect(link).toHaveAttribute('href', 'https://github.com/kenlasko/monize/discussions');
+      expect(link).toHaveAttribute('href', 'https://github.com/Agro1967/troskovnik/discussions');
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
       expect(screen.getByText('Exchange')).toBeInTheDocument();

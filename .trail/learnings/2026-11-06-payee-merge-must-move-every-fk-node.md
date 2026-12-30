@@ -27,5 +27,5 @@ touches:
 
 ## Watch out
 - Integration DB tables come from entity synchronize plus RLS migrations; shared_people/shared_postings have no entities but exist via the shared-expenses migration applied by applyRlsPolicies.
-- Local run: docker postgres:16-alpine on another port, then DATABASE_PORT=... DATABASE_USER=monize_test DATABASE_PASSWORD=test_password npx jest --config ./test/jest-integration.json --runInBand <file>.
+- Local run: docker postgres:16-alpine on another port, then DATABASE_PORT=... DATABASE_USER=troskovnik_test DATABASE_PASSWORD=test_password npx jest --config ./test/jest-integration.json --runInBand <file>.
 - backend `npx tsc --noEmit` OOMs at the default heap; use NODE_OPTIONS=--max-old-space-size=4096.

@@ -15,9 +15,9 @@ import {
  */
 
 export type KmySyncConflictReason =
-  | "deletedInMonize"
-  | "changedInMonize"
-  | "reconciledInMonize"
+  | "deletedInTroskovnik"
+  | "changedInTroskovnik"
+  | "reconciledInTroskovnik"
   | "investmentChanged"
   | "shapeChanged";
 
@@ -27,15 +27,15 @@ export interface KmySyncStoredKey {
   readonly kmyTransactionId: string;
   readonly hashVersion: number;
   readonly sourceHash: string;
-  readonly monizeFingerprint: string;
+  readonly troskovnikFingerprint: string;
   readonly rowCount: number;
   readonly sourceDeletedAt: Date | null;
   /** `kmy_sync_transaction_rows` still linked (a deleted row cascades away). */
   readonly rowsPresent: number;
 }
 
-/** What Monize holds now for a key whose source hash differs (rows 5 to 9). */
-export interface KmySyncMonizeGroup {
+/** What Troškovnik holds now for a key whose source hash differs (rows 5 to 9). */
+export interface KmySyncTroskovnikGroup {
   readonly fingerprint: string;
   readonly group: KmySyncDbGroup;
 }
@@ -49,9 +49,9 @@ export interface KmySyncClassifyInput {
   readonly mappedGroups: ReadonlyMap<string, KmyMappedGroup>;
   /** The sync file's stored keys, by sync key. */
   readonly stored: ReadonlyMap<string, KmySyncStoredKey>;
-  /** The Monize side of every differing key `kmySyncDifferingKeys` named. */
-  readonly monize: ReadonlyMap<string, KmySyncMonizeGroup>;
-  /** Mapped account key -> Monize account id, for the shape (5.3). */
+  /** The Troškovnik side of every differing key `kmySyncDifferingKeys` named. */
+  readonly troskovnik: ReadonlyMap<string, KmySyncTroskovnikGroup>;
+  /** Mapped account key -> Troškovnik account id, for the shape (5.3). */
   readonly accountIdByKey: ReadonlyMap<string, string>;
 }
 
@@ -105,7 +105,7 @@ function hashDiffers(
   hashVersion: number,
 ): boolean {
   // A stored version this release does not write cannot be compared: it is
-  // treated as changed, and 5.3 only updates a row Monize has not touched.
+  // treated as changed, and 5.3 only updates a row Troškovnik has not touched.
   // One constant-time comparison of version and hash together, the codebase's
   // one way to compare hashes (tokenHashesEqual).
   return !tokenHashesEqual(
@@ -168,34 +168,34 @@ export function classifyKmySync(
       reason,
     });
     if (stored.rowsPresent < stored.rowCount) {
-      outcomes.push(conflict("deletedInMonize"));
+      outcomes.push(conflict("deletedInTroskovnik"));
       continue;
     }
-    const monize = input.monize.get(key);
+    const troskovnik = input.troskovnik.get(key);
     if (
-      !monize ||
-      !tokenHashesEqual(monize.fingerprint, stored.monizeFingerprint)
+      !troskovnik ||
+      !tokenHashesEqual(troskovnik.fingerprint, stored.troskovnikFingerprint)
     ) {
-      outcomes.push(conflict("changedInMonize"));
+      outcomes.push(conflict("changedInTroskovnik"));
       continue;
     }
     if (
-      monize.group.transactions.some(
+      troskovnik.group.transactions.some(
         (row) => row.status === TransactionStatus.RECONCILED,
       )
     ) {
-      outcomes.push(conflict("reconciledInMonize"));
+      outcomes.push(conflict("reconciledInTroskovnik"));
       continue;
     }
     const mapped = input.mappedGroups.get(key);
     if (
-      monize.group.investments.length > 0 ||
+      troskovnik.group.investments.length > 0 ||
       (mapped?.investments.length ?? 0) > 0
     ) {
       outcomes.push(conflict("investmentChanged"));
       continue;
     }
-    const plan = planKmySyncUpdate(monize.group, mapped, input.accountIdByKey);
+    const plan = planKmySyncUpdate(troskovnik.group, mapped, input.accountIdByKey);
     if (plan === null) {
       outcomes.push(conflict("shapeChanged"));
       continue;

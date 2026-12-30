@@ -190,7 +190,7 @@ describe("SimpleFIN discovery on PostgreSQL with enforced RLS", () => {
     });
   });
 
-  it("preserves an actual linked Monize account through token rotation", async () => {
+  it("preserves an actual linked Troškovnik account through token rotation", async () => {
     const first = await discover();
     const bankId = first.connections[0].accounts[0].id;
     const local = await createTestAccount(harness.owner, alice, {

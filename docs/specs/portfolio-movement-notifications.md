@@ -5,7 +5,7 @@ decisions below were confirmed with the feature's requester (the branch author);
 they still need the maintainer's sign-off before this ships to `main`. Scope from
 discussion #1291 (the `investments` group, "significant portfolio movement") and
 the maintainer's answer "investment / portfolio-movement alerts: your choice,
-could be useful" (kenlasko/monize#1291, 2026-09-01; recorded in
+could be useful" (Agro1967/troskovnik#1291, 2026-09-01; recorded in
 `notification-preferences.md` Section 16.1).
 
 Owner: notification-center. Related: #1291, `notification-preferences.md`,
@@ -150,7 +150,7 @@ negative one is a loss the market produced; a deposit-only day is `movement ~= 0
   position carried at an old close contributes the same figure to both ends of
   the comparison -- until the run in which its new close arrives, which would
   book the whole catch-up since the old close as one period's market move (the
-  94% "movement" in kenlasko/monize#1391). So every stored baseline records, per
+  94% "movement" in Agro1967/troskovnik#1391). So every stored baseline records, per
   security held in a non-zero quantity, the close that valued it and the date
   that close was struck on (`baseline_positions`, Section 4). A baseline position
   is **late** when its close was struck more than `LATE_PRICE_TOLERANCE_DAYS` (4)
@@ -174,7 +174,7 @@ negative one is a loss the market produced; a deposit-only day is `movement ~= 0
   **Nothing is withheld on account of a carried close.** The rule this replaces
   withheld the run and kept the baseline while any held close predated the
   baseline date; since the baseline never advanced, one holding priced by hand
-  (or whose feed had died) silenced the alert for good (kenlasko/monize#1435). A
+  (or whose feed had died) silenced the alert for good (Agro1967/troskovnik#1435). A
   carried close that is still the latest contributes nothing, and the baseline
   advances on every complete run. Two arms keep the rule from ever stalling: a
   late close that cannot be valued (no rate for a sold position's currency, or

@@ -1,4 +1,4 @@
--- Monize - Database Schema
+-- Troškovnik - Database Schema
 -- PostgreSQL Schema for Microsoft Money replacement
 
 -- Extensions
@@ -3655,7 +3655,7 @@ CREATE UNIQUE INDEX uq_bank_sync_connections_auth_state
     WHERE auth_state_hash IS NOT NULL;
 
 -- Bank accounts: one account a connection can read, mapped to at most one
--- Monize account. account_id is ON DELETE SET NULL (deleting the Monize account
+-- Troškovnik account. account_id is ON DELETE SET NULL (deleting the Troškovnik account
 -- unlinks the bank account); a linked row always has a cut-off date.
 -- bank_balance is what the bank reported, at money precision; it never writes
 -- accounts.current_balance.
@@ -3708,9 +3708,9 @@ CREATE UNIQUE INDEX uq_bank_sync_accounts_account
     WHERE account_id IS NOT NULL;
 
 -- The ledger behind INV-BANKSYNC-001 (a bank transaction is imported into a
--- Monize account at most once): UNIQUE (account_id, external_key), keyed on the
--- Monize account so a disconnect and reconnect does not re-import history.
--- transaction_id is ON DELETE SET NULL, so a deleted Monize transaction keeps
+-- Troškovnik account at most once): UNIQUE (account_id, external_key), keyed on the
+-- Troškovnik account so a disconnect and reconnect does not re-import history.
+-- transaction_id is ON DELETE SET NULL, so a deleted Troškovnik transaction keeps
 -- its ledger row and the next sync does not bring it back.
 CREATE TABLE bank_sync_imported_transactions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -3738,11 +3738,11 @@ CREATE INDEX idx_bank_sync_imported_transactions_transaction
     WHERE transaction_id IS NOT NULL;
 
 -- KMyMoney sync keys (20261211020105_kmy_sync_keys.sql,
--- docs/specs/kmymoney-sync.md section 4.3): which Monize rows each KMyMoney id
+-- docs/specs/kmymoney-sync.md section 4.3): which Troškovnik rows each KMyMoney id
 -- of each KMyMoney file produced. A NULL kmm_file_id is the keyless marker
 -- (at most one per user): the profile holds KMyMoney data no key describes,
 -- which gates a first import into it (spec 6.3). Every target is ON DELETE
--- CASCADE, so an entity or row deleted in Monize reads as unmapped.
+-- CASCADE, so an entity or row deleted in Troškovnik reads as unmapped.
 CREATE TABLE kmy_sync_files (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -3806,7 +3806,7 @@ CREATE TABLE kmy_sync_transactions (
     kmy_transaction_id VARCHAR(100) NOT NULL,
     hash_version SMALLINT NOT NULL,
     source_hash CHAR(64) NOT NULL,
-    monize_fingerprint CHAR(64) NOT NULL,
+    troskovnik_fingerprint CHAR(64) NOT NULL,
     row_count SMALLINT NOT NULL,
     source_deleted_at TIMESTAMPTZ,
     synced_at TIMESTAMPTZ NOT NULL,
@@ -4268,7 +4268,7 @@ CREATE INDEX idx_gem_strategy_signals_user ON gem_strategy_signals(user_id);
 -- Web Push transport (migration 178).
 --
 -- push_instance_config is the deployment's push identity: one VAPID key pair
--- per Monize instance, generated on first start so a self-hosted administrator
+-- per Troškovnik instance, generated on first start so a self-hosted administrator
 -- registers nothing with Google, Apple or Firebase. The private half is
 -- AES-256-GCM ciphertext under ENCRYPTION_KEY; an instance without that
 -- variable stores no key at all rather than a plaintext secret. Deployment-wide
@@ -4381,7 +4381,7 @@ CREATE TABLE push_subscriptions (
 -- Globally unique, not unique per user, and that is the security property.
 --
 -- A push subscription belongs to a browser profile and an origin, NOT to a
--- Monize session: two people sharing one browser get the same endpoint and the
+-- Troškovnik session: two people sharing one browser get the same endpoint and the
 -- same encryption keys from pushManager.subscribe(). Scoped per user, both rows
 -- would survive and a notification addressed to the first account would be
 -- decrypted and displayed on the device the second account is now using.
@@ -6837,7 +6837,7 @@ CREATE POLICY emergency_access_contacts_isolation ON emergency_access_contacts
 -- Enabling RLS does not affect the table owner, and at RLS_MODE=off -- the
 -- default, and where every deployment starts -- the app connects as the owner.
 -- So this is inert for a new install and stays inert until an operator moves
--- the app onto the unprivileged monize_app role. FORCE ROW LEVEL SECURITY is
+-- the app onto the unprivileged troskovnik_app role. FORCE ROW LEVEL SECURITY is
 -- deliberately not used: it would apply policies to the owner as well and break
 -- db-init, db-migrate and backup restore.
 --

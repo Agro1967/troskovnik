@@ -30,7 +30,7 @@ import { indexTransfers } from "./map-transfers";
 /**
  * What Money itself would show, read from the file's own rows (issue #3350).
  *
- * The verification report used to compare Monize's ledger with a total of the
+ * The verification report used to compare Troškovnik's ledger with a total of the
  * rows the mapper produced, so a row the mapper skipped or misread was missing
  * from both sides and the two agreed. These figures are the other side: the
  * sum of each account's register rows, and the share counts of the lots and
@@ -49,7 +49,7 @@ const MOVES_SHARES: ReadonlySet<InvestmentAction> = new Set(
   SHARE_MOVING_ACTIONS,
 );
 
-/** Which Monize account each Money account became; identity only. */
+/** Which Troškovnik account each Money account became; identity only. */
 export interface MoneyAccountIdentity {
   readonly accounts: readonly {
     readonly key: string;
@@ -116,7 +116,7 @@ export interface MoneyRegisterInput {
   readonly moneyAccounts: readonly MnyAccount[];
   readonly transactions: MnyTransactionData;
   readonly identity: MoneyAccountIdentity;
-  /** Rows dated later are left out, as Monize's own balance leaves them out. */
+  /** Rows dated later are left out, as Troškovnik's own balance leaves them out. */
   readonly asOf: string;
 }
 
@@ -148,7 +148,7 @@ export function moneyRegisterBalances(
         ? 0
         : own.openingBalance;
     }
-    // The cash side Monize adds to an investment account with no companion.
+    // The cash side Troškovnik adds to an investment account with no companion.
     const investment =
       account.linkedKey === null ? null : handleByKey.get(account.linkedKey);
     return moneyByHandle.get(investment ?? null)?.openingBalance ?? 0;

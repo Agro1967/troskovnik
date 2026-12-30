@@ -1,4 +1,4 @@
-# Monize for macOS
+# Troškovnik for macOS
 
 > Status: in progress. Tasks: [`macos-app-tasks.md`](./macos-app-tasks.md).
 > Builds on the Windows application: [`windows-installer.md`](./windows-installer.md).
@@ -6,10 +6,10 @@
 
 ## 1. What a person gets
 
-A disk image, `Monize-<version>-arm64.dmg`. They open it, drag Monize onto
+A disk image, `Troskovnik-<version>-arm64.dmg`. They open it, drag Troškovnik onto
 Applications and start it. The same application as on Windows: the backend, the
 frontend and PostgreSQL on their own Mac, nothing else to install, their data
-in `~/Library/Application Support/Monize`. Closing the window leaves Monize
+in `~/Library/Application Support/Troškovnik`. Closing the window leaves Troškovnik
 running behind its icon in the menu bar; Quit stops it.
 
 ## 2. Decisions
@@ -50,15 +50,15 @@ Until M1 changes, and on the person's side only:
   & Security. The bundle is signed ad hoc, because without any signature macOS
   calls it damaged and offers no way to open it.
 - macOS's updater replaces only an application signed by an identified
-  developer. So Monize says that a new version exists and opens its download;
+  developer. So Troškovnik says that a new version exists and opens its download;
   the person drags it over the old one and allows it again.
-- After an update macOS may ask whether Monize may use its own keychain item,
+- After an update macOS may ask whether Troškovnik may use its own keychain item,
   because the ad-hoc signature is a different one each time.
 
 ## 5. Not planned here
 
 Intel Macs, the Mac App Store (its sandbox does not allow a database server),
-and a full-backup script like `Backup-Monize.ps1`: Time Machine and the in-app
+and a full-backup script like `Backup-Troskovnik.ps1`: Time Machine and the in-app
 backup cover it.
 
 ## 6. Assumptions to check

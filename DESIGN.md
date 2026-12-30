@@ -1,5 +1,5 @@
 ---
-name: Monize
+name: Troškovnik
 description: A working ledger for personal finance, dense, exact and quiet, in four styles and many palettes.
 colors:
   accent-blue: "oklch(54.6% 0.245 262.881)"
@@ -151,7 +151,7 @@ components:
     padding: "2px 8px"
 ---
 
-# Design System: Monize
+# Design System: Troškovnik
 
 This file covers the app in `frontend/`, not the marketing site, which has its own stylesheet (`website/assets/css/styles.css`). The frontmatter holds the Standard style on the default palette, the look a new user sees. Names ending in `-dark` are the dark-mode values. The rules behind each component live in `docs/frontend/`; this file says what the result looks like.
 
@@ -159,7 +159,7 @@ This file covers the app in `frontend/`, not the marketing site, which has its o
 
 **Creative North Star: "The Working Ledger"**
 
-Monize is a tool people keep open and write in every day. Rows, columns and aligned figures come first, and everything else is there to help someone read them or add the next one. Decoration stays out of the way. A screen is good when a person with thousands of transactions can find one, trust the number beside it, and move on.
+Troškovnik is a tool people keep open and write in every day. Rows, columns and aligned figures come first, and everything else is there to help someone read them or add the next one. Decoration stays out of the way. A screen is good when a person with thousands of transactions can find one, trust the number beside it, and move on.
 
 One set of components carries four UI styles. **Standard** is the plain, modern look. **Folio** is a ledger book, with serif titles, ink rules and banded rows. **Pebble** is blocks of colour with heavy type and pill controls. **MS Money** follows Microsoft Money's later releases, with a sky-blue header, section tabs and a task pane. Each is the same ledger, set differently, so a change that works in one style has to work in all four.
 

@@ -1,6 +1,6 @@
 # Bulk actions from Income vs Expenses
 
-Opening a bar selects contributing postings. Applying an action to the register must preserve that selection across pages. Both the individually selected IDs and “Select all matching” use the side of the clicked bar and the reader's additional filters. An explicitly deselected transaction leaves the selection. A transaction counts once even when two of its lines qualify. [Maintainer decision](https://github.com/kenlasko/monize/discussions/2568#discussioncomment-19984365)
+Opening a bar selects contributing postings. Applying an action to the register must preserve that selection across pages. Both the individually selected IDs and “Select all matching” use the side of the clicked bar and the reader's additional filters. An explicitly deselected transaction leaves the selection. A transaction counts once even when two of its lines qualify. [Maintainer decision](https://github.com/Agro1967/troskovnik/discussions/2568#discussioncomment-19984365)
 
 It shipped in PR #2868 (683d8f0e1), with follow-ups that close the review on a client timeout (089fb9534) and say that a report bulk edit tags only the matching lines (171607552). The plan and its task list are retired, and this document is kept as the specification the code is held to.
 

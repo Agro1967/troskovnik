@@ -89,7 +89,7 @@ async function showBlocked(
   const T = TEXT.move;
   if (unattended !== null) {
     process.stderr.write(
-      `Monize: launch refused: ${JSON.stringify(verdict)}\n`,
+      `Troškovnik: launch refused: ${JSON.stringify(verdict)}\n`,
     );
     if (
       verdict.kind === "missing" &&
@@ -177,7 +177,7 @@ export interface MoveFeature {
   stackReady(): void;
   /** The data was moved here, and the previous folder can still be used. */
   canGoBack(): boolean;
-  /** False when `MONIZE_DATA_DIR` names the folder for this launch. */
+  /** False when `TROSKOVNIK_DATA_DIR` names the folder for this launch. */
   readonly movable: boolean;
 }
 

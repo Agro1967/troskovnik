@@ -3523,7 +3523,7 @@ describe("TransactionBulkUpdateService", () => {
       expect(result).toEqual({ deleted: 2 });
     });
 
-    // kenlasko/monize#2366: a leg alone is one line of its split.
+    // Agro1967/troskovnik#2366: a leg alone is one line of its split.
     it("removes only the lines of selected split-transfer legs, in parent then line order, leaving the splits", async () => {
       const legB = makeTransaction({
         id: "leg-b",

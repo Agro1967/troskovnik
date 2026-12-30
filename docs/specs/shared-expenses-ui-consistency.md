@@ -9,7 +9,7 @@ task list are retired. The browser journeys are
 user guide is `website/docs/shared-expenses.md`, captured by
 `e2e/docs-screenshots/shared-expenses.spec.ts`.
 
-Sources: [WMP's review](https://github.com/kenlasko/monize/discussions/1889#discussioncomment-19254373),
+Sources: [WMP's review](https://github.com/Agro1967/troskovnik/discussions/1889#discussioncomment-19254373),
 its follow-up about the transaction dialog, and the approved
 `docs/frontend/screens-and-dialogs.md` contract. This refines the presentation
 in `docs/specs/shared-expenses-ui-polish.md`; its group-only boundary still holds.
@@ -85,8 +85,8 @@ upload retry and managed-account controls. Check actual browser persistence and
 
 ## Final review refinements, 30 October 2026
 
-Requester-authorized follow-up to [Ken's layout review](https://github.com/kenlasko/monize/pull/1890#issuecomment-6511645356)
-and [notification review](https://github.com/kenlasko/monize/pull/1890#issuecomment-6511698709).
+Requester-authorized follow-up to [Ken's layout review](https://github.com/Agro1967/troskovnik/pull/1890#issuecomment-6511645356)
+and [notification review](https://github.com/Agro1967/troskovnik/pull/1890#issuecomment-6511698709).
 Main's common Modal changes have landed and are adopted through a normal merge.
 
 - Give overview and group tab panels explicit top padding, and separate expense

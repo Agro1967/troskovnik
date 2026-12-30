@@ -19,7 +19,7 @@ touches:
 
 ## Tried and ruled out
 - Hiding the cache inside a lazily built object so the guard's pattern does not match it: it passed the guard but routed around it, which AGENTS.md forbids; the owner chose the allowlist entry with a reason.
-- Leaving the dev compose file alone: the backend bind mount hides the image's bundled guide, help reports unavailable, and every help icon falls back to monize.net in development.
+- Leaving the dev compose file alone: the backend bind mount hides the image's bundled guide, help reports unavailable, and every help icon falls back to troskovnik.local in development.
 
 ## Watch out
 - Anything the backend image bakes in next to /app is hidden in the dev stack by the ./backend:/app bind mount; it needs its own mount there.

@@ -5,7 +5,7 @@ import { buildAllowedOrigins, createCorsDelegate } from "./cors-policy";
 
 // Drives the middleware the Express adapter's enableCors installs, so the
 // assertions are the headers a browser reads, not the options object.
-const APP_ORIGIN = "https://app.monize.test";
+const APP_ORIGIN = "https://app.troskovnik.test";
 const FOREIGN_ORIGIN = "https://evil.example";
 
 function buildApp() {
@@ -30,7 +30,7 @@ function preflight(path: string, origin: string) {
 }
 
 describe("createCorsDelegate", () => {
-  describe("/api/v1/mcp (kenlasko/monize#2178)", () => {
+  describe("/api/v1/mcp (Agro1967/troskovnik#2178)", () => {
     it.each(["/api/v1/mcp", "/api/v1/mcp/anything"])(
       "gives a foreign origin's preflight on %s no Access-Control-Allow-Origin",
       async (path) => {
@@ -123,7 +123,7 @@ describe("createCorsDelegate", () => {
   });
 });
 
-describe("buildAllowedOrigins (kenlasko/monize#2645)", () => {
+describe("buildAllowedOrigins (Agro1967/troskovnik#2645)", () => {
   const prod = { NODE_ENV: "production" };
 
   it("keeps a single CORS_ORIGIN working as before", () => {

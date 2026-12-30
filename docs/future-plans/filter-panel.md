@@ -12,7 +12,7 @@ Transactions, Bills & Deposits and both Investments registers have the filter si
 
 1. **Accounts.** `AccountFilterPanel` folds a `FilterPanelHeader` above the list and is the last to use it, so moving it to the kit lets that component go.
 2. **Report account pickers.** Several reports take a list of accounts. Offering the account section's institution, type and tax choices there is the core request of issue #3272. A saved report that says "every match" needs the rule stored with it, not the ids it matched on the day.
-3. **Account holder, and tax treatment in detail** (RRSP, TFSA, ISA and so on). Monize stores neither today, so this is a schema change and its own decision.
+3. **Account holder, and tax treatment in detail** (RRSP, TFSA, ISA and so on). Troškovnik stores neither today, so this is a schema change and its own decision.
 
 ## Decisions to keep
 

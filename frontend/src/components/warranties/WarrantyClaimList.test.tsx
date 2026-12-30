@@ -95,7 +95,7 @@ describe('WarrantyClaimList', () => {
     expect(screen.getByText('No claims yet')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/warranties#claims',
+      'https://www.troskovnik.local/docs/warranties#claims',
     );
   });
 

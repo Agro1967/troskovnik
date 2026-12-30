@@ -23,15 +23,15 @@ const SECRETS: PlainSecrets = {
   databaseAppPassword: generateSecret(),
 };
 const WINDOWS_PATHS: AppPaths = {
-  resourcesDir: "C:\\Program Files\\Monize\\resources",
-  data: dataPathsFor("C:\\Users\\a\\AppData\\Local\\Monize", "win32"),
+  resourcesDir: "C:\\Program Files\\Troškovnik\\resources",
+  data: dataPathsFor("C:\\Users\\a\\AppData\\Local\\Troškovnik", "win32"),
 };
 const WINDOWS_PRELOAD =
-  "C:\\Program Files\\Monize\\resources\\shell\\parent-watch.cjs";
+  "C:\\Program Files\\Troškovnik\\resources\\shell\\parent-watch.cjs";
 const WINDOWS_BACKEND_DEPS =
-  "C:\\Program Files\\Monize\\resources\\shell\\backend-deps.cjs";
+  "C:\\Program Files\\Troškovnik\\resources\\shell\\backend-deps.cjs";
 const WINDOWS_PACKED_APP =
-  "C:\\Program Files\\Monize\\resources\\shell\\packed-app.cjs";
+  "C:\\Program Files\\Troškovnik\\resources\\shell\\packed-app.cjs";
 const BASE_ENV = {
   SystemRoot: "C:\\Windows",
   DEMO_MODE: "true",
@@ -52,7 +52,7 @@ function setup(overrides: Partial<SupervisorInput> = {}) {
     logger,
     postgres: fakePostgres(journal),
     baseEnv: BASE_ENV,
-    execPath: "C:\\Program Files\\Monize\\Monize.exe",
+    execPath: "C:\\Program Files\\Troškovnik\\Troskovnik.exe",
     platform: "win32",
     spawn: spawner.spawn,
     // Only the preloads are looked for on disk; they are "there" unless a case says not.
@@ -113,15 +113,15 @@ describe("createSupervisor", () => {
     await boot();
 
     for (const spawned of spawner.processes) {
-      expect(spawned.command).toBe("C:\\Program Files\\Monize\\Monize.exe");
+      expect(spawned.command).toBe("C:\\Program Files\\Troškovnik\\Troskovnik.exe");
     }
     expect(
       spawner.processes.map((spawned) => [spawned.script, spawned.options.cwd]),
     ).toEqual([
-      ["dist/db-init.js", "C:\\Program Files\\Monize\\resources\\backend"],
-      ["dist/db-migrate.js", "C:\\Program Files\\Monize\\resources\\backend"],
-      ["dist/main.js", "C:\\Program Files\\Monize\\resources\\backend"],
-      ["server.js", "C:\\Program Files\\Monize\\resources\\frontend"],
+      ["dist/db-init.js", "C:\\Program Files\\Troškovnik\\resources\\backend"],
+      ["dist/db-migrate.js", "C:\\Program Files\\Troškovnik\\resources\\backend"],
+      ["dist/main.js", "C:\\Program Files\\Troškovnik\\resources\\backend"],
+      ["server.js", "C:\\Program Files\\Troškovnik\\resources\\frontend"],
     ]);
   });
 
@@ -326,7 +326,7 @@ describe("createSupervisor", () => {
     let logger: Logger;
 
     beforeEach(() => {
-      dir = mkdtempSync(join(tmpdir(), "monize-supervisor-"));
+      dir = mkdtempSync(join(tmpdir(), "troskovnik-supervisor-"));
       logger = createLogger({ logsDir: join(dir, "logs"), stdout: null });
     });
 

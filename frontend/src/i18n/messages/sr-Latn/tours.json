@@ -41,7 +41,7 @@
     "description": "Prođi kroz funkcije aplikacije korak po korak.",
     "backLink": "Nazad na Podešavanja",
     "pageTitle": "Vođeni obilasci",
-    "pageSubtitle": "Svi obilasci koje Monize nudi, na jednom mestu. Pokreni bilo koji u bilo koje vreme — obilazak možeš napustiti tasterom Escape i nastaviti odavde.",
+    "pageSubtitle": "Svi obilasci koje Troškovnik nudi, na jednom mestu. Pokreni bilo koji u bilo koje vreme — obilazak možeš napustiti tasterom Escape i nastaviti odavde.",
     "meta": "{steps} · {status}",
     "metaWithRelease": "{steps} · {release} · {status}",
     "stepCount": "{count, plural, one {# korak} few {# koraka} other {# koraka}}",
@@ -64,10 +64,10 @@
   },
   "intro": {
     "basics": {
-      "title": "Uvod u Monize",
+      "title": "Uvod u Troškovnik",
       "steps": {
         "welcome": {
-          "title": "Dobro došao u Monize",
+          "title": "Dobro došao u Troškovnik",
           "body": "Ovaj kratki obilazak te vodi kroz osnove aplikacije. Možeš ga napustiti bilo kada pritiskom na **Escape** ili **Završi obilazak**."
         },
         "dashboard": {
@@ -108,7 +108,7 @@
         },
         "currencyField": {
           "title": "Iznos i valuta",
-          "body": "Ovde unesi koliko je transakcija koštala. Plaćeno u drugoj valuti? Podesi valutu unosa pored iznosa i upiši iznos kako je naplaćen — Monize ga preračunava u valutu računa umesto tebe."
+          "body": "Ovde unesi koliko je transakcija koštala. Plaćeno u drugoj valuti? Podesi valutu unosa pored iznosa i upiši iznos kako je naplaćen — Troškovnik ga preračunava u valutu računa umesto tebe."
         },
         "closeForm": {
           "title": "Zatvori obrazac da nastaviš",
@@ -137,22 +137,22 @@
       }
     },
     "gettingTheMost": {
-      "title": "Izvuci maksimum iz Monize",
+      "title": "Izvuci maksimum iz Troškovnik",
       "steps": {
         "welcome": {
-          "title": "Izvuci maksimum iz Monize",
+          "title": "Izvuci maksimum iz Troškovnik",
           "body": "Ovaj obilazak te vodi do funkcija i prečica koje se lako previde, a štede mnogo vremena, i omogućava da svaku isprobaš. Ništa što upišeš se ne čuva dok to sam ne sačuvaš. Gde savet ima više sadržaja, veza otvara njegov vodič ili poseban obilazak. Praćenjem veze obilazak se završava, a možeš ga ponoviti iz **Podešavanja > Vođeni obilasci**."
         },
         "payeeLookup": {
           "title": "Automatsko popunjavanje podataka o primaocu",
-          "body": "**Pretraga primaoca** pronalazi veb-sajt, adresu i broj telefona primaoca, pa ih ne moraš unositi. Ovde je uključuješ: izaberi **Podesi** ispod Google Places, unesi sopstveni Google Places API ključ i uključi **Koristi Google Places za pretragu primaoca**. Besplatni nivo Google-a dozvoljava **1.000 pretraga mesečno**, a Monize se podrazumevano zaustavlja na toj granici, pa ostaješ u okviru besplatnog limita. I AI provajder može odgovarati na pretrage, a može pronaći i adresu e-pošte.",
+          "body": "**Pretraga primaoca** pronalazi veb-sajt, adresu i broj telefona primaoca, pa ih ne moraš unositi. Ovde je uključuješ: izaberi **Podesi** ispod Google Places, unesi sopstveni Google Places API ključ i uključi **Koristi Google Places za pretragu primaoca**. Besplatni nivo Google-a dozvoljava **1.000 pretraga mesečno**, a Troškovnik se podrazumevano zaustavlja na toj granici, pa ostaješ u okviru besplatnog limita. I AI provajder može odgovarati na pretrage, a može pronaći i adresu e-pošte.",
           "links": {
             "setup": "Podesi Google Places"
           }
         },
         "emailReceipts": {
           "title": "Neka potvrde o kupovini upišu detalje",
-          "body": "Ovo su **Potvrde iz e-pošte**. Kada povežeš poštansko sanduče, Monize čita tvoje e-poruke sa potvrdama porudžbina, povezuje svaku sa transakcijom kojom je plaćena i predlaže stavke, svaku sa kategorijom. Kartica **Isporuke** koristi iste e-poruke da prati šta je još na putu. Otvori kartice da pogledaš.",
+          "body": "Ovo su **Potvrde iz e-pošte**. Kada povežeš poštansko sanduče, Troškovnik čita tvoje e-poruke sa potvrdama porudžbina, povezuje svaku sa transakcijom kojom je plaćena i predlaže stavke, svaku sa kategorijom. Kartica **Isporuke** koristi iste e-poruke da prati šta je još na putu. Otvori kartice da pogledaš.",
           "links": {
             "receiptsTour": "Pokreni obilazak Potvrda iz e-pošte",
             "deliveriesTour": "Pokreni obilazak Isporuke paketa"
@@ -281,7 +281,7 @@
           },
           "fxFeePercent": {
             "title": "Podesi naknadu za konverziju",
-            "body": "Ovde unesi naknadu računa za strane transakcije kao procenat — recimo 2,5. Monize je ugrađuje u preračunati iznos svake strane kupovine, pa se naknada beleži umesto tebe."
+            "body": "Ovde unesi naknadu računa za strane transakcije kao procenat — recimo 2,5. Troškovnik je ugrađuje u preračunati iznos svake strane kupovine, pa se naknada beleži umesto tebe."
           },
           "closeAccountForm": {
             "title": "Sačuvaj i zatvori",
@@ -305,7 +305,7 @@
           },
           "enterAmount": {
             "title": "Unesi naplaćeni iznos",
-            "body": "Upiši ukupan iznos tačno kako se vidi na izvodu. Monize traži **kurs** za datum transakcije, prikazuje preračunati ukupan iznos pored i ugrađuje **naknadu za strane transakcije** koju si podesio na računu — opis ispod navodi oba. Banka je drugačije zaokružila? Izmeni kurs ili preračunati ukupan iznos da se poklopi do pare."
+            "body": "Upiši ukupan iznos tačno kako se vidi na izvodu. Troškovnik traži **kurs** za datum transakcije, prikazuje preračunati ukupan iznos pored i ugrađuje **naknadu za strane transakcije** koju si podesio na računu — opis ispod navodi oba. Banka je drugačije zaokružila? Izmeni kurs ili preračunati ukupan iznos da se poklopi do pare."
           },
           "closeTransactionForm": {
             "title": "Zatvori obrazac",
@@ -326,7 +326,7 @@
             "fallbackBody": "Izveštaj **Naknade za stranu valutu** prikuplja strane kupovine sa svih tvojih računa i valuta na jednom mestu. Trenutno nije na ekranu — pretraga ili filter kategorije mogu da ga sakriju — ali ćeš ga naći u **Izveštaji**."
           },
           "finish": {
-            "title": "To je strana valuta u Monize",
+            "title": "To je strana valuta u Troškovnik",
             "body": "Podesi naknadu jednom, unosi kupovine kako su naplaćene i naknade se prate same. Ovaj obilazak možeš ponoviti bilo kada u odeljku **Vođeni obilasci** u **Podešavanjima**."
           }
         }
@@ -355,7 +355,7 @@
         "steps": {
           "welcome": {
             "title": "Svaka hartija od vrednosti na jednoj stranici",
-            "body": "Hartije od vrednosti su ranije imale tri odvojena dijaloga. Sada postoji stranica po hartiji koja sve objedinjuje: šta držiš, šta se sa njom dešavalo i sve što Monize zna o njoj. Evo kratke verzije."
+            "body": "Hartije od vrednosti su ranije imale tri odvojena dijaloga. Sada postoji stranica po hartiji koja sve objedinjuje: šta držiš, šta se sa njom dešavalo i sve što Troškovnik zna o njoj. Evo kratke verzije."
           },
           "openDetail": {
             "title": "Otvori hartiju od vrednosti",
@@ -372,7 +372,7 @@
           },
           "keyInfo": {
             "title": "Šta je instrument",
-            "body": "Pored grafikona: tip hartije, berza, valuta, provajder kotacija koji Monize koristi i poslednja zabeležena cena. Ispod, kartica **Raspodela** prikazuje od čega se fond sastoji — prebacuj između raspodele po sektorima, zemljama i klasama imovine."
+            "body": "Pored grafikona: tip hartije, berza, valuta, provajder kotacija koji Troškovnik koristi i poslednja zabeležena cena. Ispod, kartica **Raspodela** prikazuje od čega se fond sastoji — prebacuj između raspodele po sektorima, zemljama i klasama imovine."
           },
           "tabs": {
             "title": "Detalji ispod",
@@ -393,7 +393,7 @@
           },
           "findReport": {
             "title": "Pronađi GEM u Izveštajima",
-            "body": "Ovde otvori izveštaj **GEM strategija**. Nalazi se u kategoriji **Investicije**. Izveštaj je dostupan čak i kada u Monize još nemaš investicione instrumente ni posredničke pozicije.",
+            "body": "Ovde otvori izveštaj **GEM strategija**. Nalazi se u kategoriji **Investicije**. Izveštaj je dostupan čak i kada u Troškovnik još nemaš investicione instrumente ni posredničke pozicije.",
             "fallbackBody": "Kartica izveštaja trenutno nije vidljiva, obično zbog filtera. Izaberi **Dalje** i obilazak će direktno otvoriti GEM izveštaj. Kasnije ga možeš naći u **Izveštaji** u kategoriji **Investicije**."
           },
           "page": {
@@ -406,7 +406,7 @@
           },
           "action": {
             "title": "Predlog, a ne automatski nalog",
-            "body": "Grafikon poredi dodeljene instrumente. **Šta da radim?** pretvara signal u moguću operaciju prodaje i kupovine i procenjuje porez i proviziju kada ima dovoljno podataka. Monize nikad ne šalje nalog tvom posredniku. Nakon prave trgovine preko posrednika, evidentiraj transakcije u Monize; zatim koristi **Označi kao izvršeno** samo kao belešku da si izvršio signal."
+            "body": "Grafikon poredi dodeljene instrumente. **Šta da radim?** pretvara signal u moguću operaciju prodaje i kupovine i procenjuje porez i proviziju kada ima dovoljno podataka. Troškovnik nikad ne šalje nalog tvom posredniku. Nakon prave trgovine preko posrednika, evidentiraj transakcije u Troškovnik; zatim koristi **Označi kao izvršeno** samo kao belešku da si izvršio signal."
           },
           "reasoning": {
             "title": "Zašto je GEM ovo izabrao?",
@@ -430,7 +430,7 @@
           },
           "addInstruments": {
             "title": "Još nema instrumenata? Počni ovde",
-            "body": "GEM treba instrument u svakoj ulozi pre nego što išta može da odluči. Kada je neka uloga prazna, ova kartica **Uloge i instrumenti** nudi prečicu koja dodaje primere ETF-ova. Prvo koristi **Listinzi za dodavanje** da izabereš region kojim tvoj posrednik zaista može da trguje: **Amerike** ili **Evropa (UCITS)**. Dugme za dodavanje odmah pravi zapise instrumenata u Monize, pre nego što sačuvaš GEM konfiguraciju; ne kupuje ništa. Popunjava samo prazne uloge i može ponovo iskoristiti odgovarajući instrument koji već imaš na spisku. Proveri svaki simbol, berzu i valutu. Ovi primeri nisu preporuka. Ako se prečica ne prikazuje, uloge su već popunjene i možeš ih pregledati ispod.",
+            "body": "GEM treba instrument u svakoj ulozi pre nego što išta može da odluči. Kada je neka uloga prazna, ova kartica **Uloge i instrumenti** nudi prečicu koja dodaje primere ETF-ova. Prvo koristi **Listinzi za dodavanje** da izabereš region kojim tvoj posrednik zaista može da trguje: **Amerike** ili **Evropa (UCITS)**. Dugme za dodavanje odmah pravi zapise instrumenata u Troškovnik, pre nego što sačuvaš GEM konfiguraciju; ne kupuje ništa. Popunjava samo prazne uloge i može ponovo iskoristiti odgovarajući instrument koji već imaš na spisku. Proveri svaki simbol, berzu i valutu. Ovi primeri nisu preporuka. Ako se prečica ne prikazuje, uloge su već popunjene i možeš ih pregledati ispod.",
             "fallbackBody": "Obrazac podešavanja nije učitan, pa obilazak ne može da pokaže na karticu uloga. Nijedno podešavanje nije promenjeno. Koristi kontrolu za ponovni pokušaj na stranici ili ponovi obilazak kasnije iz **Vođeni obilasci** u **Podešavanjima**."
           },
           "roles": {
@@ -439,11 +439,11 @@
           },
           "save": {
             "title": "Proveri pre čuvanja",
-            "body": "Proveri spisak računa, svaki listing i valute, pa **Sačuvaj konfiguraciju** da sačuvaš scenario i ponovo izračunaš izveštaj iz dostupne istorije cena. Čuvanje daje sledećim koracima nešto da prikažu. I dalje ne izvršava trgovinu, a ne moraš da sačuvaš da bi završio ovaj obilazak. Ako cene nedostaju ili su prestare, Monize prikazuje da signal nije dostupan umesto da pogađa."
+            "body": "Proveri spisak računa, svaki listing i valute, pa **Sačuvaj konfiguraciju** da sačuvaš scenario i ponovo izračunaš izveštaj iz dostupne istorije cena. Čuvanje daje sledećim koracima nešto da prikažu. I dalje ne izvršava trgovinu, a ne moraš da sačuvaš da bi završio ovaj obilazak. Ako cene nedostaju ili su prestare, Troškovnik prikazuje da signal nije dostupan umesto da pogađa."
           },
           "finish": {
             "title": "Vrati se pri sledećoj proceni",
-            "body": "GEM donosi jednu odluku po periodu, a datum sledeće je na vrhu izveštaja. Do tada nema šta da se radi. Kada stigne, proveri da li se signal promenio; ako jeste, obavi trgovine preko posrednika i evidentiraj ih u Monize da se poređenje portfolija i dalje slaže. Ovaj obilazak možeš ponoviti bilo kada iz **Vođeni obilasci** u **Podešavanjima**."
+            "body": "GEM donosi jednu odluku po periodu, a datum sledeće je na vrhu izveštaja. Do tada nema šta da se radi. Kada stigne, proveri da li se signal promenio; ako jeste, obavi trgovine preko posrednika i evidentiraj ih u Troškovnik da se poređenje portfolija i dalje slaže. Ovaj obilazak možeš ponoviti bilo kada iz **Vođeni obilasci** u **Podešavanjima**."
           }
         }
       }
@@ -453,12 +453,12 @@
         "title": "Obaveštenja",
         "steps": {
           "welcome": {
-            "title": "Monize sada može da ti javi",
+            "title": "Troškovnik sada može da ti javi",
             "body": "Obaveza koja dospeva, budžet koji je prekoračen, stanje koje pređe granicu koju si postavio, rezervna kopija koja nije uspela. Ovaj obilazak pokazuje gde ta obaveštenja stižu i kako biraš koja ti stižu e-poštom ili na telefon."
           },
           "bell": {
             "title": "Zvonce je evidencija",
-            "body": "Svako obaveštenje koje Monize pokrene upisuje se ovde, bez obzira šta još uključiš ili isključiš. E-pošta i push su kopije koje se šalju dalje; ovaj spisak je original, a broj na zvoncu broji šta još nisi pročitao."
+            "body": "Svako obaveštenje koje Troškovnik pokrene upisuje se ovde, bez obzira šta još uključiš ili isključiš. E-pošta i push su kopije koje se šalju dalje; ovaj spisak je original, a broj na zvoncu broji šta još nisi pročitao."
           },
           "panel": {
             "title": "Šta obaveštenje sadrži",
@@ -478,7 +478,7 @@
           },
           "push": {
             "title": "Tvoji uređaji",
-            "body": "Registruj pregledač ovde i Monize ga može dosegnuti dok je aplikacija zatvorena. Sam potpisuje svoje poruke, pa nema Google ili Apple naloga u sredini. Svaki uređaj se može posebno testirati i ukloniti, a uređaj koji postane nedostupan kaže zašto. Na iPhone-u ovo radi kada se Monize doda na početni ekran; ako administrator nije uključio push za ovu instancu, ovaj blok to navodi."
+            "body": "Registruj pregledač ovde i Troškovnik ga može dosegnuti dok je aplikacija zatvorena. Sam potpisuje svoje poruke, pa nema Google ili Apple naloga u sredini. Svaki uređaj se može posebno testirati i ukloniti, a uređaj koji postane nedostupan kaže zašto. Na iPhone-u ovo radi kada se Troškovnik doda na početni ekran; ako administrator nije uključio push za ovu instancu, ovaj blok to navodi."
           },
           "portfolio": {
             "title": "Kretanje investicija",
@@ -607,7 +607,7 @@
           },
           "reminders": {
             "title": "Podsetnici pre isteka pokrivenosti",
-            "body": "Monize te podseća 30 dana i 7 dana pre isteka garancije, kao i na sam dan. Podsetnici stižu ovde, a možeš ih odložiti ili iz njih otvoriti garanciju. Izaberi kako ti stižu u **Podešavanjima**, u **Obaveštenjima**, kao **Podsetnici za garancije**."
+            "body": "Troškovnik te podseća 30 dana i 7 dana pre isteka garancije, kao i na sam dan. Podsetnici stižu ovde, a možeš ih odložiti ili iz njih otvoriti garanciju. Izaberi kako ti stižu u **Podešavanjima**, u **Obaveštenjima**, kao **Podsetnici za garancije**."
           }
         }
       },
@@ -616,7 +616,7 @@
         "steps": {
           "welcome": {
             "title": "Zaustavi odbitke na godišnjem maksimumu",
-            "body": "Neki odbici od plate, kao penzijski doprinos ili osiguranje zaposlenih, prestaju kada se prikupi godišnji maksimum i ponovo počinju sledeće godine. Pravilo odbitka od plate saopštava Monize taj maksimum, pa plata prestaje da obračunava odbitak kada se dostigne. **Pre početka ti je potrebna zakazana obaveza za platu:** tvoja plata podešena kao zakazana uplata, sa odbicima kao posebnim stavkama."
+            "body": "Neki odbici od plate, kao penzijski doprinos ili osiguranje zaposlenih, prestaju kada se prikupi godišnji maksimum i ponovo počinju sledeće godine. Pravilo odbitka od plate saopštava Troškovnik taj maksimum, pa plata prestaje da obračunava odbitak kada se dostigne. **Pre početka ti je potrebna zakazana obaveza za platu:** tvoja plata podešena kao zakazana uplata, sa odbicima kao posebnim stavkama."
           },
           "payrollBill": {
             "title": "Prvo podesi svoju platu",
@@ -648,7 +648,7 @@
           },
           "reminders": {
             "title": "Podsetnik pre svakog resetovanja",
-            "body": "Dva meseca pre resetovanja pravila, Monize te ovde pita da potvrdiš sledeći godišnji maksimum. Ako ne uradiš ništa, pravilo zadržava maksimum i resetuje se na svoj datum. Izaberi kako ti podsetnici stižu u **Podešavanjima**, u **Obaveštenjima**, kao **Obaveze i zakazano**."
+            "body": "Dva meseca pre resetovanja pravila, Troškovnik te ovde pita da potvrdiš sledeći godišnji maksimum. Ako ne uradiš ništa, pravilo zadržava maksimum i resetuje se na svoj datum. Izaberi kako ti podsetnici stižu u **Podešavanjima**, u **Obaveštenjima**, kao **Obaveze i zakazano**."
           }
         }
       },
@@ -665,7 +665,7 @@
           },
           "newGroup": {
             "title": "Počni od svoje grupe",
-            "body": "**Nova grupa** spaja naziv putovanja, ljude i valutu poravnanja. Ljudima ne trebaju Monize nalozi. Svaka kupovina može uključiti različite članove."
+            "body": "**Nova grupa** spaja naziv putovanja, ljude i valutu poravnanja. Ljudima ne trebaju Troškovnik nalozi. Svaka kupovina može uključiti različite članove."
           },
           "chooseGroup": {
             "title": "Istraži grupu",
@@ -721,7 +721,7 @@
         "steps": {
           "welcome": {
             "title": "Korisnički vodič, pored tvog posla",
-            "body": "Monize korisnički vodič se sada otvara unutar aplikacije, pored stranice na kojoj si, sa snimcima ekrana u tvojoj temi. Dolazi uz tvoj Monize, pa radi i bez mreže. Ovaj obilazak pokazuje gde ga naći."
+            "body": "Troškovnik korisnički vodič se sada otvara unutar aplikacije, pored stranice na kojoj si, sa snimcima ekrana u tvojoj temi. Dolazi uz tvoj Troškovnik, pa radi i bez mreže. Ovaj obilazak pokazuje gde ga naći."
           },
           "pageHelp": {
             "title": "Otvori pomoć za ovu stranicu",
@@ -733,7 +733,7 @@
           },
           "panelControls": {
             "title": "Kontrole panela",
-            "body": "Idi **Nazad** i **Napred** kroz stranice koje si otvarao, **Pretraži** vodič, **Zakači** panel da ostane otvoren na drugim stranicama ili otvori stranicu na monize.net. Klikni **Zatvori** (**X**) da nastaviš."
+            "body": "Idi **Nazad** i **Napred** kroz stranice koje si otvarao, **Pretraži** vodič, **Zakači** panel da ostane otvoren na drugim stranicama ili otvori stranicu na troskovnik.local. Klikni **Zatvori** (**X**) da nastaviš."
           },
           "helpMenu": {
             "title": "Meni Pomoć",
@@ -785,11 +785,11 @@
         "steps": {
           "welcome": {
             "title": "Poreski izveštaji, podešeni po tvom",
-            "body": "Reci Monize koje kategorije idu u tvoje poreze, na koji obrazac i stavku ide svaka, i koji su računi poreski podstaknuti. Izveštaj **Poreski rezime** sve to sabira za tvoju poresku godinu. Ovaj obilazak pokazuje gde se nalazi svako podešavanje."
+            "body": "Reci Troškovnik koje kategorije idu u tvoje poreze, na koji obrazac i stavku ide svaka, i koji su računi poreski podstaknuti. Izveštaj **Poreski rezime** sve to sabira za tvoju poresku godinu. Ovaj obilazak pokazuje gde se nalazi svako podešavanje."
           },
           "taxFormsCard": {
             "title": "Poreski obrasci i stavke",
-            "body": "Pod **Alati**, **Porezi**, ova kartica sadrži poreske obrasce u koje prijavljuješ. Monize ne dolazi ni sa jednim obrascem, pa dodaješ one koje podnosiš."
+            "body": "Pod **Alati**, **Porezi**, ova kartica sadrži poreske obrasce u koje prijavljuješ. Troškovnik ne dolazi ni sa jednim obrascem, pa dodaješ one koje podnosiš."
           },
           "formsAndLines": {
             "title": "Obrasci i njihove stavke",
@@ -848,7 +848,7 @@
         "steps": {
           "welcome": {
             "title": "Prati svoje penzijske uplate",
-            "body": "RRSP, TFSA ili 401(k) ograničavaju koliko možeš uplatiti svake godine, često sa rokom koji pada nakon kraja godine. Penzijski plan u Monize čita transakcije koje već evidentiraš i prikazuje koliko je uplaćeno i koliko prostora je ostalo. Ovaj obilazak pokazuje kako ga podesiti."
+            "body": "RRSP, TFSA ili 401(k) ograničavaju koliko možeš uplatiti svake godine, često sa rokom koji pada nakon kraja godine. Penzijski plan u Troškovnik čita transakcije koje već evidentiraš i prikazuje koliko je uplaćeno i koliko prostora je ostalo. Ovaj obilazak pokazuje kako ga podesiti."
           },
           "retirementCard": {
             "title": "Penzijski računi",
@@ -872,7 +872,7 @@
           },
           "kinds": {
             "title": "Vrste uplata",
-            "body": "Reci Monize koje transakcije su uplate: kategorija, primalac, prenosi u plan ili kombinacija. Dodaj drugu vrstu da, na primer, uplate poslodavca držiš odvojeno od svojih. **Poreski tretman** stavlja vrstu na stavku u **Poreskom rezimeu**."
+            "body": "Reci Troškovnik koje transakcije su uplate: kategorija, primalac, prenosi u plan ili kombinacija. Dodaj drugu vrstu da, na primer, uplate poslodavca držiš odvojeno od svojih. **Poreski tretman** stavlja vrstu na stavku u **Poreskom rezimeu**."
           },
           "closePlan": {
             "title": "Sačuvaj ili otkaži",
@@ -897,7 +897,7 @@
         "steps": {
           "welcome": {
             "title": "Prati svoje pakete",
-            "body": "Monize može da pokaže gde su stvari koje si kupio. Čita e-poruke o slanju koje stižu u tvoje sanduče **Potvrde iz e-pošte**, kao „vaša porudžbina je poslata“ ili „isporučeno“, povezuje svaku sa kupovinom kojoj pripada i prati paket do tvojih vrata. Isporuka nikad ne pomera novac niti menja transakciju. Ovaj obilazak pokazuje gde se sve nalazi."
+            "body": "Troškovnik može da pokaže gde su stvari koje si kupio. Čita e-poruke o slanju koje stižu u tvoje sanduče **Potvrde iz e-pošte**, kao „vaša porudžbina je poslata“ ili „isporučeno“, povezuje svaku sa kupovinom kojoj pripada i prati paket do tvojih vrata. Isporuka nikad ne pomera novac niti menja transakciju. Ovaj obilazak pokazuje gde se sve nalazi."
           },
           "dashboardWidget": {
             "title": "Isporuke na kontrolnoj tabli",
@@ -905,12 +905,12 @@
           },
           "tab": {
             "title": "Kartica Isporuke",
-            "body": "Svaki praćeni paket je na kartici **Isporuke** u **Alati**, **Potvrde iz e-pošte**. Monize nalazi kupovinu za e-poruku po broju za praćenje koji već zna, po računu povezanom sa transakcijom, po broju porudžbine u polju **Ref. br.** transakcije ili po veb-sajtu prodavnice kod primaoca."
+            "body": "Svaki praćeni paket je na kartici **Isporuke** u **Alati**, **Potvrde iz e-pošte**. Troškovnik nalazi kupovinu za e-poruku po broju za praćenje koji već zna, po računu povezanom sa transakcijom, po broju porudžbine u polju **Ref. br.** transakcije ili po veb-sajtu prodavnice kod primaoca."
           },
           "summary": {
             "title": "Gde su tvoji paketi",
             "body": "Pločice broje pakete koji čekaju slanje, u tranzitu, na isporuci, spremne za preuzimanje i primljene u poslednjih 30 dana. **Zahteva pažnju** sabira pakete bez skorašnjeg ažuriranja i e-poruke koje se ni sa čim nisu poklopile. Ispod njih, krofna prikazuje pakete na putu po statusu, a grafikon pokazuje koliko su tvoji isporučeni paketi proveli u svakom statusu.",
-            "fallbackBody": "Još ništa nije praćeno. Kada Monize poklopi e-poruku o slanju sa kupovinom, pločice ovde broje tvoje pakete koji čekaju slanje, u tranzitu, na isporuci, spremne za preuzimanje i nedavno primljene, a **Zahteva pažnju** broji one bez skorašnjeg ažuriranja i e-poruke koje se ni sa čim nisu poklopile. Ispod njih, krofna prikazuje pakete na putu po statusu, a grafikon pokazuje koliko je trajao svaki status."
+            "fallbackBody": "Još ništa nije praćeno. Kada Troškovnik poklopi e-poruku o slanju sa kupovinom, pločice ovde broje tvoje pakete koji čekaju slanje, u tranzitu, na isporuci, spremne za preuzimanje i nedavno primljene, a **Zahteva pažnju** broji one bez skorašnjeg ažuriranja i e-poruke koje se ni sa čim nisu poklopile. Ispod njih, krofna prikazuje pakete na putu po statusu, a grafikon pokazuje koliko je trajao svaki status."
           },
           "packages": {
             "title": "Tvoji paketi",
@@ -918,7 +918,7 @@
           },
           "unmatched": {
             "title": "E-poruke bez poklapanja",
-            "body": "E-poruka o isporuci iz koje je Monize pročitao status, ali je nije mogao povezati sa kupovinom, čeka ovde. Izaberi kupovinu kojoj pripada i klikni **Poveži**, ili klikni **Odbaci** ako e-poruka nije ni o čemu tvom."
+            "body": "E-poruka o isporuci iz koje je Troškovnik pročitao status, ali je nije mogao povezati sa kupovinom, čeka ovde. Izaberi kupovinu kojoj pripada i klikni **Poveži**, ili klikni **Odbaci** ako e-poruka nije ni o čemu tvom."
           },
           "newTransaction": {
             "title": "Broj porudžbine je ključ",
@@ -926,7 +926,7 @@
           },
           "referenceNumber": {
             "title": "Referentni broj",
-            "body": "Upiši broj porudžbine prodavnice u **Referentni broj** (**Ref. br.**). Kada e-poruka o slanju pominje taj broj, Monize povezuje paket sa ovom kupovinom. Potrebna su najmanje četiri znaka. Čitač potvrda ga popunjava kada može, a **?** pored oznake objašnjava ga u svako doba."
+            "body": "Upiši broj porudžbine prodavnice u **Referentni broj** (**Ref. br.**). Kada e-poruka o slanju pominje taj broj, Troškovnik povezuje paket sa ovom kupovinom. Potrebna su najmanje četiri znaka. Čitač potvrda ga popunjava kada može, a **?** pored oznake objašnjava ga u svako doba."
           },
           "closeForm": {
             "title": "Zatvori obrazac",
@@ -934,7 +934,7 @@
           },
           "done": {
             "title": "Spremno",
-            "body": "Poveži svoje sanduče pod **Potvrde iz e-pošte** ako već nisi i čuvaj brojeve porudžbina u **Ref. br.** Monize radi ostalo kako stižu e-poruke o slanju. Vodič obuhvata kako radi poklapanje, porudžbine sa više paketa i drugo."
+            "body": "Poveži svoje sanduče pod **Potvrde iz e-pošte** ako već nisi i čuvaj brojeve porudžbina u **Ref. br.** Troškovnik radi ostalo kako stižu e-poruke o slanju. Vodič obuhvata kako radi poklapanje, porudžbine sa više paketa i drugo."
           }
         }
       }
@@ -946,11 +946,11 @@
       "steps": {
         "welcome": {
           "title": "Zašto čitati potvrde iz e-pošte",
-          "body": "Bankovna transakcija ti kaže koliko si platio i kada. Ne kaže šta si kupio. E-poruka sa potvrdom porudžbine kaže. Monize čita te e-poruke, nalazi transakciju koju je svaka platila i predlaže opis, primaoca i podelu po stavkama, sa kategorijom za svaku stavku. Svaki predlog odobravaš pre nego što izmeni transakciju."
+          "body": "Bankovna transakcija ti kaže koliko si platio i kada. Ne kaže šta si kupio. E-poruka sa potvrdom porudžbine kaže. Troškovnik čita te e-poruke, nalazi transakciju koju je svaka platila i predlaže opis, primaoca i podelu po stavkama, sa kategorijom za svaku stavku. Svaki predlog odobravaš pre nego što izmeni transakciju."
         },
         "aiRequired": {
           "title": "U praksi ti treba AI provajder",
-          "body": "Monize čita e-poruku pomoću **profila**: skupa obrazaca za jedan domen pošiljaoca, na primer jednu prodavnicu. Profil možeš napisati ručno, ali svaki obrazac mora da se poklopi sa tačnim redovima e-poruka te prodavnice, pa ga u praksi piše AI. AI piše profil jednom, iz nekoliko primera e-poruka. Nakon što ga odobriš, profil čita svaku novu e-poruku te prodavnice bez AI-ja."
+          "body": "Troškovnik čita e-poruku pomoću **profila**: skupa obrazaca za jedan domen pošiljaoca, na primer jednu prodavnicu. Profil možeš napisati ručno, ali svaki obrazac mora da se poklopi sa tačnim redovima e-poruka te prodavnice, pa ga u praksi piše AI. AI piše profil jednom, iz nekoliko primera e-poruka. Nakon što ga odobriš, profil čita svaku novu e-poruku te prodavnice bez AI-ja."
         },
         "aiProviders": {
           "title": "Prvo podesi AI provajdera",
@@ -958,7 +958,7 @@
         },
         "tabs": {
           "title": "Četiri kartice, redom kojim ih koristiš",
-          "body": "**Pregled** prikazuje šta je Monize pročitao. U **Sanduče** poveži sanduče koje sadrži samo potvrde porudžbina. Monize ga samo čita: nikad ne premešta, ne označava niti briše poruke. **Profili** sadrži jedan profil za svaku prodavnicu. **E-poruke** navodi svaku e-poruku i njeno stanje."
+          "body": "**Pregled** prikazuje šta je Troškovnik pročitao. U **Sanduče** poveži sanduče koje sadrži samo potvrde porudžbina. Troškovnik ga samo čita: nikad ne premešta, ne označava niti briše poruke. **Profili** sadrži jedan profil za svaku prodavnicu. **E-poruke** navodi svaku e-poruku i njeno stanje."
         },
         "uncovered": {
           "title": "Prodavnice bez profila",
@@ -967,8 +967,8 @@
         },
         "profiles": {
           "title": "Tvoji profili",
-          "body": "Svaki red je jedan profil, odobren ili nacrt. **Napravi novi profil ručno** otvara uređivač za ručno napisan profil. Koristi ga da ispraviš sitan detalj u nacrtu iz AI-ja. Kada odobriš profil, Monize odmah čita e-poruke sa njegovog domena.",
-          "fallbackBody": "Još nemaš profile. Svaki profil koji prihvatiš pojavljuje se ovde kao jedan red, na primer **Shop Example**, domen **shop.example**, status **Odobren**. **Napravi novi profil ručno** otvara uređivač za ručno napisan profil. Koristi ga samo da ispraviš sitan detalj u nacrtu iz AI-ja. Kada odobriš profil, Monize odmah čita e-poruke sa njegovog domena."
+          "body": "Svaki red je jedan profil, odobren ili nacrt. **Napravi novi profil ručno** otvara uređivač za ručno napisan profil. Koristi ga da ispraviš sitan detalj u nacrtu iz AI-ja. Kada odobriš profil, Troškovnik odmah čita e-poruke sa njegovog domena.",
+          "fallbackBody": "Još nemaš profile. Svaki profil koji prihvatiš pojavljuje se ovde kao jedan red, na primer **Shop Example**, domen **shop.example**, status **Odobren**. **Napravi novi profil ručno** otvara uređivač za ručno napisan profil. Koristi ga samo da ispraviš sitan detalj u nacrtu iz AI-ja. Kada odobriš profil, Troškovnik odmah čita e-poruke sa njegovog domena."
         },
         "reviews": {
           "title": "Odobri predloge",
@@ -983,7 +983,7 @@
       "steps": {
         "welcome": {
           "title": "Evidencija onoga što brišeš",
-          "body": "Monize čuva evidenciju svake transakcije koju obrišeš. Evidencija je samo za čitanje. Prikazuje šta je obrisano, kada, ko je obrisao i kako."
+          "body": "Troškovnik čuva evidenciju svake transakcije koju obrišeš. Evidencija je samo za čitanje. Prikazuje šta je obrisano, kada, ko je obrisao i kako."
         },
         "link": {
           "title": "Otvori evidenciju",
@@ -1038,7 +1038,7 @@
         },
         "done": {
           "title": "Brzo dodavanje sa bilo kog mesta",
-          "body": "Možeš i da upišeš red sa iznosom u paletu komandi i izabereš **Brzo dodavanje**. Monize otvara stranicu Transakcije sa Brzim dodavanjem koje čita tvoj red."
+          "body": "Možeš i da upišeš red sa iznosom u paletu komandi i izabereš **Brzo dodavanje**. Troškovnik otvara stranicu Transakcije sa Brzim dodavanjem koje čita tvoj red."
         }
       }
     }

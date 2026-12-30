@@ -1,4 +1,4 @@
-# Monize for macOS: Agent Task List
+# Troškovnik for macOS: Agent Task List
 
 > Companion to [`macos-app.md`](./macos-app.md) (the plan), whose decisions are
 > M1 to M6 there. Mark a task done by checking its box.

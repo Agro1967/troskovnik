@@ -1,10 +1,10 @@
 <resources>
-    <string name="app_name">Monize</string>
-    <string name="address_title">Adresa Monize servera</string>
-    <string name="address_hint">https://monize.local:3382</string>
+    <string name="app_name">Troškovnik</string>
+    <string name="address_title">Adresa Troškovnik servera</string>
+    <string name="address_hint">https://troskovnik.local:3382</string>
     <string name="save">Sačuvaj</string>
     <string name="cancel">Otkaži</string>
     <string name="change_address">Promeni adresu</string>
     <string name="retry">Pokušaj ponovo</string>
-    <string name="load_failed">Monize nije dostupan. Proveri da je računar uključen, da je aplikacija pokrenuta sa uključenim pristupom sa drugih uređaja i da je adresa tačna.</string>
+    <string name="load_failed">Troškovnik nije dostupan. Proveri da je računar uključen, da je aplikacija pokrenuta sa uključenim pristupom sa drugih uređaja i da je adresa tačna.</string>
 </resources>

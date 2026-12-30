@@ -13,7 +13,7 @@ import {
  * It is worked out by the database, from the export's own queries, so a table
  * added to the backup is covered without a second list. Equal digests mean
  * "nothing worth another backup", not "byte for byte the same file": rows and
- * columns Monize rewrites by itself are left out, or an unattended price
+ * columns Troškovnik rewrites by itself are left out, or an unattended price
  * refresh would count as the person's change. What is left out is still in
  * every backup; the schedule picks it up.
  */
@@ -35,7 +35,7 @@ const COUNTED_ROWS: Readonly<Record<string, string>> = {
   security_prices: "t.source = 'manual'",
 };
 
-/** Columns Monize writes by itself, whatever table they are in. */
+/** Columns Troškovnik writes by itself, whatever table they are in. */
 const VOLATILE_COLUMNS = [
   "updated_at",
   "last_client_timezone",

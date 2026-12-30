@@ -1,5 +1,5 @@
 ---
-title: "A transfer has one date in Monize, so importing legs with their own dates also needs the transfer edit changed"
+title: "A transfer has one date in Troškovnik, so importing legs with their own dates also needs the transfer edit changed"
 author: Node
 date: 2026-12-27
 branch: claude/issue-3336

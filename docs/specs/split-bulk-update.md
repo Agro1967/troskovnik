@@ -35,7 +35,7 @@ clicked bars of the first case with their posting IDs, the register totals and
 pagination, and check that deselection and a change of report side narrow the
 write. A category-only edit keeps amounts and balances intact. The ordinary
 category-type filter still yields +33 and −21 in the first case.
-[Maintainer decision](https://github.com/kenlasko/monize/discussions/2498#discussioncomment-19978570)
+[Maintainer decision](https://github.com/Agro1967/troskovnik/discussions/2498#discussioncomment-19978570)
 
 ## Product decisions
 

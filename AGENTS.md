@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Monize is a personal finance manager (a Microsoft Money replacement). Four layers, each with its own `package.json`: `backend/` (NestJS + TypeORM), `frontend/` (Next.js App Router + React, Tailwind v4, Zustand), `database/` (`schema.sql` plus `migrations/`, PostgreSQL 18), `e2e/` (Playwright). `docs/` holds the cross-layer contracts, `helm/` the chart, `scripts/` the repo-level CI checks. Everything runs in Docker: `docker compose -f docker-compose.dev.yml up`.
+Troškovnik is a personal finance manager (a Microsoft Money replacement). Four layers, each with its own `package.json`: `backend/` (NestJS + TypeORM), `frontend/` (Next.js App Router + React, Tailwind v4, Zustand), `database/` (`schema.sql` plus `migrations/`, PostgreSQL 18), `e2e/` (Playwright). `docs/` holds the cross-layer contracts, `helm/` the chart, `scripts/` the repo-level CI checks. Everything runs in Docker: `docker compose -f docker-compose.dev.yml up`.
 
 This is the canonical instruction file for every coding agent; `CLAUDE.md` imports it and adds only what Claude Code specifically should do. It holds the repo-wide rules and the workflow. The layer files `backend/CLAUDE.md` and `frontend/CLAUDE.md` are indexes over `docs/backend/` and `docs/frontend/`; `database/CLAUDE.md` and `e2e/CLAUDE.md` are short. Read the layer file for the layer you touch, then only the documents its table sends you to.
 
@@ -53,7 +53,7 @@ Mirrors `.github/workflows/ci.yml`. While developing run `npm run test:changed` 
 - A control an E2E spec drives was renamed or removed: grep `e2e/` for its accessible name; no unit suite loads those specs.
 - **Stage new files first.** The guards that walk the tree with `git ls-files` cannot see an untracked file (`git add -N` is enough); green before staging and red in CI is not a flake.
 - CI pulls images from `mirror.gcr.io` or `ghcr.io`, never Docker Hub (`ci-images.guard.spec.ts`).
-- CI runs in UTC with one worker. The backend's database-backed suites rebuild one shared `monize_test` and never run in parallel with anything, including each other. `docs/verification-contract.md` section 7 explains the rest.
+- CI runs in UTC with one worker. The backend's database-backed suites rebuild one shared `troskovnik_test` and never run in parallel with anything, including each other. `docs/verification-contract.md` section 7 explains the rest.
 - The pre-commit hook (husky + lint-staged) runs `eslint --max-warnings=0 --fix` and prettier on staged files, which is stricter than CI's `lint`: a warning blocks the commit.
 
 ## Conventions you cannot infer from the code

@@ -2,7 +2,7 @@
   "language": {
     "label": "Jezik",
     "browserOption": "Koristi jezik pregledača (automatski prepoznat: {locale})",
-    "helpText": "Izaberi jezik koji se koristi u celom Monize okruženju. Format brojeva i datuma podešava se odvojeno, ispod.",
+    "helpText": "Izaberi jezik koji se koristi u celom Troškovnik okruženju. Format brojeva i datuma podešava se odvojeno, ispod.",
     "saved": "Jezik je ažuriran",
     "saveFailed": "Čuvanje jezika nije uspelo"
   },
@@ -145,7 +145,7 @@
     "preferredExchangesHelp": "Izaberi do 3 berze po redosledu prioriteta. One će imati prednost pri pretrazi hartija od vrednosti.",
     "exchangePriorityPlaceholder": "Prioritet {n}",
     "defaultQuoteProviderLabel": "Podrazumevani provajder kotacija akcija",
-    "defaultQuoteProviderHelp": "Koristi se kada hartija od vrednosti nema sopstvenog provajdera. Ako izabrani provajder zakaže, Monize automatski pokušava sa drugim.",
+    "defaultQuoteProviderHelp": "Koristi se kada hartija od vrednosti nema sopstvenog provajdera. Ako izabrani provajder zakaže, Troškovnik automatski pokušava sa drugim.",
     "msnNoIntradayNote": "Napomena: MSN Money ne pruža unutardnevne kotacije, pa opsezi 1D / 1W / 1M na grafikonu Vrednost portfolija tokom vremena nisu dostupni za pozicije koje prati MSN.",
     "msnNotConfigured": "MSN je izabran kao podrazumevani provajder kotacija, ali MSN_API_KEY nije podešen na serveru. MSN kotacije neće raditi dok administrator ne postavi tu promenljivu okruženja i ne restartuje backend.",
     "dateFormatLabel": "Format datuma",
@@ -158,11 +158,11 @@
     "taxYearStartDayLabel": "Dan početka poreske godine",
     "taxYearStartHelp": "Izveštaj o porezima obuhvata jednu poresku godinu od ovog datuma. Za kalendarsku poresku godinu ostavi 1. januar; britanska poreska godina počinje 6. aprila.",
     "showCreatedAtLabel": "Prikaži datum kreiranja u formama transakcija",
-    "showCreatedAtTooltip": "Prikazuje datum i vreme kada je transakcija prvobitno kreirana u formama transakcija. Odvojeno je od datuma transakcije i može pomoći da vidiš kada je unos stvarno dodat u Monize.",
+    "showCreatedAtTooltip": "Prikazuje datum i vreme kada je transakcija prvobitno kreirana u formama transakcija. Odvojeno je od datuma transakcije i može pomoći da vidiš kada je unos stvarno dodat u Troškovnik.",
     "showWhatsNewLabel": "Prikaži šta je novo nakon nadogradnje",
-    "showWhatsNewTooltip": "Prikazuje sažetak beleški o izdanju prvi put kada se prijaviš nakon što se Monize ažurira na novu verziju. Uvek ga možeš ponovo otvoriti klikom na broj verzije na dnu ove stranice ili na ekranu za prijavu.",
+    "showWhatsNewTooltip": "Prikazuje sažetak beleški o izdanju prvi put kada se prijaviš nakon što se Troškovnik ažurira na novu verziju. Uvek ga možeš ponovo otvoriti klikom na broj verzije na dnu ove stranice ili na ekranu za prijavu.",
     "lockReconciledLabel": "Zaključaj usaglašene transakcije",
-    "lockReconciledTooltip": "Dok je ovo isključeno, Monize te upozorava pre izmene koja bi promenila datum ili iznos usaglašene transakcije, a zatim je propušta. Dok je uključeno, usaglašene transakcije se uopšte ne mogu menjati, brisati niti im se može poništiti usaglašenost. Ponovo isključi da bi izvršio ispravku.",
+    "lockReconciledTooltip": "Dok je ovo isključeno, Troškovnik te upozorava pre izmene koja bi promenila datum ili iznos usaglašene transakcije, a zatim je propušta. Dok je uključeno, usaglašene transakcije se uopšte ne mogu menjati, brisati niti im se može poništiti usaglašenost. Ponovo isključi da bi izvršio ispravku.",
     "investmentDescriptionAsCashPayeeLabel": "Prikaži opis investicije kao primaoca u gotovinskom redu",
     "investmentDescriptionAsCashPayeeTooltip": "Kada je uključeno, povezani gotovinski red investicione transakcije kao primaoca prikazuje opis transakcije (na primer naziv hartije od vrednosti), a generisani tekst poput \"Dividenda: ABC 10.00\" prelazi u opis gotovinskog reda. Transakcije bez opisa zadržavaju generisanog primaoca. Važi za transakcije koje sačuvaš nakon uključivanja; postojeći gotovinski redovi se ne menjaju.",
     "timeFormatLabel": "Format vremena",
@@ -216,7 +216,7 @@
     "uiStyleOptions": {
       "standard": {
         "name": "Standardni",
-        "description": "Poznati Monize izgled."
+        "description": "Poznati Troškovnik izgled."
       },
       "folio": {
         "name": "Folio",
@@ -336,13 +336,13 @@
       "collapsedDevicesUnavailable": "Lista uređaja nije dostupna",
       "diagnostics": {
         "summary": "Dijagnostika obaveštenja",
-        "intro": "Šta ovaj pregledač i uređaj prijavljuju Monize-u o obaveštenjima. Osveži nakon promene podešavanja, a zatim Kopiraj da pošalješ ceo izveštaj.",
+        "intro": "Šta ovaj pregledač i uređaj prijavljuju Troškovnik-u o obaveštenjima. Osveži nakon promene podešavanja, a zatim Kopiraj da pošalješ ceo izveštaj.",
         "refresh": "Osveži",
         "copy": "Kopiraj izveštaj",
         "copied": "Dijagnostika je kopirana u beležnicu"
       },
-      "description": "Registruj ovaj uređaj da bi Monize mogao da ga dosegne i kada je aplikacija zatvorena. Za sada se samo probno obaveštenje isporučuje na ovaj način; sve ostalo i dalje stiže u zvonce.",
-      "androidNotify": "Na Androidu odobrena dozvola nije dovoljna: sistem i dalje može da sakrije obaveštenja. Dugo pritisni ikonu Monize na početnom ekranu, dodirni Informacije o aplikaciji, zatim Obaveštenja i proveri da su uključena.",
+      "description": "Registruj ovaj uređaj da bi Troškovnik mogao da ga dosegne i kada je aplikacija zatvorena. Za sada se samo probno obaveštenje isporučuje na ovaj način; sve ostalo i dalje stiže u zvonce.",
+      "androidNotify": "Na Androidu odobrena dozvola nije dovoljna: sistem i dalje može da sakrije obaveštenja. Dugo pritisni ikonu Troškovnik na početnom ekranu, dodirni Informacije o aplikaciji, zatim Obaveštenja i proveri da su uključena.",
       "permissionHint": "Kada ovo uključiš, pregledač traži dozvolu za prikazivanje obaveštenja. Ništa se ne šalje dok ne dozvoliš.",
       "enableButton": "Uključi na ovom uređaju",
       "enablingButton": "Uključivanje...",
@@ -359,22 +359,22 @@
       "unnamedDevice": "Uređaj bez naziva",
       "noLiveDevices": "Još nijedan uređaj nije registrovan. Uključi push na ovom uređaju da pošalješ probno obaveštenje.",
       "noDeliverableDevices": "Svi uređaji su odjavljeni, pa probno obaveštenje nema kuda. Push se na uređaju nastavlja kada se tamo ponovo prijaviš.",
-      "notConfigured": "Push obaveštenja u pregledaču nisu dostupna na ovoj Monize instanci. Administrator ih može uključiti u administratorskom delu.",
-      "disabledByAdmin": "Administrator je isključio push obaveštenja u pregledaču na ovoj Monize instanci.",
-      "keyUnreadable": "Monize ne može da pročita par push ključeva ove instance, pa se ništa ne može isporučiti. Administrator to može popraviti rotacijom para ključeva u administratorskom delu.",
-      "serverKeyMissing": "Ovoj Monize instanci nedostaje ključ za šifrovanje potreban da otvori njen par push ključeva, pa se ništa ne može isporučiti. Administrator mora da ga postavi u okruženju i restartuje servis.",
-      "statusUnavailable": "Monize nije mogao da proveri da li su push obaveštenja u pregledaču dostupna. Ponovo učitaj stranicu da pokušaš opet.",
-      "devicesUnavailable": "Monize nije mogao da učita tvoje registrovane uređaje. Sve ostalo na ovoj stranici i dalje radi; ponovo učitaj da pokušaš opet.",
+      "notConfigured": "Push obaveštenja u pregledaču nisu dostupna na ovoj Troškovnik instanci. Administrator ih može uključiti u administratorskom delu.",
+      "disabledByAdmin": "Administrator je isključio push obaveštenja u pregledaču na ovoj Troškovnik instanci.",
+      "keyUnreadable": "Troškovnik ne može da pročita par push ključeva ove instance, pa se ništa ne može isporučiti. Administrator to može popraviti rotacijom para ključeva u administratorskom delu.",
+      "serverKeyMissing": "Ovoj Troškovnik instanci nedostaje ključ za šifrovanje potreban da otvori njen par push ključeva, pa se ništa ne može isporučiti. Administrator mora da ga postavi u okruženju i restartuje servis.",
+      "statusUnavailable": "Troškovnik nije mogao da proveri da li su push obaveštenja u pregledaču dostupna. Ponovo učitaj stranicu da pokušaš opet.",
+      "devicesUnavailable": "Troškovnik nije mogao da učita tvoje registrovane uređaje. Sve ostalo na ovoj stranici i dalje radi; ponovo učitaj da pokušaš opet.",
       "unsupported": {
         "unsupported": "Ovaj pregledač ne može da prima push obaveštenja.",
-        "denied": "Obaveštenja su blokirana za Monize u ovom pregledaču. Dozvoli ih u podešavanjima sajta u pregledaču, a zatim ponovo učitaj ovu stranicu.",
-        "ios-browser": "Na iPhone-u i iPad-u push obaveštenja rade tek kada je Monize instaliran na početni ekran. Koristi Deli, pa Dodaj na početni ekran, i otvori Monize odatle.",
+        "denied": "Obaveštenja su blokirana za Troškovnik u ovom pregledaču. Dozvoli ih u podešavanjima sajta u pregledaču, a zatim ponovo učitaj ovu stranicu.",
+        "ios-browser": "Na iPhone-u i iPad-u push obaveštenja rade tek kada je Troškovnik instaliran na početni ekran. Koristi Deli, pa Dodaj na početni ekran, i otvori Troškovnik odatle.",
         "shell": {
-          "electron": "Obaveštenja nisu dostupna u Monize prozoru za računar. Otvori Monize u pregledaču iz menija u sistemskoj traci (Otvori u pregledaču) i push obaveštenja tamo i dalje rade.",
-          "capacitor": "Push obaveštenja još nisu dostupna u Monize Android aplikaciji. Otvori Monize u pregledaču da ih primaš."
+          "electron": "Obaveštenja nisu dostupna u Troškovnik prozoru za računar. Otvori Troškovnik u pregledaču iz menija u sistemskoj traci (Otvori u pregledaču) i push obaveštenja tamo i dalje rade.",
+          "capacitor": "Push obaveštenja još nisu dostupna u Troškovnik Android aplikaciji. Otvori Troškovnik u pregledaču da ih primaš."
         }
       },
-      "native": "Monize aplikacija za računar prikazuje tvoja obaveštenja na ovom računaru dok radi, i kada je prozor zatvoren u sistemskoj traci, pa ovde nema šta da se uključuje. Podešavanja obaveštenja u Windows-u određuju kako se prikazuju.",
+      "native": "Troškovnik aplikacija za računar prikazuje tvoja obaveštenja na ovom računaru dok radi, i kada je prozor zatvoren u sistemskoj traci, pa ovde nema šta da se uključuje. Podešavanja obaveštenja u Windows-u određuju kako se prikazuju.",
       "disabledReason": {
         "GONE": "Više nije dostupan. Ponovo uključi push u tom pregledaču.",
         "KEY_ROTATED": "Povučen kada je ova instanca rotirala svoj par push ključeva. Ponovo uključi push u tom pregledaču.",
@@ -383,10 +383,10 @@
       "toasts": {
         "enabled": "Push obaveštenja su uključena na ovom uređaju",
         "enableFailed": "Uključivanje push obaveštenja nije uspelo",
-        "permissionDenied": "Ovaj pregledač blokira obaveštenja za Monize. Dozvoli ih u podešavanjima sajta u pregledaču, pa pokušaj ponovo.",
-        "permissionDeniedIos": "Obaveštenja su blokirana za Monize. Otvori iOS Podešavanja, zatim Obaveštenja, pa Monize da ih dozvoliš.",
+        "permissionDenied": "Ovaj pregledač blokira obaveštenja za Troškovnik. Dozvoli ih u podešavanjima sajta u pregledaču, pa pokušaj ponovo.",
+        "permissionDeniedIos": "Obaveštenja su blokirana za Troškovnik. Otvori iOS Podešavanja, zatim Obaveštenja, pa Troškovnik da ih dozvoliš.",
         "permissionDismissed": "Obaveštenja nisu uključena. Izaberi Dozvoli kada pregledač pita.",
-        "permissionNoPrompt": "Obaveštenja nisu uključena i nije se pojavio upit. Otvori iOS Podešavanja, zatim Obaveštenja, pa Monize i tamo ih dozvoli. Ako Monize nije na spisku, ukloni ga sa početnog ekrana, ponovo ga dodaj (Deli, pa Dodaj na početni ekran) i pokušaj još jednom.",
+        "permissionNoPrompt": "Obaveštenja nisu uključena i nije se pojavio upit. Otvori iOS Podešavanja, zatim Obaveštenja, pa Troškovnik i tamo ih dozvoli. Ako Troškovnik nije na spisku, ukloni ga sa početnog ekrana, ponovo ga dodaj (Deli, pa Dodaj na početni ekran) i pokušaj još jednom.",
         "removed": "Uređaj je uklonjen",
         "removeFailed": "Uklanjanje uređaja nije uspelo",
         "testSent": "{count, plural, one {Probno obaveštenje poslato na 1 uređaj} few {Probno obaveštenje poslato na # uređaja} other {Probno obaveštenje poslato na # uređaja}}",
@@ -422,7 +422,7 @@
     },
     "preferences": {
       "heading": "Kako da me obaveštavate",
-      "description": "Izaberi koje vrste Monize šalje e-poštom ili push-om i koliko često.",
+      "description": "Izaberi koje vrste Troškovnik šalje e-poštom ili push-om i koliko često.",
       "categoryHeader": "Obaveštenje",
       "channels": {
         "emailReport": "E-pošta (izveštaj)",
@@ -490,7 +490,7 @@
     "docs": {
       "label": "Dokumentacija",
       "description": "Pregledaj korisničko uputstvo.",
-      "openOnline": "Otvori na monize.net"
+      "openOnline": "Otvori na troskovnik.local"
     },
     "supportBackup": {
       "label": "Napravi rezervnu kopiju za podršku",
@@ -500,7 +500,7 @@
   "about": {
     "heading": "O aplikaciji",
     "description": "Šta ova instanca pokreće i gde se nalaze beleške o izdanju, licenca i bezbednosna politika.",
-    "appName": "Monize",
+    "appName": "Troškovnik",
     "tagline": "Samostalno hostovano upravljanje ličnim finansijama.",
     "versionLabel": "Verzija",
     "versionUnknown": "Nepoznata",
@@ -523,7 +523,7 @@
     },
     "license": {
       "label": "Licenca",
-      "description": "Monize je slobodan softver pod licencom GNU AGPL v3."
+      "description": "Troškovnik je slobodan softver pod licencom GNU AGPL v3."
     },
     "securityPolicy": {
       "label": "Bezbednosna politika",
@@ -715,9 +715,9 @@
   },
   "connectedApps": {
     "heading": "Povezane aplikacije",
-    "description": "Aplikacije kojima si dozvolio pristup Monize nalogu sa njegovog ekrana saglasnosti, kao što su AI asistenti povezani preko MCP-a. Svaki red počinje odredištem autorizacija aplikacije, jer je naziv aplikacije ono kako je sama odlučila da se zove. Opozovi svaku aplikaciju koju ne prepoznaješ.",
+    "description": "Aplikacije kojima si dozvolio pristup Troškovnik nalogu sa njegovog ekrana saglasnosti, kao što su AI asistenti povezani preko MCP-a. Svaki red počinje odredištem autorizacija aplikacije, jer je naziv aplikacije ono kako je sama odlučila da se zove. Opozovi svaku aplikaciju koju ne prepoznaješ.",
     "emptyTitle": "Nema povezanih aplikacija",
-    "emptyDescription": "Kada dozvoliš aplikaciju na Monize ekranu saglasnosti, pojaviće se ovde.",
+    "emptyDescription": "Kada dozvoliš aplikaciju na Troškovnik ekranu saglasnosti, pojaviće se ovde.",
     "loadError": "Povezane aplikacije nisu mogle da se učitaju, pa ovaj spisak možda nije potpun.",
     "retryButton": "Pokušaj ponovo",
     "callsItself": "Naziva sebe „{name}“",
@@ -736,7 +736,7 @@
     "revokeAriaLabel": "Opozovi {name}",
     "revokeModal": {
       "title": "Opozvati ovu aplikaciju?",
-      "message": "„{name}“ odmah gubi pristup tvom Monize nalogu. Da je ponovo koristiš, poveži je ponovo iz aplikacije.",
+      "message": "„{name}“ odmah gubi pristup tvom Troškovnik nalogu. Da je ponovo koristiš, poveži je ponovo iz aplikacije.",
       "confirmLabel": "Opozovi",
       "revoking": "Opozivanje..."
     },
@@ -748,7 +748,7 @@
   },
   "autoBackup": {
     "heading": "Automatska rezervna kopija",
-    "description": "Jedan raspored za celu instalaciju: server pravi rezervnu kopiju podataka svakog naloga u skladište ispod. Pošto Monize radi u Docker-u, lokalni folder mora biti mapiran u kontejner kao volumen (npr. -v /host/backups:/data/backups).",
+    "description": "Jedan raspored za celu instalaciju: server pravi rezervnu kopiju podataka svakog naloga u skladište ispod. Pošto Troškovnik radi u Docker-u, lokalni folder mora biti mapiran u kontejner kao volumen (npr. -v /host/backups:/data/backups).",
     "adminManagedNote": "Samo administratori mogu menjati ovu politiku, i ona važi za svaki nalog na ovoj instalaciji, svaki u sopstveni folder.",
     "demoDisabledNote": "Ove kontrole su samo za čitanje u demo režimu.",
     "loadingText": "Učitavanje...",
@@ -1089,20 +1089,20 @@
     "sharedDataLabel": "Zajednički podaci: {count}",
     "editAccessButton": "Izmeni pristup",
     "resetPasswordButton": "Resetuj lozinku",
-    "resetPasswordDisabledTitle": "Ova osoba sama upravlja svojom lozinkom (ima sopstveni Monize nalog ili delegirani pristup negde drugde).",
+    "resetPasswordDisabledTitle": "Ova osoba sama upravlja svojom lozinkom (ima sopstveni Troškovnik nalog ili delegirani pristup negde drugde).",
     "removeButton": "Ukloni",
     "createModal": {
       "title": "Dodaj delegata",
       "description": "Odobri drugoj osobi ograničen pristup svojim računima.",
       "emailLabel": "E-pošta",
       "emailPlaceholder": "E-pošta delegata",
-      "checkingEmail": "Provera ove adrese e-pošte u postojećim Monize nalozima…",
+      "checkingEmail": "Provera ove adrese e-pošte u postojećim Troškovnik nalozima…",
       "retryEmailCheck": "Proveri ponovo",
       "firstNameLabel": "Ime",
       "firstNamePlaceholder": "Ime (opciono)",
       "lastNameLabel": "Prezime",
       "lastNamePlaceholder": "Prezime (opciono)",
-      "existingAccountNotice": "Ova osoba već ima Monize prijavu. Zadržaće sopstvene podatke za prijavu i samo će joj biti odobren dodatni zajednički pristup — nije potrebna lozinka ni pozivnica.",
+      "existingAccountNotice": "Ova osoba već ima Troškovnik prijavu. Zadržaće sopstvene podatke za prijavu i samo će joj biti odobren dodatni zajednički pristup — nije potrebna lozinka ni pozivnica.",
       "sendInviteLabel": "Pošalji pozivnicu e-poštom umesto postavljanja lozinke",
       "passwordLabel": "Lozinka",
       "passwordPlaceholder": "Postavi lozinku",
@@ -1110,7 +1110,7 @@
     },
     "revokeDialog": {
       "title": "Uklanjanje delegata",
-      "message": "Ukloniti ovog delegata? Gubi pristup tvom nalogu. Ako nema nijedan drugi zajednički pristup i nikada nije preuzeo ovu e-poštu kao sopstveni Monize nalog, uklanja se i njegova prijava kojom upravlja vlasnik.",
+      "message": "Ukloniti ovog delegata? Gubi pristup tvom nalogu. Ako nema nijedan drugi zajednički pristup i nikada nije preuzeo ovu e-poštu kao sopstveni Troškovnik nalog, uklanja se i njegova prijava kojom upravlja vlasnik.",
       "removingButton": "Uklanjanje...",
       "removeButton": "Ukloni"
     },
@@ -1134,7 +1134,7 @@
       "revokeFailed": "Opozivanje delegata nije uspelo",
       "resetPasswordFailed": "Resetovanje lozinke nije uspelo",
       "copyFailed": "Kopiranje u beležnicu nije uspelo",
-      "lookupFailed": "Ova e-pošta nije mogla da se proveri u postojećim Monize nalozima. Dodavanje delegata je pauzirano dok provera ne uspe, da postojeća lozinka nikada ne bude greškom prepisana."
+      "lookupFailed": "Ova e-pošta nije mogla da se proveri u postojećim Troškovnik nalozima. Dodavanje delegata je pauzirano dok provera ne uspe, da postojeća lozinka nikada ne bude greškom prepisana."
     },
     "jointLabel": "{count, plural, one {# zajednički račun} few {# zajednička računa} other {# zajedničkih računa}}"
   },
@@ -1184,7 +1184,7 @@
     "accounts": {
       "noAccounts": "Nema računa za odobravanje.",
       "grantAll": "Odobri sve",
-      "jointRequiresFullAccount": "Zajednički računi mogu se deliti samo sa korisnicima koji imaju sopstveni Monize nalog",
+      "jointRequiresFullAccount": "Zajednički računi mogu se deliti samo sa korisnicima koji imaju sopstveni Troškovnik nalog",
       "grantAllLabel": "{op}: svi računi tipa {type}",
       "grantLabel": "{op}: pristup računu {account}"
     },
@@ -1236,7 +1236,7 @@
     },
     "toursCard": {
       "title": "Vođene ture",
-      "description": "Sve ture koje Monize nudi, sa onim što si već video. Pokreni ili ponovi bilo koju."
+      "description": "Sve ture koje Troškovnik nudi, sa onim što si već video. Pokreni ili ponovi bilo koju."
     },
     "emergencyAccessCard": {
       "title": "Hitni pristup",
@@ -1301,7 +1301,7 @@
       "how": {
         "intro": "Kada je uključeno, AI čet ne poziva LLM na serveru. Umesto toga:",
         "step1": "Na sopstvenom računaru pokrećeš MCP agenta (npr. Claude CLI), prijavljenog na svoju pretplatu.",
-        "step2": "Agent dugim upitima (long-poll) traži od Monize-a upite koje kucaš u četu i odgovara na njih koristeći Monize alate.",
+        "step2": "Agent dugim upitima (long-poll) traži od Troškovnik-a upite koje kucaš u četu i odgovara na njih koristeći Troškovnik alate.",
         "step3": "Odgovori se strimuju nazad u čet. Statusna tačka pokazuje da li je agent povezan.",
         "note": "Ništa ne radi dok agent nije povezan i ne sluša. Čet prikazuje uputstvo za povezivanje."
       }
@@ -1615,7 +1615,7 @@
       "keyUnreadable": "Ovaj server ne može da pročita sačuvani API ključ. To se dešava kada se rezervna kopija vrati na drugu instancu ili nakon promene ključa za šifrovanje. Ponovo unesi ključ da to popraviš.",
       "encryptionUnavailable": "Ovaj server nema podešen ključ za šifrovanje, pa se API ključ ne može bezbedno čuvati. Zamoli administratora da ga postavi.",
       "modalTitle": "Google Places",
-      "modalSubtitle": "Monize šalje Google-u naziv primaoca i adresu koju već imaš, a kod njih ne čuva ništa.",
+      "modalSubtitle": "Troškovnik šalje Google-u naziv primaoca i adresu koju već imaš, a kod njih ne čuva ništa.",
       "apiKeyLabel": "API ključ",
       "apiKeyPlaceholder": "Nalepi svoj Google Places API ključ",
       "apiKeyHelp": "Napravi ključ u Google Cloud konzoli sa uključenim Places API (New). Ostavi prazno da zadržiš već sačuvan ključ.",
@@ -1673,14 +1673,14 @@
       "needsPreview": "Pregledaj i uvezi svaki povezani račun jednom pre nego što ih sve sinhronizuješ.",
       "waitingAccounts": "{bank}: {accounts}",
       "timeLabel": "Vreme dnevne sinhronizacije ({timezone})",
-      "timeHelp": "Banke podešene za automatsku sinhronizaciju sinhronizuju se jednom dnevno u ovo vreme. Ako Monize tada ne radi, sinhronizacija se izvršava ubrzo nakon sledećeg pokretanja.",
+      "timeHelp": "Banke podešene za automatsku sinhronizaciju sinhronizuju se jednom dnevno u ovo vreme. Ako Troškovnik tada ne radi, sinhronizacija se izvršava ubrzo nakon sledećeg pokretanja.",
       "timeSaved": "Vreme dnevne sinhronizacije je sačuvano",
       "timeFailed": "Čuvanje vremena dnevne sinhronizacije nije uspelo.",
       "timeLoadFailed": "Učitavanje vremena dnevne sinhronizacije nije uspelo."
     },
     "credentials": {
       "title": "Enable Banking aplikacija",
-      "subtitle": "Monize čita tvoje bankovne račune preko tvoje sopstvene Enable Banking aplikacije. Registruj je u Enable Banking kontrolnom panelu, a zatim ovde unesi ID aplikacije i privatni ključ.",
+      "subtitle": "Troškovnik čita tvoje bankovne račune preko tvoje sopstvene Enable Banking aplikacije. Registruj je u Enable Banking kontrolnom panelu, a zatim ovde unesi ID aplikacije i privatni ključ.",
       "notConfigured": "Aplikacija još nije podešena.",
       "applicationId": "ID aplikacije",
       "keyStored": "Privatni ključ je sačuvan.",
@@ -1694,7 +1694,7 @@
       "redirectUrlLabel": "URL za preusmeravanje",
       "redirectUrlHelp": "Registruj tačno ovaj URL kao URL za preusmeravanje u Enable Banking kontrolnom panelu. Banka te vraća na njega nakon što odobriš pristup.",
       "redirectUrlNotPublic": "URL za preusmeravanje ne mora biti dostupan sa interneta. Otvara ga samo tvoj pregledač.",
-      "redirectUrlHttpWarning": "\"Production\" aplikacija prihvata samo https URL za preusmeravanje. Ovaj koristi http, pa radi samo sa \"Sandbox\" aplikacijom. Postavi PUBLIC_APP_URL na https adresu Monize-a.",
+      "redirectUrlHttpWarning": "\"Production\" aplikacija prihvata samo https URL za preusmeravanje. Ovaj koristi http, pa radi samo sa \"Sandbox\" aplikacijom. Postavi PUBLIC_APP_URL na https adresu Troškovnik-a.",
       "copy": "Kopiraj",
       "copied": "Kopirano",
       "copyFailed": "Kopiranje nije uspelo",
@@ -1709,33 +1709,33 @@
       "removeFailed": "Uklanjanje pristupnih podataka nije uspelo",
       "removeConfirm": {
         "title": "Uklanjanje pristupnih podataka",
-        "message": "Sačuvani ID aplikacije i privatni ključ brišu se iz Monize-a. Moraćeš da ih ponovo uneseš pre nego što možeš da povežeš banku ili sinhronizuješ.",
+        "message": "Sačuvani ID aplikacije i privatni ključ brišu se iz Troškovnik-a. Moraćeš da ih ponovo uneseš pre nego što možeš da povežeš banku ili sinhronizuješ.",
         "confirm": "Ukloni"
       },
       "help": {
         "show": "Prikaži pomoć za podešavanje",
         "hide": "Sakrij pomoć za podešavanje",
         "whatIsTitle": "Šta je Enable Banking?",
-        "whatIsBody": "Enable Banking je kompanija sa licencom u EU kao pružalac usluge informisanja o računu (AISP) prema PSD2. Povezuje se sa tvojom bankom umesto tebe i daje Monize-u pristup samo za čitanje tvojim računima, stanjima i transakcijama. Prijavljuješ se u svojoj banci. Monize i Enable Banking nikada ne vide lozinku tvoje banke. Enable Banking radi sa bankama u Evropskom ekonomskom prostoru.",
-        "dataFlow": "Nakon što povežeš banku, Enable Banking može da čita tvoje bankovne podatke: podaci tvog računa prolaze kroz njegovu uslugu na putu do Monize-a. Enable Banking navodi da ove podatke ne čuva. Primenjuju se njegovi uslovi: <terms>Uslovi Enable Banking API-ja</terms>.",
+        "whatIsBody": "Enable Banking je kompanija sa licencom u EU kao pružalac usluge informisanja o računu (AISP) prema PSD2. Povezuje se sa tvojom bankom umesto tebe i daje Troškovnik-u pristup samo za čitanje tvojim računima, stanjima i transakcijama. Prijavljuješ se u svojoj banci. Troškovnik i Enable Banking nikada ne vide lozinku tvoje banke. Enable Banking radi sa bankama u Evropskom ekonomskom prostoru.",
+        "dataFlow": "Nakon što povežeš banku, Enable Banking može da čita tvoje bankovne podatke: podaci tvog računa prolaze kroz njegovu uslugu na putu do Troškovnik-a. Enable Banking navodi da ove podatke ne čuva. Primenjuju se njegovi uslovi: <terms>Uslovi Enable Banking API-ja</terms>.",
         "whatIsFree": "Za ličnu upotrebu dovoljna je besplatna aplikacija u ograničenom produkcionom režimu. Čita samo račune koje povežeš sa njom u kontrolnom panelu.",
         "setupTitle": "Kako da je podesiš",
         "step1": "Napravi nalog na <link>Enable Banking</link> (izaberi \"Get Started\" i sačekaj poruku e-pošte sa potvrdom). Zatim se prijavi u kontrolni panel i otvori \"API applications\".",
-        "step2": "Izaberi \"Production\". Monize čita tvoje stvarne bankovne račune samo preko Production aplikacije. Izaberi \"Sandbox\" samo ako želiš prvo da isprobaš vezu: prikazuje samo demo podatke iz test banaka.",
+        "step2": "Izaberi \"Production\". Troškovnik čita tvoje stvarne bankovne račune samo preko Production aplikacije. Izaberi \"Sandbox\" samo ako želiš prvo da isprobaš vezu: prikazuje samo demo podatke iz test banaka.",
         "step3": "Za privatni ključ zadrži \"Generate in the browser\".",
         "step4": "Unesi vrednosti ispod u formu. Za \"Production\" sva polja su obavezna.",
         "registrationValuesTitle": "Vrednosti za lepljenje u formu",
         "registrationValuesNote": "Oznake i vrednosti ostaju na engleskom jer je kontrolni panel na engleskom.",
-        "registrationTemplatesNote": "Dva URL-a upućuju na Monize šablone. U ograničenom režimu Enable Banking ih ne proverava. Ako tvoju Monize instancu koriste i drugi ljudi, umesto toga objavi sopstvene stranice sa svojim imenom.",
+        "registrationTemplatesNote": "Dva URL-a upućuju na Troškovnik šablone. U ograničenom režimu Enable Banking ih ne proverava. Ako tvoju Troškovnik instancu koriste i drugi ljudi, umesto toga objavi sopstvene stranice sa svojim imenom.",
         "emailPlaceholder": "Tvoja adresa e-pošte",
         "copyField": "Kopiraj {field}",
         "step5": "Izaberi \"Register\". Tvoj pregledač čuva fajl privatnog ključa (.pem). Čuvaj ovaj fajl u tajnosti.",
-        "step6": "Za \"Production\", nova aplikacija prikazuje \"Inactive\". Izaberi \"Activate by linking accounts\", izaberi zemlju, svoju banku i vrstu korišćenja (\"personal\" za lični račun, \"business\" za račun firme), pa izaberi \"Link\". Zatim se prijavi u banci i odobri svoje račune. Ne biraj \"Request activation\": traži opštu dostupnost, što lična upotreba ne zahteva. Bez povezanih računa banka ne vraća nijedan račun. Kasnije, kada povezuješ banku u Monize-u, izaberi istu vrstu korišćenja.",
+        "step6": "Za \"Production\", nova aplikacija prikazuje \"Inactive\". Izaberi \"Activate by linking accounts\", izaberi zemlju, svoju banku i vrstu korišćenja (\"personal\" za lični račun, \"business\" za račun firme), pa izaberi \"Link\". Zatim se prijavi u banci i odobri svoje račune. Ne biraj \"Request activation\": traži opštu dostupnost, što lična upotreba ne zahteva. Bez povezanih računa banka ne vraća nijedan račun. Kasnije, kada povezuješ banku u Troškovnik-u, izaberi istu vrstu korišćenja.",
         "step7": "Unesi ID aplikacije sa spiska aplikacija i ovde učitaj fajl privatnog ključa.",
-        "sandboxNote": "Transakcije iz Sandbox aplikacije su demo podaci. Sandbox bankovni račun povezuj samo sa probnim računom u Monize-u, ne sa računom koji sadrži tvoje stvarne transakcije.",
+        "sandboxNote": "Transakcije iz Sandbox aplikacije su demo podaci. Sandbox bankovni račun povezuj samo sa probnim računom u Troškovnik-u, ne sa računom koji sadrži tvoje stvarne transakcije.",
         "networkTitle": "Mrežni pristup",
-        "networkBody": "Kada te banka vrati nazad, tvoj pregledač otvara URL za preusmeravanje. Enable Banking serveri se ne povezuju sa Monize-om. Dakle, Monize ne mora biti dostupan sa interneta niti sa IP adresa Enable Banking-a. URL za preusmeravanje mora se otvoriti u pregledaču koji koristiš za odobravanje pristupa.",
-        "networkOutbound": "Monize server mora moći da se poveže na api.enablebanking.com preko HTTPS-a (port 443)."
+        "networkBody": "Kada te banka vrati nazad, tvoj pregledač otvara URL za preusmeravanje. Enable Banking serveri se ne povezuju sa Troškovnik-om. Dakle, Troškovnik ne mora biti dostupan sa interneta niti sa IP adresa Enable Banking-a. URL za preusmeravanje mora se otvoriti u pregledaču koji koristiš za odobravanje pristupa.",
+        "networkOutbound": "Troškovnik server mora moći da se poveže na api.enablebanking.com preko HTTPS-a (port 443)."
       },
       "modalSource": "ID aplikacije i privatni ključ preuzmi iz <link>Enable Banking kontrolnog panela</link>."
     },
@@ -1762,19 +1762,19 @@
     },
     "connections": {
       "title": "Povezane banke",
-      "subtitle": "Svaki bankovni račun povezan je sa jednim Monize računom, i u njega se uvoze njegove knjižene transakcije.",
+      "subtitle": "Svaki bankovni račun povezan je sa jednim Troškovnik računom, i u njega se uvoze njegove knjižene transakcije.",
       "connect": "Poveži banku",
       "credentialsFirst": "Podesi svoje Enable Banking pristupne podatke iznad pre nego što povežeš banku.",
       "loadFailed": "Učitavanje tvojih bankovnih veza nije uspelo.",
       "empty": {
         "title": "Nijedna banka nije povezana",
-        "description": "Poveži banku da uvezeš njene knjižene transakcije u svoje Monize račune."
+        "description": "Poveži banku da uvezeš njene knjižene transakcije u svoje Troškovnik račune."
       }
     },
     "connect": {
       "title": "Povezivanje banke",
       "subtitle": "Biće te preusmereno u banku da odobriš pristup samo za čitanje.",
-      "whySecondAuthorization": "Ovde ponovo odobravaš pristup u banci, čak i ako si iste račune već povezao u Enable Banking kontrolnom panelu. Kontrolni panel samo navodi koje račune aplikacija sme da čita, a njegova saglasnost ističe istog dana. Ovaj korak daje Monize-u sopstvenu saglasnost za čitanje stanja i transakcija, do 180 dana. Kada se približi kraj, kartica veze prikazuje \"Obnovi saglasnost\".",
+      "whySecondAuthorization": "Ovde ponovo odobravaš pristup u banci, čak i ako si iste račune već povezao u Enable Banking kontrolnom panelu. Kontrolni panel samo navodi koje račune aplikacija sme da čita, a njegova saglasnost ističe istog dana. Ovaj korak daje Troškovnik-u sopstvenu saglasnost za čitanje stanja i transakcija, do 180 dana. Kada se približi kraj, kartica veze prikazuje \"Obnovi saglasnost\".",
       "countryLabel": "Zemlja",
       "countryPlaceholder": "Izaberi zemlju",
       "institutionLabel": "Banka",
@@ -1790,7 +1790,7 @@
       "continue": "Nastavi do banke",
       "continuing": "Povezivanje...",
       "cancel": "Otkaži",
-      "unsafeUrl": "Adresa banke koju je server vratio nije bezbedna https adresa, pa je Monize nije otvorio.",
+      "unsafeUrl": "Adresa banke koju je server vratio nije bezbedna https adresa, pa je Troškovnik nije otvorio.",
       "failed": "Pokretanje veze nije uspelo"
     },
     "connection": {
@@ -1817,7 +1817,7 @@
       "disconnectFailed": "Prekid veze sa bankom nije uspeo",
       "disconnectConfirm": {
         "title": "Prekid veze sa: {bank}",
-        "message": "Monize prestaje da sinhronizuje ovu banku i traži od nje da okonča pristup. Već uvezene transakcije ostaju, a ponovno povezivanje banke ne uvozi ih drugi put.",
+        "message": "Troškovnik prestaje da sinhronizuje ovu banku i traži od nje da okonča pristup. Već uvezene transakcije ostaju, a ponovno povezivanje banke ne uvozi ih drugi put.",
         "confirm": "Prekini vezu"
       },
       "pendingHint": "Odobravanje u banci nije dovršeno. Obnovi saglasnost da pokušaš ponovo; računi koje si povezao su sačuvani.",
@@ -1856,9 +1856,9 @@
     },
     "account": {
       "unnamed": "Bankovni račun bez naziva",
-      "linkLabel": "Monize račun",
+      "linkLabel": "Troškovnik račun",
       "notLinked": "Nije povezan",
-      "noEligibleAccounts": "Nije dostupan nijedan otvoren Monize račun ove valute za povezivanje.",
+      "noEligibleAccounts": "Nije dostupan nijedan otvoren Troškovnik račun ove valute za povezivanje.",
       "linkFailed": "Povezivanje računa nije uspelo",
       "unlinked": "Račun je razdvojen",
       "unlinkFailed": "Razdvajanje računa nije uspelo",
@@ -1875,11 +1875,11 @@
       "bankBalanceAsOf": "{amount} na dan {date}",
       "balanceNotReported": "Banka ne prijavljuje",
       "balanceNotSynced": "Još nije sinhronizovano",
-      "monizeBalance": "Stanje u Monize-u",
+      "troskovnikBalance": "Stanje u Troškovnik-u",
       "difference": "Razlika",
       "differenceHelp": "Stanje u banci je ono što je banka prijavila na prikazani datum. Može uključivati transakcije koje banka još nije knjižila ili ih je knjižila posle tog datuma, pa je mala razlika između sinhronizacija normalna.",
-      "differenceHidden": "Stanje u banci je u valuti {bankCurrency}, a Monize račun u valuti {monizeCurrency}, pa se razlika ne prikazuje.",
-      "deletedNote": "Transakcija koju obrišeš u Monize-u ne uvozi se ponovo pri kasnijoj sinhronizaciji, pa obrisan red ostaje obrisan.",
+      "differenceHidden": "Stanje u banci je u valuti {bankCurrency}, a Troškovnik račun u valuti {troskovnikCurrency}, pa se razlika ne prikazuje.",
+      "deletedNote": "Transakcija koju obrišeš u Troškovnik-u ne uvozi se ponovo pri kasnijoj sinhronizaciji, pa obrisan red ostaje obrisan.",
       "createNew": "Napravi novi račun",
       "suggestedName": "{type} {number}",
       "createdLinked": "Račun je napravljen i povezan",
@@ -1892,7 +1892,7 @@
       "title": "Povezivanje sa: {account}",
       "editTitle": "Početni datum za: {account}",
       "syncFromLabel": "Uvezi transakcije od",
-      "syncFromHelp": "Popunjeno datumom koji Monize podrazumevano bira. Isprazni polje i Monize će ga izabrati umesto tebe.",
+      "syncFromHelp": "Popunjeno datumom koji Troškovnik podrazumevano bira. Isprazni polje i Troškovnik će ga izabrati umesto tebe.",
       "beforeCutoff": "Transakcije koje je banka knjižila pre ovog datuma nikada se ne uvoze.",
       "duplicateWarning": "Datum raniji od najnovije transakcije na računu može napraviti duplikate transakcija koje si već uneo.",
       "save": "Poveži račun",
@@ -1903,7 +1903,7 @@
       "editSaved": "Početni datum je sačuvan",
       "saveFailed": "Čuvanje veze nije uspelo",
       "loadingDefaults": "Čitanje računa...",
-      "defaultsFailed": "Najnovija transakcija na ovom računu nije mogla da se pročita, pa Monize ne može reći da li ovaj početni datum može napraviti duplikate.",
+      "defaultsFailed": "Najnovija transakcija na ovom računu nije mogla da se pročita, pa Troškovnik ne može reći da li ovaj početni datum može napraviti duplikate.",
       "newestTransaction": "Najnovija transakcija na ovom računu: {date}",
       "emptyAccount": "{days, plural, one {Račun je prazan: uvoz obuhvata poslednji dan} few {Račun je prazan: uvoz obuhvata poslednja # dana} other {Račun je prazan: uvoz obuhvata poslednjih # dana}}"
     },
@@ -1930,7 +1930,7 @@
     },
     "callback": {
       "title": "Povezivanje banke",
-      "subtitle": "Sačekaj dok Monize završi povezivanje",
+      "subtitle": "Sačekaj dok Troškovnik završi povezivanje",
       "success": "Banka je povezana",
       "successNamed": "Povezano sa: {bank}",
       "bankError": "Tvoja banka nije odobrila pristup: {message}",
@@ -1949,12 +1949,12 @@
     },
     "mismatch": {
       "bankCard": "Banka prijavljuje ovaj račun kao karticu, ali je tip računa {account} {type}, a ne {creditCard}. Transakcije kartice bile bi uvezene u pogrešnu vrstu računa.",
-      "monizeCard": "Tip računa {account} je {creditCard}, ali banka prijavljuje ovaj račun kao: {bankType}. Proveri da li je ovo pravi bankovni račun.",
+      "troskovnikCard": "Tip računa {account} je {creditCard}, ali banka prijavljuje ovaj račun kao: {bankType}. Proveri da li je ovo pravi bankovni račun.",
       "confirm": "Razumem, ipak poveži ove račune"
     },
     "preview": {
       "title": "Pregled uvoza u: {account}",
-      "description": "Ništa se ne uvozi dok ne potvrdiš. Ovo je ono što banka prijavljuje i šta bi Monize uradio sa svakom transakcijom.",
+      "description": "Ništa se ne uvozi dok ne potvrdiš. Ovo je ono što banka prijavljuje i šta bi Troškovnik uradio sa svakom transakcijom.",
       "loading": "Čitanje banke...",
       "loadFailed": "Pregled ovog računa nije uspeo",
       "retry": "Pokušaj ponovo",
@@ -1963,14 +1963,14 @@
       "importing": "Uvoz...",
       "importFailed": "Uvoz transakcija nije uspeo",
       "planChanged": "Podaci banke su se promenili od ovog pregleda, pa ništa nije uvezeno. Pregled je ponovo pročitan: proveri ga i uvezi još jednom.",
-      "monizeBalance": "Trenutno stanje u Monize-u",
-      "balanceAfter": "Stanje u Monize-u nakon uvoza",
+      "troskovnikBalance": "Trenutno stanje u Troškovnik-u",
+      "balanceAfter": "Stanje u Troškovnik-u nakon uvoza",
       "bankBalance": "Stanje u banci",
       "bankBalanceAsOf": "{amount} na dan {date}",
       "bankBalanceNotReported": "Banka ne prijavljuje",
       "difference": "Razlika nakon uvoza",
-      "differenceHelp": "Stanje u banci minus stanje u Monize-u nakon uvoza. Nula znači da se oba slažu. Stanje u banci može uključivati transakcije koje banka još nije knjižila, pa je mala razlika normalna.",
-      "differenceHidden": "Stanje u banci je u valuti {bankCurrency}, a Monize račun u valuti {monizeCurrency}, pa se razlika ne prikazuje.",
+      "differenceHelp": "Stanje u banci minus stanje u Troškovnik-u nakon uvoza. Nula znači da se oba slažu. Stanje u banci može uključivati transakcije koje banka još nije knjižila, pa je mala razlika normalna.",
+      "differenceHidden": "Stanje u banci je u valuti {bankCurrency}, a Troškovnik račun u valuti {troskovnikCurrency}, pa se razlika ne prikazuje.",
       "filterLabel": "Prikaži transakcije",
       "filter": {
         "all": "Sve",
@@ -2065,9 +2065,9 @@
       "failed": "Zahtev nije mogao da se dovrši. Proveri status veze pre korišćenja novog tokena.",
       "loadFailed": "Učitavanje statusa SimpleFIN-a nije uspelo.",
       "encryptionRequired": "Zamoli administratora da podesi šifrovanje pre povezivanja SimpleFIN-a.",
-      "remove": "Ukloni SimpleFIN iz Monize-a",
+      "remove": "Ukloni SimpleFIN iz Troškovnik-a",
       "removeTitle": "Ukloniti pristup za sve institucije?",
-      "removeBody": "Ovo isključuje svu SimpleFIN sinhronizaciju u Monize-u i čuva tvoju istoriju. Opozovi token aplikacije u Bridge-u da okončaš udaljeni pristup.",
+      "removeBody": "Ovo isključuje svu SimpleFIN sinhronizaciju u Troškovnik-u i čuva tvoju istoriju. Opozovi token aplikacije u Bridge-u da okončaš udaljeni pristup.",
       "replaceTitle": "Zameniti SimpleFIN pristup?",
       "replaceBody": "Ovo zamenjuje pristup za sve institucije. Postojeća mapiranja računa ostaju; promenjeni identiteti zahtevaju pregled.",
       "quota": "Preostalo zahteva: {remaining}",

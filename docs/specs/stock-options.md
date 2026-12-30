@@ -10,7 +10,7 @@ marked `-- contract-after:` this feature's release, with
 `database/schema.sql`.
 Issue #3166. Written per `docs/financial-calculation-contract.md` section 9.
 
-Monize records two kinds of option, the way Microsoft Money does: options
+Troškovnik records two kinds of option, the way Microsoft Money does: options
 traded on an exchange (calls and puts bought or written in a brokerage
 account) and employee stock options (grants from an employer that vest over
 time). Both live in an ordinary investment account. No new account type.
@@ -52,7 +52,7 @@ Measured on the maintainer's options sample (issue #3166, the fixture
 `backend/src/import/mny/__fixtures__/sample-moneyplus-options.mny`) and
 imported as follows (`backend/src/import/mny/model/mny-actions.ts`):
 
-| Money Plus `act` | Money's label | Monize action |
+| Money Plus `act` | Money's label | Troškovnik action |
 | --- | --- | --- |
 | 17 / 18 / 20 | Grant / Vest / Expire (employee option) | `OPTION_GRANT` / `OPTION_VEST` / `OPTION_EXPIRE` |
 | 19 | Exercise & Sell (employee option) | the same-day-sale group of section 8 |
@@ -85,7 +85,7 @@ imported as follows (`backend/src/import/mny/model/mny-actions.ts`):
   the stock's price and adds a written put's premium to the cost where
   section 7.2 subtracts it, so each rebuilt pair raises one
   `optionExerciseRebuilt` warning naming the option, the date and both
-  figures (the sample's put: Money 5,199.40, Monize 4,800.65). A pair that
+  figures (the sample's put: Money 5,199.40, Troškovnik 4,800.65). A pair that
   does not match to Money's rounding (0.001 a share) stays the two rows Money
   wrote.
 - **Exercise & Sell (`act` 19)** sits on the grant: `qty` the options
@@ -699,7 +699,7 @@ cash -5,600 + 5,990 - 240 = +150.00; one share kept at basis 400.00.
   when it makes the over-exercise worse (section 8).
 - Money's vesting schedules round each tranche down, so a grant of 50 can
   vest 48. The 2 left show as unvested until expiry, then as expired. This
-  holds for an imported Money schedule only: a grant entered in Monize puts
+  holds for an imported Money schedule only: a grant entered in Troškovnik puts
   the rounding remainder in its last tranche and vests its whole quantity
   (section 14, choice 5).
 
@@ -737,7 +737,7 @@ cash -5,600 + 5,990 - 240 = +150.00; one share kept at basis 400.00.
 4. A withholding on sell to cover is a `MISC_EXPENSE` under an Expense
    category the person picks, not a `TAX` charge line, so it does not reduce
    the sale's gain.
-5. A grant entered in Monize vests its whole quantity: each tranche is
+5. A grant entered in Troškovnik vests its whole quantity: each tranche is
    `floor(quantity x percent / 100)`, and the last tranche takes whatever
    the rounding left, where Money's wizard rounds every tranche down and
    leaves the remainder unvested until expiry (section 11; an imported

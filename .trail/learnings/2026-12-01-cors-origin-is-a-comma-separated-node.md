@@ -14,7 +14,7 @@ touches:
 ---
 
 ## Decided
-- The backend origin allow-list is built in one place, `buildAllowedOrigins(env)` in backend/src/common/http/cors-policy.ts. It takes PUBLIC_APP_URL, CORS_ORIGIN split on commas (each entry trimmed, blanks dropped) and the localhost origins outside production, with duplicates removed. main.ts only calls it (kenlasko/monize#2645).
+- The backend origin allow-list is built in one place, `buildAllowedOrigins(env)` in backend/src/common/http/cors-policy.ts. It takes PUBLIC_APP_URL, CORS_ORIGIN split on commas (each entry trimmed, blanks dropped) and the localhost origins outside production, with duplicates removed. main.ts only calls it (Agro1967/troskovnik#2645).
 - The same list feeds the credentialed app CORS and the MCP origin list, so a listed origin is allowed on /api/v1/mcp as well.
 
 ## Tried and ruled out

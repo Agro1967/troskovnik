@@ -24,7 +24,7 @@ function recordingT(): { t: typeof englishEmailT; keys: string[] } {
 
 describe("backupOffsiteCopyTemplate", () => {
   const data = {
-    filename: "monize-backup-daily-2026-09-14.mzbe",
+    filename: "troskovnik-backup-daily-2026-09-14.mzbe",
     sizeBytes: 3 * MIB + Math.round(0.5 * MIB),
     digest: "a".repeat(64),
     tier: "daily" as const,
@@ -34,11 +34,11 @@ describe("backupOffsiteCopyTemplate", () => {
   it("says what the mail is, that it is encrypted, and how to restore it", () => {
     const { subject, html } = backupOffsiteCopyTemplate(englishEmailT, data);
 
-    expect(subject).toContain("monize-backup-daily-2026-09-14.mzbe");
-    expect(html).toContain("Your Monize backup is attached");
+    expect(subject).toContain("troskovnik-backup-daily-2026-09-14.mzbe");
+    expect(html).toContain("Your Troškovnik backup is attached");
     expect(html).toContain("the automatic daily backup");
     expect(html).toContain("2026-09-14");
-    expect(html).toContain("encrypted with your Monize backup password");
+    expect(html).toContain("encrypted with your Troškovnik backup password");
     expect(html).toContain("cannot be opened without that password");
     expect(html).toContain("Settings, Backup &amp; Restore");
   });
@@ -110,14 +110,14 @@ describe("backupOffsiteCopyTemplate", () => {
     // Nothing is composed from a hardcoded English literal: a catalogue that
     // answered every key leaves no English prose in the body.
     const translated = backupOffsiteCopyTemplate(keyEchoT, data);
-    expect(translated.html).not.toContain("Your Monize backup is attached");
+    expect(translated.html).not.toContain("Your Troškovnik backup is attached");
     expect(translated.subject).toBe("[emails.backupOffsite.copySubject]");
   });
 });
 
 describe("backupOffsiteTooLargeTemplate", () => {
   const data = {
-    filename: "monize-backup-daily-2026-09-14.mzbe",
+    filename: "troskovnik-backup-daily-2026-09-14.mzbe",
     sizeBytes: 31 * MIB,
     maxBytes: 20 * MIB,
     digest: "b".repeat(64),
@@ -131,8 +131,8 @@ describe("backupOffsiteTooLargeTemplate", () => {
     );
 
     expect(subject).toContain("was too large to email");
-    expect(subject).toContain("monize-backup-daily-2026-09-14.mzbe");
-    expect(html).toContain("Your Monize backup was not emailed");
+    expect(subject).toContain("troskovnik-backup-daily-2026-09-14.mzbe");
+    expect(html).toContain("Your Troškovnik backup was not emailed");
     expect(html).toContain("31.0 MiB");
     expect(html).toContain("20.0 MiB");
     expect(html).toContain("BACKUP_EMAIL_MAX_BYTES");
@@ -175,6 +175,6 @@ describe("backupOffsiteTooLargeTemplate", () => {
       ]),
     );
     const translated = backupOffsiteTooLargeTemplate(keyEchoT, data);
-    expect(translated.html).not.toContain("Your Monize backup was not emailed");
+    expect(translated.html).not.toContain("Your Troškovnik backup was not emailed");
   });
 });

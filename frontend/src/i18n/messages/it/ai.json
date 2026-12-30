@@ -511,12 +511,12 @@
     "step1": "Crea il tuo token di accesso",
     "tokenStep": "Per prima cosa, crea un Personal Access Token in <link>Impostazioni utente -> Accesso API</link>, quindi usalo qui sotto. Assegna a questo agente un token dedicato: un token condiviso con un altro client MCP invia qui le conferme di quel client.",
     "claudeHeading": "Connetti con Claude CLI",
-    "step2": "Connetti l'agente a Monize usando Claude CLI:",
-    "allowToolsNote": "Esci da Claude e riavvialo con questa opzione affinché approvi automaticamente ogni chiamata agli strumenti di Monize:",
-    "step3": "Avvia un ciclo dell'agente affinché Claude ascolti le richieste di Monize:",
-    "loopPrompt": "Loop forever: call get_next_prompt; if hasPrompt is false, call it again; otherwise handle the request with the Monize tools and call post_response with the answer; then repeat.",
+    "step2": "Connetti l'agente a Troškovnik usando Claude CLI:",
+    "allowToolsNote": "Esci da Claude e riavvialo con questa opzione affinché approvi automaticamente ogni chiamata agli strumenti di Troškovnik:",
+    "step3": "Avvia un ciclo dell'agente affinché Claude ascolti le richieste di Troškovnik:",
+    "loopPrompt": "Loop forever: call get_next_prompt; if hasPrompt is false, call it again; otherwise handle the request with the Troškovnik tools and call post_response with the answer; then repeat.",
     "codexHeading": "Oppure usa Codex",
-    "codexNote": "Aggiungi questo a ~/.codex/config.toml, imposta MONIZE_TOKEN sul tuo token, quindi esegui codex e incolla il prompt sopra.",
+    "codexNote": "Aggiungi questo a ~/.codex/config.toml, imposta TROSKOVNIK_TOKEN sul tuo token, quindi esegui codex e incolla il prompt sopra.",
     "copy": "Copia",
     "copied": "Copiato negli appunti"
   }

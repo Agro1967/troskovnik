@@ -56,16 +56,16 @@ export function displayClientName(
 }
 
 /**
- * Whether a name presents itself as Monize. Compatibility-folded and
+ * Whether a name presents itself as Troškovnik. Compatibility-folded and
  * lower-cased with everything but letters and digits removed, so "M o n i z e",
- * "MONIZE-Support" and fullwidth letters all match.
+ * "TROSKOVNIK-Support" and fullwidth letters all match.
  */
-export function claimsToBeMonize(name: string): boolean {
+export function claimsToBeTroskovnik(name: string): boolean {
   return name
     .normalize("NFKC")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, "")
-    .includes("monize");
+    .includes("troskovnik");
 }
 
 /**
@@ -81,8 +81,8 @@ export function clientNameProblem(name: unknown): string | null {
   if (Array.from(name).length > CLIENT_NAME_MAX) {
     return `client_name must not be longer than ${CLIENT_NAME_MAX} characters`;
   }
-  if (claimsToBeMonize(name)) {
-    return "client_name must not present the application as Monize";
+  if (claimsToBeTroskovnik(name)) {
+    return "client_name must not present the application as Troškovnik";
   }
   return null;
 }

@@ -9,12 +9,12 @@ touches:
 ---
 
 ## Decided
-- Android app = Capacitor WebView loading the live Monize origin (`server.url`), not a static export. 63/64 pages are client components, but root layout, root page, manifest route and `src/i18n/request.ts` use `headers()`/`cookies()`, `proxy.ts` is middleware and 9 `[id]` routes have no `generateStaticParams`, so `output: 'export'` needs a build-variant swap. Live origin keeps cookies first-party, so 2FA/OIDC/CSRF stay untouched.
+- Android app = Capacitor WebView loading the live Troškovnik origin (`server.url`), not a static export. 63/64 pages are client components, but root layout, root page, manifest route and `src/i18n/request.ts` use `headers()`/`cookies()`, `proxy.ts` is middleware and 9 `[id]` routes have no `generateStaticParams`, so `output: 'export'` needs a build-variant swap. Live origin keeps cookies first-party, so 2FA/OIDC/CSRF stay untouched.
 - Offline layer belongs at the single API door `frontend/src/lib/api.ts` (43 lib modules import `apiClient`, none bypass it): IndexedDB mirror + outbox + sync engine, also usable by the PWA.
 - Outbox idempotency rides `externalId` on `POST /transactions` / `transfer` / `bulk` (unique per account, repeat returns the existing row, INV-API-001). No `Idempotency-Key` exists; none needed.
 - Pull = window re-fetch (last N days via `transactionsApi.getAllPages`) and replace; deletes are hard (no tombstones), so replacement is the delete signal.
 - Wallet rows auto-create as `pending` with `externalId = gwallet:<hash>`, `payeeName` for payee resolution, rules do category.
-- Native-UA CSP: Capacitor injects its bridge inline; `proxy.ts` must drop nonce + `strict-dynamic` for `MonizeAndroid/` UA.
+- Native-UA CSP: Capacitor injects its bridge inline; `proxy.ts` must drop nonce + `strict-dynamic` for `TroskovnikAndroid/` UA.
 
 ## Tried and ruled out
 - Bearer-token native auth: JWT strategy accepts `Authorization: Bearer`, but login/refresh deliver tokens only as httpOnly cookies, refresh reads only the cookie, and the global CSRF guard has no bearer exemption. PATs and OAuth tokens are validated only in `mcp-http.controller.ts`, never on REST.

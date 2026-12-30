@@ -10,7 +10,7 @@ nothing here names a country, and every primitive is defined so that another
 country's marketable bonds can use it (the "Global readiness" table of
 `docs/specs/sovereign-bonds.md` lists them).
 
-Origin: discussion kenlasko/monize#1908 (US Treasury bills) and the request in
+Origin: discussion Agro1967/troskovnik#1908 (US Treasury bills) and the request in
 the same discussion to cover every US Treasury security, not only bills.
 
 Primitives P1 to P7 shipped with the US adapter in PR #2024 (merge 66d89ae2e)
@@ -91,7 +91,7 @@ parses to exactly the same object.
   always wins, unchanged) and the valuation reports `marketPriceRequired: true`
   so the surface says so (`docs/financial-calculation-contract.md` 1.3: the
   reader learns why and what to do). A quote provider is still not asked about a
-  linked security in this change: no provider in Monize prices a CUSIP today;
+  linked security in this change: no provider in Troškovnik prices a CUSIP today;
   allowing one is a separate proposal.
 - Holding value (INV-BOND-005, INV-BOND-010), one helper for every surface
   (`backend/src/bonds/bond-holding-value.ts`, `bondHoldingValue`): a holding of
@@ -105,7 +105,7 @@ parses to exactly the same object.
   not as the holding's value. Accrued interest is kept out of the holding's
   value: a quoted price of a coupon security is a clean price and the holdings
   model has no field that carries an accrued part, so adding the engine's
-  accrued interest would value the holding at a price Monize never quoted; the
+  accrued interest would value the holding at a price Troškovnik never quoted; the
   lot view shows the accrued interest on its own line. A holding of a discount
   instrument or a retail series is unchanged: its own account's lots, exactly.
 - What a price is (decision of the second review). For a `MARKETABLE` series the

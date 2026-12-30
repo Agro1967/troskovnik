@@ -22,7 +22,7 @@ describe("recoveryKeyFileText", () => {
 
   it("holds the date and the application version", () => {
     expect(text).toContain("2026-11-13");
-    expect(text).toContain("Monize 1.21.0");
+    expect(text).toContain("Troškovnik 1.21.0");
   });
 
   it("says what the key restores and where to keep the file", () => {
@@ -37,8 +37,8 @@ describe("recoveryKeyFileText", () => {
 
 describe("what the key never reaches", () => {
   it("is absent from the log message, which names the path only", () => {
-    const message = recoveryExportLogMessage("C:\\Users\\A B\\Monize.txt");
-    expect(message).toContain("C:\\Users\\A B\\Monize.txt");
+    const message = recoveryExportLogMessage("C:\\Users\\A B\\Troškovnik.txt");
+    expect(message).toContain("C:\\Users\\A B\\Troškovnik.txt");
     expect(message).not.toContain(KEY);
   });
 
@@ -53,6 +53,6 @@ describe("what the key never reaches", () => {
   });
 
   it("proposes the agreed file name", () => {
-    expect(RECOVERY_EXPORT_FILE_NAME).toBe("Monize recovery key.txt");
+    expect(RECOVERY_EXPORT_FILE_NAME).toBe("Troškovnik recovery key.txt");
   });
 });

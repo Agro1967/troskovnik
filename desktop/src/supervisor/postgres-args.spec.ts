@@ -13,8 +13,8 @@ describe("binaryPath", () => {
       "/opt/pg/bin/pg_ctl",
     );
     expect(
-      binaryPath("C:\\Program Files\\Monize\\postgres\\bin", "initdb", "win32"),
-    ).toBe("C:\\Program Files\\Monize\\postgres\\bin\\initdb.exe");
+      binaryPath("C:\\Program Files\\Troškovnik\\postgres\\bin", "initdb", "win32"),
+    ).toBe("C:\\Program Files\\Troškovnik\\postgres\\bin\\initdb.exe");
   });
 });
 
@@ -81,18 +81,18 @@ describe("settingsOption", () => {
 describe("startArgs", () => {
   it("passes the data directory and the log file as arguments of their own", () => {
     const args = startArgs({
-      dataDir: "C:\\Users\\First Last\\AppData\\Local\\Monize\\pgdata",
-      serverLogFile: "C:\\Users\\First Last\\AppData\\Local\\Monize\\pg.log",
+      dataDir: "C:\\Users\\First Last\\AppData\\Local\\Troškovnik\\pgdata",
+      serverLogFile: "C:\\Users\\First Last\\AppData\\Local\\Troškovnik\\pg.log",
       port: 5433,
       timeoutSeconds: 60,
       platform: "win32",
       fullFlush: true,
     });
     expect(args[args.indexOf("-D") + 1]).toBe(
-      "C:\\Users\\First Last\\AppData\\Local\\Monize\\pgdata",
+      "C:\\Users\\First Last\\AppData\\Local\\Troškovnik\\pgdata",
     );
     expect(args[args.indexOf("-l") + 1]).toBe(
-      "C:\\Users\\First Last\\AppData\\Local\\Monize\\pg.log",
+      "C:\\Users\\First Last\\AppData\\Local\\Troškovnik\\pg.log",
     );
     expect(args[args.indexOf("-o") + 1]).not.toContain("First Last");
   });
@@ -101,9 +101,9 @@ describe("startArgs", () => {
 describe("shellUnsafeIn", () => {
   it("accepts the paths a Windows profile produces", () => {
     for (const path of [
-      "C:\\Users\\First Last\\AppData\\Local\\Monize\\pgdata",
-      "C:\\Users\\O'Brien (Home)\\AppData\\Local\\Monize\\pgdata",
-      "D:\\Data & Backups\\Monize\\pgdata",
+      "C:\\Users\\First Last\\AppData\\Local\\Troškovnik\\pgdata",
+      "C:\\Users\\O'Brien (Home)\\AppData\\Local\\Troškovnik\\pgdata",
+      "D:\\Data & Backups\\Troškovnik\\pgdata",
     ]) {
       expect(shellUnsafeIn(path, "win32")).toBeUndefined();
     }

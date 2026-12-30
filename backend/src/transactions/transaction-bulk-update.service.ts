@@ -994,7 +994,7 @@ export class TransactionBulkUpdateService {
 
     // The receiving leg of a split transfer is one line of its split, so
     // deleting it removes that line only (`removeSplit`, the single delete's
-    // path, kenlasko/monize#2366). Not so when the parent is selected too:
+    // path, Agro1967/troskovnik#2366). Not so when the parent is selected too:
     // deleting the parent wins and takes the whole split, so those legs stay in
     // the selection below.
     const selectedIdSet = new Set(transactions.map((t) => t.id));
@@ -1100,7 +1100,7 @@ export class TransactionBulkUpdateService {
       // register, left C at 40.00 with nothing on the other side (A26-H05). So
       // a selected leg whose parent is selected too brings the parent's
       // whole set. A leg alone never reaches here: it was routed to
-      // `removeSplit` above (kenlasko/monize#2366).
+      // `removeSplit` above (Agro1967/troskovnik#2366).
       const legParents = await m.find(TransactionSplit, {
         select: { transactionId: true },
         where: { linkedTransactionId: In([...transactionIdsSet]) },

@@ -32,7 +32,7 @@ describe("the move's progress in the splash", () => {
       lines: [],
       progress: 0.5,
     });
-    expect(view.detail).toContain("512.0 KB of 1.0 MB (50%)");
+    expect(view.detail).toContain("512.0 KB od 1.0 MB (50%)");
     expect(view.detail).toContain(TEXT.move.progressKeepOpen);
   });
 

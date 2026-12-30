@@ -455,7 +455,7 @@ describe("Removing one split line (integration)", () => {
   );
 
   /**
-   * kenlasko/monize#2366: the receiving leg of a split transfer is one line of
+   * Agro1967/troskovnik#2366: the receiving leg of a split transfer is one line of
    * the split. Deleting it removes that line only; editing it never takes the
    * parent's total as the leg's amount.
    */

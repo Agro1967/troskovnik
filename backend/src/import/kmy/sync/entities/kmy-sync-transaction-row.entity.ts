@@ -12,9 +12,9 @@ import { InvestmentTransaction } from "../../../../securities/entities/investmen
 import { KmySyncTransaction } from "./kmy-sync-transaction.entity";
 
 /**
- * One top-level Monize row of a synced group (sync spec 3, 4.3). Exactly one
- * of the two targets is set. A row deleted in Monize cascades its link away,
- * which is how a sync sees "deleted in Monize" (5.2 row 4).
+ * One top-level Troškovnik row of a synced group (sync spec 3, 4.3). Exactly one
+ * of the two targets is set. A row deleted in Troškovnik cascades its link away,
+ * which is how a sync sees "deleted in Troškovnik" (5.2 row 4).
  */
 @Entity("kmy_sync_transaction_rows")
 @Index("idx_kmy_sync_transaction_rows_user", ["userId"])

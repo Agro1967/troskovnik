@@ -26,7 +26,7 @@ import {
 
 /**
  * Copies the backups the server has written into the folder the person chose:
- * `<chosen>/Monize backups/<account id>/<file>`.
+ * `<chosen>/Troškovnik backups/<account id>/<file>`.
  *
  * - Only encrypted files are copied. The chosen folder may be somebody else's
  *   computer; an unencrypted backup stays on this one and is reported.
@@ -63,7 +63,7 @@ export interface CopyReport {
 
 const ACCOUNT_ID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const TEMP_PREFIX = ".monize-copy-";
+const TEMP_PREFIX = ".troskovnik-copy-";
 const TIERS: readonly BackupTier[] = ["daily", "weekly", "monthly"];
 
 /** The newest files of each kind, as many as are kept. */

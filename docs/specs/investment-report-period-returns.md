@@ -1,7 +1,7 @@
 # Spec: per-security period returns in the investment reports
 
-Status: **accepted.** Scope from kenlasko/monize#1865 ("Investment report period
-returns: confirm the return method"); section 7 from kenlasko/monize#3319.
+Status: **accepted.** Scope from Agro1967/troskovnik#1865 ("Investment report period
+returns: confirm the return method"); section 7 from Agro1967/troskovnik#3319.
 
 Owner: investment-reports. Related: `docs/specs/portfolio-period-result.md` (the
 portfolio-level measure), `docs/financial-calculation-contract.md` (missing data,
@@ -109,7 +109,7 @@ reinvested dividend, unvaluable flow.
 
 ## 7. The annualized column
 
-Scope from kenlasko/monize#3319. `annualizedReturnPercent`
+Scope from Agro1967/troskovnik#3319. `annualizedReturnPercent`
 (`backend/src/investment-reports/annualized-return.util.ts`) decides the column
 "Total Annualized Return" (`totalAnnualizedReturn`).
 

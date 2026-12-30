@@ -136,7 +136,7 @@ test("tags-filtered-transactions", async () => {
 // example, which the demo ledger's pictures should not gain.
 test("tags-key-fields", async ({ browser }) => {
   const reader = await openFreshDocsUser(browser, {
-    email: "robin.lee@monize.example",
+    email: "robin.lee@troskovnik.example",
     firstName: "Robin",
     lastName: "Lee",
     password: E2E_DEFAULT_PASSWORD,

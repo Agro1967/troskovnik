@@ -306,7 +306,7 @@ describe('PaymentMatchingPanel', () => {
     expect(screen.getByText('No installments settled yet')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/accounts#payment-matching',
+      'https://www.troskovnik.local/docs/accounts#payment-matching',
     );
   });
 

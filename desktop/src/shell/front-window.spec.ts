@@ -5,7 +5,7 @@ describe("frontWindow", () => {
     expect(frontWindow({ mainWindowOpen: true, moving: false })).toBe("main");
   });
 
-  it("is the splash while Monize starts", () => {
+  it("is the splash while Troškovnik starts", () => {
     expect(frontWindow({ mainWindowOpen: false, moving: false })).toBe(
       "splash",
     );

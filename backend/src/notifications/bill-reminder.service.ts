@@ -420,11 +420,11 @@ export class BillReminderService {
         billData.length === 1
           ? t(
               "emails.billReminder.subjectOne",
-              "Monize: 1 upcoming bill needs attention",
+              "Troškovnik: 1 upcoming bill needs attention",
             )
           : t(
               "emails.billReminder.subjectMany",
-              `Monize: ${billData.length} upcoming bills need attention`,
+              `Troškovnik: ${billData.length} upcoming bills need attention`,
               { count: billData.length },
             );
 

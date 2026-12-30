@@ -56,7 +56,7 @@ describe("Backup restore staging of external attachment objects (integration)", 
   const PASSWORD = "TestPassword123!";
 
   beforeAll(async () => {
-    baseDir = mkdtempSync(join(tmpdir(), "monize-restore-staging-"));
+    baseDir = mkdtempSync(join(tmpdir(), "troskovnik-restore-staging-"));
     process.env.ATTACHMENT_CONTAINER_DIR = baseDir;
     module = await Test.createTestingModule({
       imports: [
@@ -65,9 +65,9 @@ describe("Backup restore staging of external attachment objects (integration)", 
           type: "postgres",
           host: process.env.DATABASE_HOST || "localhost",
           port: parseInt(process.env.DATABASE_PORT || "5432"),
-          username: process.env.DATABASE_USER || "monize_user",
-          password: process.env.DATABASE_PASSWORD || "monize_password",
-          database: process.env.DATABASE_NAME || "monize_test",
+          username: process.env.DATABASE_USER || "troskovnik_user",
+          password: process.env.DATABASE_PASSWORD || "troskovnik_password",
+          database: process.env.DATABASE_NAME || "troskovnik_test",
           entities: [__dirname + "/../../src/**/*.entity{.ts,.js}"],
           synchronize: true,
           dropSchema: true,

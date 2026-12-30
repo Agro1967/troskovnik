@@ -26,10 +26,10 @@ afterEach(killLeftovers);
 describe("parentWatchPath and parentWatchArgs", () => {
   it("is <resources>/shell/parent-watch.cjs in the platform's flavour", () => {
     expect(
-      parentWatchPath("C:\\Program Files\\Monize\\resources", "win32"),
-    ).toBe("C:\\Program Files\\Monize\\resources\\shell\\parent-watch.cjs");
-    expect(parentWatchPath("/opt/monize/resources", "linux")).toBe(
-      `/opt/monize/resources/shell/${PARENT_WATCH_FILE}`,
+      parentWatchPath("C:\\Program Files\\Troškovnik\\resources", "win32"),
+    ).toBe("C:\\Program Files\\Troškovnik\\resources\\shell\\parent-watch.cjs");
+    expect(parentWatchPath("/opt/troskovnik/resources", "linux")).toBe(
+      `/opt/troskovnik/resources/shell/${PARENT_WATCH_FILE}`,
     );
   });
 

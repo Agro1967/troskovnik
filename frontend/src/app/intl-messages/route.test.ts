@@ -4,7 +4,7 @@ import { GET } from './route';
 import { loadMessages } from '@/i18n/messages';
 
 function get(query: string) {
-  return GET(new NextRequest(`https://monize.example/intl-messages${query}`));
+  return GET(new NextRequest(`https://troskovnik.example/intl-messages${query}`));
 }
 
 describe('GET /intl-messages', () => {

@@ -61,7 +61,7 @@ const FALLBACK_CURRENCY_SET: ReadonlySet<string> = new Set(
 );
 
 /** Names the deployment to the instance operator; the project asks for nothing more. */
-const USER_AGENT = "Monize (+https://github.com/kenlasko/monize)";
+const USER_AGENT = "Troskovnik (+https://github.com/Agro1967/troskovnik)";
 
 /**
  * The base URL the adapter calls, from `FX_FRANKFURTER_V2_BASE_URL`: the
@@ -120,7 +120,7 @@ function readRateRecords(body: unknown): RateRecord[] | null {
 /**
  * `[{ iso_code, type, ... }]`, kept to `type: "currency"`: a coin is priced by
  * the crypto provider alone (INV-CRYPTO-002) and a metal is not a currency
- * Monize holds. A list with no currency in it is not one this adapter can act on.
+ * Troškovnik holds. A list with no currency in it is not one this adapter can act on.
  */
 function readCurrencyList(body: unknown): ReadonlySet<string> | null {
   if (!Array.isArray(body)) return null;

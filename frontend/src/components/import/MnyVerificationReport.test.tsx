@@ -248,7 +248,7 @@ describe('MnyVerificationReport', () => {
 
       expect(screen.getByText('Holdings verification')).toBeInTheDocument();
       expect(screen.getByText('VOO')).toBeInTheDocument();
-      // Money's lots and Monize's holding, both through the shared quantity
+      // Money's lots and Troškovnik's holding, both through the shared quantity
       // formatter so the report reads in the user's number locale.
       expect(screen.getAllByText('137.5')).toHaveLength(2);
     });
@@ -307,7 +307,7 @@ describe('MnyVerificationReport', () => {
       render(<MnyVerificationReport {...defaultProps} />);
 
       expect(
-        screen.getByText(/added up separately from the rows Monize imported/),
+        screen.getByText(/added up separately from the rows Troškovnik imported/),
       ).toBeInTheDocument();
     });
 

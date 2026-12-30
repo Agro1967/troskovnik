@@ -158,7 +158,7 @@ describe('onGuideLinkClick', () => {
   it('opens the panel for a recognised guide link when the guide is bundled', () => {
     useHelpStore.getState().setGuideAvailable(true);
     const { event, preventDefault } = click();
-    onGuideLinkClick(event, 'https://www.monize.net/docs/budgets#rollover-rules');
+    onGuideLinkClick(event, 'https://www.troskovnik.local/docs/budgets#rollover-rules');
     expect(preventDefault).toHaveBeenCalledTimes(1);
     expect(useHelpStore.getState().history).toEqual([
       { page: 'budgets', section: 'rollover-rules' },
@@ -168,14 +168,14 @@ describe('onGuideLinkClick', () => {
   it('leaves a non-guide link to the browser', () => {
     useHelpStore.getState().setGuideAvailable(true);
     const { event, preventDefault } = click();
-    onGuideLinkClick(event, 'https://github.com/kenlasko/monize');
+    onGuideLinkClick(event, 'https://github.com/Agro1967/troskovnik');
     expect(preventDefault).not.toHaveBeenCalled();
     expect(useHelpStore.getState().open).toBe(false);
   });
 
   it('leaves the click to the anchor while the manifest is not known yet', () => {
     const { event, preventDefault } = click();
-    onGuideLinkClick(event, 'https://www.monize.net/docs/budgets');
+    onGuideLinkClick(event, 'https://www.troskovnik.local/docs/budgets');
     expect(preventDefault).not.toHaveBeenCalled();
     expect(useHelpStore.getState().open).toBe(false);
   });
@@ -183,7 +183,7 @@ describe('onGuideLinkClick', () => {
   it('leaves a modified click to the browser even when the guide is bundled', () => {
     useHelpStore.getState().setGuideAvailable(true);
     const { event, preventDefault } = click({ ctrlKey: true });
-    onGuideLinkClick(event, 'https://www.monize.net/docs/budgets');
+    onGuideLinkClick(event, 'https://www.troskovnik.local/docs/budgets');
     expect(preventDefault).not.toHaveBeenCalled();
     expect(useHelpStore.getState().open).toBe(false);
   });

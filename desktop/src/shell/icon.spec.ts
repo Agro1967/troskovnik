@@ -10,21 +10,21 @@ import {
 
 describe("iconPathFor", () => {
   it("is the staged multi-size icon on Windows", () => {
-    expect(iconPathFor("C:\\Monize\\resources", "win32")).toBe(
-      "C:\\Monize\\resources\\shell\\icon.ico",
+    expect(iconPathFor("C:\\Troškovnik\\resources", "win32")).toBe(
+      "C:\\Troškovnik\\resources\\shell\\icon.ico",
     );
   });
 
   it("is the web manifest's PNG elsewhere", () => {
-    expect(iconPathFor("/opt/monize/resources", "linux")).toBe(
-      "/opt/monize/resources/frontend/public/icons/icon-192x192.png",
+    expect(iconPathFor("/opt/troskovnik/resources", "linux")).toBe(
+      "/opt/troskovnik/resources/frontend/public/icons/icon-192x192.png",
     );
   });
 
   it("is the menu bar image on macOS", () => {
-    const resources = "/Applications/Monize.app/Contents/Resources";
+    const resources = "/Applications/Troskovnik.app/Contents/Resources";
     expect(iconPathFor(resources, "darwin")).toBe(
-      `${resources}/shell/monizeTemplate.png`,
+      `${resources}/shell/troskovnikTemplate.png`,
     );
   });
 

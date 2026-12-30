@@ -45,7 +45,7 @@ function run(
 }
 
 beforeEach(() => {
-  resources = realpathSync(mkdtempSync(join(tmpdir(), "monize-packed-app-")));
+  resources = realpathSync(mkdtempSync(join(tmpdir(), "troskovnik-packed-app-")));
   mkdirSync(join(resources, "shell"));
   copyFileSync(PRELOAD, join(resources, "shell", PACKED_APP_FILE));
 });
@@ -56,11 +56,11 @@ afterEach(() => {
 
 describe("packedAppPath", () => {
   it("is <resources>/shell/packed-app.cjs in the platform's flavour", () => {
-    expect(packedAppPath("C:\\Monize\\resources", "win32")).toBe(
-      "C:\\Monize\\resources\\shell\\packed-app.cjs",
+    expect(packedAppPath("C:\\Troškovnik\\resources", "win32")).toBe(
+      "C:\\Troškovnik\\resources\\shell\\packed-app.cjs",
     );
-    expect(packedAppPath("/opt/monize/resources", "linux")).toBe(
-      "/opt/monize/resources/shell/packed-app.cjs",
+    expect(packedAppPath("/opt/troskovnik/resources", "linux")).toBe(
+      "/opt/troskovnik/resources/shell/packed-app.cjs",
     );
   });
 });

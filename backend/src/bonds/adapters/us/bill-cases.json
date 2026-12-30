@@ -5,7 +5,7 @@
     {
       "id": "E1",
       "description": "26-week bill, discount rate 4.285 %, 182 days: price per 100 of face to six decimals",
-      "source": "docs/specs/bond-marketable-primitives.md section 9 E1: 100 x (1 - 0.04285 x 182 / 360) = 97.833694444, six decimals; the bill of kenlasko/monize#1908 (CUSIP 912797WM5, issue 2026-10-01, maturity 2027-04-01)",
+      "source": "docs/specs/bond-marketable-primitives.md section 9 E1: 100 x (1 - 0.04285 x 182 / 360) = 97.833694444, six decimals; the bill of Agro1967/troskovnik#1908 (CUSIP 912797WM5, issue 2026-10-01, maturity 2027-04-01)",
       "lot": { "purchaseDate": "2026-10-01", "quantity": 100 },
       "asOf": "2026-10-01",
       "expectTerms": { "issuePrice": "97.833694" },

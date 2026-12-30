@@ -1,11 +1,11 @@
 # Spec: KMyMoney sync (incremental re-import of a whole KMyMoney file)
 
-Status: **approved; implemented** (issue kenlasko/monize#2982, work packages WP1 to WP7 and WP9 of
-`docs/future-plans/kmymoney-sync-tasks.md`). Scope from issue kenlasko/monize#2977 ("Incremental KMyMoney Import /
+Status: **approved; implemented** (issue Agro1967/troskovnik#2982, work packages WP1 to WP7 and WP9 of
+`docs/future-plans/kmymoney-sync-tasks.md`). Scope from issue Agro1967/troskovnik#2977 ("Incremental KMyMoney Import /
 Synchronization"). The maintainer agreed the eight recommendations on the issue: the existing import
 screen detects a file it has seen and syncs; the match is kept in new key tables; a profile imported
 before this feature needs one start-fresh import; an edit made in KMyMoney is applied only to a row
-Monize has not changed; nothing is deleted; new investment rows are imported and edited ones reported;
+Troškovnik has not changed; nothing is deleted; new investment rows are imported and edited ones reported;
 other entities are created when new and otherwise left alone; this spec and its plan come before code.
 Everything below that goes past those eight answers is listed in section 12 for approval.
 
@@ -18,32 +18,32 @@ INV-TRANSFER-001, `docs/specs/kmymoney-import.md` ("the import spec"), `docs/kmy
 
 ## 1. What this adds
 
-A person who keeps using KMyMoney while moving to Monize exports nothing special: KMyMoney has no
-incremental export, so they upload the whole `.kmy` file again, as often as they like. Monize
+A person who keeps using KMyMoney while moving to Troškovnik exports nothing special: KMyMoney has no
+incremental export, so they upload the whole `.kmy` file again, as often as they like. Troškovnik
 recognises the file, works out what changed since the last upload, shows it, and writes only that:
 
-- a KMyMoney transaction Monize has not seen is **added**;
-- a KMyMoney transaction that changed since it was imported is **updated** in Monize, provided nobody
-  changed it in Monize since, it is not reconciled in Monize, and its shape is the same (section 5.3);
-  otherwise it is a **conflict**: reported once, and Monize's version is kept;
-- a KMyMoney transaction that is unchanged is left alone, whatever was done to it in Monize;
-- a transaction deleted in KMyMoney is **reported** once and kept in Monize;
+- a KMyMoney transaction Troškovnik has not seen is **added**;
+- a KMyMoney transaction that changed since it was imported is **updated** in Troškovnik, provided nobody
+  changed it in Troškovnik since, it is not reconciled in Troškovnik, and its shape is the same (section 5.3);
+  otherwise it is a **conflict**: reported once, and Troškovnik's version is kept;
+- a KMyMoney transaction that is unchanged is left alone, whatever was done to it in Troškovnik;
+- a transaction deleted in KMyMoney is **reported** once and kept in Troškovnik;
 - accounts, categories, payees, tags, securities and schedules new in KMyMoney are created as the
-  import creates them today; the ones Monize already has keep their Monize settings, and a rename in
+  import creates them today; the ones Troškovnik already has keep their Troškovnik settings, and a rename in
   KMyMoney does not create a second one;
-- prices and exchange rates are added for dates Monize does not have.
+- prices and exchange rates are added for dates Troškovnik does not have.
 
 The first import of a file is the first sync: from this release on, every KMyMoney import records the
 keys this spec needs, so the second upload of the same file syncs.
 
 ### Non-goals (v1)
 
-- Deleting anything in Monize because it was deleted in KMyMoney (agreed answer 5).
+- Deleting anything in Troškovnik because it was deleted in KMyMoney (agreed answer 5).
 - Rewriting an investment row that changed in KMyMoney (agreed answer 6): it is a conflict.
 - Changing an existing account's, category's, payee's, tag's, security's or schedule's settings from
   the file, including closing an account closed in KMyMoney (agreed answer 7).
 - Matching a profile imported before this release row by row (agreed answer 3): it starts fresh once.
-- Syncing in the other direction (Monize to KMyMoney), or syncing a Microsoft Money file.
+- Syncing in the other direction (Troškovnik to KMyMoney), or syncing a Microsoft Money file.
 - Remembering a person's per-account include choices between uploads (section 6.4).
 - Comparing synced rows with hand-entered or bank-synced rows as possible duplicates (INV-IMPORT-004
   does not cover the KMyMoney import today and this spec does not extend it).
@@ -64,13 +64,13 @@ keys this spec needs, so the second upload of the same file syncs.
 
 - **Sync file**: one KMyMoney file this user has imported, identified by its `kmm-id`.
 - **Key**: the KMyMoney id of a transaction (or entity) within a sync file.
-- **Group**: the top-level Monize rows one KMyMoney transaction produced: one row for an ordinary
+- **Group**: the top-level Troškovnik rows one KMyMoney transaction produced: one row for an ordinary
   transaction, two for a transfer, the investment row and the cash row for a trade. A split parent
   counts as one row and its split children are part of it; the row a transfer split creates in the
   other account (`transaction_splits.linked_transaction_id`, written by `writeTransactions`) is a
   top-level row of the group in its own right, linked and counted like a transfer's second leg.
 - **Source hash**: SHA-256 of the canonical form of the KMyMoney transaction (4.4).
-- **Monize fingerprint**: SHA-256 of the canonical form of the group's Monize rows as they are in the
+- **Troškovnik fingerprint**: SHA-256 of the canonical form of the group's Troškovnik rows as they are in the
   database (4.5).
 
 ## 4. Identity and storage
@@ -128,7 +128,7 @@ CREATE TABLE kmy_sync_files (
 -- At most one keyless marker per user (UNIQUE above treats NULLs as distinct).
 CREATE UNIQUE INDEX uq_kmy_sync_files_user_keyless ON kmy_sync_files(user_id) WHERE kmm_file_id IS NULL;
 
--- One row per Monize entity a KMyMoney id produced. Exactly one target column is set and it is the
+-- One row per Troškovnik entity a KMyMoney id produced. Exactly one target column is set and it is the
 -- one the kind names.
 CREATE TABLE kmy_sync_entities (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -153,15 +153,15 @@ CREATE TABLE kmy_sync_transactions (
   kmy_transaction_id VARCHAR(100) NOT NULL,
   hash_version SMALLINT NOT NULL,            -- canonical form of 4.4 and 4.5; 1 in this release
   source_hash CHAR(64) NOT NULL,
-  monize_fingerprint CHAR(64) NOT NULL,
+  troskovnik_fingerprint CHAR(64) NOT NULL,
   row_count SMALLINT NOT NULL,               -- rows the group had when last written or acknowledged
   source_deleted_at TIMESTAMPTZ,             -- set when a sync first finds the key missing (5.2)
   synced_at TIMESTAMPTZ NOT NULL,
   CONSTRAINT uq_kmy_sync_transactions_key UNIQUE (sync_file_id, kmy_transaction_id)
 );
 
--- The group: one row per top-level Monize row. ON DELETE CASCADE removes the link when a person
--- deletes the Monize row, which is how 5.2 sees "deleted in Monize".
+-- The group: one row per top-level Troškovnik row. ON DELETE CASCADE removes the link when a person
+-- deletes the Troškovnik row, which is how 5.2 sees "deleted in Troškovnik".
 CREATE TABLE kmy_sync_transaction_rows (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -209,14 +209,14 @@ their canonical `num/den` text, absent values as `null`.
 
 Not hashed: `entrydate`, `bankid`, cost centers, KVPs and split ids (none is imported, and split ids
 are renumbered). A change to an entity the transaction references (a payee renamed, an account moved)
-does not change the hash: it is not an edit of the transaction, and entity settings stay Monize's
+does not change the hash: it is not an edit of the transaction, and entity settings stay Troškovnik's
 (agreed answer 7).
 
 The canonical form is frozen per `hash_version`. A release that changes it adds version 2 and keeps
 the version 1 function to compare stored version 1 hashes; a version it cannot compute is treated as
-**changed** and goes through 5.3, which only updates a row Monize has not touched.
+**changed** and goes through 5.3, which only updates a row Troškovnik has not touched.
 
-### 4.5 Monize fingerprint (canonical form, version 1)
+### 4.5 Troškovnik fingerprint (canonical form, version 1)
 
 Read from the database by one path (`readKmySyncRows`, then `kmySyncFingerprintOf` over the group), used both when a group is written
 and when it is classified, never from the mapped model. Rows in id order; for each:
@@ -240,7 +240,7 @@ conflict on every one of those rows; `payee_id` already carries which payee the 
 bulk rewrites cannot be left out the same way, because the column they touch is the person's own
 choice for the row: merging or deleting a payee or a category, or deleting a tag, changes `payee_id`,
 `category_id` or the tag set on many rows at once, and a later KMyMoney edit to any of those rows is a
-`changedInMonize` conflict (section 12, item 7).
+`changedInTroskovnik` conflict (section 12, item 7).
 
 The fingerprint is taken **after** the transaction-rules pass and the payee extras, inside the
 import's transaction: what a rule did at import time is part of the row as synced, not a later edit.
@@ -270,14 +270,14 @@ reported; a group a person edited between preview and commit therefore moves fro
 Evaluated top to bottom; the first matching row wins. "Rows present" is the number of
 `kmy_sync_transaction_rows` still linked.
 
-| # | In the file | Key stored | Source hash | Monize side | Outcome | Written |
+| # | In the file | Key stored | Source hash | Troškovnik side | Outcome | Written |
 |---|---|---|---|---|---|---|
 | 1 | yes, and the mapper writes at least one row for it | no | | | `new` | the group, its key and its rows (6.1) |
 | 2 | yes | yes, `source_deleted_at` set | | | as rows 3 to 9, and `source_deleted_at` cleared | |
-| 3 | yes | yes | equal | | `unchanged` | nothing (a Monize edit is kept silently) |
-| 4 | yes | yes | differs | rows present < `row_count` | conflict `deletedInMonize` | key acknowledged (5.4) |
-| 5 | yes | yes | differs | fingerprint differs | conflict `changedInMonize` | key acknowledged |
-| 6 | yes | yes | differs | a row has status RECONCILED | conflict `reconciledInMonize` | key acknowledged |
+| 3 | yes | yes | equal | | `unchanged` | nothing (a Troškovnik edit is kept silently) |
+| 4 | yes | yes | differs | rows present < `row_count` | conflict `deletedInTroskovnik` | key acknowledged (5.4) |
+| 5 | yes | yes | differs | fingerprint differs | conflict `changedInTroskovnik` | key acknowledged |
+| 6 | yes | yes | differs | a row has status RECONCILED | conflict `reconciledInTroskovnik` | key acknowledged |
 | 7 | yes | yes | differs | the group has an investment row, or the new mapping does | conflict `investmentChanged` | key acknowledged |
 | 8 | yes | yes | differs | shape differs (5.3) | conflict `shapeChanged` | key acknowledged |
 | 9 | yes | yes | differs | | `updated` | the rows in place (6.2), key refreshed |
@@ -295,13 +295,13 @@ Rows 1 and 12 are disjoint by the mapper's output, so the order between them doe
 stored key whose transaction the mapper now writes no row for (its account excluded since, say) is a
 changed shape when its hash differs (row 8) and `unchanged` when it does not.
 
-Row 6 reads the Monize status, whoever set it: a row KMyMoney marked reconciled and the import wrote as
-RECONCILED is reconciled in Monize too, and a reconciled row is never rewritten by a file.
+Row 6 reads the Troškovnik status, whoever set it: a row KMyMoney marked reconciled and the import wrote as
+RECONCILED is reconciled in Troškovnik too, and a reconciled row is never rewritten by a file.
 
 ### 5.3 Same shape
 
 A changed transaction is updated in place only when the new mapping has the same shape as the group:
-the same number of top-level rows, each on the same Monize account (through the account map, 6.4), the
+the same number of top-level rows, each on the same Troškovnik account (through the account map, 6.4), the
 same `isTransfer` on each, the same number of splits on each, and each split of the same kind
 (category or transfer) and, for a transfer split, the same transfer account. Amounts, the date, the
 payee, categories, memos, the description, the reference, the status, the reconciled date, the
@@ -309,16 +309,16 @@ exchange rate and tags may all differ.
 
 Anything else (a split added or removed, a transaction moved to another account, a category row turned
 into a transfer) is `shapeChanged`: an in-place update would have to delete and re-create rows, and a
-re-created row loses its id and with it every link a person made to it in Monize (attachments, a
+re-created row loses its id and with it every link a person made to it in Troškovnik (attachments, a
 bill's posted occurrence, a shared expense).
 
 ### 5.4 Acknowledging a conflict
 
-Agreed answer 4: Monize's version is kept and the conflict is reported. So that the same difference is
+Agreed answer 4: Troškovnik's version is kept and the conflict is reported. So that the same difference is
 not reported on every upload, a committed sync **acknowledges** it: the key's `source_hash` becomes the
-file's, `monize_fingerprint` and `row_count` are re-read from the current rows, and `synced_at` is
+file's, `troskovnik_fingerprint` and `row_count` are re-read from the current rows, and `synced_at` is
 updated. A later edit in KMyMoney is then a new difference and is classified afresh. The report says,
-per conflict, what KMyMoney now has (date, amount, payee, account) so the person can bring Monize into
+per conflict, what KMyMoney now has (date, amount, payee, account) so the person can bring Troškovnik into
 line by hand.
 
 `deletedInKmy` is reported once in the same way: `source_deleted_at` records that it was reported. If
@@ -328,29 +328,29 @@ the transaction comes back (an undo in KMyMoney), row 2 clears it.
 
 Chequing (CAD), opening balance 0. First import of `book.kmy` writes three keys:
 
-| Key | KMyMoney | Monize |
+| Key | KMyMoney | Troškovnik |
 |---|---|---|
 | T...001 | 2026-11-02, -45.00, Groceries | same |
 | T...002 | 2026-11-05, -120.00, Hydro | same |
 | T...003 | 2026-11-10, 2000.00, Salary | same |
 
 Balance 1835.00. Then, in KMyMoney: T...002 becomes -125.40; T...004 is added (2026-11-15, -60.00, Gas);
-T...003 is deleted. In Monize: T...001's description is edited. The second upload of `book.kmy`:
+T...003 is deleted. In Troškovnik: T...001's description is edited. The second upload of `book.kmy`:
 
 | Key | Outcome | Effect on the balance |
 |---|---|---|
-| T...001 | `unchanged` (row 3): KMyMoney did not change it; the Monize edit stays | 0 |
+| T...001 | `unchanged` (row 3): KMyMoney did not change it; the Troškovnik edit stays | 0 |
 | T...002 | `updated` (row 9): the amount delta is `roundMoney(-125.40 - (-120.00), 4)` = -5.40 | -5.40 |
 | T...003 | `deletedInKmy` (row 10): reported, kept | 0 |
 | T...004 | `new` (row 1) | -60.00 |
 
-Monize's balance: 1835.00 - 5.40 - 60.00 = **1769.60**. KMyMoney's balance is -230.40. The
+Troškovnik's balance: 1835.00 - 5.40 - 60.00 = **1769.60**. KMyMoney's balance is -230.40. The
 verification report (import spec section 6) shows the account with a difference of 2000.00, and the
-sync summary names T...003 as kept in Monize after its deletion in KMyMoney. Uploading the same file a
+sync summary names T...003 as kept in Troškovnik after its deletion in KMyMoney. Uploading the same file a
 third time writes nothing and reports nothing new: T...003 has `source_deleted_at` set (row 11 after
 row 10 fired once).
 
-Had the person edited T...002's amount in Monize to -121.00 before the upload, row 5 would fire: the
+Had the person edited T...002's amount in Troškovnik to -121.00 before the upload, row 5 would fire: the
 row keeps -121.00, the conflict reports "KMyMoney has -125.40", and the key is acknowledged.
 
 ### 5.6 Share transfers that straddle two uploads
@@ -446,7 +446,7 @@ For each KMyMoney account, category, payee, tag, security and schedule the file 
 | present, target exists | the target's id is used; the target is **not** modified (name, type, currency, closed state, institution, payee aliases and default category, security symbol and settings, schedule amount and dates) |
 | absent | the existing writer's find-or-create by name runs as today and the result is recorded |
 
-A cascade-deleted mapping (the person deleted the entity in Monize) reads as absent; a deleted
+A cascade-deleted mapping (the person deleted the entity in Troškovnik) reads as absent; a deleted
 account with KMyMoney transactions cannot have been deleted (its rows refuse the delete), so this is
 only ever an empty account, re-created if the file still has it.
 
@@ -456,10 +456,10 @@ Consequences, each named so the review can disagree:
   KMyMoney brokerage account's id, or under `<id>#cash` when the cash side was synthesized (import spec
   5.2.2). Stock accounts (type 15) map to securities, not accounts.
 - A category's mapping is by its KMyMoney account id, so a category moved under another parent in
-  KMyMoney stays where it is in Monize.
+  KMyMoney stays where it is in Troškovnik.
 - `writePayeeExtras` and `writeLoans` run only for payees and loan accounts this sync created.
 - A schedule (bill) is created only when new. A mapped bill's next due date is not advanced; the
-  preview reports a mapped bill whose KMyMoney next due date is later than Monize's
+  preview reports a mapped bill whose KMyMoney next due date is later than Troškovnik's
   (`kmySyncScheduleBehind`), so a person does not post an occurrence KMyMoney already entered (that
   posted row would then arrive again as a new KMyMoney transaction). See section 12, item 3.
 - Account include choices (`options.accounts`) apply to accounts that are not mapped yet; a mapped
@@ -475,7 +475,7 @@ Consequences, each named so the review can disagree:
 - **Balances**: `writeAccountBalances` already skips a reused account; in sync mode every mapped
   account is reused, so their balances come from 6.1 and 6.2's atomic updates and the post-commit
   recompute. A new account gets the file's balance as today.
-- **Opening balance**: a mapped account whose mapped `openingBalance` differs from Monize's
+- **Opening balance**: a mapped account whose mapped `openingBalance` differs from Troškovnik's
   `opening_balance` is reported (`kmySyncOpeningBalanceDiffers`, with both figures) and not changed.
 - **Closures**: applied to new accounts only (`applyDeferredClosures`).
 - **Verification**: the report compares every mapped and new account, as today; the sync summary
@@ -509,15 +509,15 @@ interface KmySyncPreview {
   lastSyncedAt: string | null;           // ISO, sync mode only
   otherFileSyncedAt: string | null;      // 4.2 kmySyncOtherFile
   needsStartFresh: boolean;              // 6.3: the keyless marker is present and the mode is not sync
-  mappedAccountKeys: readonly string[];  // 6.4: accounts always imported, in their Monize currency
+  mappedAccountKeys: readonly string[];  // 6.4: accounts always imported, in their Troškovnik currency
   counts: { new: number; updated: number; unchanged: number; conflicts: number; deletedInKmy: number };
   conflicts: readonly KmySyncRowSummary[];   // at most 200, sorted by date then account
   deletedInKmy: readonly KmySyncRowSummary[]; // at most 200
-  openingBalanceDiffers: readonly { accountName: string; kmyAmount: number; monizeAmount: number; currencyCode: string }[];
-  schedulesBehind: readonly { name: string; kmyNextDueDate: string; monizeNextDueDate: string }[];
+  openingBalanceDiffers: readonly { accountName: string; kmyAmount: number; troskovnikAmount: number; currencyCode: string }[];
+  schedulesBehind: readonly { name: string; kmyNextDueDate: string; troskovnikNextDueDate: string }[];
 }
 interface KmySyncRowSummary {
-  reason: "deletedInMonize" | "changedInMonize" | "reconciledInMonize" | "investmentChanged" | "shapeChanged" | "deletedInKmy";
+  reason: "deletedInTroskovnik" | "changedInTroskovnik" | "reconciledInTroskovnik" | "investmentChanged" | "shapeChanged" | "deletedInKmy";
   date: string; accountName: string; amount: number | null; currencyCode: string; payeeName: string | null;
   kmyDate: string | null; kmyAmount: number | null; kmyPayeeName: string | null; // what KMyMoney now has
 }
@@ -540,7 +540,7 @@ Proposed, added to `docs/system-invariants.md` by the implementing PR with the s
 - **INV-IMPORT-005, a KMyMoney transaction is written at most once per sync file.** Source of truth
   `kmy_sync_transactions`; enforced by `uq_kmy_sync_transactions_key` inside the import's
   transaction, so a retry, a repeated upload or a concurrent writer aborts rather than doubles.
-- **INV-IMPORT-006, a sync never overwrites a Monize change.** A group is updated only when its
+- **INV-IMPORT-006, a sync never overwrites a Troškovnik change.** A group is updated only when its
   fingerprint, read under the locks of 6.2 in the write transaction, equals the stored one, no row is
   RECONCILED, and the shape is the same; otherwise nothing of the group is written.
 
@@ -559,7 +559,7 @@ after the commit).
   has to be nulled on the way. The keyless marker is restored like any other row.
 - **Support backup**: ids, kinds, dates and counts `keep`; `kmm_file_id`, `kmy_id` and
   `kmy_transaction_id` `keep` (opaque identifiers KMyMoney allocates, no personal content);
-  `source_hash` and `monize_fingerprint` `drop` (a hash of a person's transaction content).
+  `source_hash` and `troskovnik_fingerprint` `drop` (a hash of a person's transaction content).
 - **Demo clear** (`backend/src/database/demo-clear.ts`) classifies the four tables as cascading from
   the user's rows.
 
@@ -568,9 +568,9 @@ after the commit).
 | Missing | Behaviour |
 |---|---|
 | `kmm-id` | import without keys (4.2), with a notice saying the file cannot be synced and how to get one (open and save it in KMyMoney 5) |
-| a mapped entity deleted in Monize | the mapping reads as absent; find-or-create by name (6.4) |
-| a group's rows deleted in Monize | `deletedInMonize` when KMyMoney changed it (5.2 row 4), else `unchanged` (row 3) or nothing (row 11) |
-| a hash version this release cannot compute | treated as changed; updated only if untouched in Monize (4.4) |
+| a mapped entity deleted in Troškovnik | the mapping reads as absent; find-or-create by name (6.4) |
+| a group's rows deleted in Troškovnik | `deletedInTroskovnik` when KMyMoney changed it (5.2 row 4), else `unchanged` (row 3) or nothing (row 11) |
+| a hash version this release cannot compute | treated as changed; updated only if untouched in Troškovnik (4.4) |
 | a rate for an updated cross-currency leg | the import's own rule for that leg (import spec 5.6.4), never 1 for an unknown rate |
 
 ## 11. Tests
@@ -587,7 +587,7 @@ after the commit).
 | First import records keys for every written group and none for row 12 | integration | |
 | Same file uploaded twice: nothing written, nothing reported, balances identical | integration | |
 | The numerical example 5.5, balances asserted to the cent | integration | |
-| A Monize edit between preview and commit turns `updated` into `changedInMonize` | integration, two connections | |
+| A Troškovnik edit between preview and commit turns `updated` into `changedInTroskovnik` | integration, two connections | |
 | A retry after a failure inside the write, and a repeated start, write nothing twice | integration, failpoint | beside the INV-IMPORT-002 cases |
 | Start fresh clears the keys and the keyless marker; a delete-my-data clears them | integration | |
 | The migration's backfill: a user with a committed KMyMoney job gets the keyless marker, one without gets none; re-applying the migration adds none | migration lint, `scripts/verify-schema.sh`, integration | |
@@ -608,7 +608,7 @@ copy built from it in the fixture builders; no real KMyMoney file is committed.
 1. **Conflicts are acknowledged on commit** (5.4), so each is reported once rather than on every
    upload. The alternative, reporting until the person resolves it, has no way to resolve it.
 2. **In-place updates only for the same shape** (5.3); a changed shape is a conflict. Delete and
-   re-create was rejected because it breaks every Monize link to the row.
+   re-create was rejected because it breaks every Troškovnik link to the row.
 3. **A mapped bill is not advanced** (6.4) and is reported when behind. Advancing an untouched bill's
    next due date to KMyMoney's is the natural v2, and would reuse the fingerprint idea for bills.
 4. **The previous-import gate** (6.3) refuses a start unless the person starts fresh or says the file is
@@ -618,9 +618,9 @@ copy built from it in the fixture builders; no real KMyMoney file is committed.
 6. **Keys are in the backup** (9).
 7. **The fingerprint keeps `payee_id`, `category_id` and tags, and leaves out `payee_name`** (4.5). A
    payee rename is therefore invisible to the sync, but a payee or category merge or delete, or a tag
-   delete, counts as a Monize edit of every row it touched: a later KMyMoney edit to one of those rows
-   is a `changedInMonize` conflict, reported once, and Monize's version is kept. Leaving those columns
-   out would let a KMyMoney edit overwrite a category the person chose in Monize, which agreed answer 4
+   delete, counts as a Troškovnik edit of every row it touched: a later KMyMoney edit to one of those rows
+   is a `changedInTroskovnik` conflict, reported once, and Troškovnik's version is kept. Leaving those columns
+   out would let a KMyMoney edit overwrite a category the person chose in Troškovnik, which agreed answer 4
    rules out.
 8. **A keyless marker row** (4.3), backfilled by the migration, is what gates a first import into a
    profile that holds unkeyed KMyMoney data. The job history cannot say it, because a wipe keeps the

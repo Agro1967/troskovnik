@@ -1,24 +1,24 @@
 import { contextBridge, ipcRenderer } from "electron";
 
 /**
- * The Backups page's preload. The page gets `window.monizeBackup`; it never
+ * The Backups page's preload. The page gets `window.troskovnikBackup`; it never
  * sees `ipcRenderer`, and only `save` carries a value, which the main process
  * checks. A folder is never named by the page: the main process opens the
  * system's own dialog. Sandboxed, so the channel names are a copy of
  * `shell/backup-channels.ts`, held equal by `backup-preload.spec.ts`.
  */
 
-export const BACKUP_API_NAME = "monizeBackup";
+export const BACKUP_API_NAME = "troskovnikBackup";
 export const BACKUP_CHANNELS = {
-  view: "monize-backup:view",
-  chooseFolder: "monize-backup:choose-folder",
-  removeFolder: "monize-backup:remove-folder",
-  save: "monize-backup:save",
-  backUpNow: "monize-backup:back-up-now",
-  openFolder: "monize-backup:open-folder",
-  later: "monize-backup:later",
-  never: "monize-backup:never",
-  changed: "monize-backup:changed",
+  view: "troskovnik-backup:view",
+  chooseFolder: "troskovnik-backup:choose-folder",
+  removeFolder: "troskovnik-backup:remove-folder",
+  save: "troskovnik-backup:save",
+  backUpNow: "troskovnik-backup:back-up-now",
+  openFolder: "troskovnik-backup:open-folder",
+  later: "troskovnik-backup:later",
+  never: "troskovnik-backup:never",
+  changed: "troskovnik-backup:changed",
 } as const;
 
 export interface BackupApi {

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Monize Helm chart values",
+  "title": "Troskovnik Helm chart values",
   "type": "object",
   "properties": {
     "global": {
@@ -17,7 +17,7 @@
         },
         "hostname": {
           "type": "string",
-          "description": "Full application hostname. Empty uses monize.<domain>"
+          "description": "Full application hostname. Empty uses troskovnik.<domain>"
         },
         "timezone": {
           "type": "string",
@@ -456,7 +456,7 @@
                 "number",
                 "boolean"
               ],
-              "description": "Unprivileged runtime database role. Empty uses monize_app"
+              "description": "Unprivileged runtime database role. Empty uses troskovnik_app"
             }
           }
         },

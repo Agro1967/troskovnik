@@ -28,7 +28,7 @@
     "title": "Bantuan",
     "back": "Kembali",
     "forward": "Maju",
-    "openOnline": "Buka di monize.net",
+    "openOnline": "Buka di troskovnik.local",
     "pin": "Sematkan panel bantuan agar tetap terbuka saat Anda berpindah halaman",
     "unpin": "Lepas sematan panel bantuan",
     "expand": "Perbesar panel bantuan",
@@ -44,15 +44,15 @@
     },
     "error": {
       "heading": "Bantuan tidak dapat dimuat",
-      "body": "Panduan tidak termuat. Coba lagi, atau baca halaman ini di monize.net.",
+      "body": "Panduan tidak termuat. Coba lagi, atau baca halaman ini di troskovnik.local.",
       "retry": "Coba lagi"
     },
     "search": "Cari panduan",
     "tour": {
       "prompt": "Halaman ini memiliki tur berpemandu."
     },
-    "version": "Panduan untuk Monize {version}",
-    "latestOnline": "Panduan terbaru ada di monize.net"
+    "version": "Panduan untuk Troškovnik {version}",
+    "latestOnline": "Panduan terbaru ada di troskovnik.local"
   },
   "search": {
     "title": "Cari panduan",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Tangkapan layar",
-    "viewScreenshot": "Lihat tangkapan layar di monize.net",
+    "viewScreenshot": "Lihat tangkapan layar di troskovnik.local",
     "callout": {
       "note": "Catatan",
       "tip": "Tips",

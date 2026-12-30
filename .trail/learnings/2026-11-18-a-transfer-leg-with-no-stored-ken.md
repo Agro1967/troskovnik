@@ -23,7 +23,7 @@ touches:
 
 ## Decided
 - A cross-currency transfer leg whose stored rate is missing is carried as null from the edit preview through the assistant's descriptor to the commit; it is never shown as 1. Change detection compares against the rate the row actually holds, so "null in, null held" is unchanged and an edit that leaves the rate alone moves neither leg.
-- For a split transaction with a transfer leg in another currency, the transfer counterpart row carries the rate, in either direction; the parent split row and its legs stay at 1. That is what Monize's own split editor writes. A plain two-leg transfer is different: the destination leg carries the rate.
+- For a split transaction with a transfer leg in another currency, the transfer counterpart row carries the rate, in either direction; the parent split row and its legs stay at 1. That is what Troškovnik's own split editor writes. A plain two-leg transfer is different: the destination leg carries the rate.
 
 ## Tried and ruled out
 - Showing the rate implied by the two posted amounts when the stored rate is missing. The KMyMoney importer only stores no rate when one side of the transfer is zero, so the amounts imply nothing, and a repriced destination amount can round differently from the stored one.

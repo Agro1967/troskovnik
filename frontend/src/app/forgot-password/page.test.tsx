@@ -134,10 +134,10 @@ describe('ForgotPasswordPage', () => {
     });
   });
 
-  it('renders the Monize logo', async () => {
+  it('renders the Troškovnik logo', async () => {
     render(<ForgotPasswordPage />);
     await waitFor(() => {
-      expect(screen.getByAltText('Monize')).toBeInTheDocument();
+      expect(screen.getByAltText('Troškovnik')).toBeInTheDocument();
     });
   });
 

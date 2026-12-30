@@ -303,7 +303,7 @@ export function createUpdatePolicy(deps: UpdatePolicyDeps): UpdatePolicy {
         return;
       }
       if (deps.isQuitting() || state.kind !== "downloaded") {
-        log.info("Updates: Monize is already quitting; installing next time.");
+        log.info("Updates: Troškovnik is already quitting; installing next time.");
         return;
       }
       await install(updater, version);

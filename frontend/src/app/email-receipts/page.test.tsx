@@ -70,7 +70,7 @@ describe('EmailReceiptsPage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Email Receipts' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Help for this page' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/email-receipts',
+      'https://www.troskovnik.local/docs/email-receipts',
     );
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
       'Overview',

@@ -181,7 +181,7 @@ export class PushSubscriptionService {
    * Register (or refresh) the calling user's device.
    *
    * `pushManager.subscribe()` is scoped to a browser profile and an origin, not
-   * to a Monize session, so two accounts used in one browser can be handed the
+   * to a Troškovnik session, so two accounts used in one browser can be handed the
    * *same* endpoint and the same encryption keys. One row per endpoint is what
    * stops both rows living at once; the question is what happens to the second
    * subscriber, and the answer is that it is **refused**, never a takeover.
@@ -225,7 +225,7 @@ export class PushSubscriptionService {
         throw new BadRequestException(
           tr(
             "errors.push.channelUnavailable",
-            "Push notifications are not available on this Monize instance.",
+            "Push notifications are not available on this Troškovnik instance.",
           ),
         );
       }
@@ -507,7 +507,7 @@ export class PushSubscriptionService {
       throw new BadRequestException(
         tr(
           "errors.push.channelUnavailable",
-          "Push notifications are not available on this Monize instance.",
+          "Push notifications are not available on this Troškovnik instance.",
         ),
       );
     }
@@ -537,7 +537,7 @@ export class PushSubscriptionService {
     const t = emailTranslator(this.i18n, lang);
     const payload: PushPayload = {
       type: "TEST",
-      title: t("push.test.title", "Monize test notification"),
+      title: t("push.test.title", "Troškovnik test notification"),
       body: t(
         "push.test.body",
         "Push notifications are working on this device.",
@@ -787,7 +787,7 @@ function endpointClaimed(): ConflictException {
   return new ConflictException({
     message: tr(
       "errors.push.endpointClaimed",
-      "This browser is already registered to a different Monize account. Sign out of that account in this browser and try again.",
+      "This browser is already registered to a different Troškovnik account. Sign out of that account in this browser and try again.",
     ),
     errorCode: ENDPOINT_CLAIMED_CODE,
   });
@@ -807,7 +807,7 @@ export const ENDPOINT_UNIQUE_INDEX = "idx_push_subscriptions_endpoint";
  *
  * Both are also **scoped**, and that matters more than it looks: a bare code
  * match turns a missing INSERT grant -- an ordinary 42501, and a deployment
- * fault -- into "already registered to a different Monize account", and the
+ * fault -- into "already registered to a different Troškovnik account", and the
  * client's automatic recovery then unsubscribes and destroys a working browser
  * registration before failing again. A conflict is a conflict only when the
  * database names this endpoint index or this table.

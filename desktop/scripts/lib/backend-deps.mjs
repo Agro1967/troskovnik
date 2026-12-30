@@ -34,7 +34,7 @@ export function installBackendDeps({
   env = process.env,
   platform = process.platform,
 }) {
-  const work = fs.mkdtempSync(path.join(tmpRoot, "monize-backend-deps-"));
+  const work = fs.mkdtempSync(path.join(tmpRoot, "troskovnik-backend-deps-"));
   try {
     for (const name of ["package.json", "package-lock.json"]) {
       fs.copyFileSync(path.join(backendDir, name), path.join(work, name));

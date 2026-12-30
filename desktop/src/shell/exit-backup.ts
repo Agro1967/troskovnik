@@ -6,7 +6,7 @@ import { BACKUP_TEXT } from "./backup-strings";
 import { SplashView, statusView } from "./splash-view";
 
 /**
- * The backup made when the person closes Monize, or restarts it to update:
+ * The backup made when the person closes Troškovnik, or restarts it to update:
  * between their Quit and the shutdown of the stack, in the splash, with a
  * button to skip it. It holds the way out open and never blocks it: `run()`
  * always resolves, after a bounded time even when nobody answers.

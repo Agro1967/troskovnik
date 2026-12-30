@@ -20,11 +20,11 @@ describe("resolveAllowedRoots", () => {
   it("splits a POSIX list on ':' and keeps only absolute entries", () => {
     expect(
       resolveAllowedRoots(
-        "/mnt/nas/monize: relative/dir :/data/backups/",
+        "/mnt/nas/troskovnik: relative/dir :/data/backups/",
         "/data/backups",
         posix,
       ),
-    ).toEqual(["/data/backups", "/mnt/nas/monize"]);
+    ).toEqual(["/data/backups", "/mnt/nas/troskovnik"]);
   });
 
   it("defaults to the backup folder alone", () => {
@@ -36,41 +36,41 @@ describe("resolveAllowedRoots", () => {
   it("splits a Windows list on ';' and keeps the drive letter intact", () => {
     expect(
       resolveAllowedRoots(
-        "D:\\nas\\monize;relative\\dir;C:drive-relative;\\\\server\\share\\monize",
-        "C:\\Monize\\backups",
+        "D:\\nas\\troskovnik;relative\\dir;C:drive-relative;\\\\server\\share\\troskovnik",
+        "C:\\Troškovnik\\backups",
         win32,
       ),
     ).toEqual([
-      "C:\\Monize\\backups",
-      "D:\\nas\\monize",
-      "\\\\server\\share\\monize",
+      "C:\\Troškovnik\\backups",
+      "D:\\nas\\troskovnik",
+      "\\\\server\\share\\troskovnik",
     ]);
   });
 });
 
 describe("assertWithinAllowedRoots", () => {
   describe("under win32 semantics", () => {
-    const roots = ["C:\\Monize\\backups"];
+    const roots = ["C:\\Troškovnik\\backups"];
 
     it("accepts the root and a not-yet-created folder beneath it", async () => {
       await expect(
-        assertWithinAllowedRoots("C:\\Monize\\backups", roots, win32),
-      ).resolves.toBe("C:\\Monize\\backups");
+        assertWithinAllowedRoots("C:\\Troškovnik\\backups", roots, win32),
+      ).resolves.toBe("C:\\Troškovnik\\backups");
       await expect(
         assertWithinAllowedRoots(
-          "C:\\Monize\\backups\\22\\22\\user",
+          "C:\\Troškovnik\\backups\\22\\22\\user",
           roots,
           win32,
         ),
-      ).resolves.toBe("C:\\Monize\\backups\\22\\22\\user");
+      ).resolves.toBe("C:\\Troškovnik\\backups\\22\\22\\user");
     });
 
     it("refuses a drive change, traversal, a UNC path and a prefix sibling", async () => {
       for (const bad of [
         "D:\\x",
-        "C:\\Monize\\backups\\..\\..\\Windows",
+        "C:\\Troškovnik\\backups\\..\\..\\Windows",
         "\\\\server\\share\\x",
-        "C:\\Monize\\backups-evil",
+        "C:\\Troškovnik\\backups-evil",
       ]) {
         await expect(
           assertWithinAllowedRoots(bad, roots, win32),
@@ -83,7 +83,7 @@ describe("assertWithinAllowedRoots", () => {
     let root: string;
 
     beforeEach(() => {
-      root = mkdtempSync(join(tmpdir(), "monize-backup-paths-"));
+      root = mkdtempSync(join(tmpdir(), "troskovnik-backup-paths-"));
     });
 
     afterEach(() => {

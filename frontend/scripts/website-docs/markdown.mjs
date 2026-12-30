@@ -26,6 +26,7 @@ export function textOf(node) {
 export function githubSlug(text) {
   return text
     .toLowerCase()
+    .replaceAll('troškovnik', 'troskovnik')
     .replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '')
     .replace(/ /g, '-');
 }

@@ -23,7 +23,7 @@ import { findRepoRoot, gitListFiles, requireRepoRoot } from "./repo-tree.util";
  *   - a digest in that table is not actually pinned anywhere, so the map has
  *     gone stale.
  *
- * Out of scope deliberately: `ghcr.io/kenlasko/*` (this project's own images)
+ * Out of scope deliberately: `ghcr.io/agro1967/*` (this project's own images)
  * and the project's own user-facing compose files and Helm chart --
  * `:latest` there is a deliberate convenience for self-hosters, decided
  * separately (issue #1837, item 5).
@@ -97,7 +97,7 @@ describe("missingDigestPin", () => {
     expect(
       missingDigestPin(
         "ci.yml",
-        "    image: ghcr.io/kenlasko/monize-backend\n",
+        "    image: ghcr.io/agro1967/troskovnik-backend\n",
       ),
     ).toEqual([]);
     expect(
@@ -107,7 +107,7 @@ describe("missingDigestPin", () => {
       ),
     ).toEqual([]);
     expect(
-      missingDigestPin("ci.yml", "    image: monize-e2e-backend:local\n"),
+      missingDigestPin("ci.yml", "    image: troskovnik-e2e-backend:local\n"),
     ).toEqual([]);
   });
 });

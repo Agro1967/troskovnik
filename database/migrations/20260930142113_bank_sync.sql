@@ -18,8 +18,8 @@
 --     re-authorization asks for the same kind of access.
 --
 -- bank_sync_accounts
---   * One account a connection can read, mapped to at most one Monize account.
---     account_id is ON DELETE SET NULL: deleting the Monize account unlinks the
+--   * One account a connection can read, mapped to at most one Troškovnik account.
+--     account_id is ON DELETE SET NULL: deleting the Troškovnik account unlinks the
 --     bank account, it does not delete the bank's account row.
 --   * A linked row always has a cut-off date (sync_from_date), enforced by a
 --     CHECK. bank_balance is NUMERIC(20,4), the money precision; it is what the
@@ -27,10 +27,10 @@
 --
 -- bank_sync_imported_transactions
 --   * The ledger behind INV-BANKSYNC-001 (a bank transaction is imported into a
---     Monize account at most once): UNIQUE (account_id, external_key). It is
---     keyed on the Monize account, not the connection, so disconnecting and
+--     Troškovnik account at most once): UNIQUE (account_id, external_key). It is
+--     keyed on the Troškovnik account, not the connection, so disconnecting and
 --     reconnecting a bank does not re-import history. transaction_id is
---     ON DELETE SET NULL: a deleted Monize transaction keeps its ledger row, so
+--     ON DELETE SET NULL: a deleted Troškovnik transaction keeps its ledger row, so
 --     the next sync does not bring it back.
 --
 -- Defaults on provider, psu_type, status, auto_sync and the counters are

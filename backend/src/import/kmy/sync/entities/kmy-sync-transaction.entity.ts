@@ -13,7 +13,7 @@ import { KmySyncFile } from "./kmy-sync-file.entity";
 /**
  * One KMyMoney transaction of a sync file (sync spec 4.3):
  * `uq_kmy_sync_transactions_key` is what writes it at most once per file
- * (INV-IMPORT-005). The source hash and the Monize fingerprint are what a
+ * (INV-IMPORT-005). The source hash and the Troškovnik fingerprint are what a
  * later upload compares (spec 4.4, 4.5, 5.2).
  */
 @Entity("kmy_sync_transactions")
@@ -47,8 +47,8 @@ export class KmySyncTransaction {
   @Column({ type: "char", length: 64, name: "source_hash" })
   sourceHash: string;
 
-  @Column({ type: "char", length: 64, name: "monize_fingerprint" })
-  monizeFingerprint: string;
+  @Column({ type: "char", length: 64, name: "troskovnik_fingerprint" })
+  troskovnikFingerprint: string;
 
   /** Rows the group had when last written or acknowledged. */
   @Column({ type: "smallint", name: "row_count" })

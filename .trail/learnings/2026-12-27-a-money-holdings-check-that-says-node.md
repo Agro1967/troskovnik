@@ -21,7 +21,7 @@ touches:
 ---
 
 ## Decided
-Issue #3351: a Money lot is open while either side is empty. Only the sale filled in means an open short, counted negative. The import result keeps only the check of what Monize ended up holding; the preview keeps the parse's check. Listing both counted each wrong holding twice.
+Issue #3351: a Money lot is open while either side is empty. Only the sale filled in means an open short, counted negative. The import result keeps only the check of what Troškovnik ended up holding; the preview keeps the parse's check. Listing both counted each wrong holding twice.
 
 ## Tried and ruled out
 Currency as the cause. The reporter's four flagged shorts were BRL securities in a USD account and the one that matched was BRL in BRL, which looked like a pattern. The matching one simply has no lot in the file, so it was compared with its own replay.

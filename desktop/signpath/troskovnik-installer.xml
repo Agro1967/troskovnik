@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SignPath artifact configuration "troskovnik-installer": the NSIS installer.
+  SignPath cannot open an NSIS payload, so the Troskovnik.exe inside it is signed
+  first, through troskovnik-exe. The GitHub artifact is a zip holding the one
+  Troskovnik-Setup-<version>.exe. Paste this into the SignPath project as an
+  artifact configuration with the slug troskovnik-installer.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="Troskovnik-Setup-*.exe" product-name="Troskovnik">
+      <authenticode-sign />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

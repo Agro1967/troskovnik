@@ -60,7 +60,7 @@ export async function dismissNotificationPrompt(page: Page): Promise<void> {
   if (!me.ok()) throw new Error(`Could not read the signed-in user (${me.status()})`);
   const { id } = (await me.json()) as { id: string };
   const dismiss = ({ userId, kinds }: { userId: string; kinds: readonly string[] }) => {
-    window.localStorage.setItem('monize.push.promptDismissed', JSON.stringify({ userId, kinds }));
+    window.localStorage.setItem('troskovnik.push.promptDismissed', JSON.stringify({ userId, kinds }));
   };
   const arg = { userId: id, kinds: PUSH_PROMPT_KINDS };
   // An init script covers a page that has not navigated yet (the `user`

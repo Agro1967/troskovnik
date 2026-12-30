@@ -107,7 +107,7 @@ describe('BudgetBucketEditor', () => {
       expect(screen.queryByTestId('bucket-target-summary')).not.toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
         'href',
-        'https://www.monize.net/docs/budgets#buckets',
+        'https://www.troskovnik.local/docs/budgets#buckets',
       );
     });
 

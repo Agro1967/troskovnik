@@ -7,7 +7,7 @@
  * `<resources>/frontend/app.asar`: two files where the installer used to
  * write, and Windows Defender to scan, about 11,000. Each process still starts
  * with the container's own command (`dist/main.js`, `server.js`), in the same
- * working directory, on Monize.exe with ELECTRON_RUN_AS_NODE, whose `fs` reads
+ * working directory, on Troskovnik.exe with ELECTRON_RUN_AS_NODE, whose `fs` reads
  * inside an .asar archive as if it were a directory.
  *
  * Loaded with `--require` into every backend and frontend process

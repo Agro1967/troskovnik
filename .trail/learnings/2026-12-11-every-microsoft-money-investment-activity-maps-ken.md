@@ -1,5 +1,5 @@
 ---
-title: "Every Microsoft Money investment activity maps to its own Monize action, and an other expense is charge lines"
+title: "Every Microsoft Money investment activity maps to its own Troškovnik action, and an other expense is charge lines"
 author: Ken
 date: 2026-12-11
 branch: fix/mny-money2000-de-investments

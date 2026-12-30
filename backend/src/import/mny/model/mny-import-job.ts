@@ -58,7 +58,7 @@ export interface MnyAccountVerification {
    * splits. Never a total of the rows the import wrote.
    */
   readonly expectedBalance: number;
-  /** Balance Monize holds after the import. */
+  /** Balance Troškovnik holds after the import. */
   readonly importedBalance: number;
   /** `importedBalance - expectedBalance`, rounded to four places. */
   readonly delta: number;
@@ -85,7 +85,7 @@ export interface MnyAccountVerification {
  * One holding's line in the verification report.
  *
  * Three readings of the same position: what Money's open tax lots say (or its
- * trade rows, for a security it keeps no lots for), what replaying the mapped actions produces, and what Monize actually
+ * trade rows, for a security it keeps no lots for), what replaying the mapped actions produces, and what Troškovnik actually
  * holds once `HoldingsService` has rebuilt from the imported rows. The lots are
  * the authority -- they are the record Money itself reconciles against.
  */
@@ -99,7 +99,7 @@ export interface MnyHoldingVerification {
   readonly lotQuantity: number | null;
   /** Shares the mapper's own action replay produces. */
   readonly replayQuantity: number;
-  /** Shares Monize holds after the import. */
+  /** Shares Troškovnik holds after the import. */
   readonly importedQuantity: number;
   /** `importedQuantity - lotQuantity`; null when `lotQuantity` is. */
   readonly delta: number | null;
@@ -200,7 +200,7 @@ export interface MnyImportResult {
 }
 
 /**
- * A balance is considered reconciled within half a cent. Money and Monize both
+ * A balance is considered reconciled within half a cent. Money and Troškovnik both
  * store four decimal places, but a file whose amounts were entered in a
  * different currency's minor unit can differ in the fourth place without
  * anything being wrong.

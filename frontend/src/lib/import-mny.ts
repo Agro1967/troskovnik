@@ -137,7 +137,7 @@ export interface MnyPreviewBill {
   amount: number;
   currencyCode: string;
   frequency: MnyFrequency;
-  /** True when the Money interval had no exact Monize frequency. */
+  /** True when the Money interval had no exact Troškovnik frequency. */
   approximate: boolean;
   nextDueDate: string;
   isTransfer: boolean;
@@ -239,7 +239,7 @@ export interface MnyRename {
   name: string;
 }
 
-/** One name longer than the Monize column it is written to (KMyMoney). */
+/** One name longer than the Troškovnik column it is written to (KMyMoney). */
 export interface MnyNameFix {
   kind: MnyRenameKind;
   handle: number;
@@ -298,20 +298,20 @@ export interface KmyFileSummary {
 export type KmySyncMode = 'sync' | 'firstImport' | 'withoutKeys';
 
 export type KmySyncReason =
-  | 'deletedInMonize'
-  | 'changedInMonize'
-  | 'reconciledInMonize'
+  | 'deletedInTroskovnik'
+  | 'changedInTroskovnik'
+  | 'reconciledInTroskovnik'
   | 'investmentChanged'
   | 'shapeChanged'
   | 'deletedInKmy';
 
-/** One transaction a sync kept in Monize's version; mirrors `KmySyncRowSummary`. */
+/** One transaction a sync kept in Troškovnik's version; mirrors `KmySyncRowSummary`. */
 export interface KmySyncRowSummary {
   reason: KmySyncReason;
-  /** What Monize has; `date` is YYYY-MM-DD, empty when every row is gone. */
+  /** What Troškovnik has; `date` is YYYY-MM-DD, empty when every row is gone. */
   date: string;
   accountName: string;
-  /** Null when Monize has no figure (every row gone, or no investment total). */
+  /** Null when Troškovnik has no figure (every row gone, or no investment total). */
   amount: number | null;
   currencyCode: string;
   payeeName: string | null;
@@ -344,7 +344,7 @@ export interface KmySyncResult {
   needsStartFresh: boolean;
   /**
    * Keys of the preview accounts an earlier import of this file mapped: always
-   * imported, in the Monize account's currency. Absent from an older backend.
+   * imported, in the Troškovnik account's currency. Absent from an older backend.
    */
   mappedAccountKeys?: string[];
   counts: KmySyncCounts;
@@ -353,13 +353,13 @@ export interface KmySyncResult {
   openingBalanceDiffers: Array<{
     accountName: string;
     kmyAmount: number;
-    monizeAmount: number;
+    troskovnikAmount: number;
     currencyCode: string;
   }>;
   schedulesBehind: Array<{
     name: string;
     kmyNextDueDate: string;
-    monizeNextDueDate: string;
+    troskovnikNextDueDate: string;
   }>;
 }
 
@@ -384,7 +384,7 @@ export interface MnyPreview {
   kmyFile?: KmyFileSummary;
   /** KMyMoney only: what this upload does as a sync. */
   kmySync?: KmySyncResult;
-  /** Names too long for Monize, which the review step offers to rename; KMyMoney only. */
+  /** Names too long for Troškovnik, which the review step offers to rename; KMyMoney only. */
   nameFixes?: MnyNameFixes;
 }
 
@@ -417,7 +417,7 @@ export interface MnyHoldingVerification {
   lotQuantity: number | null;
   /** Shares replaying the mapped investment actions produces. */
   replayQuantity: number;
-  /** Shares Monize holds after the import. */
+  /** Shares Troškovnik holds after the import. */
   importedQuantity: number;
   /** `importedQuantity - lotQuantity`; null when `lotQuantity` is. */
   delta: number | null;

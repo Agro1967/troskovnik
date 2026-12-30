@@ -205,7 +205,7 @@ const click = async (name: string | RegExp) => {
   });
 };
 
-const linkSelect = () => getSelectByLabel('Monize account');
+const linkSelect = () => getSelectByLabel('Troškovnik account');
 const optionLabels = () => selectOptionLabels(linkSelect());
 
 beforeEach(() => {
@@ -852,7 +852,7 @@ describe('BankSyncConnectionCard', () => {
     });
   });
 
-  describe('the Monize account picker', () => {
+  describe('the Troškovnik account picker', () => {
     it('offers Not linked first, then only accounts the server would accept', () => {
       renderCard(connection(), {
         accounts: [
@@ -929,7 +929,7 @@ describe('BankSyncConnectionCard', () => {
     it('says when no account can be linked', () => {
       renderCard(connection(), { accounts: [account({ id: 'usd', currencyCode: 'USD' })] });
 
-      expect(screen.getByText(/No open Monize account of this currency/)).toBeInTheDocument();
+      expect(screen.getByText(/No open Troškovnik account of this currency/)).toBeInTheDocument();
     });
 
     it('asks for the start date before linking, filled with the default the server chose', async () => {
@@ -1359,7 +1359,7 @@ describe('BankSyncConnectionCard', () => {
         ],
       });
 
-    it('shows the bank balance, the Monize balance and their difference in one currency', () => {
+    it('shows the bank balance, the Troškovnik balance and their difference in one currency', () => {
       renderCard(
         synced({ bankBalance: '1234.5000', bankBalanceCurrency: 'EUR', bankBalanceDate: '2026-09-01' }),
         { accounts: [account({ id: 'a1', currentBalance: 1000 })] },
@@ -1377,7 +1377,7 @@ describe('BankSyncConnectionCard', () => {
         { accounts: [account({ id: 'a1', currentBalance: 0 })] },
       );
 
-      // The bank's zero, Monize's zero and their difference, all figures.
+      // The bank's zero, Troškovnik's zero and their difference, all figures.
       expect(screen.getAllByText('EUR 0.00', { selector: 'dd' })).toHaveLength(3);
       expect(screen.queryByText('Not reported by the bank')).toBeNull();
     });
@@ -1414,11 +1414,11 @@ describe('BankSyncConnectionCard', () => {
       expect(screen.getByText('EUR 1000.00')).toBeInTheDocument();
       expect(screen.queryByText('Difference')).toBeNull();
       expect(
-        screen.getByText(/bank balance is in PLN and the Monize account is in EUR/),
+        screen.getByText(/bank balance is in PLN and the Troškovnik account is in EUR/),
       ).toBeInTheDocument();
     });
 
-    it('shows the bank balance of an account that is not linked, with no Monize figure', () => {
+    it('shows the bank balance of an account that is not linked, with no Troškovnik figure', () => {
       renderCard(
         connection({
           accounts: [
@@ -1432,7 +1432,7 @@ describe('BankSyncConnectionCard', () => {
       );
 
       expect(screen.getByText('EUR 10.00')).toBeInTheDocument();
-      expect(screen.queryByText('Monize balance')).toBeNull();
+      expect(screen.queryByText('Troškovnik balance')).toBeNull();
       expect(screen.queryByText('Difference')).toBeNull();
     });
   });
@@ -1484,12 +1484,12 @@ describe('BankSyncConnectionCard', () => {
   });
 
   describe('a card linked to the wrong kind of account (BS19)', () => {
-    const cardLinkedTo = (monizeType: Account['accountType'], bankType: string | null = 'CARD') =>
+    const cardLinkedTo = (troskovnikType: Account['accountType'], bankType: string | null = 'CARD') =>
       renderCard(
         connection({
           accounts: [bankAccount({ accountId: 'a1', syncFromDate: '2026-01-01', cashAccountType: bankType })],
         }),
-        { accounts: [account({ id: 'a1', name: 'Checking', accountType: monizeType }), account({ id: 'a2', name: 'Savings' })] },
+        { accounts: [account({ id: 'a1', name: 'Checking', accountType: troskovnikType }), account({ id: 'a2', name: 'Savings' })] },
       );
 
     it('warns on the row while a card is linked to a chequing account', () => {
@@ -1601,7 +1601,7 @@ describe('BankSyncConnectionCard', () => {
       return view;
     };
 
-    it('opens Monize\'s own account form instead of linking anything', async () => {
+    it('opens Troškovnik\'s own account form instead of linking anything', async () => {
       await create();
       expect(screen.getByTestId('account-form-modal')).toBeInTheDocument();
       expect(mockUpdateAccount).not.toHaveBeenCalled();
@@ -1819,7 +1819,7 @@ describe('BankSyncConnectionCard', () => {
       rows: [],
       labels: { categories: {}, payees: {}, tags: {} },
       summary: { new: 0, duplicate: 0, excluded: 0, refused: 0, refusedByReason: {}, pending: 0, beforeCutoff: 0 },
-      monizeBalance: '1000.0000',
+      troskovnikBalance: '1000.0000',
       balanceAfter: '1000.0000',
       bankBalance: null,
       difference: null,

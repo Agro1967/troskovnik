@@ -169,8 +169,8 @@ The model may not write a digit, so a comparison it would like to make ("about t
 | `spendingBudgetPace` | `You have used {budgetUsedPercent} of your {budgetName} budget ({budgetSpent} of {budgetTotal}), with {budgetMonthPercent} of the month gone.` |
 | `investmentsTopMoverUp` | `Your top mover on {moverSession} was {moverSymbol}, up {moverPercent}, which added {moverValueChange} to your position.` |
 | `investmentsTopMoverDown` | `Your top mover on {moverSession} was {moverSymbol}, down {moverPercent}, which took {moverValueChange} off your position.` |
-| `activityAnniversary` | `This week marks {anniversaryYears} since your first transaction in Monize, on {anniversaryFirstDate}.` |
-| `activityAccountAnniversary` | `Your {anniversaryAccountName} account turns {anniversaryAccountYears} in Monize this week: its first transaction was on {anniversaryAccountSince}.` |
+| `activityAnniversary` | `This week marks {anniversaryYears} since your first transaction in Troškovnik, on {anniversaryFirstDate}.` |
+| `activityAccountAnniversary` | `Your {anniversaryAccountName} account turns {anniversaryAccountYears} in Troškovnik this week: its first transaction was on {anniversaryAccountSince}.` |
 | `netWorthMilestone` | `In {milestoneMonth}, your net worth passed {milestoneAmount}.` |
 | `activityTransactionMilestone` | `In the last 30 days you recorded transaction number {transactionMilestone}.` |
 | `warrantiesExpiresSoon` | `Your {expiringWarrantyName} warranty runs out in {expiringWarrantyDays}, on {expiringWarrantyDate}.` |

@@ -836,7 +836,7 @@ export class AuthService implements OnModuleInit {
     const email = rawEmail?.toLowerCase().trim();
     // SECURITY: Only trust the IdP email if it is verified.
     // OIDC_REQUIRE_VERIFIED_EMAIL (default true) gates this. Set it to "false"
-    // to drop the requirement: Monize then trusts the IdP-provided email even
+    // to drop the requirement: Troškovnik then trusts the IdP-provided email even
     // without an `email_verified` claim and merges directly into an existing
     // account matching that email -- including a local password account,
     // skipping the email-confirmation step (so it works without SMTP). This
@@ -1127,7 +1127,7 @@ export class AuthService implements OnModuleInit {
       const html = oidcLinkTemplate(user.firstName || "", confirmUrl, t);
       await this.emailService.sendMail(
         user.email,
-        t("emails.oidcLink.subject", "Monize: Confirm SSO Account Link"),
+        t("emails.oidcLink.subject", "Troškovnik: Confirm SSO Account Link"),
         html,
       );
     } catch (err) {

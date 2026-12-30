@@ -239,7 +239,7 @@ export interface StoredBackup {
   modifiedAt: string;
   /** Size in bytes. */
   size: number;
-  /** True for an encrypted Monize envelope, which needs its password to restore. */
+  /** True for an encrypted Troškovnik envelope, which needs its password to restore. */
   encrypted: boolean;
   /**
    * The newest off-machine copy status per destination for this artifact, as an
@@ -348,7 +348,7 @@ interface BackupFile {
  *
  * **Layout.** Each user's backups live in their own folder under the configured
  * base, fanned out by user id exactly the way attachment bytes are:
- * `<BACKUP_CONTAINER_DIR>/<ab>/<cd>/<userId>/monize-backup-daily-<date>.json.gz`
+ * `<BACKUP_CONTAINER_DIR>/<ab>/<cd>/<userId>/troskovnik-backup-daily-<date>.json.gz`
  * (see `common/shard-path.util.ts`). The filenames carry only a tier and a
  * date, so a flat shared folder gave every user the same name for the same day
  * -- whoever ran last overwrote the others, and one user's retention pass

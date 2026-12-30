@@ -18,11 +18,11 @@ touches:
 ## Tried and ruled out
 - A verbose or log switch: /LOG needs NSIS's special logging build, which electron-builder does not use.
 - Expecting the list to show file names: the template unpacks with one Nsis7z::Extract call into a temp folder, then copies with CopyFiles /SILENT, so neither step prints anything. Per-file text needs Nsis7z::ExtractWithDetails, which means replacing the template's extractUsing7za macro; that is outside electron-builder's hooks and was not done.
-- Renaming the several "Monize" processes in Task Manager: they are all Monize.exe (Electron's helpers, plus the backend and frontend run with ELECTRON_RUN_AS_NODE). The Processes tab shows the exe's built-in description, so a hard-linked copy changes only the Details tab name; process.title does nothing there. The Details tab's Command line column tells them apart.
+- Renaming the several "Troškovnik" processes in Task Manager: they are all Troskovnik.exe (Electron's helpers, plus the backend and frontend run with ELECTRON_RUN_AS_NODE). The Processes tab shows the exe's built-in description, so a hard-linked copy changes only the Details tab name; process.title does nothing there. The Details tab's Command line column tells them apart.
 
 ## Watch out
 - Only makensis -WX through the harness checks this off Windows; whether the list really shows needs a real build.
 
 In the code:
-- desktop/build/installer.nsh (customHeader, monizeShowDetails, customInstall), desktop/scripts/installer-harness.nsi
+- desktop/build/installer.nsh (customHeader, troskovnikShowDetails, customInstall), desktop/scripts/installer-harness.nsi
 - template: app-builder-lib 26.18.0 templates/nsis/common.nsh, installSection.nsh, include/extractAppPackage.nsh

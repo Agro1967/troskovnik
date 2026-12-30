@@ -27,4 +27,4 @@ touches:
 
 ## Watch out
 - A surface that renders `TransactionList` from an endpoint that does not stamp `reportingRate` shows a mixed page as partial, never as a face-value sum.
-- One integration spec runs against a throwaway `postgres:18-alpine` with `DATABASE_PORT=<port> npx jest --config ./test/jest-integration.json --runInBand <file>`; the defaults (`monize_user` / `monize_password` / `monize_test`) need no other env.
+- One integration spec runs against a throwaway `postgres:18-alpine` with `DATABASE_PORT=<port> npx jest --config ./test/jest-integration.json --runInBand <file>`; the defaults (`troskovnik_user` / `troskovnik_password` / `troskovnik_test`) need no other env.

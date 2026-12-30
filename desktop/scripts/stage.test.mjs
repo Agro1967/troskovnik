@@ -46,7 +46,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const realManifest = path.join(here, "..", "staging-manifest.json");
 
 function tmp() {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "monize-stage-test-"));
+  return fs.mkdtempSync(path.join(os.tmpdir(), "troskovnik-stage-test-"));
 }
 function write(root, rel, content = rel) {
   const file = path.join(root, rel);
@@ -91,6 +91,12 @@ function fixtureRepo() {
   write(root, "website/docs/b.md");
   write(root, "website/docs/nav.json", "{}");
   write(root, "website/docs/search-index.json", "{}");
+  write(root, "website/docs/sr-Latn/a.md", "# Računi");
+  write(root, "website/docs/sr-Latn/nav.json", "{}");
+  write(root, "website/docs/sr-Latn/search-index.json", "[]");
+  write(root, "website/docs/sr-Cyrl/a.md", "# Рачуни");
+  write(root, "website/docs/sr-Cyrl/nav.json", "{}");
+  write(root, "website/docs/sr-Cyrl/search-index.json", "[]");
   write(root, "website/docs/images/x.png");
   write(root, "website/docs/images/x.light.png");
   write(root, "frontend/.next/standalone/server.js");
@@ -102,8 +108,8 @@ function fixtureRepo() {
   write(root, "desktop/resources/backend-deps.cjs");
   write(root, "desktop/resources/packed-app.cjs");
   write(root, "desktop/build/icon.ico");
-  write(root, "desktop/build/monizeTemplate.png");
-  write(root, "desktop/build/monizeTemplate@2x.png");
+  write(root, "desktop/build/troskovnikTemplate.png");
+  write(root, "desktop/build/troskovnikTemplate@2x.png");
   return root;
 }
 
@@ -226,6 +232,12 @@ test("stage assembles the manifest layout from a fixture", () => {
     "backend/help/a.md",
     "backend/help/nav.json",
     "backend/help/search-index.json",
+    "backend/help/sr-Latn/a.md",
+    "backend/help/sr-Latn/nav.json",
+    "backend/help/sr-Latn/search-index.json",
+    "backend/help/sr-Cyrl/a.md",
+    "backend/help/sr-Cyrl/nav.json",
+    "backend/help/sr-Cyrl/search-index.json",
     "backend/help/images/x.webp",
     FRONTEND_ARCHIVE,
     "shell/parent-watch.cjs",
@@ -298,8 +310,8 @@ test("a file for one system is staged for that system only", () => {
   };
   assert.deepEqual(icons("win32", peStub(X64)), ["icon.ico"]);
   assert.deepEqual(icons("darwin", machoStub(CPU_TYPES.arm64)), [
-    "monizeTemplate.png",
-    "monizeTemplate@2x.png",
+    "troskovnikTemplate.png",
+    "troskovnikTemplate@2x.png",
   ]);
   assert.deepEqual(icons("linux", "\x7fELF"), []);
 });
@@ -749,8 +761,8 @@ test("a desktop entry comes from desktop/ and stays out of the layers", () => {
       "shell/backend-deps.cjs",
       "shell/packed-app.cjs",
       "shell/icon.ico",
-      "shell/monizeTemplate.png",
-      "shell/monizeTemplate@2x.png",
+      "shell/troskovnikTemplate.png",
+      "shell/troskovnikTemplate@2x.png",
     ],
   );
   const entry = { kind: "desktop", from: "desktop/x.cjs", mirrors: "none: x" };

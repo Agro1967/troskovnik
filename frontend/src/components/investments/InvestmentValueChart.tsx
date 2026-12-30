@@ -84,9 +84,9 @@ const logger = createLogger('InvestmentChart');
  * The page-level Refresh button broadcasts this event so the chart can clear
  * its sessionStorage cache and re-fetch when viewing an intraday range.
  */
-export const INVESTMENT_CHART_REFRESH_EVENT = 'monize:investment-chart-refresh';
+export const INVESTMENT_CHART_REFRESH_EVENT = 'troskovnik:investment-chart-refresh';
 
-const RANGE_STORAGE_KEY = 'monize-investments-chart-range';
+const RANGE_STORAGE_KEY = 'troskovnik-investments-chart-range';
 
 interface InvestmentValueTooltipProps {
   active?: boolean;

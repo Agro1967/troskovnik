@@ -1,6 +1,6 @@
 # Spec: one security per bond program
 
-Status: requested by the owner on 2026-10-11 (WMP/monize#24): "one security =
+Status: requested by the owner on 2026-10-11 (WMP/troskovnik#24): "one security =
 the bond type (EDO)", the treasury bonds view under Securities. Supersedes the
 one-security-per-series link of `polish-retail-bonds.md` section 12.1 before
 it ships.
@@ -11,7 +11,7 @@ A person who buys EDO every month holds one security, "EDO", not one per
 series. Adding the security is choosing the program (the product, e.g. EDO);
 recording a purchase is choosing the series (prefilled from the date). The
 security page summarises the whole program, with the series the person holds
-first and most prominent. An optional switch on the security asks Monize to
+first and most prominent. An optional switch on the security asks Troškovnik to
 fetch every new series of the program automatically.
 
 ## 2. Model

@@ -28,7 +28,7 @@
     "title": "Ajuda",
     "back": "Voltar",
     "forward": "Avançar",
-    "openOnline": "Abrir em monize.net",
+    "openOnline": "Abrir em troskovnik.local",
     "pin": "Fixe o painel de ajuda para que fique aberto enquanto muda de página",
     "unpin": "Desafixar o painel de ajuda",
     "expand": "Expandir o painel de ajuda",
@@ -44,15 +44,15 @@
     },
     "error": {
       "heading": "Não foi possível carregar a ajuda",
-      "body": "O guia não foi carregado. Tente novamente ou leia esta página em monize.net.",
+      "body": "O guia não foi carregado. Tente novamente ou leia esta página em troskovnik.local.",
       "retry": "Tentar novamente"
     },
     "search": "Pesquisar no guia",
     "tour": {
       "prompt": "Esta página tem um tour guiado."
     },
-    "version": "Guia do Monize {version}",
-    "latestOnline": "O guia mais recente está em monize.net"
+    "version": "Guia do Troškovnik {version}",
+    "latestOnline": "O guia mais recente está em troskovnik.local"
   },
   "search": {
     "title": "Pesquisar no guia",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Captura de ecrã",
-    "viewScreenshot": "Ver a captura de ecrã em monize.net",
+    "viewScreenshot": "Ver a captura de ecrã em troskovnik.local",
     "callout": {
       "note": "Nota",
       "tip": "Dica",

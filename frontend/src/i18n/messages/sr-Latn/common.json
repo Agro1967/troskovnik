@@ -17,7 +17,7 @@
     "showNextLogin": "Prikaži pri sledećoj prijavi",
     "close": "Zatvori",
     "unavailable": "Napomene uz izdanje za ovu verziju nisu dostupne.",
-    "englishOnly": "Napomene uz izdanje u nastavku postoje samo na engleskom. Sam Monize, uključujući vođene ture, prati tvoje podešavanje jezika."
+    "englishOnly": "Napomene uz izdanje u nastavku postoje samo na engleskom. Sam Troškovnik, uključujući vođene ture, prati tvoje podešavanje jezika."
   },
   "transferPayee": "{direction, select, to {Prenos na {name}} other {Prenos sa {name}}}",
   "transferBadge": "Prenos",
@@ -296,7 +296,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(uključuje procenjene iznose)",
-    "explanation": "Uključuje procenjene iznose: {count, plural, one {# iznos u ovoj cifri je procena} few {# iznosa u ovoj cifri su procene} other {# iznosa u ovoj cifri je procena}} koju je Monize napravio po istorijskom kursu za drugu stranu prenosa u drugoj valuti. Svaka ostaje procena dok se ne uveze datoteka tog računa ili dok se iznos ne potvrdi. Pretraži transakcije po is:provisional da ih izlistaš."
+    "explanation": "Uključuje procenjene iznose: {count, plural, one {# iznos u ovoj cifri je procena} few {# iznosa u ovoj cifri su procene} other {# iznosa u ovoj cifri je procena}} koju je Troškovnik napravio po istorijskom kursu za drugu stranu prenosa u drugoj valuti. Svaka ostaje procena dok se ne uveze datoteka tog računa ili dok se iznos ne potvrdi. Pretraži transakcije po is:provisional da ih izlistaš."
   },
   "unknownAmount": {
     "marker": "—",

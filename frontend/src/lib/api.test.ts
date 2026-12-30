@@ -323,7 +323,7 @@ describe('apiClient interceptors', () => {
         await expect(attemptTokenRefresh()).resolves.toBe(true);
 
         expect(order).toEqual([
-          'acquire:monize-token-refresh',
+          'acquire:troskovnik-token-refresh',
           'refresh',
           'release',
         ]);

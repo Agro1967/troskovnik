@@ -42,11 +42,11 @@ export interface MoveFixture {
 const FILES: Readonly<Record<string, string>> = {
   "config.json": '{"version":1}',
   "pgdata/PG_VERSION": "18\n",
-  "pgdata/monize.initialized": "2026-11-13T00:00:00.000Z\n",
+  "pgdata/troskovnik.initialized": "2026-11-13T00:00:00.000Z\n",
   "pgdata/base/1/1259": "x".repeat(8192),
   "pgdata/base/1/2619": "y".repeat(300),
   "pgdata/global/pg_control": "control",
-  "backups/user-1/monize-backup-daily-2026-11-12.json.gz": "backup",
+  "backups/user-1/troskovnik-backup-daily-2026-11-12.json.gz": "backup",
   "logs/main.log": "a line\n",
   "shell/Local State": '{"os_crypt":{"encrypted_key":"abc"}}',
   "shell/Network/Cookies": "cookies",
@@ -104,9 +104,9 @@ export function movedSnapshot(dir: string): Record<string, string> {
 export function createMoveFixture(): MoveFixture {
   // Resolved, so the root is spelled as the move's link-resolving checks see
   // it: the Windows runner's temp folder is an 8.3 short name (RUNNER~1).
-  const root = realpathSync.native(mkdtempSync(join(tmpdir(), "monize-move-")));
-  const source = join(root, "local", "Monize");
-  const target = join(root, "disk two", "Monize data");
+  const root = realpathSync.native(mkdtempSync(join(tmpdir(), "troskovnik-move-")));
+  const source = join(root, "local", "Troskovnik");
+  const target = join(root, "disk two", "Troskovnik data");
   mkdirSync(join(root, "disk two"), { recursive: true });
   writeDataFolder(source);
   const logs: string[] = [];

@@ -12,11 +12,11 @@ import { backupDay, findBackups } from "./backup-files";
 
 describe("backupDay", () => {
   it.each([
-    ["monize-backup-daily-2026-12-27.mzbe", "2026-12-27"],
-    ["monize-backup-weekly-2026-12-21.json.gz", "2026-12-21"],
-    ["monize-backup-monthly-26-12.mzbe", "2026-12-01"],
-    ["monize-backup-partial-2026-12-28.mzbe", null],
-    ["monize-backup-daily-2026-12-27.mzbe.tmp", null],
+    ["troskovnik-backup-daily-2026-12-27.mzbe", "2026-12-27"],
+    ["troskovnik-backup-weekly-2026-12-21.json.gz", "2026-12-21"],
+    ["troskovnik-backup-monthly-26-12.mzbe", "2026-12-01"],
+    ["troskovnik-backup-partial-2026-12-28.mzbe", null],
+    ["troskovnik-backup-daily-2026-12-27.mzbe.tmp", null],
     ["notes.txt", null],
   ])("%s -> %s", (name, day) => {
     expect(backupDay(name)).toBe(day);
@@ -27,11 +27,11 @@ describe("backupDay", () => {
       join(__dirname, "../../backend/src/backup/backup-file-names.ts"),
       "utf8",
     );
-    expect(source).toContain('BACKUP_FILE_PREFIX = "monize-backup-"');
+    expect(source).toContain('BACKUP_FILE_PREFIX = "troskovnik-backup-"');
     for (const pattern of [
-      "/^monize-backup-daily-(\\d{4}-\\d{2}-\\d{2})\\.(json\\.gz|mzbe)$/",
-      "/^monize-backup-weekly-(\\d{4}-\\d{2}-\\d{2})\\.(json\\.gz|mzbe)$/",
-      "/^monize-backup-monthly-(\\d{2}-\\d{2})\\.(json\\.gz|mzbe)$/",
+      "/^troskovnik-backup-daily-(\\d{4}-\\d{2}-\\d{2})\\.(json\\.gz|mzbe)$/",
+      "/^troskovnik-backup-weekly-(\\d{4}-\\d{2}-\\d{2})\\.(json\\.gz|mzbe)$/",
+      "/^troskovnik-backup-monthly-(\\d{2}-\\d{2})\\.(json\\.gz|mzbe)$/",
     ]) {
       expect(source).toContain(pattern);
     }
@@ -41,7 +41,7 @@ describe("backupDay", () => {
 describe("findBackups", () => {
   let root: string;
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "monize-backups-"));
+    root = mkdtempSync(join(tmpdir(), "troskovnik-backups-"));
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
@@ -53,15 +53,15 @@ describe("findBackups", () => {
   };
 
   it("finds the newest by the day in its name, and counts the users", async () => {
-    add("one", "monize-backup-daily-2026-12-26.mzbe");
-    const newest = add("two", "monize-backup-daily-2026-12-27.mzbe");
-    add("two", "monize-backup-monthly-26-12.mzbe");
-    add("two", "monize-backup-partial-2026-12-28.mzbe");
+    add("one", "troskovnik-backup-daily-2026-12-26.mzbe");
+    const newest = add("two", "troskovnik-backup-daily-2026-12-27.mzbe");
+    add("two", "troskovnik-backup-monthly-26-12.mzbe");
+    add("two", "troskovnik-backup-partial-2026-12-28.mzbe");
     await expect(findBackups(root)).resolves.toEqual({ newest, users: 2 });
   });
 
   it("answers null for no backup and for no folder", async () => {
-    add("one", "monize-backup-partial-2026-12-28.mzbe");
+    add("one", "troskovnik-backup-partial-2026-12-28.mzbe");
     await expect(findBackups(root)).resolves.toBeNull();
     await expect(findBackups(join(root, "missing"))).resolves.toBeNull();
   });

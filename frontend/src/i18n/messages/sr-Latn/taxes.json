@@ -239,7 +239,7 @@
     "retry": "Pokušaj ponovo",
     "emptyState": {
       "title": "Još nema penzijskih planova",
-      "body": "Plan navodi račune na koje stižu uplate neke osobe, granicu za svaku godinu i šta se računa kao uplata. Monize zatim prikazuje šta je uplaćeno u svakoj godini plana, do roka samog plana, i koliko je prostora ostalo.",
+      "body": "Plan navodi račune na koje stižu uplate neke osobe, granicu za svaku godinu i šta se računa kao uplata. Troškovnik zatim prikazuje šta je uplaćeno u svakoj godini plana, do roka samog plana, i koliko je prostora ostalo.",
       "createButton": "Kreiraj prvi plan"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "Rok i iznosi granica za {plan} za godinu plana {year}.",
       "deadline": "Rok",
       "deadlineHelp": "Ostavi prazno da koristiš podrazumevani rok plana, {date}.",
-      "weekendNote": "Podrazumevani rok, {date}, pada na vikend. Monize ne zna državne praznike, pa proveri datum koji daje tvoja poreska uprava.",
+      "weekendNote": "Podrazumevani rok, {date}, pada na vikend. Troškovnik ne zna državne praznike, pa proveri datum koji daje tvoja poreska uprava.",
       "useSuggestion": "Koristi ponedeljak {date}",
       "window": "Uplate se broje od {start} do {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Uneseš sav prostor koji godina ima, uključujući sve preostalo iz ranijih godina.",
-        "CUMULATIVE": "Uneseš samo novi prostor svake godine, a Monize dodaje ono što su ranije godine ostavile neiskorišćeno."
+        "CUMULATIVE": "Uneseš samo novi prostor svake godine, a Troškovnik dodaje ono što su ranije godine ostavile neiskorišćeno."
       },
       "add": "Dodaj još jednu granicu",
       "moveUp": "Pomeri granicu {index} nagore",

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState, type KeyboardEvent } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import { HOVER_ROW_ON_CARD } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
@@ -9,7 +9,7 @@ import { Modal } from '@/components/ui/Modal';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useHelpPage } from '@/hooks/useHelpPage';
 import { highlightMatches } from '@/lib/helpers/highlight-matches';
-import { helpApi } from '@/lib/help';
+import { helpApi, helpLocale } from '@/lib/help';
 import { useHelpSearchStore } from '@/store/helpSearchStore';
 import { useHelpStore } from '@/store/helpStore';
 
@@ -42,6 +42,7 @@ const optionId = (listId: string, index: number): string => `${listId}-${index}`
  */
 export function HelpSearchDialog() {
   const t = useTranslations('help.search');
+  const lang = helpLocale(useLocale());
   const listId = useId();
   const contextPage = useHelpStore((s) => s.contextPage);
   const { page: contextPageData } = useHelpPage(contextPage);
@@ -65,19 +66,22 @@ export function HelpSearchDialog() {
 
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [active, setActive] = useState(0);
+  const requestKey = JSON.stringify([query, contextPage, lang]);
 
   useEffect(() => {
-    // Nothing to ask for an empty query: `current` below already reads as
-    // null for it, since no answer is ever stored under the key "".
     if (query === '') return;
     let cancelled = false;
     helpApi
-      .search(query, { context: contextPage ?? undefined, limit: RESULT_LIMIT })
+      .search(query, {
+        context: contextPage ?? undefined,
+        limit: RESULT_LIMIT,
+        ...(lang ? { lang } : {}),
+      })
       .then(
         (res) => {
           if (cancelled) return;
           setAnswer({
-            key: query,
+            key: requestKey,
             results: res.results.map((r) => ({
               page: r.page,
               section: r.section,
@@ -88,15 +92,15 @@ export function HelpSearchDialog() {
           });
         },
         () => {
-          if (!cancelled) setAnswer({ key: query, results: null });
+          if (!cancelled) setAnswer({ key: requestKey, results: null });
         },
       );
     return () => {
       cancelled = true;
     };
-  }, [query, contextPage]);
+  }, [query, contextPage, lang, requestKey]);
 
-  const current = answer && answer.key === query ? answer : null;
+  const current = answer && answer.key === requestKey ? answer : null;
   const failed = current !== null && current.results === null;
 
   const items: ListItem[] =
@@ -112,7 +116,7 @@ export function HelpSearchDialog() {
   // top whenever the list itself changes (a new query settled, or the
   // context page's toc arrived) -- adjusted during render, the "info from
   // previous render" pattern, rather than in an effect.
-  const resultsKey = `${query}:${items.length}`;
+  const resultsKey = `${requestKey}:${items.length}`;
   const [activeResultsKey, setActiveResultsKey] = useState(resultsKey);
   if (activeResultsKey !== resultsKey) {
     setActiveResultsKey(resultsKey);

@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Poštansko sanduče",
-    "description": "Potvrde porudžbina čitaju se iz namenskog poštanskog sandučeta preko IMAP-a. Monize ga samo čita: nikada ne menja, ne premešta niti briše poruke.",
+    "description": "Potvrde porudžbina čitaju se iz namenskog poštanskog sandučeta preko IMAP-a. Troškovnik ga samo čita: nikada ne menja, ne premešta niti briše poruke.",
     "loading": "Učitavanje poštanskog sandučeta",
     "dedicatedWarning": "Koristi namensko poštansko sanduče. Čita se svaka poruka u fascikli, pa u njoj treba da budu samo potvrde porudžbina.",
     "encryptionUnavailable": "Ovaj server ne može da šifruje tajne, pa se lozinka ili veza poštanskog sandučeta ne mogu sačuvati. Zamoli administratora da podesi šifrovanje.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Poveži nalog",
-      "explanation": "Google i Microsoft 365 obično odbijaju običnu lozinku. Umesto toga se prijavi preko provajdera: daješ Monize-u pristup poštanskom sandučetu, a lozinku nikada ne kucaš ovde.",
+      "explanation": "Google i Microsoft 365 obično odbijaju običnu lozinku. Umesto toga se prijavi preko provajdera: daješ Troškovnik-u pristup poštanskom sandučetu, a lozinku nikada ne kucaš ovde.",
       "connect": {
         "google": "Poveži preko Googlea",
         "microsoft": "Poveži preko Microsofta"
@@ -39,11 +39,11 @@
       "disconnect": "Prekini vezu",
       "disconnectDialog": {
         "title": "Prekinuti vezu sa poštanskim sandučetom?",
-        "message": "Monize će obrisati sačuvani pristup za {provider} i prestati da čita poštansko sanduče. Već sačuvane poruke ostaju."
+        "message": "Troškovnik će obrisati sačuvani pristup za {provider} i prestati da čita poštansko sanduče. Već sačuvane poruke ostaju."
       },
       "disconnected": "Veza sa poštanskim sandučetom je prekinuta",
       "disconnectFailed": "Veza sa poštanskim sandučetom nije mogla da se prekine",
-      "revokeNote": "Prekid veze ne uklanja dozvolu koju si dao. Da je povučeš, ukloni Monize na stranici dozvola za {provider}.",
+      "revokeNote": "Prekid veze ne uklanja dozvolu koju si dao. Da je povučeš, ukloni Troškovnik na stranici dozvola za {provider}.",
       "revokeLink": {
         "google": "Otvori dozvole Google naloga",
         "microsoft": "Otvori dozvole Microsoft aplikacija"
@@ -80,7 +80,7 @@
       "folderLabel": "Fascikla",
       "folderHelp": "Fascikla koja se čita. Otvara se samo za čitanje.",
       "enabledLabel": "Automatski čitaj poštansko sanduče",
-      "enabledHelp": "Kontroliše samo automatsko čitanje: kada je uključeno, Monize čita poštansko sanduče na svakih 15 minuta. Isključivanje ne prekida vezu sa sandučetom, a Proveri sada ga čita bez obzira na to da li je ovo uključeno.",
+      "enabledHelp": "Kontroliše samo automatsko čitanje: kada je uključeno, Troškovnik čita poštansko sanduče na svakih 15 minuta. Isključivanje ne prekida vezu sa sandučetom, a Proveri sada ga čita bez obzira na to da li je ovo uključeno.",
       "aiModeLabel": "AI režim",
       "aiModeHelp": "Da li provera sme da koristi AI provajdera koga si podesio za potvrde. Prepoznaj pomoću AI i Pripremi profil pomoću AI traže od asistenta u ćaskanju bez obzira na režim, a AI odgovor je uvek predlog ili nacrt koji ti odobravaš.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Rezultat uvoza",
         "file": "{name}: sačuvano {stored}, duplikata {duplicates}, preskočeno {skipped}",
         "summary": "{processed, plural, one {Obrađena # poruka na čekanju.} few {Obrađene # poruke na čekanju.} other {Obrađeno # poruka na čekanju.}}",
-        "pendingLeft": "{count, plural, one {# poruka još čeka obradu. Monize je obrađuje pri sledećem čitanju poštanskog sandučeta.} few {# poruke još čekaju obradu. Monize ih obrađuje pri sledećem čitanju poštanskog sandučeta.} other {# poruka još čeka obradu. Monize ih obrađuje pri sledećem čitanju poštanskog sandučeta.}}",
+        "pendingLeft": "{count, plural, one {# poruka još čeka obradu. Troškovnik je obrađuje pri sledećem čitanju poštanskog sandučeta.} few {# poruke još čekaju obradu. Troškovnik ih obrađuje pri sledećem čitanju poštanskog sandučeta.} other {# poruka još čeka obradu. Troškovnik ih obrađuje pri sledećem čitanju poštanskog sandučeta.}}",
         "processFailed": "{count, plural, one {# poruka nije mogla da se obradi.} few {# poruke nisu mogle da se obrade.} other {# poruka nije moglo da se obradi.}}",
-        "processingStopped": "Obrada uvezenih poruka je zaustavljena. Poruke su sačuvane. Monize ih obrađuje pri sledećem čitanju poštanskog sandučeta.",
+        "processingStopped": "Obrada uvezenih poruka je zaustavljena. Poruke su sačuvane. Troškovnik ih obrađuje pri sledećem čitanju poštanskog sandučeta.",
         "truncated": "Poruke koje nisu pročitane jer uvoz ima ograničenje: {count}. Uvezi ih ponovo u drugom pokretanju.",
         "oversized": "{name}: poruke veće od {max} nisu poslate: {count}.",
         "stopped": "Uvoz je zaustavljen posle {done} od {total} delova. Već uvezene poruke su sačuvane. Uvezi iste datoteke ponovo da nastaviš. Već uvezene poruke ne čuvaju se dvaput.",
@@ -471,7 +471,7 @@
       "delete": "Obriši ih",
       "readHelp": "Profil čita svaku poruku koja mu odgovara pomoću obrazaca ispod.",
       "ignoreHelp": "Svaka poruka koja odgovara ovom profilu zanemaruje se čim stigne: ne predlaže ništa. Za pošiljaoce čiju poštu nikad ne želiš da obrađuješ.",
-      "deleteHelp": "Svaka poruka koja odgovara ovom profilu briše se iz Monize-a čim stigne (ostaje u tvom poštanskom sandučetu). Obrisana poruka ne može da se vrati.",
+      "deleteHelp": "Svaka poruka koja odgovara ovom profilu briše se iz Troškovnik-a čim stigne (ostaje u tvom poštanskom sandučetu). Obrisana poruka ne može da se vrati.",
       "noReading": "Ovaj profil ne čita ništa, pa mu ne trebaju obrasci, kategorije ni poklapanje. Domeni pošiljaoca i reči naslova gore određuju koje poruke prihvata."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Poveži poštansko sanduče",
-        "body": "Koristi namensko poštansko sanduče koje prima tvoje potvrde porudžbina. Monize ga samo čita.",
+        "body": "Koristi namensko poštansko sanduče koje prima tvoje potvrde porudžbina. Troškovnik ga samo čita.",
         "action": "Poveži poštansko sanduče"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Napravi profil za pošiljaoca",
-        "body": "Profil govori Monize-u kako da čita potvrde porudžbina jednog pošiljaoca. Napiši ga ili sastavi nacrt iz sačuvane poruke.",
+        "body": "Profil govori Troškovnik-u kako da čita potvrde porudžbina jednog pošiljaoca. Napiši ga ili sastavi nacrt iz sačuvane poruke.",
         "action": "Otvori profile"
       },
       "review": {

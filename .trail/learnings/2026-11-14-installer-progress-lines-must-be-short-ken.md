@@ -19,7 +19,7 @@ Every line the installer prints while it works (the DetailPrint text defines) is
 A long explanatory line before the file step: the details list shows it, but the status line above the progress bar shows only the start of it, and that is where people look.
 
 ## Watch out
-makensis -WX through the harness cannot catch this: it only proves the script compiles. Text length is only checked by installing on Windows. "Checking the installation folder and closing Monize if it is running..." is the next longest and may need the same treatment.
+makensis -WX through the harness cannot catch this: it only proves the script compiles. Text length is only checked by installing on Windows. "Checking the installation folder and closing Troškovnik if it is running..." is the next longest and may need the same treatment.
 
 In the code:
-- desktop/build/installer.nsh: MONIZE_TXT_CHECKING, MONIZE_TXT_UNPACKING, MONIZE_TXT_INSTALLED
+- desktop/build/installer.nsh: TROSKOVNIK_TXT_CHECKING, TROSKOVNIK_TXT_UNPACKING, TROSKOVNIK_TXT_INSTALLED

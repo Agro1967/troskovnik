@@ -22,7 +22,7 @@ touches:
 ---
 
 ## Decided
-The "Getting the most out of Monize" tour's typed-date tip shows English month abbreviations ("Feb 4", "4 feb") in every locale where the local month name does not parse, with a short note that the month is written in English. A test checks every locale's examples against the real parser.
+The "Getting the most out of Troškovnik" tour's typed-date tip shows English month abbreviations ("Feb 4", "4 feb") in every locale where the local month name does not parse, with a short note that the month is written in English. A test checks every locale's examples against the real parser.
 
 ## Tried and ruled out
 Translating the example the natural way (pt "4 fev", ru "4 фев", zh "2月4日", ko "2월 4일", vi "4 tháng 2"): the date field rejects all of them, so the tip would teach an entry that fails. Translators (human or AI) do this by default.

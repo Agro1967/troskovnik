@@ -23,7 +23,7 @@ test.beforeAll(async ({ browser }) => {
     for (const key of Object.keys(window.localStorage)) {
       if (
         key.startsWith("transactions.") ||
-        key.startsWith("monize-transactions-")
+        key.startsWith("troskovnik-transactions-")
       )
         window.localStorage.removeItem(key);
     }

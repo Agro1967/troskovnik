@@ -7,9 +7,9 @@
 --
 --   * account_identifier: the IBAN, else the BBAN or another scheme's number,
 --     normalized by the application (spaces and dashes removed, upper case).
---     It has the same sensitivity as accounts.account_number, which Monize
+--     It has the same sensitivity as accounts.account_number, which Troškovnik
 --     already stores; identifier_masked stays the value shown in lists. It is
---     what a bank account is matched to a Monize account by.
+--     what a bank account is matched to a Troškovnik account by.
 --   * cash_account_type: the provider's cash account type (CACC, CARD, SVGS,
 --     LOAN, ...), upper-case letters, so the UI can name the account's type and
 --     warn when a card is linked to a chequing account.

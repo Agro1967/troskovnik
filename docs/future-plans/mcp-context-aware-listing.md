@@ -3,7 +3,7 @@
 Design for replacing the MCP server's flat `tools/list` -- the same 25 tools,
 the same instructions, to every caller -- with a listing the server composes
 per caller from what it already knows about the request: the protocol era,
-the credential's scopes and kind, the user's role, and which parts of Monize
+the credential's scopes and kind, the user's role, and which parts of Troškovnik
 the user actually uses. The task list is
 [`mcp-context-aware-listing-tasks.md`](./mcp-context-aware-listing-tasks.md).
 This plan carries its own contracts, truth table and recorded measurements
@@ -115,7 +115,7 @@ and await Ken. Nothing here is implemented.
    session cannot see writes made elsewhere and a poll would cost more than
    the bytes it saves.
 8. **The relay tools follow the credential kind.** `get_next_prompt`,
-   `post_response`, `report_progress` and the `monize://relay-attachment`
+   `post_response`, `report_progress` and the `troskovnik://relay-attachment`
    resource are listed to PAT credentials and hidden from OAuth grants: the
    relay agent is a scripted client holding a token minted for it
    (`docs/backend/mcp.md`, "A relay turn belongs to one caller"), while an
@@ -189,7 +189,7 @@ on a failed read.
 | `post_response` | `relay` | READ_ONLY |
 | `report_progress` | `relay` | READ_ONLY |
 
-Resources: `monize://relay-attachment` follows `relay`; the other four follow
+Resources: `troskovnik://relay-attachment` follows `relay`; the other four follow
 `always`. The registration order does not change, so the pinned order in
 `tools-list-budget.spec.ts` holds for the full projection and every
 projection is a subsequence of it.

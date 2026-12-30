@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { Transform, Type } from "class-transformer";
 import {
+  Allow,
   IsInt,
   IsNotEmpty,
   IsOptional,
@@ -20,6 +21,14 @@ export const HELP_SEARCH_MAX_LIMIT = 20;
 
 /** Query of `GET /help/search`. Public, like the rest of `HelpController`. */
 export class HelpSearchQueryDto {
+  @ApiPropertyOptional({
+    type: String,
+    description:
+      "Preferred guide language (sr-Latn or sr-Cyrl). Falls back to English.",
+  })
+  @Allow()
+  lang?: unknown;
+
   @ApiProperty({ description: "The search text, trimmed, 1-200 characters." })
   @Transform(({ value }: { value: unknown }) =>
     typeof value === "string" ? value.trim() : value,

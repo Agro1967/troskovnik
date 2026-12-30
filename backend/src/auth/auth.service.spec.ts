@@ -57,7 +57,7 @@ jest.mock("otplib", () => ({
   generateURI: jest
     .fn()
     .mockReturnValue(
-      "otpauth://totp/Monize:test@example.com?secret=TESTSECRET&issuer=Monize",
+      "otpauth://totp/Troškovnik:test@example.com?secret=TESTSECRET&issuer=Troškovnik",
     ),
 }));
 
@@ -2061,7 +2061,7 @@ describe("AuthService", () => {
       expect(otplib.generateURI).toHaveBeenCalledWith(
         expect.objectContaining({
           secret: "TESTSECRET",
-          issuer: "Monize",
+          issuer: "Troškovnik",
           label: mockUser.email,
         }),
       );

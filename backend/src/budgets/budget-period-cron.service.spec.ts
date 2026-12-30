@@ -225,7 +225,7 @@ describe("BudgetPeriodCronService", () => {
 
     configService = {
       get: jest.fn().mockImplementation((key: string, defaultVal?: string) => {
-        if (key === "PUBLIC_APP_URL") return "https://monize.app";
+        if (key === "PUBLIC_APP_URL") return "https://troskovnik.local";
         return defaultVal;
       }),
     };
@@ -894,7 +894,7 @@ describe("BudgetPeriodCronService", () => {
       await service.sendMonthlySummaryEmails(closedPeriods);
 
       const subject = emailService.sendMail.mock.calls[0][1];
-      expect(subject).toMatch(/^Monize: Monthly budget summary -/);
+      expect(subject).toMatch(/^Troškovnik: Monthly budget summary -/);
     });
 
     it("includes the app URL link in the email", async () => {
@@ -904,7 +904,7 @@ describe("BudgetPeriodCronService", () => {
       await service.sendMonthlySummaryEmails(closedPeriods);
 
       const htmlArg = emailService.sendMail.mock.calls[0][2];
-      expect(htmlArg).toContain("https://monize.app/budgets");
+      expect(htmlArg).toContain("https://troskovnik.local/budgets");
     });
   });
 });

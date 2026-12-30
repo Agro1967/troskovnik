@@ -1,8 +1,8 @@
 # Signed budget actuals
 
-Proposal for the budget portion of [discussion #2404](https://github.com/kenlasko/monize/discussions/2404).
+Proposal for the budget portion of [discussion #2404](https://github.com/Agro1967/troskovnik/discussions/2404).
 
-On 11 March 2026, the budget started netting purchases and refunds and explicitly floored both spent and earned amounts at zero. A 500 purchase and matching 500 refund had previously appeared as 1,000 spent. On 12 November, a regression test pinned that zero floor in the live category trend. This proposal retains the original netting and allows its result to cross zero. [March calculation change](https://github.com/kenlasko/monize/commit/b16a50a7d53a5be66ddf379369a492ab43c07f77) · [November trend test](https://github.com/kenlasko/monize/commit/762a16689b49aaa9b995e98c344730354859f78d)
+On 11 March 2026, the budget started netting purchases and refunds and explicitly floored both spent and earned amounts at zero. A 500 purchase and matching 500 refund had previously appeared as 1,000 spent. On 12 November, a regression test pinned that zero floor in the live category trend. This proposal retains the original netting and allows its result to cross zero. [March calculation change](https://github.com/Agro1967/troskovnik/commit/b16a50a7d53a5be66ddf379369a492ab43c07f77) · [November trend test](https://github.com/Agro1967/troskovnik/commit/762a16689b49aaa9b995e98c344730354859f78d)
 
 For an ordinary expense line, actual spending equals the negative of the signed sum of eligible postings in the budget currency. For an ordinary income line, actual income equals their signed sum. Use the budget line's existing classification throughout the period. A refund of a purchase from an earlier period can therefore produce negative spending this period. A salary reversal can produce negative actual income.
 
@@ -22,7 +22,7 @@ The PostgreSQL regression in the budget multi-currency actuals suite follows a p
 
 Bar widths and numeric accessibility positions stay within 0–100. The label and the accessible value text retain an out-of-range financial percentage in the reader's number format. A 100 budget with net spending of −50 has an empty bar and reports −50%. Spending of 150 fills the bar and reports 150%. The same geometric bounds apply to budget widgets, 50/30/20 group bars and monthly summary emails.
 
-A negative milestone shows net spending and the budget amount. An income shortfall below zero shows signed actual income and the income expected so far. The daily budget fact shows net spending, the budget and the elapsed share of the month. [Review of PR #2429](https://github.com/kenlasko/monize/pull/2429#pullrequestreview-6067458497)
+A negative milestone shows net spending and the budget amount. An income shortfall below zero shows signed actual income and the income expected so far. The daily budget fact shows net spending, the budget and the elapsed share of the month. [Review of PR #2429](https://github.com/Agro1967/troskovnik/pull/2429#pullrequestreview-6067458497)
 
 ## Projection
 
@@ -30,7 +30,7 @@ For the velocity widget and projected-overspend alert, measure purchases on elap
 
 ## Expense and bucket rollover
 
-When rollover is enabled, the next period receives the signed closing balance. For an expense line this is its allocation plus incoming rollover minus actual spending. For a bucket this is its own allocation plus its incoming carry minus its members’ spending. The bucket and its lines carry their balances independently. A configured cap limits positive carry only. Disabling carry makes the outgoing amount zero. A bucket with an unknown allocation keeps its existing zero outgoing carry. Previously closed periods keep their stored amounts. [Decision in #2404](https://github.com/kenlasko/monize/discussions/2404) · [Maintainer confirmation](https://github.com/kenlasko/monize/pull/2429#issuecomment-7180940431)
+When rollover is enabled, the next period receives the signed closing balance. For an expense line this is its allocation plus incoming rollover minus actual spending. For a bucket this is its own allocation plus its incoming carry minus its members’ spending. The bucket and its lines carry their balances independently. A configured cap limits positive carry only. Disabling carry makes the outgoing amount zero. A bucket with an unknown allocation keeps its existing zero outgoing carry. Previously closed periods keep their stored amounts. [Decision in #2404](https://github.com/Agro1967/troskovnik/discussions/2404) · [Maintainer confirmation](https://github.com/Agro1967/troskovnik/pull/2429#issuecomment-7180940431)
 
 The live category row shows the amount over budget when the remaining balance is negative. A line with zero or negative effective funding has no meaningful percentage of budget used or comparison to the elapsed share of the month. The monthly email uses the effective expense funding recorded for the closed period.
 

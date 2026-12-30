@@ -26,5 +26,5 @@ touches:
 - Changing `SearchSyntaxHelp`: it lists one `is:split` example, not the values, so the issue's "if it lists the is: values" condition did not apply.
 
 ## Watch out
-- The worktree had no node_modules; `npm ci` in backend and frontend first. Integration spec runs against `docker run mirror.gcr.io/library/postgres:18-alpine` with `POSTGRES_USER=monize_user POSTGRES_PASSWORD=monize_password` and `DATABASE_PORT` set; the schema is synchronized from entities.
+- The worktree had no node_modules; `npm ci` in backend and frontend first. Integration spec runs against `docker run mirror.gcr.io/library/postgres:18-alpine` with `POSTGRES_USER=troskovnik_user POSTGRES_PASSWORD=troskovnik_password` and `DATABASE_PORT` set; the schema is synchronized from entities.
 - `trail check` flagged 6 keyword-overlap conflicts (importer/analytics learnings) on these files; none applied.

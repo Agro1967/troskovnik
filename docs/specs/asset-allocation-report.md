@@ -3,11 +3,11 @@
 Status: **direction agreed by the maintainer on 2026-12-26**, with D5 changed to
 his answer. No decision is open. Section 7.1 (the existing charts) is built; the
 report is not.
-Discussion: [#3280](https://github.com/kenlasko/monize/discussions/3280)
+Discussion: [#3280](https://github.com/Agro1967/troskovnik/discussions/3280)
 (`approved-to-build`; standalone report agreed there).
-Builds on: [#3282](https://github.com/kenlasko/monize/pull/3282) (account cash
+Builds on: [#3282](https://github.com/Agro1967/troskovnik/pull/3282) (account cash
 in the Cash asset class), merged 2026-12-24, and
-[#3333](https://github.com/kenlasko/monize/pull/3333) (shared access to one half
+[#3333](https://github.com/Agro1967/troskovnik/pull/3333) (shared access to one half
 of an investment pair), merged 2026-12-27.
 
 Section 10 records each decision. D3 and D8 change existing charts, and the PR

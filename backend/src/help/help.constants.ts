@@ -1,5 +1,5 @@
 /** The public documentation site; the backend's counterpart of the frontend's `DOCS_BASE_URL`. */
-export const HELP_ONLINE_BASE_URL = "https://www.monize.net/docs";
+export const HELP_ONLINE_BASE_URL = "https://www.troskovnik.local/docs";
 
 /** The landing page's slug (`website/docs/index.md`); it is not listed in `nav.json`. */
 export const HELP_INDEX_SLUG = "index";
@@ -23,3 +23,5 @@ export const HELP_IMAGE_NAME_RE = /^[a-z0-9-]+(?:\.light)?$/;
  * Global, so for `matchAll` only (which copies it); never `.test` or `.exec`.
  */
 export const HELP_IMAGE_REF_RE = /images\/([a-z0-9-]+)\.png/g;
+
+export type HelpLanguage = "en" | "sr-Latn" | "sr-Cyrl";

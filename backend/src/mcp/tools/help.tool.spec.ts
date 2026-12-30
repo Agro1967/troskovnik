@@ -22,7 +22,7 @@ const ANSWER: LlmHelpAnswer = {
     {
       pageTitle: "Transactions",
       heading: "Creating a Split",
-      url: "https://www.monize.net/docs/transactions#creating-a-split",
+      url: "https://www.troskovnik.local/docs/transactions#creating-a-split",
       text: "Removing the second-to-last row turns the transaction back into a regular one.",
     },
   ],

@@ -47,7 +47,7 @@ function isBackupPasswordRequired(error: unknown): boolean {
 
 /**
  * True when the restore request ended without the backend answering it: the
- * connection dropped, the client timed out, or a proxy in front of Monize
+ * connection dropped, the client timed out, or a proxy in front of Troškovnik
  * closed it or found the backend gone. Unlike a refusal, nothing here says
  * whether the server started the restore, so the page looks for it (issue
  * #3077). A gateway status that carries the backend's own `message` is an
@@ -307,8 +307,8 @@ export function BackupRestoreSection({ user }: BackupRestoreSectionProps) {
       // put in Content-Disposition: a toast is gone in five seconds, a filename
       // is still there when somebody reaches for this file in a crisis.
       const filename = complete
-        ? `monize-backup-${today}.${extension}`
-        : `monize-backup-${today}-INCOMPLETE.${extension}`;
+        ? `troskovnik-backup-${today}.${extension}`
+        : `troskovnik-backup-${today}-INCOMPLETE.${extension}`;
       downloadBlob(blob, filename);
 
       if (complete) {
@@ -424,7 +424,7 @@ export function BackupRestoreSection({ user }: BackupRestoreSectionProps) {
     setRestoreFile(file);
     setRestoreBackupPassword('');
     // Sniff the file so the encrypted-backup password field only appears when
-    // the upload is actually an encrypted Monize envelope.
+    // the upload is actually an encrypted Troškovnik envelope.
     setRestoreFileEncrypted(file ? await isEncryptedBackupFile(file) : false);
   };
 

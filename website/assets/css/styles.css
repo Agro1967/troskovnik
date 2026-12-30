@@ -1,4 +1,4 @@
-/* Monize marketing site: handwritten CSS, no build step.
+/* Troškovnik marketing site: handwritten CSS, no build step.
    The guide at /docs loads this file first and docs.css after it, so the first
    part (tokens, base, header, buttons, details) is shared. Everything under
    "home page" is scoped to index.html by its class names. */
@@ -246,7 +246,7 @@ html[data-theme=light] .pad .zoom{background:#f9fafb}
 .points b{display:block;color:var(--txt)}
 .sugg button[aria-disabled=true]{opacity:.55;cursor:default}
 
-/* ---------- get Monize ---------- */
+/* ---------- get Troškovnik ---------- */
 .ways{align-items:start;gap:56px}
 .way>h3{font-size:1.4rem}
 .way>p{color:var(--mut)}

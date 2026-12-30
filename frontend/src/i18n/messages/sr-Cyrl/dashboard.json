@@ -99,8 +99,8 @@
       "incomeSurplusMonths": "Месеци од последњих {windowMonths} у којима је стигло више него што је отишло: {surplusMonths}.",
       "incomeTopSource": "{topSourceName} је донео {topSourcePercent} твог прихода у последњих дванаест месеци.",
       "activityTransactions": "Трансакција у твојим регистрима: {transactionCount}, уназад до {firstTransactionMonth}.",
-      "activityPayees": "Прималаца које водиш у апликацији Monize: {payeeCount}. Категорија: {categoryCount}.",
-      "activityScheduled": "Заказаних трансакција које Monize прати за тебе: {scheduledCount}.",
+      "activityPayees": "Прималаца које водиш у апликацији Трошковник: {payeeCount}. Категорија: {categoryCount}.",
+      "activityScheduled": "Заказаних трансакција које Трошковник прати за тебе: {scheduledCount}.",
       "warrantiesCovered": "Гаранција које пратиш и које још важе: {warrantyCount}.",
       "warrantiesNextExpiry": "Следећа гаранција која истиче је {nextWarrantyName}, у {nextWarrantyMonth}.",
       "spendingMonthToDateLess": "До {mtdThrough} овог месеца потрошио си {mtdSpent}, што је {mtdDifference} мање него до истог дана прошлог месеца ({mtdPreviousSpent}).",
@@ -115,8 +115,8 @@
       "spendingBudgetPace": "{budgetName} — Нето потрошња: {budgetSpent} ({budgetUsedPercent}). Буџет: {budgetTotal}. Протекло је {budgetMonthPercent} месеца.",
       "investmentsTopMoverUp": "Твој највећи покретач на дан {moverSession} био је {moverSymbol}, уз пораст од {moverPercent}, што је твојој позицији додало {moverValueChange}.",
       "investmentsTopMoverDown": "Твој највећи покретач на дан {moverSession} био је {moverSymbol}, уз пад од {moverPercent}, што је од твоје позиције одузело {moverValueChange}.",
-      "activityAnniversary": "Ове недеље се навршава {anniversaryYears} од твоје прве трансакције у апликацији Monize, дана {anniversaryFirstDate}.",
-      "activityAccountAnniversary": "Твој рачун {anniversaryAccountName} ове недеље пуни {anniversaryAccountYears} у апликацији Monize: прва трансакција била је {anniversaryAccountSince}.",
+      "activityAnniversary": "Ове недеље се навршава {anniversaryYears} од твоје прве трансакције у апликацији Трошковник, дана {anniversaryFirstDate}.",
+      "activityAccountAnniversary": "Твој рачун {anniversaryAccountName} ове недеље пуни {anniversaryAccountYears} у апликацији Трошковник: прва трансакција била је {anniversaryAccountSince}.",
       "netWorthMilestone": "У {milestoneMonth} твоја нето вредност прешла је {milestoneAmount}.",
       "activityTransactionMilestone": "У последњих 30 дана евидентирао си трансакцију број {transactionMilestone}.",
       "warrantiesExpiresSoon": "Твоја гаранција за {expiringWarrantyName} истиче за {expiringWarrantyDays}, дана {expiringWarrantyDate}.",
@@ -224,12 +224,12 @@
         "c": "Од {firstTransactionMonth} евидентирао си оволико трансакција: {transactionCount}."
       },
       "activityPayees": {
-        "b": "У апликацији Monize водиш ове бројеве: прималаца {payeeCount}, категорија {categoryCount}.",
-        "c": "Monize чува твоје примаоце ({payeeCount}) и твоје категорије ({categoryCount})."
+        "b": "У апликацији Трошковник водиш ове бројеве: прималаца {payeeCount}, категорија {categoryCount}.",
+        "c": "Трошковник чува твоје примаоце ({payeeCount}) и твоје категорије ({categoryCount})."
       },
       "activityScheduled": {
-        "b": "Monize прати твоје заказане трансакције, укупно {scheduledCount}.",
-        "c": "Подешено у апликацији Monize и заказано за тебе: {scheduledCount}."
+        "b": "Трошковник прати твоје заказане трансакције, укупно {scheduledCount}.",
+        "c": "Подешено у апликацији Трошковник и заказано за тебе: {scheduledCount}."
       },
       "warrantiesCovered": {
         "b": "Још увек важи, међу гаранцијама које пратиш: {warrantyCount}.",
@@ -288,12 +288,12 @@
         "c": "На дан {moverSession} твој највећи покретач био је {moverSymbol}, уз пад од {moverPercent}, губитак од {moverValueChange} на твојој позицији."
       },
       "activityAnniversary": {
-        "b": "Твоја прва трансакција у апликацији Monize била је дана {anniversaryFirstDate}, а ове недеље се навршава {anniversaryYears} од тада.",
-        "c": "Ове недеље је {anniversaryYears} откако си евидентирао прву трансакцију у апликацији Monize, дана {anniversaryFirstDate}."
+        "b": "Твоја прва трансакција у апликацији Трошковник била је дана {anniversaryFirstDate}, а ове недеље се навршава {anniversaryYears} од тада.",
+        "c": "Ове недеље је {anniversaryYears} откако си евидентирао прву трансакцију у апликацији Трошковник, дана {anniversaryFirstDate}."
       },
       "activityAccountAnniversary": {
-        "b": "Твој рачун {anniversaryAccountName} први пут се појављује у апликацији Monize дана {anniversaryAccountSince}, а ове недеље пуни {anniversaryAccountYears}.",
-        "c": "Ове недеље твој рачун {anniversaryAccountName} навршава {anniversaryAccountYears} у апликацији Monize, рачунајући од прве трансакције дана {anniversaryAccountSince}."
+        "b": "Твој рачун {anniversaryAccountName} први пут се појављује у апликацији Трошковник дана {anniversaryAccountSince}, а ове недеље пуни {anniversaryAccountYears}.",
+        "c": "Ове недеље твој рачун {anniversaryAccountName} навршава {anniversaryAccountYears} у апликацији Трошковник, рачунајући од прве трансакције дана {anniversaryAccountSince}."
       },
       "netWorthMilestone": {
         "b": "Твоја нето вредност прешла је {milestoneAmount} у {milestoneMonth}.",

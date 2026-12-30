@@ -1,6 +1,6 @@
 -- The per-security closes a portfolio-movement baseline was valued at
 -- (docs/specs/portfolio-movement-notifications.md, INV-PORTMOVE-008;
--- kenlasko/monize#1435).
+-- Agro1967/troskovnik#1435).
 --
 -- One JSON array per user, beside the baseline it belongs to: for each security
 -- held at the baseline, its total quantity, the close that valued it, the date

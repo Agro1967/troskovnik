@@ -1,6 +1,6 @@
 # Source profiles (CSV and bank sync)
 
-Plan for one profile concept that tells Monize how a given bank writes its
+Plan for one profile concept that tells Troškovnik how a given bank writes its
 rows, for both a CSV export and a bank sync provider, editable by the user
 and shareable as a reviewed file. The task list is
 [`source-profiles-tasks.md`](./source-profiles-tasks.md).
@@ -101,9 +101,9 @@ or structured.
 
 ## 6. Decisions for the maintainer
 
-- **D1.** Where shared profiles live: in the Monize repository (reviewed with
+- **D1.** Where shared profiles live: in the Troškovnik repository (reviewed with
   the code), or a separate repository like Firefly's.
-- **D2.** Whether to convert Firefly's CC BY-SA CSV configurations into Monize
+- **D2.** Whether to convert Firefly's CC BY-SA CSV configurations into Troškovnik
   CSV profiles (attribution and share-alike on the converted files; they would
   live apart from the AGPL code).
 - **D3.** One profile engine for CSV and bank sync now, or bank sync first.

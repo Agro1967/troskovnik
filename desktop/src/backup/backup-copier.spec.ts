@@ -27,7 +27,7 @@ describe("copyBackups", () => {
   let folder: string;
 
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), "monize-copier-")));
+    root = realpathSync(mkdtempSync(join(tmpdir(), "troskovnik-copier-")));
     dataDir = join(root, "data");
     backupsDir = join(dataDir, "backups");
     folder = join(root, "cloud");
@@ -44,24 +44,24 @@ describe("copyBackups", () => {
     writeFileSync(path, text);
     return path;
   };
-  const copyDir = (account: string) => join(folder, "Monize backups", account);
+  const copyDir = (account: string) => join(folder, "Troškovnik backups", account);
   const copies = (account: string) => readdirSync(copyDir(account)).sort();
   const daily = (day: string, ext = "mzbe") =>
-    `monize-backup-daily-2026-12-${day}.${ext}`;
+    `troskovnik-backup-daily-2026-12-${day}.${ext}`;
   const copy = (copied: CopyRequest["copied"] = {}) =>
     copyBackups({ backupsDir, dataDir, folder, retention: RETENTION, copied });
 
   it("copies each account's encrypted backups into a folder of its own", async () => {
     local(ANN, daily("27"), "ann");
-    local(ANN, "monize-backup-weekly-2026-12-21.mzbe");
-    local(ANN, "monize-backup-monthly-26-12.mzbe");
+    local(ANN, "troskovnik-backup-weekly-2026-12-21.mzbe");
+    local(ANN, "troskovnik-backup-monthly-26-12.mzbe");
     local(BOB, daily("27"), "bob");
     const report = await copy();
     expect(report).toMatchObject({ written: 4, unencrypted: [] });
     expect(copies(ANN)).toEqual([
       daily("27"),
-      "monize-backup-monthly-26-12.mzbe",
-      "monize-backup-weekly-2026-12-21.mzbe",
+      "troskovnik-backup-monthly-26-12.mzbe",
+      "troskovnik-backup-weekly-2026-12-21.mzbe",
     ]);
     expect(readFileSync(join(copyDir(BOB), daily("27")), "utf8")).toBe("bob");
   });
@@ -70,7 +70,7 @@ describe("copyBackups", () => {
     local(ANN, daily("27", "json.gz"));
     local(BOB, daily("26", "json.gz"));
     local(BOB, daily("27"));
-    local(BOB, "monize-backup-partial-2026-12-27.mzbe");
+    local(BOB, "troskovnik-backup-partial-2026-12-27.mzbe");
     const report = await copy();
     expect(report.unencrypted).toEqual([ANN]);
     expect(existsSync(copyDir(ANN))).toBe(false);
@@ -108,7 +108,7 @@ describe("copyBackups", () => {
     unlinkSync(local(ANN, daily("20")));
     local(ANN, daily("22"));
     await copy(copied);
-    expect(copies(ANN)).toEqual([daily("21"), daily("22"), "notes.txt"]);
+    expect(copies(ANN)).toEqual(["notes.txt", daily("21"), daily("22")]);
   });
 
   it("never deletes a copy because the original is gone", async () => {
@@ -130,7 +130,7 @@ describe("copyBackups", () => {
   it("clears away a copy that was cut short", async () => {
     local(ANN, daily("27"));
     mkdirSync(copyDir(ANN), { recursive: true });
-    writeFileSync(join(copyDir(ANN), ".monize-copy-x.tmp"), "half");
+    writeFileSync(join(copyDir(ANN), ".troskovnik-copy-x.tmp"), "half");
     await copy();
     expect(copies(ANN)).toEqual([daily("27")]);
   });

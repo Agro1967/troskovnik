@@ -30,8 +30,8 @@ const baseStatus: UpdateStatus = {
   currentVersion: '1.8.40',
   latestVersion: '1.9.0',
   updateAvailable: true,
-  releaseUrl: 'https://github.com/kenlasko/monize/releases/tag/v1.9.0',
-  releaseName: 'Monize 1.9.0',
+  releaseUrl: 'https://github.com/Agro1967/troskovnik/releases/tag/v1.9.0',
+  releaseName: 'Troškovnik 1.9.0',
   publishedAt: '2026-02-01T00:00:00Z',
   checkedAt: '2026-02-02T00:00:00Z',
   dismissed: false,
@@ -83,14 +83,14 @@ describe('UpdateAvailableBanner', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/Monize v1\.9\.0 is available/),
+        screen.getByText(/Troškovnik v1\.9\.0 is available/),
       ).toBeInTheDocument();
     });
 
     const link = screen.getByRole('link', { name: /release notes/i });
     expect(link).toHaveAttribute(
       'href',
-      'https://github.com/kenlasko/monize/releases/tag/v1.9.0',
+      'https://github.com/Agro1967/troskovnik/releases/tag/v1.9.0',
     );
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -149,7 +149,7 @@ describe('UpdateAvailableBanner', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/A new version of Monize is available/),
+        screen.getByText(/A new version of Troškovnik is available/),
       ).toBeInTheDocument();
     });
   });
@@ -175,7 +175,7 @@ describe('UpdateAvailableBanner', () => {
 
     // After the failed dismiss, the banner should be visible again.
     expect(
-      screen.getByText(/Monize v1\.9\.0 is available/),
+      screen.getByText(/Troškovnik v1\.9\.0 is available/),
     ).toBeInTheDocument();
   });
 
@@ -202,7 +202,7 @@ describe('UpdateAvailableBanner', () => {
     });
 
     expect(
-      screen.queryByText(/Monize v1\.9\.0 is available/),
+      screen.queryByText(/Troškovnik v1\.9\.0 is available/),
     ).not.toBeInTheDocument();
   });
 });

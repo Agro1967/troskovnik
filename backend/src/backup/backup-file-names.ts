@@ -19,23 +19,23 @@ export type BackupTier = "daily" | "weekly" | "monthly" | "partial";
  */
 export const PARTIAL_TIER_NAME = "partial";
 
-export const BACKUP_FILE_PREFIX = "monize-backup-";
+export const BACKUP_FILE_PREFIX = "troskovnik-backup-";
 
-// File extensions: .json.gz for unencrypted, .mzbe for encrypted Monize
+// File extensions: .json.gz for unencrypted, .mzbe for encrypted Troškovnik
 // backups. Both are matched everywhere a name is classified, so a legacy and an
 // encrypted artifact are enumerated the same way.
 const DAILY_FILE_PATTERN =
-  /^monize-backup-daily-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
+  /^troskovnik-backup-daily-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
 const WEEKLY_FILE_PATTERN =
-  /^monize-backup-weekly-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
+  /^troskovnik-backup-weekly-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
 const MONTHLY_FILE_PATTERN =
-  /^monize-backup-monthly-(\d{2}-\d{2})\.(json\.gz|mzbe)$/;
+  /^troskovnik-backup-monthly-(\d{2}-\d{2})\.(json\.gz|mzbe)$/;
 /**
  * An artifact that could not include every attachment it names. Its own tier,
  * and deliberately not `daily-` -- see `PARTIAL_TIER_NAME`.
  */
 const PARTIAL_FILE_PATTERN =
-  /^monize-backup-partial-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
+  /^troskovnik-backup-partial-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
 
 function parseDateString(ds: string): Date | null {
   const date = new Date(ds + "T00:00:00Z");
@@ -87,7 +87,7 @@ export function classifyBackupFileName(
 }
 
 /**
- * Whether an artifact is an encrypted Monize envelope, from its name.
+ * Whether an artifact is an encrypted Troškovnik envelope, from its name.
  *
  * The bytes are authoritative (the envelope's `MZBE` magic), but a listing that
  * has not opened the file has only the name -- and the name is written by the

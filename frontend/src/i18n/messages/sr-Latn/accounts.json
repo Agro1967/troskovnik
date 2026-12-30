@@ -5,7 +5,7 @@
   },
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Upari uvezene bankovne uplate sa ovom hipotekom} other {Upari uvezene bankovne uplate sa ovim kreditom}}",
-    "toggleHelp": "Kad uvezena bankovna transakcija odgovara obrascu primaoca, Monize njome izmiruje zakazanu uplatu i deli je na glavnicu i kamatu, umesto da knjiži zasebnu transakciju računa.",
+    "toggleHelp": "Kad uvezena bankovna transakcija odgovara obrascu primaoca, Troškovnik njome izmiruje zakazanu uplatu i deli je na glavnicu i kamatu, umesto da knjiži zasebnu transakciju računa.",
     "payeePattern": "Obrazac primaoca",
     "payeePatternPlaceholder": "npr. *MOJA BANKA*",
     "descriptionPattern": "Obrazac opisa (nije obavezno)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Zabeleži promene stope u <link>detaljima kredita</link>.",
     "termLength": "Rok fiksne stope",
-    "termLengthHelp": "Koliko traje tvoja kamatna stopa ili rok ugovora, na primer fiksna stopa na 5 godina. Monize može da te podseti pre isteka. Ostavi 0 godina i 0 meseci ako nema roka.",
+    "termLengthHelp": "Koliko traje tvoja kamatna stopa ili rok ugovora, na primer fiksna stopa na 5 godina. Troškovnik može da te podseti pre isteka. Ostavi 0 godina i 0 meseci ako nema roka.",
     "amortizationPeriod": "Period amortizacije",
     "years": "Godine",
     "months": "Meseci",
@@ -415,7 +415,7 @@
     "detect": {
       "toggle": "Nisi siguran/na? Unesi nekoliko rata",
       "title": "Pronađi vrstu hipoteke",
-      "intro": "Prepiši dve ili tri uzastopne rate sa izvoda, najstariju prvo. Saldo nije obavezan: uz njega i kamatnu stopu, Monize može da utvrdi da li se kamata kapitalizuje dvaput godišnje.",
+      "intro": "Prepiši dve ili tri uzastopne rate sa izvoda, najstariju prvo. Saldo nije obavezan: uz njega i kamatnu stopu, Troškovnik može da utvrdi da li se kamata kapitalizuje dvaput godišnje.",
       "installment": "Rata {number}",
       "principal": "Glavnica",
       "interest": "Kamata",

@@ -41,8 +41,8 @@ const PLATFORM_PACKAGES = {
   darwin: "darwin-arm64",
 };
 const EXTENSIONS = ["uuid-ossp", "pgcrypto", "pg_trgm", "btree_gist"];
-const SUPERUSER = "monize";
-const DATABASE = "monize";
+const SUPERUSER = "troskovnik";
+const DATABASE = "troskovnik";
 const PASSWORD = randomBytes(24).toString("base64");
 
 const say = (line) => process.stdout.write(`${line}\n`);
@@ -92,7 +92,7 @@ for (const binary of ["initdb", "pg_ctl", "postgres"]) {
   );
 }
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), "monize pg smoke "));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "troskovnik pg smoke "));
 const profile = path.join(root, "First Last");
 const dataDir = path.join(profile, "pgdata");
 const secondDataDir = path.join(profile, "pgdata-interrupted");
@@ -203,7 +203,7 @@ step("first start creates the cluster and the database", async () => {
   const { runner, statuses, lines } = session;
   await runner.start();
   assert.deepEqual(statuses, ["initializing", "starting", "ready"]);
-  assert.ok(fs.existsSync(path.join(dataDir, "monize.initialized")));
+  assert.ok(fs.existsSync(path.join(dataDir, "troskovnik.initialized")));
   assert.equal(
     fs.readFileSync(path.join(dataDir, "PG_VERSION"), "utf8").trim(),
     "18",
@@ -277,8 +277,8 @@ step("the four extensions schema.sql needs can be created", async () => {
   );
   const [used] = await sql(
     `SELECT uuid_generate_v4() IS NOT NULL AS uuid,
-            length(digest('monize', 'sha256')) AS digest,
-            similarity('monize', 'monise') > 0 AS trigram`,
+            length(digest('troskovnik', 'sha256')) AS digest,
+            similarity('troskovnik', 'monise') > 0 AS trigram`,
   );
   assert.deepEqual(used, { uuid: true, digest: 32, trigram: true });
   await sql(

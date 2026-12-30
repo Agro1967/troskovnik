@@ -27,5 +27,5 @@ touches:
 - `npx prettier --write` on frontend files: the frontend has no prettier config and lint-staged runs only eslint there, so prettier rewrote quotes across the file.
 
 ## Watch out
-- Screenshots on the worker in a non-standard style: set `uiStyle` (and `colorTheme` studio/ledger, `showWhatsNew: false`) through PATCH /users/preferences after login; localStorage `monize-ui-style` alone is overwritten by the account preference, and the What's New dialog covers the page. The e2e Playwright image is now v1.65.1 (scripts/e2e-playwright.sh pins it).
+- Screenshots on the worker in a non-standard style: set `uiStyle` (and `colorTheme` studio/ledger, `showWhatsNew: false`) through PATCH /users/preferences after login; localStorage `troskovnik-ui-style` alone is overwritten by the account preference, and the What's New dialog covers the page. The e2e Playwright image is now v1.65.1 (scripts/e2e-playwright.sh pins it).
 - The headline content sits in a `relative` wrapper over an `absolute inset-0` backdrop; without it the absolutely positioned SVG paints over the static text.

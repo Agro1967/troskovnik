@@ -1,8 +1,8 @@
 # Microsoft Money investment activities
 
 Specification for the ten investment actions that give every Microsoft Money
-investment activity a Monize action of its own (issue #2975). A German Money
-2000 file showed that Monize had no action for Money's short sale, buy to
+investment activity a Troškovnik action of its own (issue #2975). A German Money
+2000 file showed that Troškovnik had no action for Money's short sale, buy to
 cover, medium-term capital gain, other income, other expense or employee stock
 option events, so the importer either approximated them or skipped them. The
 maintainer asked for a one-to-one mapping. Written per

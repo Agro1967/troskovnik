@@ -1,6 +1,6 @@
 -- restore_runs: one row per backup restore, so the client can poll how it ended
 -- (issue #3077). A restore is one long request, and a reverse proxy in front of
--- Monize may close it before the restore commits; the row is the answer that
+-- Troškovnik may close it before the restore commits; the row is the answer that
 -- survives the lost response.
 --
 --   running    accepted and not finished; heartbeat_at moves while it works

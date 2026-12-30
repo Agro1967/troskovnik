@@ -24,7 +24,7 @@ income is recorded, and returns treat it as money put in.
 
 Money's "Add Shares" activity (`act` 12) credits units with a cost basis and no
 cash: an employer's match into a plan account, a gift, shares brought in from
-outside. Monize has no action for that. `ADD_SHARES` records units of unknown
+outside. Troškovnik has no action for that. `ADD_SHARES` records units of unknown
 cost, so the Money importer maps `act` 12 to `REINVEST` instead, the only action
 that adds shares at a stated value without cash. That keeps the basis but counts
 the value as reinvested dividend income in the investment reports, and leaves it

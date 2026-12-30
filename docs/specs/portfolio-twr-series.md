@@ -1,6 +1,6 @@
 # Spec: the portfolio's time-weighted return as a series
 
-Status: **accepted.** Scope from kenlasko/monize Discussion #2117, option A,
+Status: **accepted.** Scope from Agro1967/troskovnik Discussion #2117, option A,
 approved by the maintainer ("Go ahead with option A").
 
 Owner: investment-reports. Related: `docs/specs/portfolio-period-result.md`

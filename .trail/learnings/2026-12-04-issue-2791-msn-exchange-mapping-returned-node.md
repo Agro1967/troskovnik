@@ -10,7 +10,7 @@ touches:
 ---
 
 ## Decided
-mapMsnExchangeToMonize now resolves the matched EXCHANGE_TO_MSN key through a case-insensitive map built from SECURITY_EXCHANGES (canonicalExchangeCode), so XFRA/XPAR/XTKS come back as Frankfurt/Paris/Tokyo and hit EXCHANGE_TO_COUNTRY. Regression test in msn-finance.service.spec.ts.
+mapMsnExchangeToTroskovnik now resolves the matched EXCHANGE_TO_MSN key through a case-insensitive map built from SECURITY_EXCHANGES (canonicalExchangeCode), so XFRA/XPAR/XTKS come back as Frankfurt/Paris/Tokyo and hit EXCHANGE_TO_COUNTRY. Regression test in msn-finance.service.spec.ts.
 
 ## Tried and ruled out
 Renaming the EXCHANGE_TO_MSN keys to canonical case: preferredExchangePriority, marketOrderFor and currencyFromExchange all match on upper-cased keys, so that would ripple.

@@ -21,4 +21,4 @@ PR #2883 passed `npx tsc --noEmit` and `npm run typecheck` in a local worktree, 
 In the code:
 - failing line was in backend/src/transactions/transactions.service.spec.ts: `build.mock.calls.at(-1)?.[2]`
 - fix: `build.mock.calls[build.mock.calls.length - 1]?.[2]`
-- read the job's error: gh api --allow-escape-sequences repos/kenlasko/monize/actions/jobs/<id>/logs | sed 's/\x1b\[[0-9;]*m//g' | grep 'error TS'
+- read the job's error: gh api --allow-escape-sequences repos/Agro1967/troskovnik/actions/jobs/<id>/logs | sed 's/\x1b\[[0-9;]*m//g' | grep 'error TS'

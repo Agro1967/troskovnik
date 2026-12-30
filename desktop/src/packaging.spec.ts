@@ -90,7 +90,7 @@ describe("electron-builder.yml", () => {
       "perMachine: false",
       "allowToChangeInstallationDirectory: true",
       "include: build/installer.nsh",
-      "artifactName: Monize-Setup-${version}.${ext}",
+      "artifactName: Troskovnik-Setup-${version}.${ext}",
       "deleteAppDataOnUninstall: false",
     ]) {
       expect(nsis).toContain(`  ${line}\n`);
@@ -100,22 +100,22 @@ describe("electron-builder.yml", () => {
     expect(nsis).not.toMatch(/differentialPackage:\s*false/);
     expect(block("win")).toMatch(/target: nsis\n\s+arch:\n\s+- x64\n/);
     expect(block("publish")).toMatch(
-      /provider: github\n\s+owner: kenlasko\n\s+repo: monize\n/,
+      /provider: github\n\s+owner: Agro1967\n\s+repo: troskovnik\n/,
     );
     expect(config).not.toMatch(/^electronVersion:/m);
     expect(pkg.devDependencies.electron).toMatch(/^\d+\.\d+\.\d+$/);
     expect(pkg.devDependencies["electron-builder"]).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
-  it("names the setup program Monize Setup, and only the setup program", () => {
+  it("names the setup program Troškovnik Setup, and only the setup program", () => {
     // The installer's FileDescription (what Task Manager shows) is the
-    // package description; Monize.exe's is productName.
-    expect(block("extraMetadata").trim()).toBe("description: Monize Setup");
-    expect(config).toMatch(/^productName: Monize$/m);
+    // package description; Troskovnik.exe's is productName.
+    expect(block("extraMetadata").trim()).toBe("description: Troskovnik Setup");
+    expect(config).toMatch(/^productName: Troskovnik$/m);
     // The template's shortcut and "Installed apps" comments use the same
     // value, so installer.nsh puts the application's name back there.
     expect(nsh).toMatch(
-      /!ifdef APP_DESCRIPTION\n\s+!undef APP_DESCRIPTION\n!endif\n!define APP_DESCRIPTION "Monize"\n/,
+      /!ifdef APP_DESCRIPTION\n\s+!undef APP_DESCRIPTION\n!endif\n!define APP_DESCRIPTION "Troskovnik"\n/,
     );
   });
 
@@ -182,7 +182,7 @@ describe("electron-builder.yml", () => {
       expect(smoke.replace(/\\[^\\']+\.asar'/g, "")).not.toContain(loose);
     }
     expect(smoke).toContain(
-      `'${/^!define MONIZE_PARTIAL_FILE "(.+)"$/m.exec(nsh)?.[1]}'`,
+      `'${/^!define TROSKOVNIK_PARTIAL_FILE "(.+)"$/m.exec(nsh)?.[1]}'`,
     );
   });
 
@@ -214,7 +214,7 @@ describe("electron-builder.yml", () => {
       .replace("${arch}", "arm64")
       .replace("${ext}", "dmg");
     expect(macDownloadUrl("1.25.0")).toBe(
-      `https://github.com/kenlasko/monize/releases/download/v1.25.0/${file}`,
+      `https://github.com/Agro1967/troskovnik/releases/download/v1.25.0/${file}`,
     );
   });
 
@@ -285,7 +285,7 @@ describe("build/installer.nsh", () => {
       homeDir: "C:\\Users\\a",
     });
     expect(dataDir).toBe(
-      `C:\\Users\\a\\AppData\\Local\\${define("MONIZE_DATA_DIR_NAME")}`,
+      `C:\\Users\\a\\AppData\\Local\\${define("TROSKOVNIK_DATA_DIR_NAME")}`,
     );
   });
 
@@ -293,7 +293,7 @@ describe("build/installer.nsh", () => {
     expect(nsh).toContain(
       `'"$INSTDIR\\\${APP_EXECUTABLE_FILENAME}" ${QUIT_FLAG}'`,
     );
-    expect(Number(define("MONIZE_QUIT_TIMEOUT_MS"))).toBeGreaterThan(
+    expect(Number(define("TROSKOVNIK_QUIT_TIMEOUT_MS"))).toBeGreaterThan(
       QUIT_WAIT_MS,
     );
   });
@@ -362,7 +362,7 @@ describe("build/installer.nsh", () => {
       expect(extract).toMatch(
         /\/SD IDCANCEL[^\n]*\n\s*SetErrorLevel 2\n\s*Quit/,
       );
-      const mark = '"$INSTDIR\\${MONIZE_PARTIAL_FILE}"';
+      const mark = '"$INSTDIR\\${TROSKOVNIK_PARTIAL_FILE}"';
       const created = extract.indexOf(`FileOpen $R0 ${mark} w`);
       const removed = extract.indexOf(`Delete ${mark}`);
       expect(created).toBeGreaterThan(-1);
@@ -370,13 +370,13 @@ describe("build/installer.nsh", () => {
       expect(removed).toBeGreaterThan(extract.indexOf("Quit"));
       // The folder check lets a folder that carries the mark through.
       expect(nsh).toContain(
-        '${AndIfNot} ${FileExists} "$0\\${MONIZE_PARTIAL_FILE}"',
+        '${AndIfNot} ${FileExists} "$0\\${TROSKOVNIK_PARTIAL_FILE}"',
       );
-      // And Setup does not wait for the Monize.exe in it, which may not be able
+      // And Setup does not wait for the Troskovnik.exe in it, which may not be able
       // to start without the files that are missing. A folder with an
       // uninstaller is a finished installation whatever else is in it: a mark
-      // that outlived its Setup must not cost a running Monize its clean quit.
-      expect(macro(nsh, "monizeStopRunningApp")).toContain(
+      // that outlived its Setup must not cost a running Troškovnik its clean quit.
+      expect(macro(nsh, "troskovnikStopRunningApp")).toContain(
         `\${If} \${FileExists} "$INSTDIR\\\${APP_EXECUTABLE_FILENAME}"\n` +
           `    \${If} \${FileExists} "$INSTDIR\\\${UNINSTALL_FILENAME}"\n` +
           `    \${OrIfNot} \${FileExists} ${mark}\n`,
@@ -400,9 +400,9 @@ describe("build/installer.nsh", () => {
   });
 
   it("removes data only from the unticked checkbox or the explicit switch, never on an update", () => {
-    expect(nsh).toMatch(/Section \/o "un\.\$\{MONIZE_TXT_REMOVE_DATA\}"/);
-    expect(define("MONIZE_REMOVE_DATA_SWITCH")).toBe("--remove-data");
-    const remove = /Function un\.MonizeRemoveData\n([\s\S]*?)FunctionEnd/.exec(
+    expect(nsh).toMatch(/Section \/o "un\.\$\{TROSKOVNIK_TXT_REMOVE_DATA\}"/);
+    expect(define("TROSKOVNIK_REMOVE_DATA_SWITCH")).toBe("--remove-data");
+    const remove = /Function un\.TroskovnikRemoveData\n([\s\S]*?)FunctionEnd/.exec(
       nsh,
     )?.[1];
     expect(remove).toMatch(
@@ -412,16 +412,16 @@ describe("build/installer.nsh", () => {
 
   describe("the moved data folder", () => {
     it("finds the pointer where the shell writes it, and reads the keys it writes", () => {
-      const dataDir = "C:\\Users\\a\\AppData\\Local\\Monize";
+      const dataDir = "C:\\Users\\a\\AppData\\Local\\Troskovnik";
       expect(locationFileFor(dataDir)).toBe(
-        `${dataDir}${define("MONIZE_LOCATION_SUFFIX")}`,
+        `${dataDir}${define("TROSKOVNIK_LOCATION_SUFFIX")}`,
       );
       expect(journalFileFor(dataDir)).toBe(
-        `${dataDir}${define("MONIZE_JOURNAL_SUFFIX")}`,
+        `${dataDir}${define("TROSKOVNIK_JOURNAL_SUFFIX")}`,
       );
-      expect(define("MONIZE_LOCATION_SECTION")).toBe(LOCATION_SECTION);
+      expect(define("TROSKOVNIK_LOCATION_SECTION")).toBe(LOCATION_SECTION);
       const written = serializeLocation({
-        dataDir: "D:\\Monize",
+        dataDir: "D:\\Troskovnik",
         previousDataDir: dataDir,
         state: "confirmed",
         movedAt: "2026-11-13T10:00:00.000Z",
@@ -430,36 +430,36 @@ describe("build/installer.nsh", () => {
         .toString("utf16le");
       for (const key of ["dataDir", "previousDataDir"]) {
         expect(written).toContain(`\r\n${key}=`);
-        expect(nsh).toContain(`"\${MONIZE_LOCATION_SECTION}" "${key}"`);
+        expect(nsh).toContain(`"\${TROSKOVNIK_LOCATION_SECTION}" "${key}"`);
       }
     });
 
     it("protects it like the default folder: every data folder is tried", () => {
       const relation =
-        /Function \$\{MONIZE_UN\}MonizeRelationToData\n([\s\S]*?)FunctionEnd/.exec(
+        /Function \$\{TROSKOVNIK_UN\}TroskovnikRelationToData\n([\s\S]*?)FunctionEnd/.exec(
           nsh,
         )?.[1];
       for (const folder of [
-        "$monizeDataDir",
-        "$monizeDataDirAlt",
-        "$monizeDataDirMoved",
-        "$monizeDataDirPrev",
+        "$troskovnikDataDir",
+        "$troskovnikDataDirAlt",
+        "$troskovnikDataDirMoved",
+        "$troskovnikDataDirPrev",
       ]) {
         expect(relation).toContain(
-          `!insertmacro monizeTryRelation ${folder}\n`,
+          `!insertmacro troskovnikTryRelation ${folder}\n`,
         );
       }
     });
 
     it("recognises a moved folder by what the shell puts in one, and removes only that", () => {
       const remove =
-        /Function un\.MonizeRemoveMovedFolder\n([\s\S]*?)FunctionEnd/.exec(
+        /Function un\.TroskovnikRemoveMovedFolder\n([\s\S]*?)FunctionEnd/.exec(
           nsh,
         )?.[1] ?? "";
-      expect(define("MONIZE_INIT_MARKER")).toBe(INIT_MARKER);
+      expect(define("TROSKOVNIK_INIT_MARKER")).toBe(INIT_MARKER);
       expect(remove).toContain(`\${FileExists} "$0\\${CONFIG_FILE}"`);
       expect(remove).toContain(
-        `\${FileExists} "$0\\${PGDATA_DIR}\\\${MONIZE_INIT_MARKER}"`,
+        `\${FileExists} "$0\\${PGDATA_DIR}\\\${TROSKOVNIK_INIT_MARKER}"`,
       );
       const removed = [
         ...remove.matchAll(/(?:RMDir \/r|Delete) "\$0\\([^"]+)"/g),
@@ -474,10 +474,10 @@ describe("build/installer.nsh", () => {
 
     it("removes the databases that were put aside, by the shell's own names", () => {
       const time = "20261228T120514697Z";
-      expect(define("MONIZE_ASIDE_TIME_LENGTH")).toBe(String(time.length));
+      expect(define("TROSKOVNIK_ASIDE_TIME_LENGTH")).toBe(String(time.length));
       const prefixes = [
         ...nsh.matchAll(
-          /Push "\$0"\n\s*Push "([^"]+)"\n\s*Call un\.MonizeRemoveSetAside/g,
+          /Push "\$0"\n\s*Push "([^"]+)"\n\s*Call un\.TroskovnikRemoveSetAside/g,
         ),
       ].map((match) => match[1]);
       expect(prefixes).toEqual(["pgdata.damaged-", "pgdata.incomplete-"]);
@@ -493,18 +493,18 @@ describe("build/installer.nsh", () => {
 
     it("removes it, the copy a move left, and the pointer, only with the data", () => {
       const remove =
-        /Function un\.MonizeRemoveData\n([\s\S]*?)FunctionEnd/.exec(nsh)?.[1];
+        /Function un\.TroskovnikRemoveData\n([\s\S]*?)FunctionEnd/.exec(nsh)?.[1];
       expect(remove).toMatch(
-        /Push \$monizeDataDirMoved\n\s*Call un\.MonizeRemoveMovedFolder/,
+        /Push \$troskovnikDataDirMoved\n\s*Call un\.TroskovnikRemoveMovedFolder/,
       );
       expect(remove).toMatch(
-        /Push \$monizeDataDirPrev\n\s*Call un\.MonizeRemoveMovedFolder/,
+        /Push \$troskovnikDataDirPrev\n\s*Call un\.TroskovnikRemoveMovedFolder/,
       );
       expect(remove).toContain(
-        'Delete "$monizeDataDir${MONIZE_LOCATION_SUFFIX}"',
+        'Delete "$troskovnikDataDir${TROSKOVNIK_LOCATION_SUFFIX}"',
       );
       // Nothing else in the file deletes a moved folder.
-      expect(nsh.split("Call un.MonizeRemoveMovedFolder").length - 1).toBe(2);
+      expect(nsh.split("Call un.TroskovnikRemoveMovedFolder").length - 1).toBe(2);
     });
   });
 });

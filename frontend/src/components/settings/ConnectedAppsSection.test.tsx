@@ -87,7 +87,7 @@ describe('ConnectedAppsSection', () => {
     expect(screen.getByText('No connected apps')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/settings-and-security#connected-apps',
+      'https://www.troskovnik.local/docs/settings-and-security#connected-apps',
     );
   });
 

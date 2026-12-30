@@ -8,7 +8,7 @@ through 6 record the earlier proposal; private-finance work remains deferred.
 The plan and task list are retired; their edit order and acceptance
 observations are folded into section 0.
 
-Source: [Ken's PR review, edited 28 October 2026 at 19:06:46 UTC](https://github.com/kenlasko/monize/pull/1890#issuecomment-6477862506).
+Source: [Ken's PR review, edited 28 October 2026 at 19:06:46 UTC](https://github.com/Agro1967/troskovnik/pull/1890#issuecomment-6477862506).
 Reviewed PR revision: `dede6ceb934f3fdca8f5b23746bad83823318c38`.
 Ken merged main into that revision; retain this history. The relevant feature
 files match the previously tested `f08198611` implementation. This document is
@@ -23,7 +23,7 @@ settlement accounts are still deferred.
 
 Ken added a first point after the original review was read: do not create new
 accounts for this feature until its basic functionality has settled. He suggests
-that other connections to core Monize functionality should probably wait too.
+that other connections to core Troškovnik functionality should probably wait too.
 His subsequent Discussion reply directs further feedback to the PR. The account
 restriction is explicit; the exact boundary for other connections is not yet
 settled. Do not treat the remaining transaction-related review points as approval
@@ -116,7 +116,7 @@ section 5 stay deferred by this agreed scope; they are not gaps.
 
 ## 1. Goal and boundary
 
-Make the current shared-expense workflow behave like the rest of Monize while
+Make the current shared-expense workflow behave like the rest of Troškovnik while
 keeping quick entry for a fixed group of friends. Address every review point
 in one bounded feedback iteration, divided into reviewable commits.
 
@@ -139,7 +139,7 @@ not an inference that Ken has already approved its numerical details.
 | UI-02 | Filters differ from Transactions | Use the Transactions filter-panel layout: collapsible header, active count, removable selections, search, dates and Clear. Keep only filters meaningful to shared expenses. |
 | UI-03 | Amount fields and currency square differ | Reuse `CurrencyInput` and `CurrencyPickerButton` composition from `TransactionForm`. Apply the same amount styling throughout the feature, with currency editing only where the underlying amount's currency is editable. |
 | UI-04 | Item/amount subheading is redundant | Remove the repeated item and amount from the expense modal description. Keep the normal modal title and the form's amount field. Retain useful FX disclosures in the preview. |
-| UI-05 | Shared expenses should be a table | Convert both the group overview and the group's expense list to existing Monize table conventions. On phones use the documented wrapped-row pattern, with readable money and accessible row actions. |
+| UI-05 | Shared expenses should be a table | Convert both the group overview and the group's expense list to existing Troškovnik table conventions. On phones use the documented wrapped-row pattern, with readable money and accessible row actions. |
 | UI-06 | Add to My Finances wording | Use Ken's requested English action, `Add to my Transactions`, consistently on buttons, dialog entry points and help. Translate the meaning into every supported locale. Do not rename unrelated finance concepts globally. |
 | UI-07 | My Category belongs inside new-payment box | Remove the global category field above payment selection. Show the normal transaction Category field inside the new-transaction form. Matched sources supply their category information; see the mode matrix. |
 | UI-08 | Use the normal New Transaction modal | Reuse the real `TransactionForm` and its controls/validation for a new payment, with a narrow submission adapter for shared-expense review and commit. Do not maintain a second bank-payment form with different fields. |

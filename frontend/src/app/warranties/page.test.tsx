@@ -314,7 +314,7 @@ describe('WarrantiesPage', () => {
     expect(add.className).toContain('bg-blue-600');
     expect(within(header).getByRole('link', { name: 'Help for this page' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/warranties',
+      'https://www.troskovnik.local/docs/warranties',
     );
     // The toolbar keeps the CSV pair, spaced by the container's gap.
     const exportButton = screen.getByRole('button', { name: 'Export CSV' });

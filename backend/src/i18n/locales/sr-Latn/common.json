@@ -6,17 +6,17 @@
     "brokerage": "Brokerski račun"
   },
   "oauthConsent": {
-    "destinationLabel": "Ako dozvolite pristup, Monize će poslati autorizaciju na:",
-    "destinationUnknown": "Monize nije mogao da utvrdi gde bi ova autorizacija bila poslata. Ne dozvoljavajte pristup.",
-    "unverifiedNotice": "Ova aplikacija se sama registrovala na ovom Monize serveru, a Monize nije proverio ko je upravlja; njeno ime je ono što je sama odabrala. Dozvolite pristup samo ako ste sami pokrenuli ovu vezu iz te aplikacije i ako adresa iznad pripada njoj.",
+    "destinationLabel": "Ako dozvolite pristup, Troškovnik će poslati autorizaciju na:",
+    "destinationUnknown": "Troškovnik nije mogao da utvrdi gde bi ova autorizacija bila poslata. Ne dozvoljavajte pristup.",
+    "unverifiedNotice": "Ova aplikacija se sama registrovala na ovom Troškovnik serveru, a Troškovnik nije proverio ko je upravlja; njeno ime je ono što je sama odabrala. Dozvolite pristup samo ako ste sami pokrenuli ovu vezu iz te aplikacije i ako adresa iznad pripada njoj.",
     "claimedWebsite": "Veb-sajt koji je aplikacija navela: {{ website }}",
     "websiteMismatch": "Aplikacija tvrdi da je njen veb-sajt {{ website }}, ali će autorizacija biti poslata na drugu adresu.",
-    "pageTitle": "Dozvoliti pristup vašem Monize nalogu?",
-    "headingWeb": "{{ host }} traži pristup vašem Monize nalogu",
-    "headingDevice": "Aplikacija na ovom uređaju traži pristup vašem Monize nalogu",
-    "headingApp": "Aplikacija koja otvara {{ scheme }} linkove traži pristup vašem Monize nalogu",
-    "headingUnknown": "Neidentifikovana aplikacija traži pristup vašem Monize nalogu",
-    "selfNamed": "Naziva se \"{{ name }}\". Monize nije proverio to ime."
+    "pageTitle": "Dozvoliti pristup vašem Troškovnik nalogu?",
+    "headingWeb": "{{ host }} traži pristup vašem Troškovnik nalogu",
+    "headingDevice": "Aplikacija na ovom uređaju traži pristup vašem Troškovnik nalogu",
+    "headingApp": "Aplikacija koja otvara {{ scheme }} linkove traži pristup vašem Troškovnik nalogu",
+    "headingUnknown": "Neidentifikovana aplikacija traži pristup vašem Troškovnik nalogu",
+    "selfNamed": "Naziva se \"{{ name }}\". Troškovnik nije proverio to ime."
   },
   "import": {
     "voidedTransactionNote": "Poništeno u izvoru; originalni iznos je izostavljen iz izvoza i uvezen kao nula."

@@ -32,7 +32,7 @@ describe("Backups preload", () => {
   });
 
   it("exposes a function for each channel and no ipcRenderer", () => {
-    expect(exposed.map(([key]) => key)).toEqual(["monizeBackup"]);
+    expect(exposed.map(([key]) => key)).toEqual(["troskovnikBackup"]);
     const api = exposed[0][1] as Record<string, unknown>;
     expect(Object.keys(api).sort()).toEqual(
       Object.keys(MAIN_CHANNELS)

@@ -10,8 +10,8 @@ import { relationOf } from "../move/target";
  * file, not a database that changes while it is uploaded.
  */
 
-/** Monize's own folder inside the chosen one; nothing outside it is touched. */
-export const COPIES_DIR = "Monize backups";
+/** Troškovnik's own folder inside the chosen one; nothing outside it is touched. */
+export const COPIES_DIR = "Troškovnik backups";
 
 export type FolderProblem =
   /** Gone: deleted, or on a drive that is not connected. */
@@ -74,7 +74,7 @@ export async function assertBackupFolder(
       );
     }
     await mkdir(copiesDirOf(folder), { recursive: true });
-    const probe = join(copiesDirOf(folder), `.monize-check-${randomUUID()}`);
+    const probe = join(copiesDirOf(folder), `.troskovnik-check-${randomUUID()}`);
     await writeFile(probe, "", { flag: "wx" });
     await rm(probe, { force: true });
   } catch (error) {

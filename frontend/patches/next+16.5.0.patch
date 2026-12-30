@@ -6,7 +6,7 @@ index 5ed1a10..7bea6bc 100644
          }
      });
  }
-+// Monize patch (patches/next+*.patch, issue #1442): the request keeps its own
++// Troškovnik patch (patches/next+*.patch, issue #1442): the request keeps its own
 +// `_destroy`. A plain Readable's emits `error` unconditionally; the
 +// IncomingMessage's emits it only when something listens. Copied over, a client
 +// that disconnected mid-response raised `uncaughtException: Error: aborted`.
@@ -26,7 +26,7 @@ index 7ea36f3..62a9df6 100644
          }
      });
  }
-+// Monize patch (patches/next+*.patch, issue #1442): the request keeps its own
++// Troškovnik patch (patches/next+*.patch, issue #1442): the request keeps its own
 +// `_destroy`. A plain Readable's emits `error` unconditionally; the
 +// IncomingMessage's emits it only when something listens. Copied over, a client
 +// that disconnected mid-response raised `uncaughtException: Error: aborted`.

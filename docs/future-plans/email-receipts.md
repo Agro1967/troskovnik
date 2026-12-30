@@ -14,7 +14,7 @@ in section 12, which the maintainer decides.
 
 A bank transaction says how much and when, not what was bought. The order
 confirmation email says what. The user forwards (or filters) order
-confirmations to a dedicated mailbox; Monize reads that mailbox over IMAP,
+confirmations to a dedicated mailbox; Troškovnik reads that mailbox over IMAP,
 read-only, finds the transaction each email pays for, and proposes an
 enrichment: a description, a split by line item with a category per line, a
 payee. The user approves the proposal in the review queue. Nothing is written to
@@ -70,8 +70,8 @@ section 10.5).
    whose token was disconnected or revoked) refuses to poll either way, with the
    reason (reconnect it) as the result.
 2. **Read-only.** The folder is opened with `EXAMINE` (`readOnly: true`) and
-   messages are fetched with `BODY.PEEK`. Monize never sets a flag, moves,
-   deletes or appends. Progress is a UID cursor stored in Monize.
+   messages are fetched with `BODY.PEEK`. Troškovnik never sets a flag, moves,
+   deletes or appends. Progress is a UID cursor stored in Troškovnik.
 3. **TLS always.** `security` is `tls` (implicit, port 993) or `starttls`
    (port 143, upgrade required). There is no plaintext mode. The certificate is
    verified; there is no "accept any certificate" switch.
@@ -225,7 +225,7 @@ XOAUTH2 (`imapflow` `auth: { user, accessToken }`).
   narrower Google scope; it is a restricted scope, so an unverified client
   works only for the test users the operator lists); Microsoft
   `https://outlook.office.com/IMAP.AccessAsUser.All offline_access openid email`.
-  The scope allows writing; Monize still opens the folder read-only
+  The scope allows writing; Troškovnik still opens the folder read-only
   (INV-RECEIPT-001 holds by the client, not by the grant).
 - **Host is fixed** by the provider: `imap.gmail.com:993` and
   `outlook.office365.com:993`, TLS. The user does not type a host, port or

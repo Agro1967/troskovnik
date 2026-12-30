@@ -4,7 +4,7 @@ Status: shipped (tracker #2388, Discussion #2383; every task below is merged, an
 
 ## 1. Goal
 
-A transaction amount that Monize wrote as a placeholder is recorded as such in a column, stays visible, stays in every total, and every figure that contains one says so. Nothing about that state is read from, or changed by, the description.
+A transaction amount that Troškovnik wrote as a placeholder is recorded as such in a column, stays visible, stays in every total, and every figure that contains one says so. Nothing about that state is read from, or changed by, the description.
 
 Today the only such amount is the importer's: a cross-currency transfer in an imported file creates the other account's leg before that account's own file has been imported, and marks it by putting the words `PENDING IMPORT` in the leg's description. Discussion #2383 reports two defects that remain after issue #2338:
 
@@ -41,7 +41,7 @@ Made by the maintainer on 2026-11-24.
 
 ## 4. Definitions
 
-- **Provisional leg.** A transfer leg row with `amount_is_provisional = true`. Its amount is Monize's estimate of what the other account's statement will show.
+- **Provisional leg.** A transfer leg row with `amount_is_provisional = true`. Its amount is Troškovnik's estimate of what the other account's statement will show.
 - **Confirmed.** Any row with `amount_is_provisional = false`, the default. Every amount a person typed, a file stated for its own account, or a bank reported is confirmed.
 - **Provisional count.** For a figure, the number of provisional legs whose amounts are inside it. Zero means the figure is built from confirmed amounts only.
 
@@ -152,7 +152,7 @@ The same table holds when the EUR file is imported first: the provisional leg is
 
 ## 9. Frontend
 
-- **Badge.** On the amount of a provisional row, in `TransactionRow` (the card branch and the desktop row) and in `PebbleRegister`: a muted "Estimated amount" label with a tooltip saying the amount is Monize's estimate until the other account is imported or the amount is confirmed.
+- **Badge.** On the amount of a provisional row, in `TransactionRow` (the card branch and the desktop row) and in `PebbleRegister`: a muted "Estimated amount" label with a tooltip saying the amount is Troškovnik's estimate until the other account is imported or the amount is confirmed.
 - **Action.** "Confirm amount" in `TransactionActionSheet` and beside the desktop inline buttons, shown only on a provisional row. No confirmation dialog; it is undoable through the action history.
 - **Figures.** One small component, a note in the shape of `PartialDataNotice`, and a mark on a headline figure in the shape of `PartialTotal`, both driven by a provisional count. They do not replace or hide the figure.
 - **Where.** The accounts list and its summary, the register header, the net worth hero, chart and report, the custom report viewer, the built-in reports whose rows can be transfer legs, the payee and category account panels, and budget transfer actuals.

@@ -511,12 +511,12 @@
     "step1": "Napravi svoj pristupni token",
     "tokenStep": "Prvo napravi lični pristupni token u <link>Korisnička podešavanja -> API pristup</link>, pa ga koristi ispod. Daj ovom agentu poseban token: token deljen sa drugim MCP klijentom šalje potvrde tog klijenta ovde.",
     "claudeHeading": "Povezivanje preko Claude CLI",
-    "step2": "Poveži agenta sa Monize pomoću Claude CLI:",
-    "allowToolsNote": "Izađi iz Claude-a i ponovo ga pokreni sa ovom opcijom da automatski odobrava svaki poziv Monize alata:",
-    "step3": "Pokreni petlju agenta da Claude osluškuje upite iz Monize:",
-    "loopPrompt": "Ponavljaj u nedogled: pozovi get_next_prompt; ako je hasPrompt false, pozovi ga ponovo; inače obradi zahtev Monize alatima i pozovi post_response sa odgovorom; zatim ponovi.",
+    "step2": "Poveži agenta sa Troškovnik pomoću Claude CLI:",
+    "allowToolsNote": "Izađi iz Claude-a i ponovo ga pokreni sa ovom opcijom da automatski odobrava svaki poziv Troškovnik alata:",
+    "step3": "Pokreni petlju agenta da Claude osluškuje upite iz Troškovnik:",
+    "loopPrompt": "Ponavljaj u nedogled: pozovi get_next_prompt; ako je hasPrompt false, pozovi ga ponovo; inače obradi zahtev Troškovnik alatima i pozovi post_response sa odgovorom; zatim ponovi.",
     "codexHeading": "Ili koristi Codex",
-    "codexNote": "Dodaj ovo u ~/.codex/config.toml, postavi MONIZE_TOKEN na svoj token, pa pokreni codex i nalepi upit odozgo.",
+    "codexNote": "Dodaj ovo u ~/.codex/config.toml, postavi TROSKOVNIK_TOKEN na svoj token, pa pokreni codex i nalepi upit odozgo.",
     "copy": "Kopiraj",
     "copied": "Kopirano u privremenu memoriju"
   }

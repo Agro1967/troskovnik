@@ -54,7 +54,7 @@ type CorsEnv = {
  * The first-party origin allow-list: `PUBLIC_APP_URL`, every origin in
  * `CORS_ORIGIN` (a comma-separated list, each entry trimmed, blanks dropped,
  * so an install reached at several addresses can list them all;
- * kenlasko/monize#2645), and the localhost origins outside production.
+ * Agro1967/troskovnik#2645), and the localhost origins outside production.
  */
 export function buildAllowedOrigins(env: CorsEnv): string[] {
   const extra = (env.CORS_ORIGIN ?? "").split(",").map((o) => o.trim());
@@ -69,7 +69,7 @@ export function buildAllowedOrigins(env: CorsEnv): string[] {
 /**
  * Path-aware CORS for `app.enableCors`. The OAuth and discovery surfaces
  * answer any origin. The MCP endpoint answers only the first-party
- * allow-list (kenlasko/monize#2178): its clients are native processes that
+ * allow-list (Agro1967/troskovnik#2178): its clients are native processes that
  * send no Origin, so a wildcard only let a foreign page read MCP output
  * with a bearer token it had obtained. The rest of the app keeps the
  * strict, credentialed allow-list because it relies on cookies + CSRF.

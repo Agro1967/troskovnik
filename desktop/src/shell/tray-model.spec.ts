@@ -82,12 +82,12 @@ describe("trayMenuModel", () => {
 
   it("shows a check, a download and an install as running, disabled", () => {
     expect(updateEntry({ kind: "checking" })).toMatchObject({
-      label: "Checking for updates...",
+      label: TEXT.trayCheckingForUpdates,
       enabled: false,
     });
     expect(
       updateEntry({ kind: "downloading", version: "1.22.0", percent: 42 }),
-    ).toMatchObject({ label: "Downloading update... 42%", enabled: false });
+    ).toMatchObject({ label: TEXT.trayDownloadingUpdate(42), enabled: false });
     expect(
       updateEntry({ kind: "installing", version: "1.22.0" }),
     ).toMatchObject({ label: TEXT.trayInstallingUpdate, enabled: false });
@@ -96,12 +96,15 @@ describe("trayMenuModel", () => {
   it("offers the restart once the download is ready", () => {
     expect(
       updateEntry({ kind: "downloaded", version: "1.22.0" }),
-    ).toMatchObject({ label: "Restart to update to 1.22.0", enabled: true });
+    ).toMatchObject({
+      label: TEXT.trayRestartToUpdate("1.22.0"),
+      enabled: true,
+    });
   });
 
   it("offers the download where the application cannot replace itself", () => {
     expect(updateEntry({ kind: "available", version: "1.22.0" })).toMatchObject(
-      { label: "Get Monize 1.22.0...", enabled: true },
+      { label: TEXT.trayGetUpdate("1.22.0"), enabled: true },
     );
   });
 
@@ -213,7 +216,7 @@ describe("windowMenuModel", () => {
     backupsNeedAttention: false,
   } as const;
 
-  it("is the tray's menu without Open Monize, entry for entry", () => {
+  it("is the tray's menu without Open Troškovnik, entry for entry", () => {
     const tray = trayMenuModel(state);
     expect(windowMenuModel(state)).toEqual(
       tray.filter((entry) => entry.type !== "item" || entry.id !== "open"),

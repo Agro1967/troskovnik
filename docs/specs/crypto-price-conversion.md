@@ -1,6 +1,6 @@
 # Spec: a crypto security priced from a pair in another currency
 
-Status: approved and implemented (issue kenlasko/monize#3202). Section 8 records
+Status: approved and implemented (issue Agro1967/troskovnik#3202). Section 8 records
 the maintainer's decisions.
 
 Governs: how a `CRYPTO` security recorded in one fiat currency is priced from a
@@ -34,7 +34,7 @@ the eight coins (HYPE, TAO, SUI).
 ## 2. What changes for the reader
 
 The reader keeps the security, its currency and its trades, and changes only its
-symbol to the pair Yahoo carries (`BTC-USD`). Monize converts each price from the
+symbol to the pair Yahoo carries (`BTC-USD`). Troškovnik converts each price from the
 pair's currency to the security's at the exchange rate for the price's own date,
 and labels it as converted.
 

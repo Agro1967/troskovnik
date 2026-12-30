@@ -99,8 +99,8 @@
       "incomeSurplusMonths": "Son {windowMonths} ayın içinde gelenin çıkandan fazla olduğu aylar: {surplusMonths}.",
       "incomeTopSource": "Son on iki ayda gelirinizin {topSourcePercent} kadarı {topSourceName} kaynağından geldi.",
       "activityTransactions": "Kayıtlarınızdaki işlemler: {transactionCount}, {firstTransactionMonth} tarihine kadar uzanıyor.",
-      "activityPayees": "Monize'da tuttuğunuz alacaklılar: {payeeCount}. Kategoriler: {categoryCount}.",
-      "activityScheduled": "Monize'ın sizin için takip ettiği zamanlanmış işlemler: {scheduledCount}.",
+      "activityPayees": "Troškovnik'da tuttuğunuz alacaklılar: {payeeCount}. Kategoriler: {categoryCount}.",
+      "activityScheduled": "Troškovnik'ın sizin için takip ettiği zamanlanmış işlemler: {scheduledCount}.",
       "warrantiesCovered": "Takip ettiğiniz ve hâlâ geçerli olan garantiler: {warrantyCount}.",
       "warrantiesNextExpiry": "Süresi dolacak bir sonraki garanti {nextWarrantyName}, {nextWarrantyMonth} ayında.",
       "spendingMonthToDateLess": "{mtdThrough} tarihine kadar bu ay {mtdSpent} harcadınız; bu, geçen ayın aynı gününe kadarki tutardan ({mtdPreviousSpent}) {mtdDifference} daha az.",
@@ -115,8 +115,8 @@
       "spendingBudgetPace": "{budgetName} — Net harcama: {budgetSpent} ({budgetUsedPercent}). Bütçe: {budgetTotal}. Ayın geçen kısmı: {budgetMonthPercent}.",
       "investmentsTopMoverUp": "{moverSession} tarihinde en çok hareket eden varlığınız {moverSymbol} oldu, {moverPercent} yükseldi ve pozisyonunuza {moverValueChange} ekledi.",
       "investmentsTopMoverDown": "{moverSession} tarihinde en çok hareket eden varlığınız {moverSymbol} oldu, {moverPercent} düştü ve pozisyonunuzdan {moverValueChange} eksiltti.",
-      "activityAnniversary": "Bu hafta, Monize'daki ilk işleminizin ({anniversaryFirstDate}) üzerinden {anniversaryYears} geçmiş oluyor.",
-      "activityAccountAnniversary": "{anniversaryAccountName} hesabınız bu hafta Monize'da {anniversaryAccountYears} oluyor: ilk işlemi {anniversaryAccountSince} tarihindeydi.",
+      "activityAnniversary": "Bu hafta, Troškovnik'daki ilk işleminizin ({anniversaryFirstDate}) üzerinden {anniversaryYears} geçmiş oluyor.",
+      "activityAccountAnniversary": "{anniversaryAccountName} hesabınız bu hafta Troškovnik'da {anniversaryAccountYears} oluyor: ilk işlemi {anniversaryAccountSince} tarihindeydi.",
       "netWorthMilestone": "{milestoneMonth} ayında net değeriniz {milestoneAmount} seviyesini geçti.",
       "activityTransactionMilestone": "Son 30 günde {transactionMilestone} numaralı işleminizi kaydettiniz.",
       "warrantiesExpiresSoon": "{expiringWarrantyName} garantinizin süresi {expiringWarrantyDays} sonra, {expiringWarrantyDate} tarihinde doluyor.",
@@ -224,12 +224,12 @@
         "c": "{firstTransactionMonth} ayından beri kaydettiğiniz işlemler: {transactionCount}."
       },
       "activityPayees": {
-        "b": "Monize'da tuttuğunuz sayılar: alacaklılar {payeeCount}, kategoriler {categoryCount}.",
-        "c": "Monize'da alacaklılarınız ({payeeCount}) ve kategorileriniz ({categoryCount}) bulunuyor."
+        "b": "Troškovnik'da tuttuğunuz sayılar: alacaklılar {payeeCount}, kategoriler {categoryCount}.",
+        "c": "Troškovnik'da alacaklılarınız ({payeeCount}) ve kategorileriniz ({categoryCount}) bulunuyor."
       },
       "activityScheduled": {
-        "b": "Monize zamanlanmış işlemlerinizi takip ediyor; toplam {scheduledCount}.",
-        "c": "Monize'da kurulmuş ve sizin için zamanlanmış işlemler: {scheduledCount}."
+        "b": "Troškovnik zamanlanmış işlemlerinizi takip ediyor; toplam {scheduledCount}.",
+        "c": "Troškovnik'da kurulmuş ve sizin için zamanlanmış işlemler: {scheduledCount}."
       },
       "warrantiesCovered": {
         "b": "Takip ettiğiniz garantilerden hâlâ geçerli olanlar: {warrantyCount}.",
@@ -288,12 +288,12 @@
         "c": "{moverSession} tarihinde en çok hareket eden varlığınız {moverSymbol} oldu, {moverPercent} düştü; pozisyonunuzda {moverValueChange} kayıp."
       },
       "activityAnniversary": {
-        "b": "Monize'daki ilk işleminiz {anniversaryFirstDate} tarihindeydi ve bu hafta üzerinden {anniversaryYears} geçmiş oluyor.",
-        "c": "Monize'da ilk işleminizi {anniversaryFirstDate} tarihinde kaydettiniz; bu hafta üzerinden {anniversaryYears} geçmiş oluyor."
+        "b": "Troškovnik'daki ilk işleminiz {anniversaryFirstDate} tarihindeydi ve bu hafta üzerinden {anniversaryYears} geçmiş oluyor.",
+        "c": "Troškovnik'da ilk işleminizi {anniversaryFirstDate} tarihinde kaydettiniz; bu hafta üzerinden {anniversaryYears} geçmiş oluyor."
       },
       "activityAccountAnniversary": {
-        "b": "{anniversaryAccountName} hesabınız Monize'da ilk kez {anniversaryAccountSince} tarihinde göründü ve bu hafta {anniversaryAccountYears} oluyor.",
-        "c": "İlk işlemi {anniversaryAccountSince} tarihinden sayıldığında, {anniversaryAccountName} hesabınız bu hafta Monize'da {anniversaryAccountYears} oluyor."
+        "b": "{anniversaryAccountName} hesabınız Troškovnik'da ilk kez {anniversaryAccountSince} tarihinde göründü ve bu hafta {anniversaryAccountYears} oluyor.",
+        "c": "İlk işlemi {anniversaryAccountSince} tarihinden sayıldığında, {anniversaryAccountName} hesabınız bu hafta Troškovnik'da {anniversaryAccountYears} oluyor."
       },
       "netWorthMilestone": {
         "b": "Net değeriniz {milestoneMonth} ayında {milestoneAmount} seviyesini geçti.",

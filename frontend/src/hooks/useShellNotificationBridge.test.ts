@@ -49,16 +49,16 @@ describe('useShellNotificationBridge', () => {
     vi.useFakeTimers({ shouldAdvanceTime: false });
     vi.clearAllMocks();
     mockList.mockResolvedValue([ROW, { ...ROW, id: 'n-2', isRead: true }]);
-    window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.0.0' };
-    window.__MONIZE_SHELL_NOTIFICATIONS__ = { publish };
+    window.__TROSKOVNIK_SHELL__ = { kind: 'electron', version: '1.0.0' };
+    window.__TROSKOVNIK_SHELL_NOTIFICATIONS__ = { publish };
     signIn('user-1');
   });
 
   afterEach(() => {
     cleanup();
     vi.useRealTimers();
-    delete window.__MONIZE_SHELL__;
-    delete window.__MONIZE_SHELL_NOTIFICATIONS__;
+    delete window.__TROSKOVNIK_SHELL__;
+    delete window.__TROSKOVNIK_SHELL_NOTIFICATIONS__;
     useAuthStore.setState({ isAuthenticated: false, user: null, _hasHydrated: false });
   });
 
@@ -74,7 +74,7 @@ describe('useShellNotificationBridge', () => {
           id: 'n-1',
           createdAt: ROW.createdAt,
           title: 'Payment reminder',
-          body: 'A bill or scheduled payment needs your attention. Open Monize for the details.',
+          body: 'A bill or scheduled payment needs your attention. Open Troškovnik for the details.',
           target: '/bills',
         },
       ],
@@ -165,8 +165,8 @@ describe('useShellNotificationBridge', () => {
   });
 
   it('makes no request in a browser', async () => {
-    delete window.__MONIZE_SHELL__;
-    delete window.__MONIZE_SHELL_NOTIFICATIONS__;
+    delete window.__TROSKOVNIK_SHELL__;
+    delete window.__TROSKOVNIK_SHELL_NOTIFICATIONS__;
     renderHook(() => useShellNotificationBridge());
     await flush();
 

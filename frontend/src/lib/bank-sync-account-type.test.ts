@@ -51,9 +51,9 @@ describe('accountTypeMismatch', () => {
   });
 
   it('flags a credit card linked to a bank account that is not a card', () => {
-    expect(accountTypeMismatch('CACC', 'CREDIT_CARD')).toBe('monizeCard');
-    expect(accountTypeMismatch('SVGS', 'CREDIT_CARD')).toBe('monizeCard');
-    expect(accountTypeMismatch('OTHR', 'CREDIT_CARD')).toBe('monizeCard');
+    expect(accountTypeMismatch('CACC', 'CREDIT_CARD')).toBe('troskovnikCard');
+    expect(accountTypeMismatch('SVGS', 'CREDIT_CARD')).toBe('troskovnikCard');
+    expect(accountTypeMismatch('OTHR', 'CREDIT_CARD')).toBe('troskovnikCard');
   });
 
   it('does not flag a card linked to a credit card', () => {
@@ -72,7 +72,7 @@ describe('accountTypeMismatch', () => {
     expect(accountTypeMismatch('', 'CREDIT_CARD')).toBeNull();
   });
 
-  it('makes no claim when the Monize account is not known', () => {
+  it('makes no claim when the Troškovnik account is not known', () => {
     expect(accountTypeMismatch('CARD', undefined)).toBeNull();
     expect(accountTypeMismatch('CARD', null)).toBeNull();
   });

@@ -440,7 +440,7 @@ describe('InvestmentPerformanceReport', () => {
 
   it('restores the persisted account selection', async () => {
     window.localStorage.setItem(
-      'monize-reports-investment-performance-accounts',
+      'troskovnik-reports-investment-performance-accounts',
       JSON.stringify(['acc-1']),
     );
     mockGetPortfolioSummary.mockResolvedValue(fullPortfolio);
@@ -453,7 +453,7 @@ describe('InvestmentPerformanceReport', () => {
 
   it('drops persisted account IDs that no longer exist once accounts load', async () => {
     window.localStorage.setItem(
-      'monize-reports-investment-performance-accounts',
+      'troskovnik-reports-investment-performance-accounts',
       JSON.stringify(['acc-1', 'gone']),
     );
     mockGetPortfolioSummary.mockResolvedValue(fullPortfolio);
@@ -461,7 +461,7 @@ describe('InvestmentPerformanceReport', () => {
     render(<InvestmentPerformanceReport />);
     await waitFor(() => {
       expect(
-        window.localStorage.getItem('monize-reports-investment-performance-accounts'),
+        window.localStorage.getItem('troskovnik-reports-investment-performance-accounts'),
       ).toBe(JSON.stringify(['acc-1']));
     });
   });
@@ -552,7 +552,7 @@ describe('InvestmentPerformanceReport', () => {
 
     it('draws only the filtered accounts when the filter names some', async () => {
       window.localStorage.setItem(
-        'monize-reports-investment-performance-accounts',
+        'troskovnik-reports-investment-performance-accounts',
         JSON.stringify(['acc-2']),
       );
       render(<InvestmentPerformanceReport />);
@@ -843,7 +843,7 @@ describe('InvestmentPerformanceReport', () => {
 
     it('asks for one account in its own currency, and only once the accounts are known', async () => {
       window.localStorage.setItem(
-        'monize-reports-investment-performance-accounts',
+        'troskovnik-reports-investment-performance-accounts',
         JSON.stringify(['acc-1']),
       );
       mockGetPortfolioSummary.mockResolvedValue(incompletePortfolio);
@@ -860,7 +860,7 @@ describe('InvestmentPerformanceReport', () => {
           expect.objectContaining({ accountIds: 'acc-1', displayCurrency: 'USD' }),
         );
       }
-      window.localStorage.removeItem('monize-reports-investment-performance-accounts');
+      window.localStorage.removeItem('troskovnik-reports-investment-performance-accounts');
     });
 
     it('reads a withheld window as N/A and names the repair', async () => {

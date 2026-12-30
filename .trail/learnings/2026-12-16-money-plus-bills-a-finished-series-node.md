@@ -30,6 +30,6 @@ touches:
 
 ## Watch out
 - Neither committed Money Plus fixture (money2002.mny, money2008.mny) has BILL rows, though both have the iinstNextUnpaid column, so this rests on the reporter's description and unit tests.
-- The same reporter (issue #2963 attachment monize-lessons-learned.md) saw one hbillHead cover ~120 BILL rows pointing at posted transactions, where only rows sharing lHtrn behaved as a series. Grouping by hbillHead was not changed; that is the next suspect if a Sunset file still imports odd bills.
+- The same reporter (issue #2963 attachment troskovnik-lessons-learned.md) saw one hbillHead cover ~120 BILL rows pointing at posted transactions, where only rows sharing lHtrn behaved as a series. Grouping by hbillHead was not changed; that is the next suspect if a Sunset file still imports odd bills.
 
 In the code: backend/src/import/mny/map/map-bills.ts (isFinished, resolveSeriesFrequency), map/bill-cadence.ts (inferFrequencyFromInstances), tables/read-bills.ts (iinstNextUnpaid -> nextUnpaidInstance, default -1).

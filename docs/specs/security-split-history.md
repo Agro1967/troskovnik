@@ -15,7 +15,7 @@ Money records a stock split in `SEC_SPLIT` and does not leave a transaction for
 it. Where it is measured (Money 99 and 2000), recording a split rewrites every
 trade before it, so the trades an import reads already include it. The importer
 therefore never applies a split (`backend/src/import/mny/README.md`), and until
-now it named the split in a warning and dropped it: nothing in Monize showed
+now it named the split in a warning and dropped it: nothing in Troškovnik showed
 afterwards that the split had happened.
 
 ## Two records of a split

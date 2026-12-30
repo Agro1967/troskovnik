@@ -5,8 +5,8 @@
  * holds the copies equal.
  */
 export const SPLASH_CHANNELS = {
-  view: "monize-splash:view",
-  retry: "monize-splash:retry",
-  repair: "monize-splash:repair",
-  quit: "monize-splash:quit",
+  view: "troskovnik-splash:view",
+  retry: "troskovnik-splash:retry",
+  repair: "troskovnik-splash:repair",
+  quit: "troskovnik-splash:quit",
 } as const;

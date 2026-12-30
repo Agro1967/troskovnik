@@ -30,6 +30,6 @@ touches:
 
 ## Watch out
 - The local `main` ref in a worker can be months stale. Diff against the branch's base commit (e.g. `e93071163`), not `main`, when checking whether a test fails without the fix.
-- Integration specs run fine against `docker run mirror.gcr.io/library/postgres:16` with `DATABASE_PORT` set; `npm run pretest:integration` creates monize_test.
+- Integration specs run fine against `docker run mirror.gcr.io/library/postgres:16` with `DATABASE_PORT` set; `npm run pretest:integration` creates troskovnik_test.
 - Specs that mock `getRawMany` for a grouped read now need `getQueryAndParameters` on the qb mock, and `manager.query` routed on `"WITH parts"`.
 - Still open, not in scope: budget actuals (budget-spending.util.ts) ignore a row's own rate, and AI insights (insights-aggregator.service.ts) convert at each month's last day.

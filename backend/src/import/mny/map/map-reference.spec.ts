@@ -119,7 +119,7 @@ describe("mapAccounts", () => {
   }
 
   describe("account types", () => {
-    // Every `at` value in the Money format reference, and what Monize calls it.
+    // Every `at` value in the Money format reference, and what Troškovnik calls it.
     const cases: Array<[number, AccountType]> = [
       [MNY_ACCOUNT_TYPE.BANK, AccountType.CHEQUING],
       [MNY_ACCOUNT_TYPE.CREDIT_CARD, AccountType.CREDIT_CARD],
@@ -285,7 +285,7 @@ describe("mapAccounts", () => {
         "USD",
       );
 
-      // Two investment accounts, so two pairs -- four Monize accounts.
+      // Two investment accounts, so two pairs -- four Troškovnik accounts.
       expect(result.accounts).toHaveLength(4);
     });
   });
@@ -543,7 +543,7 @@ describe("mapCategories", () => {
     expect(result.categories).toEqual([]);
   });
 
-  it("maps a level-1 category to a Monize top-level category", () => {
+  it("maps a level-1 category to a Troškovnik top-level category", () => {
     const result = mapCategories(
       tree([
         mnyCategory({ handle: 200, name: "Utilities", level: 1, parent: 131 }),

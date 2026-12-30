@@ -23,7 +23,7 @@ import {
  * is "no choice here"; an empty list is a choice to show every column, and
  * wins over the account default like any other.
  */
-export const HIDDEN_COLUMNS_STORAGE_KEY = 'monize-hidden-columns';
+export const HIDDEN_COLUMNS_STORAGE_KEY = 'troskovnik-hidden-columns';
 
 interface HiddenColumnsState {
   columns: HiddenTableColumns;

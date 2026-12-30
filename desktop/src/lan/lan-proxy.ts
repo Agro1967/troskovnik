@@ -23,7 +23,7 @@ import { unmapAddress } from "./ranges";
  * - A connection from a peer outside the home network is closed at once.
  * - The first byte tells TLS (0x16, a handshake) from plain HTTP. Plain HTTP
  *   gets a redirect to `https://`, and the root certificate at
- *   `/monize-root.crt` while the setup window is open; nothing else.
+ *   `/troskovnik-root.crt` while the setup window is open; nothing else.
  * - A request whose `Host` is not one of the served names is refused, which
  *   stops DNS rebinding; one whose `Origin` is not its own `https://` origin
  *   is refused, which stops a foreign page.
@@ -64,7 +64,7 @@ export interface LanProxy {
   close(): Promise<void>;
 }
 
-export const ROOT_DOWNLOAD_PATH = "/monize-root.crt";
+export const ROOT_DOWNLOAD_PATH = "/troskovnik-root.crt";
 const TLS_HANDSHAKE = 0x16;
 const FIRST_BYTE_TIMEOUT_MS = 10_000;
 const HANDSHAKE_TIMEOUT_MS = 10_000;
@@ -259,7 +259,7 @@ export async function startLanProxy(
       options.log(
         `LAN: the web application did not answer (${error.message}).`,
       );
-      if (!res.headersSent) text(res, 502, "Monize is not answering.");
+      if (!res.headersSent) text(res, 502, "Troškovnik is not answering.");
       else res.destroy();
     });
     res.on("close", () => {
@@ -282,7 +282,7 @@ export async function startLanProxy(
     ) {
       res.writeHead(200, {
         "content-type": "application/x-x509-ca-cert",
-        "content-disposition": 'attachment; filename="monize-root.crt"',
+        "content-disposition": 'attachment; filename="troskovnik-root.crt"',
         "content-length": root.length,
         "cache-control": "no-store",
       });

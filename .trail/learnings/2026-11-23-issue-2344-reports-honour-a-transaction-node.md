@@ -29,6 +29,6 @@ touches:
 
 ## Watch out
 - Legacy rows that got the default 1 through the old update hole now read at 1:1. Nothing repairs them; a migration or heuristic would need maintainer agreement.
-- Integration specs run against a throwaway postgres: `docker run -p 55432:5432 -e POSTGRES_USER=monize_user -e POSTGRES_PASSWORD=monize_password -e POSTGRES_DB=monize_test mirror.gcr.io/library/postgres:18-alpine`, then `DATABASE_PORT=55432 TZ=UTC npx jest --config ./test/jest-integration.json --runInBand <file>`.
+- Integration specs run against a throwaway postgres: `docker run -p 55432:5432 -e POSTGRES_USER=troskovnik_user -e POSTGRES_PASSWORD=troskovnik_password -e POSTGRES_DB=troskovnik_test mirror.gcr.io/library/postgres:18-alpine`, then `DATABASE_PORT=55432 TZ=UTC npx jest --config ./test/jest-integration.json --runInBand <file>`.
 - budget-alert.service.spec.ts fails unless TZ=UTC; run test:changed with TZ=UTC.
 - The worktree had no node_modules; run `npm ci` in backend/ first.

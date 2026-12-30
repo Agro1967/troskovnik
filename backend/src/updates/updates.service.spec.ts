@@ -57,8 +57,8 @@ describe("UpdatesService", () => {
 
   const buildRelease = (overrides: Partial<Record<string, unknown>> = {}) => ({
     tag_name: "v99.0.0",
-    name: "Monize 99.0.0",
-    html_url: "https://github.com/kenlasko/monize/releases/tag/v99.0.0",
+    name: "Troškovnik 99.0.0",
+    html_url: "https://github.com/Agro1967/troskovnik/releases/tag/v99.0.0",
     published_at: "2026-01-01T00:00:00Z",
     draft: false,
     prerelease: false,
@@ -212,7 +212,7 @@ describe("UpdatesService", () => {
         checkedAt: new Date(),
         latestVersion: "99.0.0",
         releaseUrl: "https://example.test/99",
-        releaseName: "Monize 99.0.0",
+        releaseName: "Troškovnik 99.0.0",
         publishedAt: new Date("2026-01-01T00:00:00Z"),
         lastError: null,
       };
@@ -250,9 +250,9 @@ describe("UpdatesService", () => {
       const status = await service.getStatus("user-1");
       expect(status.latestVersion).toBe("99.0.0");
       expect(status.releaseUrl).toBe(
-        "https://github.com/kenlasko/monize/releases/tag/v99.0.0",
+        "https://github.com/Agro1967/troskovnik/releases/tag/v99.0.0",
       );
-      expect(status.releaseName).toBe("Monize 99.0.0");
+      expect(status.releaseName).toBe("Troškovnik 99.0.0");
       expect(status.updateAvailable).toBe(true);
       expect(status.error).toBeNull();
       expect(status.checkedAt).not.toBeNull();
@@ -414,10 +414,10 @@ describe("UpdatesService", () => {
 
       expect(fetchMock).toHaveBeenCalledTimes(1);
       expect(fetchMock).toHaveBeenCalledWith(
-        "https://api.github.com/repos/kenlasko/monize/releases/latest",
+        "https://api.github.com/repos/Agro1967/troskovnik/releases/latest",
         expect.objectContaining({
           headers: expect.objectContaining({
-            "User-Agent": "Monize-UpdateCheck",
+            "User-Agent": "Troskovnik-UpdateCheck",
           }),
         }),
       );

@@ -116,14 +116,14 @@ export function MobileNavDrawer({
             className="flex items-center gap-2 text-xl font-bold text-blue-600 dark:text-blue-400"
           >
             <Image
-              src="/icons/monize-logo-transparent.svg"
-              alt="Monize"
+              src="/icons/troskovnik-logo-transparent.svg"
+              alt="Troškovnik"
               width={28}
               height={28}
               className="rounded"
               priority
             />
-            <span>Monize</span>
+            <span>Troškovnik</span>
           </button>
           <button
             onClick={onClose}

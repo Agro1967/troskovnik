@@ -53,10 +53,10 @@ const NO_IDS: string[] = [];
  * the scope's account ids, never a figure.
  */
 export const SANKEY_STORAGE_KEYS = {
-  range: 'monize-reports-cash-flow-sankey-range',
-  depth: 'monize-reports-cash-flow-sankey-depth',
-  view: 'monize-reports-cash-flow-sankey-view',
-  accounts: 'monize-reports-cash-flow-sankey-accounts',
+  range: 'troskovnik-reports-cash-flow-sankey-range',
+  depth: 'troskovnik-reports-cash-flow-sankey-depth',
+  view: 'troskovnik-reports-cash-flow-sankey-view',
+  accounts: 'troskovnik-reports-cash-flow-sankey-accounts',
 } as const;
 
 // A stored value is whatever the browser hands back, so each is read through

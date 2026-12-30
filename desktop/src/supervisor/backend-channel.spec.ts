@@ -40,7 +40,7 @@ function setup() {
   const channel = createBackendChannel({ logger, clock });
   const start = (): FakeProcess => {
     const child = startChild(SPEC, {
-      execPath: "/opt/monize/Monize",
+      execPath: "/opt/troskovnik/Troškovnik",
       ...FAKE_PARENT_WATCH_DEPS,
       logger,
       spawn: spawner.spawn,
@@ -142,7 +142,7 @@ describe("createBackendChannel", () => {
   describe("over a real process", () => {
     let dir: string;
     let child: ChildHandle | null = null;
-    beforeEach(() => (dir = mkdtempSync(join(tmpdir(), "monize-channel-"))));
+    beforeEach(() => (dir = mkdtempSync(join(tmpdir(), "troskovnik-channel-"))));
     afterEach(async () => {
       await child?.stop();
       rmSync(dir, { recursive: true, force: true });

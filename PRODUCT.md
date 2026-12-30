@@ -8,7 +8,7 @@ Product facts that design work must preserve. The primary user, the positioning 
 
 web
 
-One responsive web app, also installable as a PWA. Monize for Windows and Monize for Mac are Electron shells around the same web app (`desktop/README.md`), not native interfaces.
+One responsive web app, also installable as a PWA. Troškovnik for Windows and Troškovnik for Mac are Electron shells around the same web app (`desktop/README.md`), not native interfaces.
 
 ## Users
 
@@ -16,15 +16,15 @@ One responsive web app, also installable as a PWA. Monize for Windows and Monize
 
 **Secondary:**
 
-- Self-hosters who run Monize on their own server with Docker or Kubernetes.
+- Self-hosters who run Troškovnik on their own server with Docker or Kubernetes.
 - Households: people who share accounts, or who give someone else access to theirs.
 - People with one PC or Mac and no server, who use the desktop download.
 
 ## Product Purpose
 
-Monize replaces Microsoft Money and Quicken. It exists because the maintainer used Money from 1995 and found no replacement that covered every account type, several currencies, a phone and self-hosting (`README.md`, "Why This Exists?").
+Troškovnik replaces Microsoft Money and Quicken. It exists because the maintainer used Money from 1995 and found no replacement that covered every account type, several currencies, a phone and self-hosting (`README.md`, "Why This Exists?").
 
-Success is a user who retires their old software: the full history is in Monize, the balances match the source, and daily entry and reconciling happen here.
+Success is a user who retires their old software: the full history is in Troškovnik, the balances match the source, and daily entry and reconciling happen here.
 
 ## Positioning
 
@@ -40,7 +40,7 @@ Supporting facts, in no confirmed order:
 
 - **Long sessions at a desktop:** entering transactions one after another, reconciling against a statement, importing files, working through reports.
 - **Short sessions on a phone:** adding a transaction, scanning a receipt, checking a balance or an upcoming bill.
-- **Surfaces:** the app (`frontend/`), the marketing site and the user guide (`website/`, the guide also opens inside the app), and a public demo at `demo.monize.net` that resets daily.
+- **Surfaces:** the app (`frontend/`), the marketing site and the user guide (`website/`, the guide also opens inside the app), and a public demo at `demo.troskovnik.local` that resets daily.
 - **Materials users bring:** bank and brokerage exports, Money, Quicken and KMyMoney files, receipts, statements and order-confirmation emails.
 - **Several people on one instance:** administrators, users, delegates with limited permissions, and joint accounts.
 
@@ -52,7 +52,7 @@ Supporting facts, in no confirmed order:
 - **Every user-facing string is translated,** so layouts must hold longer text. Numbers and dates follow the reader's own preference.
 - **Phone layouts are designed, not shrunk:** tables become cards, and a bottom tab bar replaces the header navigation.
 - **An unknown figure is shown as unknown.** A partial sum is never labelled a total, and the screen says what is missing and how to supply it (`docs/financial-calculation-contract.md`).
-- **The browser talks only to the Monize server.** The app loads no third-party fonts, scripts or images from the browser (`PRIVACY.md`).
+- **The browser talks only to the Troškovnik server.** The app loads no third-party fonts, scripts or images from the browser (`PRIVACY.md`).
 - **AI is optional.** The user or the administrator supplies the provider, and the user confirms changes the assistant proposes.
 
 **Terminology:** register, reconcile, payee, split, transfer, bills and deposits, institution, security, holding. "UI style" and "colour theme" are separate settings. "MS Money" names the UI style and a palette; "Microsoft Money" names the original software.
@@ -64,8 +64,8 @@ Supporting facts, in no confirmed order:
 
 ## Brand Commitments
 
-- **Name:** Monize.
-- **Logo:** `frontend/public/icons/monize-logo.svg`, with a transparent version beside it.
+- **Name:** Troškovnik.
+- **Logo:** `frontend/public/icons/troskovnik-logo.svg`, with a transparent version beside it.
 - **Voice in the app:** plain, short and literal. Labels name the field, buttons name the action, and errors start with "Failed to" (`docs/frontend/screens-and-dialogs.md`, "Wording"). No emojis.
 - **Voice on the marketing site:** more playful and opinionated ("Everything a finance nerd asked for"), but specific and factual.
 - **Candour about how it is made:** the README says openly that the project is written by AI and what that means for risk. Do not soften or hide this.
@@ -73,8 +73,8 @@ Supporting facts, in no confirmed order:
 ## Evidence on Hand
 
 - **Screenshots and recordings:** `docs/images/readme/` for the README, `website/docs/images/` for the guide.
-- **Live demo:** `demo.monize.net`, with sample data.
-- **Migration story:** the maintainer moved more than 30 years of their own Microsoft Money data into Monize and reports no errors or discrepancies (`README.md`). It is one person's account, not a benchmark.
+- **Live demo:** `demo.troskovnik.local`, with sample data.
+- **Migration story:** the maintainer moved more than 30 years of their own Microsoft Money data into Troškovnik and reports no errors or discrepancies (`README.md`). It is one person's account, not a benchmark.
 - **Release history:** `docs/release-notes/`.
 - **Counts** (reports, languages, widgets, AI tools) change with releases. Take them from the current source, never from this file or from older copy.
 

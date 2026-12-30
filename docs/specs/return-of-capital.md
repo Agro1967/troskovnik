@@ -1,7 +1,7 @@
 # Return of Capital
 
 Specification for the `RETURN_OF_CAPITAL` investment action (issue #1800):
-Microsoft Money's "Return of Capital" activity, which Monize did not offer. A
+Microsoft Money's "Return of Capital" activity, which Troškovnik did not offer. A
 fund or trust pays out cash that is not income but part of what the investor
 paid for the shares. Written per `docs/financial-calculation-contract.md`
 section 9.

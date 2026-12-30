@@ -33,7 +33,7 @@ Recharts merges the custom tick element's own props over its computed ones and p
 In the code: ZeroBalanceLabel / HorizontalAccountTick / VerticalAccountTick and zeroLabels in frontend/src/components/transactions/AccountBalancesBarChart.tsx; the horizontal custom tick is used only while hasZeroLabels, else the default tick object.
 Integration specs need a real PostgreSQL; set it up the way CI does, on a spare port so nothing local collides.
 
-In the code: docker run -d --name issue-N-pg -p 55432:5432 --tmpfs /var/lib/postgresql -e POSTGRES_DB=monize_test -e POSTGRES_USER=monize_test -e POSTGRES_PASSWORD=test_password mirror.gcr.io/library/postgres:18-alpine; then in backend/ with DATABASE_HOST=localhost DATABASE_PORT=55432 DATABASE_NAME=monize_test DATABASE_USER=monize_test DATABASE_PASSWORD=test_password JWT_SECRET=<any 32+ chars> NODE_ENV=test TZ=UTC: npm run test:integration -- test/integration/<spec>.integration.spec.ts (CI env is in .github/workflows/ci.yml, the backend-integration job).
+In the code: docker run -d --name issue-N-pg -p 55432:5432 --tmpfs /var/lib/postgresql -e POSTGRES_DB=troskovnik_test -e POSTGRES_USER=troskovnik_test -e POSTGRES_PASSWORD=test_password mirror.gcr.io/library/postgres:18-alpine; then in backend/ with DATABASE_HOST=localhost DATABASE_PORT=55432 DATABASE_NAME=troskovnik_test DATABASE_USER=troskovnik_test DATABASE_PASSWORD=test_password JWT_SECRET=<any 32+ chars> NODE_ENV=test TZ=UTC: npm run test:integration -- test/integration/<spec>.integration.spec.ts (CI env is in .github/workflows/ci.yml, the backend-integration job).
 
 ## Tried and ruled out
 Plotting zero at the axis floor: the log domain is 'auto', so any stand-in value either stretches the domain or draws a bar as tall as the smallest real balance.

@@ -1,14 +1,14 @@
 # Spec: fetching a bond series from its official source
 
-Status: approved by the owner on 2026-10-11 (WMP/monize#24), built with
-`polish-retail-bonds.md`. Design discussion kenlasko/monize#1650,
+Status: approved by the owner on 2026-10-11 (WMP/troskovnik#24), built with
+`polish-retail-bonds.md`. Design discussion Agro1967/troskovnik#1650,
 sections 5, 19, 21, 25, 35 and 37.
 
 ## 1. Goal
 
-A person who holds a series that Monize does not know yet (a new monthly
+A person who holds a series that Troškovnik does not know yet (a new monthly
 series, or an older one still held) gets it into the catalog by typing its
-code. Monize fetches the terms from the issuer's official source, checks them,
+code. Troškovnik fetches the terms from the issuer's official source, checks them,
 and stores them as an immutable terms version. The person supplies only the
 code, never a rate, a margin, a fee or a date, so a person cannot put wrong
 terms into the catalog that every user of the deployment shares.

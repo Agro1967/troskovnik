@@ -16,13 +16,13 @@ touches:
 ---
 
 ## Decided
-Ken (2026-12-21) put Monize's chart on GHCR as an OCI artifact for Artifact Hub, beside the images, instead of a gh-pages chart repo: the registry login and cosign were already set up. Ken then asked for the chart version to match the release. The release commit sets the chart version along with the package.json files. Image tags default to appVersion, so a published chart installs its own release's images.
+Ken (2026-12-21) put Troškovnik's chart on GHCR as an OCI artifact for Artifact Hub, beside the images, instead of a gh-pages chart repo: the registry login and cosign were already set up. Ken then asked for the chart version to match the release. The release commit sets the chart version along with the package.json files. Image tags default to appVersion, so a published chart installs its own release's images.
 
 ## Tried and ruled out
 Leaving the chart version in the repo at 1.0.0 and only overriding it at package time: the repo then named a version that was never published. `tag: latest` in values: a published chart would not pin its release.
 
 ## Watch out
-- Make the GHCR package `charts/monize` public after the first push, or Artifact Hub cannot index it. The Artifact Hub URL includes the chart name.
+- Make the GHCR package `charts/troskovnik` public after the first push, or Artifact Hub cannot index it. The Artifact Hub URL includes the chart name.
 - publish-chart checks out the commit before the version bump, so it still needs `--version`. Its explicit `if:` is required: the implicit success() would skip it after desktop-windows's skipped prepare-preview.
 - appVersion in the repo stays "latest", so a source-checkout install runs latest.
 

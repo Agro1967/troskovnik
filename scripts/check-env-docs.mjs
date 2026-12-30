@@ -54,9 +54,9 @@ const IGNORED = new Set([
   // stderr). Not deployment configuration: the harness is a measurement tool
   // nothing in the server imports, and documenting these in .env.example would
   // invite an operator to set them.
-  'MONIZE_PEAK_RSS_ARTIFACT',
-  'MONIZE_PEAK_RSS_DEBUG',
-  'MONIZE_PEAK_RSS_PASSWORD',
+  'TROSKOVNIK_PEAK_RSS_ARTIFACT',
+  'TROSKOVNIK_PEAK_RSS_DEBUG',
+  'TROSKOVNIK_PEAK_RSS_PASSWORD',
 ]);
 
 const REFERENCE_PATTERNS = [

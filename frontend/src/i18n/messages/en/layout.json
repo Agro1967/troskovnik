@@ -27,8 +27,8 @@
     "dismissAriaLabel": "Dismiss HTTPS warning"
   },
   "updateBanner": {
-    "availableWithVersion": "Monize v{version} is available",
-    "availableGeneric": "A new version of Monize is available",
+    "availableWithVersion": "Troškovnik v{version} is available",
+    "availableGeneric": "A new version of Troškovnik is available",
     "runningVersion": "(running v{version})",
     "releaseNotes": "Release notes",
     "dismiss": "Dismiss",
@@ -168,25 +168,25 @@
     "collapsedTitleWithContext": "{title} – {context}"
   },
   "bootSplash": {
-    "loading": "Loading Monize",
+    "loading": "Loading Troškovnik",
     "slowMessage": "This is taking longer than expected. Check your connection.",
     "reload": "Reload the app"
   },
   "offlineFallback": {
     "title": "Unable to connect",
-    "message": "Monize could not reach the server. Check your connection and try again.",
+    "message": "Troškovnik could not reach the server. Check your connection and try again.",
     "retry": "Try again"
   },
   "pushBanner": {
     "enableTitle": "Turn on notifications?",
-    "enableBody": "Monize can remind you about bills and budget limits on this device, even when the app is closed. Your browser will ask you to allow it.",
+    "enableBody": "Troškovnik can remind you about bills and budget limits on this device, even when the app is closed. Your browser will ask you to allow it.",
     "enableButton": "Turn on",
     "enabling": "Turning on…",
-    "installIosTitle": "Add Monize to your Home Screen first.",
-    "installIosBody": "On iPhone and iPad, notifications only work from the installed app. Tap Share, then Add to Home Screen, and open Monize from there.",
-    "blockedTitle": "Notifications are blocked for Monize.",
-    "blockedBody": "Allow them in your browser's site settings for this page. Monize cannot ask again on its own.",
-    "blockedIosBody": "Open iOS Settings, then Notifications, then Monize, and allow them there. If Monize is not listed, remove it from the Home Screen and add it again.",
+    "installIosTitle": "Add Troškovnik to your Home Screen first.",
+    "installIosBody": "On iPhone and iPad, notifications only work from the installed app. Tap Share, then Add to Home Screen, and open Troškovnik from there.",
+    "blockedTitle": "Notifications are blocked for Troškovnik.",
+    "blockedBody": "Allow them in your browser's site settings for this page. Troškovnik cannot ask again on its own.",
+    "blockedIosBody": "Open iOS Settings, then Notifications, then Troškovnik, and allow them there. If Troškovnik is not listed, remove it from the Home Screen and add it again.",
     "dismiss": "Not now"
   }
 }

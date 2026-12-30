@@ -40,7 +40,7 @@ describe('ReferenceNumberInput', () => {
     fireEvent.focus(trigger);
 
     const link = screen.getByRole('link', { name: 'Learn more' });
-    expect(link).toHaveAttribute('href', 'https://www.monize.net/docs/email-receipts');
+    expect(link).toHaveAttribute('href', 'https://www.troskovnik.local/docs/email-receipts');
     fireEvent.click(link);
     expect(useHelpStore.getState().history).toEqual([{ page: 'email-receipts' }]);
   });

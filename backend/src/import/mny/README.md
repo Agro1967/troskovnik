@@ -15,7 +15,7 @@ all import; what remains is Phase 4 hardening (see the design's task list).
 
 ## Coded values
 
-`model/mny-model.ts` holds every Money code and its Monize equivalent -- account types, cleared
+`model/mny-model.ts` holds every Money code and its Troškovnik equivalent -- account types, cleared
 status and the `grftt` flag bits, investment actions, category classification, recurrence
 frequencies. Each constant is labelled **confirmed** (asserted against the fixtures in
 `mny-model.spec.ts`) or **unconfirmed** (carried from the format reference). An unconfirmed code
@@ -141,7 +141,7 @@ not the cause -- see `helm/README.md` for the sizing table.
 
 ### A trade is stored in the security's currency
 
-`TRN.amt` is in the account's currency, but Monize reads an investment row's `price` and `total_amount`
+`TRN.amt` is in the account's currency, but Troškovnik reads an investment row's `price` and `total_amount`
 as the security's currency and `exchange_rate` as security -> cash account. For a security quoted in
 another currency than its account, `mapInvestments` converts at import. The rate Money recorded on the
 trade itself comes first (`TRN.dRateToBase` through `recordedRate`, usable when the security is
@@ -150,7 +150,7 @@ quoted in the file's base currency), which gives the price, commission and total
 trades (`accountFxLookups`) and the `resolveExchangeRates` rows, through `resolveFxRate` (rate 1 only
 for equal codes). At any of these rates the price Money stored is converted as it is, and worked out
 from the total only when there is none. The cash leg stays in the account's currency. Where the file
-has no rate near the trade date, `MnyMarketRateService` looks one up -- Monize's stored history through `resolveStoredRate`, then one provider window per pair
+has no rate near the trade date, `MnyMarketRateService` looks one up -- Troškovnik's stored history through `resolveStoredRate`, then one provider window per pair
 through `fillRateWindow`, persisted -- and the file is parsed again with it; each trade converted that
 way carries a `crossCurrencyTradeMarketRate` warning. The parser itself never touches the database: it
 reports what it could not convert as `investments.rateGaps`. Both the preview and the job parse through
@@ -163,11 +163,11 @@ row takes the far row's own amount across currencies, and `transferAmountMismatc
 synthesized row with Money's far row, which the expected-balance check (a sum of the mapped rows)
 cannot do.
 
-### A row Money does not store may still be one Monize has to write
+### A row Money does not store may still be one Troškovnik has to write
 
-Money's model and Monize's are not the same shape, and the gaps are silent. A transfer from a
+Money's model and Troškovnik's are not the same shape, and the gaps are silent. A transfer from a
 bank account into an investment account is one Money row on each side, and the investment side is
-*both* the arriving cash and the trade. Monize splits those: originally the trade's cash leg always
+*both* the arriving cash and the trade. Troškovnik splits those: originally the trade's cash leg always
 came out of the brokerage's cash sleeve, so something had to pay into it, and Money has no row for
 that -- `buildCashCounterparts` synthesizes one.
 
@@ -182,13 +182,13 @@ trade this import writes, or is one that moves no cash. The rule the section sta
 for those.)
 
 So when a mapper is about to warn that it cannot represent something, check first whether the
-right answer is to *create* the row Monize needs rather than to report the mismatch. A warning
+right answer is to *create* the row Troškovnik needs rather than to report the mismatch. A warning
 about 3,255 rows the user cannot act on is a sign the mapping is wrong, not that the file is.
 
-### A row Monize writes itself has to say why it exists
+### A row Troškovnik writes itself has to say why it exists
 
-Because Monize writes the trade's cash leg rather than importing Money's, the columns on that row
-are Monize's to fill -- and `payee` was left empty. Money records no payee on a trade, so every
+Because Troškovnik writes the trade's cash leg rather than importing Money's, the columns on that row
+are Troškovnik's to fill -- and `payee` was left empty. Money records no payee on a trade, so every
 imported cash leg rendered as a bare `-` in the register: the one column that could say why the
 money moved, on rows that exist only to say a trade settled (issue #1204).
 
@@ -202,11 +202,11 @@ The general rule: when the importer synthesizes a row Money has no copy of, ask 
 would have held had a person entered it. An empty column on a row nobody wrote reads as missing
 data rather than as a row that never had any.
 
-### And the same gap read the other way: a row Money *does* store may be one Monize writes anyway
+### And the same gap read the other way: a row Money *does* store may be one Troškovnik writes anyway
 
 The mirror of the rule above, and the way it goes wrong. When a trade is funded from the
 brokerage's **own** cash companion, Money already has the cash-side row -- an ordinary `TRN` in
-the companion account, paired to the trade through `TRN_XFER`. Monize writes that row itself, from
+the companion account, paired to the trade through `TRN_XFER`. Troškovnik writes that row itself, from
 the investment transaction's `cashAmount`, so importing Money's copy as well is one payment
 recorded twice.
 
@@ -230,7 +230,7 @@ else falling through to the synthesized counterpart. That left two shapes wrong 
 the sleeve one had been, and for the same reason -- a `TRN_XFER` pairing whose far side is a trade
 is never an ordinary transfer, wherever the near side lives:
 
-| Money's near side | Monize's model | Issue |
+| Money's near side | Troškovnik's model | Issue |
 |---|---|---|
 | A row in the trade's own cash sleeve | Drop it; `writeInvestments` writes the leg from `cashAmount` | #1175 |
 | A top-level row in another account | That row **is** the cash leg; the trade names it as its `funding_account_id` | #1212 |
@@ -313,7 +313,7 @@ together, per account.
   0 is a purchase and 1 a sale, so read through the Money Plus table every sale
   imported as a purchase (issue #2975). The code space is picked per file
   (`actionCodesOf`: MSISAM without `BILL`), and every one of Money's activities
-  maps to a Monize action of its own (`model/mny-money2000.ts`,
+  maps to a Troškovnik action of its own (`model/mny-money2000.ts`,
   `docs/specs/money-investment-activities.md`). Two shapes are easy to get
   wrong: an other expense is one charge line of its whole amount, never an
   income category, which only Income categories may fill; and a short moved
@@ -379,7 +379,7 @@ together, per account.
   in the same account, same units, at the strike plus or minus the close's price, neither row
   paired with cash. `map/option-exercise-pairs.ts` rebuilds the pair as `EXERCISE` /
   `ASSIGNMENT` and its stock leg at the strike, and names each one in an `optionExerciseRebuilt`
-  warning with Money's figure and Monize's, because Money adds a written put's premium to the
+  warning with Money's figure and Troškovnik's, because Money adds a written put's premium to the
   stock's cost. The localized memo is never read; a pair that does not match stays as written.
 - **Money Plus's employee "Exercise & Sell" (`act` 19) is one row for three.** It sits on the
   grant with its cash, the spread, paired to the grant account's cash, and no trade of the

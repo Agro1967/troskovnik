@@ -1,19 +1,19 @@
 # Getting Started
 
-This guide walks you through setting up Monize and getting your financial data organized.
+This guide walks you through setting up Troškovnik and getting your financial data organized.
 
 ---
 
 ## Prerequisites
 
-Before installing Monize, ensure you have:
+Before installing Troškovnik, ensure you have:
 
 - **Docker** and **Docker Compose** installed on your server
 - A minimum of 1 GB RAM available
 - A modern web browser (Chrome, Firefox, Safari, or Edge)
 
 > [!TIP]
-> **Just want Monize on one PC or Mac?** [Monize for Windows](windows.md) and [Monize for macOS](macos.md) are a single download with everything included: no Docker, no server and no setup. They cannot be reached from the internet, so read what they cannot do first ([Windows](windows.md#what-the-windows-app-cannot-do), [macOS](macos.md#what-the-mac-app-cannot-do)).
+> **Just want Troškovnik on one PC or Mac?** [Troškovnik for Windows](windows.md) and [Troškovnik for macOS](macos.md) are a single download with everything included: no Docker, no server and no setup. They cannot be reached from the internet, so read what they cannot do first ([Windows](windows.md#what-the-windows-app-cannot-do), [macOS](macos.md#what-the-mac-app-cannot-do)).
 
 ---
 
@@ -24,8 +24,8 @@ Before installing Monize, ensure you have:
 1. Clone the repository (or download `docker-compose.prod.yml` and `.env.example` from it):
 
 ```bash
-git clone https://github.com/kenlasko/monize.git
-cd monize
+git clone https://github.com/kenlasko/troskovnik.git
+cd troskovnik
 ```
 
 2. Create your `.env` file by copying the bundled example:
@@ -34,7 +34,7 @@ cd monize
 cp .env.example .env
 ```
 
-The repository ships a `.env.example` that documents **every** setting Monize
+The repository ships a `.env.example` that documents **every** setting Troškovnik
 supports, grouped into sections and with the defaults and explanatory comments
 inline. Anything you do not need can be left commented out -- you do not have to
 hunt for settings elsewhere. The sections are:
@@ -67,8 +67,8 @@ JWT_SECRET=your-secret-key-minimum-32-characters-long
 ENCRYPTION_KEY=your-encryption-key-minimum-32-characters
 
 # Database (the example file's values)
-POSTGRES_DB=monize
-POSTGRES_USER=monize_user
+POSTGRES_DB=troskovnik
+POSTGRES_USER=troskovnik_user
 POSTGRES_PASSWORD=your-database-password
 ```
 
@@ -81,7 +81,7 @@ POSTGRES_PASSWORD=your-database-password
 
 > [!CAUTION]
 > **Set `ENCRYPTION_KEY`, keep it safe, and never change it.** It encrypts what
-> Monize stores in the database: AI provider API keys, emergency-access
+> Troškovnik stores in the database: AI provider API keys, emergency-access
 > credentials, the key your automatic backups are encrypted with, and the
 > browser-push and OIDC signing keys. Changing or losing it later does not
 > re-encrypt anything -- it makes what is already stored unreadable, and
@@ -98,25 +98,25 @@ POSTGRES_PASSWORD=your-database-password
 Likewise, changing `JWT_SECRET` later signs everyone out, stops authenticator
 (two-factor) codes from working and forgets trusted devices.
 
-If you open Monize over plain HTTP, as in the `http://localhost:3001` address
+If you open Troškovnik over plain HTTP, as in the `http://localhost:3001` address
 used below, also set:
 
 ```bash
-# Required when Monize is reached over http:// rather than https://
+# Required when Troškovnik is reached over http:// rather than https://
 DISABLE_HTTPS_HEADERS=true
 ```
 
 > [!IMPORTANT]
 > `DISABLE_HTTPS_HEADERS` defaults to `false` in `docker-compose.prod.yml`, so
-> Monize sends security headers and `Secure` cookies that only work over HTTPS.
+> Troškovnik sends security headers and `Secure` cookies that only work over HTTPS.
 > Over plain HTTP that shows an **HTTPS Required** banner, and when you reach
-> Monize by anything other than `localhost` the browser will not keep the
+> Troškovnik by anything other than `localhost` the browser will not keep the
 > sign-in cookies, so you cannot sign in. Setting it to `true` drops the
 > HTTPS-only headers (HSTS and COOP) and the `Secure` cookie flag
 > ([Plain HTTP Deployments](settings-and-security.md#plain-http-deployments)).
-> Remove it again once Monize is served over HTTPS.
+> Remove it again once Troškovnik is served over HTTPS.
 >
-> Putting Monize behind a reverse proxy that serves HTTPS, such as
+> Putting Troškovnik behind a reverse proxy that serves HTTPS, such as
 > [Traefik](https://traefik.io/traefik/), is the recommended way to run it, but
 > setting one up is outside the scope of this documentation.
 
@@ -129,7 +129,7 @@ docker compose -f docker-compose.prod.yml up -d
 The `-f` is required: the repository has no default Compose file. To build the
 images from source instead (for development), use `docker-compose.dev.yml`.
 
-4. Open Monize at `http://localhost:3001` (the `FRONTEND_PORT` and
+4. Open Troškovnik at `http://localhost:3001` (the `FRONTEND_PORT` and
    `PUBLIC_APP_URL` settings in `.env`). If you reach it through a reverse proxy
    or another host name, set `PUBLIC_APP_URL` to that address. Over `http://`,
    `DISABLE_HTTPS_HEADERS=true` must be set (step 2).
@@ -140,18 +140,18 @@ Helm charts are provided in the `helm/` directory for Kubernetes deployments. Re
 
 ### On Windows (Installer)
 
-Download `Monize-Setup-<version>.exe` from the [latest release](https://github.com/kenlasko/monize/releases/latest) and run it. Everything Monize needs is inside, including its database, and it installs for your Windows account without administrator rights. [Monize for Windows](windows.md) covers installing, updates, backups and the features a single-PC installation cannot offer.
+Download `Troškovnik-Setup-<version>.exe` from the [latest release](https://github.com/kenlasko/troskovnik/releases/latest) and run it. Everything Troškovnik needs is inside, including its database, and it installs for your Windows account without administrator rights. [Troškovnik for Windows](windows.md) covers installing, updates, backups and the features a single-PC installation cannot offer.
 
 ### On a Mac (Application)
 
-Download `Monize-<version>-arm64.dmg` from the [latest release](https://github.com/kenlasko/monize/releases/latest), open it and drag Monize onto Applications. It needs an M1 chip or later and macOS 13 or later. Everything Monize needs is inside, including its database. macOS refuses the first start until you allow it: [Monize for macOS](macos.md) shows how, and covers updates, backups and the features a single-Mac installation cannot offer.
+Download `Troškovnik-<version>-arm64.dmg` from the [latest release](https://github.com/kenlasko/troskovnik/releases/latest), open it and drag Troškovnik onto Applications. It needs an M1 chip or later and macOS 13 or later. Everything Troškovnik needs is inside, including its database. macOS refuses the first start until you allow it: [Troškovnik for macOS](macos.md) shows how, and covers updates, backups and the features a single-Mac installation cannot offer.
 
 ---
 
 ## Updating Docker Images
 
-Monize publishes prebuilt images to the GitHub Container Registry
-(`ghcr.io/kenlasko/monize-backend` and `ghcr.io/kenlasko/monize-frontend`). To
+Troškovnik publishes prebuilt images to the GitHub Container Registry
+(`ghcr.io/kenlasko/troskovnik-backend` and `ghcr.io/kenlasko/troskovnik-frontend`). To
 update, pull the new images and recreate the containers:
 
 ```bash
@@ -159,7 +159,7 @@ docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 ```
 
-Use whichever compose file you started Monize with. `up -d` only recreates the
+Use whichever compose file you started Troškovnik with. `up -d` only recreates the
 services whose image changed, and your data stays in the `postgres` volume.
 
 - **Database migrations run automatically.** The backend applies any pending
@@ -176,7 +176,7 @@ services whose image changed, and your data stays in the `postgres` volume.
 
 ### Registration
 
-When you first open Monize, you see the sign-in page.
+When you first open Troškovnik, you see the sign-in page.
 
 ![Sign-in page](images/login-page.png)
 
@@ -246,7 +246,7 @@ If you already have your history in another program or in your bank's downloads,
 
 ## Navigating the Application
 
-The bar at the top of every page gives access to all major features. Click the Monize logo to return to the dashboard.
+The bar at the top of every page gives access to all major features. Click the Troškovnik logo to return to the dashboard.
 
 ![The navigation bar](images/navigation-bar.png)
 
@@ -312,13 +312,13 @@ The panel's header has these controls:
 | Control | What it does |
 |---------|--------------|
 | **Back** and **Forward** | Step through the guide pages you have opened in the panel, like a browser |
-| **Open on monize.net** | Opens the same page and section on the website, in a new tab |
-| **Pin** | Keeps the panel open while you move to other pages of Monize, so you can follow a guide while you work. An unpinned panel closes when you go to another page |
+| **Open on troskovnik.net** | Opens the same page and section on the website, in a new tab |
+| **Pin** | Keeps the panel open while you move to other pages of Troškovnik, so you can follow a guide while you work. An unpinned panel closes when you go to another page |
 | **Search** | Opens the search dialog described below |
 | **Expand** | Fills the window for easier reading; the same button shrinks it back |
 | **Close** | Closes the panel. **Esc** does the same, or shrinks an expanded panel first |
 
-Under the header, **On this page** lists the sections of the guide page you are reading, and links to other pages in the guide open inside the panel. The panel shares its edge of the window with the AI assistant, so opening one closes the other. On a desktop, drag the panel's left edge to make it wider or narrower (or focus the edge and use the **Left** and **Right** arrow keys, **Home** and **End**); Monize remembers the width in this browser. The footer names the version of the guide bundled with this instance, and points you to monize.net for the latest.
+Under the header, **On this page** lists the sections of the guide page you are reading, and links to other pages in the guide open inside the panel. The panel shares its edge of the window with the AI assistant, so opening one closes the other. On a desktop, drag the panel's left edge to make it wider or narrower (or focus the edge and use the **Left** and **Right** arrow keys, **Home** and **End**); Troškovnik remembers the width in this browser. The footer names the version of the guide bundled with this instance, and points you to troskovnik.net for the latest.
 
 A page with a matching guided tour shows **Show me** under the panel's header, which closes the panel and starts it; a tour that walks through a page ends with **Read the full guide**, opening that page here.
 
@@ -345,100 +345,100 @@ Type a bare **?** anywhere you are not already typing into a field to search onl
 
 A few things to know:
 
-- **The guide comes with your Monize.** The panel shows the guide for the version you are running, screenshots included, so it works without an internet connection. Each screenshot matches the light or dark theme Monize is in, and switches when you change the theme. Under each one, **View screenshot on monize.net** opens the same picture on this website.
-- **Ctrl-click, Cmd-click or middle-click the ? icon** to open the page on monize.net in a new tab instead of in the panel. If the guide cannot be loaded, the icon does that for a plain click too.
-- **The guide is in English**, whatever language Monize is set to. In another language the panel says so at the top; the buttons and labels around it are translated.
+- **The guide comes with your Troškovnik.** The panel shows the guide for the version you are running, screenshots included, so it works without an internet connection. Each screenshot matches the light or dark theme Troškovnik is in, and switches when you change the theme. Under each one, **View screenshot on troskovnik.net** opens the same picture on this website.
+- **Ctrl-click, Cmd-click or middle-click the ? icon** to open the page on troskovnik.net in a new tab instead of in the panel. If the guide cannot be loaded, the icon does that for a plain click too.
+- **The guide is in English**, whatever language Troškovnik is set to. In another language the panel says so at the top; the buttons and labels around it are translated.
 - **Settings > Help & Support** has a **Documentation** entry that opens the panel at the start of the guide.
 
 ---
 
 ## Installing as a Progressive Web App
 
-Monize is a **Progressive Web App (PWA)**, which means it can be installed directly from your browser and launched like a native application -- no app store required.
+Troškovnik is a **Progressive Web App (PWA)**, which means it can be installed directly from your browser and launched like a native application -- no app store required.
 
 ### What You Get
 
-- **Standalone window** -- Monize opens in its own window without browser tabs, address bar, or other browser chrome, giving it a native app feel
-- **Home screen / app launcher icon** -- Launch Monize with a single tap or click, just like any other installed app
+- **Standalone window** -- Troškovnik opens in its own window without browser tabs, address bar, or other browser chrome, giving it a native app feel
+- **Home screen / app launcher icon** -- Launch Troškovnik with a single tap or click, just like any other installed app
 - **Faster startup** -- Static assets (JavaScript, stylesheets, fonts, images) are cached locally by the service worker, so the app shell loads quickly on subsequent visits
 - **Works on any modern device** -- Desktop (Windows, macOS, Linux) and mobile (Android, iOS / iPadOS)
 
-> **Note:** The PWA caches the app itself, but your financial data still requires a network connection to your Monize server. The PWA does not provide fully offline access to transactions, accounts, or reports.
+> **Note:** The PWA caches the app itself, but your financial data still requires a network connection to your Troškovnik server. The PWA does not provide fully offline access to transactions, accounts, or reports.
 
 ### Before You Install
 
 > [!NOTE]
-> **Monize for Windows and macOS:** the app already has its own window. To install Monize as a browser app on the same computer, choose **Open in browser** in the menu of the Monize icon and install it from there; `http://127.0.0.1` counts as local, so the browser offers it. Phones and other devices need to be let in first ([Windows](windows.md#using-monize-on-other-devices), [macOS](macos.md#using-monize-on-other-devices)).
+> **Troškovnik for Windows and macOS:** the app already has its own window. To install Troškovnik as a browser app on the same computer, choose **Open in browser** in the menu of the Troškovnik icon and install it from there; `http://127.0.0.1` counts as local, so the browser offers it. Phones and other devices need to be let in first ([Windows](windows.md#using-troskovnik-on-other-devices), [macOS](macos.md#using-troskovnik-on-other-devices)).
 
-- Monize must be accessed over **HTTPS** (or over `http://localhost` for local development). Browsers will not offer installation on plain HTTP URLs.
+- Troškovnik must be accessed over **HTTPS** (or over `http://localhost` for local development). Browsers will not offer installation on plain HTTP URLs.
 - Use a modern browser that supports PWAs (Chrome, Edge, Safari, Firefox, Brave, Opera, or Samsung Internet).
 
 ### Installing on Desktop (Chrome, Edge, Brave)
 
-1. Open Monize in your browser and sign in
+1. Open Troškovnik in your browser and sign in
 2. Look for the **install icon** in the address bar (a small monitor or computer icon, often on the right-hand side)
 3. Click the icon, then click **Install**
-4. Monize will open in its own window and an icon will be added to your applications list, Start menu, or Dock
+4. Troškovnik will open in its own window and an icon will be added to your applications list, Start menu, or Dock
 
-Alternatively, open the browser menu (three dots) and choose **Install Monize...** or **Apps > Install this site as an app**.
+Alternatively, open the browser menu (three dots) and choose **Install Troškovnik...** or **Apps > Install this site as an app**.
 
 ### Installing on Android (Chrome, Edge, Samsung Internet)
 
-1. Open Monize in your mobile browser and sign in
+1. Open Troškovnik in your mobile browser and sign in
 2. Tap the **menu button** (three dots in the top-right corner)
 3. Tap **Install app** or **Add to Home screen**
 4. Confirm by tapping **Install**
-5. The Monize icon will appear on your home screen and app drawer
+5. The Troškovnik icon will appear on your home screen and app drawer
 
 ### Installing on iPhone or iPad (Safari)
 
-Safari does not show an automatic install prompt, so you need to add Monize from the Share menu:
+Safari does not show an automatic install prompt, so you need to add Troškovnik from the Share menu:
 
-1. Open Monize in **Safari** (other iOS browsers do not support PWA installation)
+1. Open Troškovnik in **Safari** (other iOS browsers do not support PWA installation)
 2. Tap the **Share** button (the square with an upward arrow) at the bottom of the screen
 3. Scroll down and tap **Add to Home Screen**
 4. Edit the name if desired, then tap **Add**
-5. The Monize icon will appear on your home screen
+5. The Troškovnik icon will appear on your home screen
 
 ### Installing on Firefox for Android
 
-1. Open Monize in Firefox and sign in
+1. Open Troškovnik in Firefox and sign in
 2. Tap the **menu button** (three dots)
 3. Tap **Install** or **Add to Home screen**
 4. Confirm the installation
 
-### Sharing Files into Monize
+### Sharing Files into Troškovnik
 
-Once installed, Monize appears in the operating system's share sheet on Android and in desktop Chromium browsers (Safari on iPhone and iPad does not support this). Share a receipt or a bank download to Monize and a **Shared with Monize** screen lists every file it received, with the reason beside any it cannot use, and offers what to do with them:
+Once installed, Troškovnik appears in the operating system's share sheet on Android and in desktop Chromium browsers (Safari on iPhone and iPad does not support this). Share a receipt or a bank download to Troškovnik and a **Shared with Troškovnik** screen lists every file it received, with the reason beside any it cannot use, and offers what to do with them:
 
 - **Attach to a new transaction** -- for images and PDFs
 - **Import as a statement** -- for CSV, OFX, QFX and QIF files; this opens the import wizard with the files already loaded (see [Importing Transactions](importing-transactions.md#sharing-files-from-another-app))
 - **Send to AI Assistant** -- when an AI provider is set up
 - **Discard**
 
-Nothing is saved until you choose. Shared files wait on the device for an hour, and Monize must have been opened on the device at least once before the share sheet can hand it files.
+Nothing is saved until you choose. Shared files wait on the device for an hour, and Troškovnik must have been opened on the device at least once before the share sheet can hand it files.
 
 ### Uninstalling
 
 To remove the installed PWA:
 
-- **Desktop** -- Open the installed Monize window, click the three-dot menu inside it, and choose **Uninstall Monize...**. On Windows and macOS you can also uninstall from the operating system's usual apps list.
-- **Android** -- Long-press the Monize icon and tap **Uninstall** (or drag it to the uninstall zone)
-- **iOS / iPadOS** -- Long-press the Monize icon on the home screen and tap **Remove App > Delete App**
+- **Desktop** -- Open the installed Troškovnik window, click the three-dot menu inside it, and choose **Uninstall Troškovnik...**. On Windows and macOS you can also uninstall from the operating system's usual apps list.
+- **Android** -- Long-press the Troškovnik icon and tap **Uninstall** (or drag it to the uninstall zone)
+- **iOS / iPadOS** -- Long-press the Troškovnik icon on the home screen and tap **Remove App > Delete App**
 
 ### Troubleshooting
 
-- **I don't see an install option.** Confirm you are accessing Monize over HTTPS, that you are using a supported browser, and that the site is fully loaded. Some browsers require a short interaction with the page before offering installation.
+- **I don't see an install option.** Confirm you are accessing Troškovnik over HTTPS, that you are using a supported browser, and that the site is fully loaded. Some browsers require a short interaction with the page before offering installation.
 - **The app shows stale content after an update.** Close and reopen the installed window to let the service worker pick up the new version. On desktop you can also right-click the app icon and reload.
-- **I want to reinstall after uninstalling.** Clear the site's cache and service worker data in your browser, then revisit Monize to see the install prompt again.
+- **I want to reinstall after uninstalling.** Clear the site's cache and service worker data in your browser, then revisit Troškovnik to see the install prompt again.
 
 ---
 
 ## Next Steps
 
-Once you have Monize installed and your first account created, here are recommended next steps:
+Once you have Troškovnik installed and your first account created, here are recommended next steps:
 
-1. **Migrating from Microsoft Money?** Follow the detailed [Importing from Microsoft Money](importing-from-microsoft-money.md) guide -- Monize reads your `.mny` file directly
+1. **Migrating from Microsoft Money?** Follow the detailed [Importing from Microsoft Money](importing-from-microsoft-money.md) guide -- Troškovnik reads your `.mny` file directly
 2. **Migrating from Quicken?** Follow the detailed [Importing from Quicken](importing-from-quicken.md) guide
 3. **Set up your categories** -- Customize the default categories in [Categories and Payees](categories-and-payees.md)
 4. **Add your accounts** -- Create all your financial accounts in [Accounts](accounts.md)

@@ -18,7 +18,7 @@ import { posix, win32 } from "path";
  */
 
 export const WINDOWS_ICON = ["shell", "icon.ico"] as const;
-export const MENU_BAR_ICON = ["shell", "monizeTemplate.png"] as const;
+export const MENU_BAR_ICON = ["shell", "troskovnikTemplate.png"] as const;
 const PNG_ICON = ["frontend", "public", "icons", "icon-192x192.png"] as const;
 const TRAY_PNG_SIZE = 16;
 

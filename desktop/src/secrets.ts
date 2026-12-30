@@ -19,13 +19,13 @@ import { randomBytes } from "crypto";
  * the login keychain on macOS), injected as
  * `SafeStorageLike` so this module runs under plain Node. Without OS
  * encryption, and whenever a stored secret is `plain`, it proceeds only when
- * `MONIZE_INSECURE_SECRETS=1` (development and the CI smoke run).
+ * `TROSKOVNIK_INSECURE_SECRETS=1` (development and the CI smoke run).
  *
  * No message raised here contains a secret value or any part of it.
  */
 
 export const SECRET_BYTES = 48;
-export const INSECURE_SECRETS_ENV = "MONIZE_INSECURE_SECRETS";
+export const INSECURE_SECRETS_ENV = "TROSKOVNIK_INSECURE_SECRETS";
 
 /** Shortest value accepted back from storage: the backend's own floor. */
 export const MIN_SECRET_LENGTH = 32;
@@ -39,7 +39,7 @@ export interface SafeStorageLike {
 
 export interface SecretPolicy {
   readonly safeStorage: SafeStorageLike;
-  /** True only when `MONIZE_INSECURE_SECRETS=1`. */
+  /** True only when `TROSKOVNIK_INSECURE_SECRETS=1`. */
   readonly allowInsecure: boolean;
 }
 
@@ -185,8 +185,8 @@ export function unwrapSecret(
       name,
       `The stored ${name} could not be decrypted. It was encrypted for a ` +
         "different account or computer, or the file is damaged. On a Mac, it " +
-        "can also mean that Monize was not allowed to use its item in the " +
-        "keychain: start Monize again and choose Always Allow.",
+        "can also mean that Troškovnik was not allowed to use its item in the " +
+        "keychain: start Troškovnik again and choose Always Allow.",
     );
   }
   return assertUsable(secret, name);

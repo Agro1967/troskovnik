@@ -8,141 +8,141 @@ import { systemWords } from "./system-words";
 /**
  * Every sentence the shell shows a person, in one place and keyed by id.
  *
- * English only: the shell has no translation framework yet, which is a gap
- * against the repository's every-string-is-translated rule. Keeping the text
- * here, and out of the glue that shows it, is what lets a later translation
- * change one module.
+ * Serbian (Latin, ekavica) only: the shell has no translation framework yet.
+ * Keeping the text here, and out of the glue that shows it, is what lets a
+ * later translation change one module.
  */
 
-export const APP_NAME = "Monize";
+export const APP_NAME = "Troškovnik";
 
 /**
  * What the splash says while the supervisor is in each status. A `Record` over
  * the closed list, so a new status fails the typecheck until it has text.
  */
 export const STATUS_TEXT: Readonly<Record<SupervisorStatus, string>> = {
-  idle: "Getting ready...",
-  postgres: "Starting the database...",
-  "db-init": "Preparing the database...",
-  "db-migrate": "Updating the database...",
-  backend: "Starting the server...",
-  frontend: "Starting the web application...",
-  ready: "Ready.",
-  "restarting-backend": "The server stopped unexpectedly. Restarting it...",
+  idle: "Priprema...",
+  postgres: "Pokreće se baza podataka...",
+  "db-init": "Priprema se baza podataka...",
+  "db-migrate": "Ažurira se baza podataka...",
+  backend: "Pokreće se server...",
+  frontend: "Pokreće se veb aplikacija...",
+  ready: "Spremno.",
+  "restarting-backend": "Server se neočekivano zaustavio. Ponovo se pokreće...",
   "restarting-frontend":
-    "The web application stopped unexpectedly. Restarting it...",
-  fatal: "Monize stopped working.",
-  failed: "Monize could not start.",
-  stopping: "Shutting down...",
-  stopped: "Stopped.",
+    "Veb aplikacija se neočekivano zaustavila. Ponovo se pokreće...",
+  fatal: "Troškovnik je prestao da radi.",
+  failed: "Troškovnik nije mogao da se pokrene.",
+  stopping: "Gasi se...",
+  stopped: "Zaustavljeno.",
 };
 
 export function textFor(platform: NodeJS.Platform) {
   const { system, account, computer, trayIcon, trayMenu } =
     systemWords(platform);
   return {
-    splashPreparing: "Opening the data folder...",
+    splashPreparing: "Otvara se fascikla sa podacima...",
     slowStart:
-      "This can take a few minutes the first time Monize starts after it is " +
-      "installed or updated. Please wait.",
-    bootFailedTitle: "Monize could not start",
-    bootFailedAt: "This step failed:",
-    startupErrorTitle: "Monize could not start",
-    startupErrorUnknown: "An unexpected error stopped Monize from starting:",
-    retry: "Retry",
-    quit: "Quit",
-    showLogs: "Show logs",
-    close: "Close",
-    copy: "Copy",
-    cancel: "Cancel",
+      "Ovo može potrajati nekoliko minuta kad se Troškovnik prvi put pokrene " +
+      "posle instalacije ili ažuriranja. Sačekajte.",
+    bootFailedTitle: "Troškovnik nije mogao da se pokrene",
+    bootFailedAt: "Ovaj korak nije uspeo:",
+    startupErrorTitle: "Troškovnik nije mogao da se pokrene",
+    startupErrorUnknown:
+      "Neočekivana greška sprečila je pokretanje Troškovnika:",
+    retry: "Pokušaj ponovo",
+    quit: "Zatvori program",
+    showLogs: "Prikaži zapise",
+    close: "Zatvori",
+    copy: "Kopiraj",
+    cancel: "Otkaži",
 
-    fatalTitle: "Monize stopped working",
+    fatalTitle: "Troškovnik je prestao da radi",
     fatalMessage:
-      "A part of Monize stopped and could not be restarted. Your data is safe; " +
-      "quit Monize and open it again. The logs say what happened.",
+      "Jedan deo Troškovnika se zaustavio i nije mogao ponovo da se pokrene. Vaši podaci su bezbedni; " +
+      "zatvorite Troškovnik i otvorite ga ponovo. Zapisi pokazuju šta se desilo.",
     fatalChild: {
-      backend: "The server stopped:",
-      frontend: "The web application stopped:",
+      backend: "Server se zaustavio:",
+      frontend: "Veb aplikacija se zaustavila:",
     },
 
-    addressChangedTitle: "Monize has a new address",
+    addressChangedTitle: "Troškovnik ima novu adresu",
     addressChangedMessage:
-      "The port Monize used before is taken by another program, so Monize " +
-      "moved to a new address:",
+      "Port koji je Troškovnik ranije koristio zauzet je drugim programom, pa se " +
+      "Troškovnik preselio na novu adresu:",
     addressChangedDetail:
-      "Bookmarks, a browser where Monize is installed as an app, sign-in " +
-      "providers registered for the old address and AI assistants connected " +
-      "over MCP need the new address. Monize keeps this address from now on.",
+      "Obeleživači, pregledač u kome je Troškovnik instaliran kao aplikacija, " +
+      "provajderi prijave registrovani za staru adresu i AI asistenti povezani " +
+      "preko MCP-a treba da dobiju novu adresu. Troškovnik ubuduće zadržava ovu adresu.",
 
-    recoveryConfirmTitle: "Show the recovery key?",
+    recoveryConfirmTitle: "Prikazati ključ za oporavak?",
     recoveryConfirmMessage:
-      "The recovery key is shown on screen in full. Make sure nobody can see " +
-      "your screen.",
-    recoveryConfirmShow: "Show the key",
-    recoveryKeyTitle: "Recovery key",
+      "Ključ za oporavak prikazuje se na ekranu u celosti. Proverite da niko ne " +
+      "može da vidi vaš ekran.",
+    recoveryConfirmShow: "Prikaži ključ",
+    recoveryKeyTitle: "Ključ za oporavak",
     recoveryKeyMessage:
-      "This key decrypts your two-factor sign-in secrets and every encrypted " +
-      `value in your Monize data. ${system} keeps Monize's own copy locked to ` +
-      `this ${account}, so it is lost with ${computer}; reading those values ` +
-      "from a copy of the data anywhere else needs this key. Store it " +
-      "somewhere safe, such as a password manager, and never share it.",
-    recoveryKeyCopied: "The recovery key was copied to the clipboard.",
+      "Ovaj ključ otključava tajne za dvostepenu prijavu i svaku šifrovanu " +
+      `vrednost u vašim podacima u Troškovniku. ${system} čuva sopstvenu kopiju Troškovnika zaključanu za ` +
+      `${account}, pa nestaje ako se izgubi ${computer}; za čitanje tih vrednosti ` +
+      "iz kopije podataka na bilo kom drugom mestu potreban je ovaj ključ. Čuvajte ga " +
+      "na bezbednom mestu, na primer u menadžeru lozinki, i nikome ga ne dajte.",
+    recoveryKeyCopied: "Ključ za oporavak je kopiran u privremenu memoriju.",
 
-    recoveryReminderTitle: "Save your recovery key",
+    recoveryReminderTitle: "Sačuvajte ključ za oporavak",
     recoveryReminderMessage:
-      "Monize made a recovery key that decrypts the protected values in your " +
-      "data, such as two-factor sign-in secrets and stored mailbox and bank " +
-      `credentials. ${system} keeps it locked to this ${account}, so it is ` +
-      `lost with ${computer}. Save a copy now in a password manager or another ` +
-      `safe place off ${computer}.\n\nAlso keep in-app backups (Settings, Backup ` +
-      `& Restore) somewhere other than ${computer}: they restore on any computer.` +
-      `\n\nYou can save the key at any time from ${trayIcon}: Show recovery ` +
-      "key, or Export recovery key.",
+      "Troškovnik je napravio ključ za oporavak koji otključava zaštićene vrednosti u vašim " +
+      "podacima, kao što su tajne za dvostepenu prijavu i sačuvani podaci za " +
+      `prijavu na poštansko sanduče i banku. ${system} ga čuva zaključanog za ${account}, pa ` +
+      `nestaje ako se izgubi ${computer}. Sačuvajte kopiju sada u menadžeru lozinki ili na drugom ` +
+      `bezbednom mestu koje nije ${computer}.\n\nTakođe čuvajte rezervne kopije iz aplikacije (Podešavanja, ` +
+      `Rezervne kopije i vraćanje) na mestu koje nije ${computer}: mogu da se vrate na bilo kom računaru.` +
+      `\n\nKljuč možete sačuvati u svakom trenutku: ${trayIcon} ima stavke Prikaži ključ za ` +
+      "oporavak i Izvezi ključ za oporavak.",
     recoveryReminderButtons: {
-      export: "Export to a file...",
-      show: "Show the key...",
-      later: "Remind me later",
-      never: "Don't remind me again",
+      export: "Izvezi u fajl...",
+      show: "Prikaži ključ...",
+      later: "Podseti me kasnije",
+      never: "Ne podsećaj me više",
     },
 
-    recoveryExportConfirmTitle: "Export the recovery key?",
+    recoveryExportConfirmTitle: "Izvesti ključ za oporavak?",
     recoveryExportConfirmMessage:
-      "The recovery key decrypts your two-factor sign-in secrets and every " +
-      `encrypted value in your Monize data. ${system} keeps Monize's own copy ` +
-      `locked to this ${account}, so this file is the copy that outlives ` +
-      `${computer}. The file you save holds ` +
-      `the key in plain text: keep it somewhere safe and off ${computer}, such as ` +
-      "a password manager or a USB drive in a safe place, and never share it.",
-    recoveryExportConfirmSave: "Choose where to save it",
-    recoveryExportSaveTitle: "Save the recovery key",
-    recoveryExportSavedTitle: "The recovery key was saved",
+      "Ključ za oporavak otključava tajne za dvostepenu prijavu i svaku " +
+      `šifrovanu vrednost u vašim podacima u Troškovniku. ${system} čuva sopstvenu kopiju Troškovnika ` +
+      `zaključanu za ${account}, pa je ovaj fajl kopija koja preživljava ` +
+      `${computer}. Fajl koji sačuvate sadrži ` +
+      `ključ u običnom tekstu: čuvajte ga na bezbednom mestu koje nije ${computer}, na primer u ` +
+      "menadžeru lozinki ili na USB disku na sigurnom mestu, i nikome ga ne dajte.",
+    recoveryExportConfirmSave: "Izaberite gde da se sačuva",
+    recoveryExportSaveTitle: "Sačuvaj ključ za oporavak",
+    recoveryExportSavedTitle: "Ključ za oporavak je sačuvan",
     recoveryExportSavedMessage: (path: string) =>
-      `The file is ${path}. Move it somewhere safe and off ${computer}.`,
-    recoveryExportFailedTitle: "The recovery key could not be saved",
+      `Fajl je ${path}. Premestite ga na bezbedno mesto koje nije ${computer}.`,
+    recoveryExportFailedTitle: "Ključ za oporavak nije mogao da se sačuva",
     recoveryExportFailedMessage: (reason: string) =>
-      `Nothing was saved. ${reason}`,
+      `Ništa nije sačuvano. ${reason}`,
     recoveryExportFileExplanation:
-      "This key decrypts the two-factor sign-in secrets and every encrypted " +
-      "value in your Monize data. Monize's own copy is locked to one " +
-      `${account}; reading those values from a copy of the data anywhere else ` +
-      "needs this key.",
+      "Ovaj ključ otključava tajne za dvostepenu prijavu i svaku šifrovanu " +
+      "vrednost u vašim podacima u Troškovniku. Sopstvena kopija Troškovnika zaključana je za jedan " +
+      `${account}; za čitanje tih vrednosti iz kopije podataka na bilo kom drugom mestu ` +
+      "potreban je ovaj ključ.",
     recoveryExportFileKeepSafe:
-      "Keep this file somewhere safe and off the computer that runs Monize, and " +
-      "never share it: anyone who has it can read your encrypted data.",
+      "Čuvajte ovaj fajl na bezbednom mestu, van računara na kome radi Troškovnik, i " +
+      "nikome ga ne dajte: ko ga ima može da pročita vaše šifrovane podatke.",
 
-    logViewerTitle: "Monize logs",
-    logViewerSourceLabel: "Log",
-    logViewerPause: "Pause updates",
-    logViewerRefresh: "Refresh",
-    logViewerEmpty: "Nothing has been logged here yet.",
-    logViewerMissing: "This log has not been written yet.",
-    logViewerFailed: "This log could not be read.",
+    logViewerTitle: "Zapisi Troškovnika",
+    logViewerSourceLabel: "Zapis",
+    logViewerPause: "Pauziraj osvežavanje",
+    logViewerRefresh: "Osveži",
+    logViewerEmpty: "Ovde još ništa nije zapisano.",
+    logViewerMissing: "Ovaj zapis još nije napisan.",
+    logViewerFailed: "Ovaj zapis nije mogao da se pročita.",
     logViewerSources: {
-      main: "Monize",
+      main: "Troškovnik",
       backend: "Server",
-      frontend: "Web application",
-      postgres: "Database (Monize's view)",
-      "postgres-server": "Database server",
+      frontend: "Veb aplikacija",
+      postgres: "Baza podataka (iz ugla Troškovnika)",
+      "postgres-server": "Server baze podataka",
     },
     /** "Move data folder" (`move-strings.ts`). */
     move: MOVE_TEXT,
@@ -153,74 +153,76 @@ export function textFor(platform: NodeJS.Platform) {
     /** Backups to a chosen folder (`backup-strings.ts`). */
     backup: backupTextFor(platform),
 
-    trayTooltip: "Monize",
-    trayOpen: "Open Monize",
-    trayOpenInBrowser: "Open in browser",
-    trayViewLogs: "View logs",
-    trayShowLogs: "Show logs folder",
-    trayShowRecoveryKey: "Show recovery key...",
-    trayExportRecoveryKey: "Export recovery key...",
-    trayStartAtLogin: "Start Monize when I sign in",
-    trayCheckForUpdates: "Check for updates",
-    trayCheckingForUpdates: "Checking for updates...",
+    trayTooltip: "Troškovnik",
+    trayOpen: "Otvori Troškovnik",
+    trayOpenInBrowser: "Otvori u pregledaču",
+    trayViewLogs: "Pregledaj zapise",
+    trayShowLogs: "Prikaži fasciklu sa zapisima",
+    trayShowRecoveryKey: "Prikaži ključ za oporavak...",
+    trayExportRecoveryKey: "Izvezi ključ za oporavak...",
+    trayStartAtLogin: "Pokreni Troškovnik kad se prijavim",
+    trayCheckForUpdates: "Proveri ažuriranja",
+    trayCheckingForUpdates: "Proverava se ažuriranje...",
     trayDownloadingUpdate: (percent: number) =>
-      `Downloading update... ${percent}%`,
-    trayRestartToUpdate: (version: string) => `Restart to update to ${version}`,
-    trayInstallingUpdate: "Installing update...",
-    trayQuit: "Quit Monize",
+      `Preuzima se ažuriranje... ${percent}%`,
+    trayRestartToUpdate: (version: string) =>
+      `Ponovo pokreni i ažuriraj na ${version}`,
+    trayInstallingUpdate: "Instalira se ažuriranje...",
+    trayQuit: "Zatvori Troškovnik",
     /** The window's menu bar entry; "&" makes Alt+M open it. */
-    appMenuMonize: "&Monize",
+    appMenuTroskovnik: "&Troškovnik",
 
-    updateUpToDateTitle: "Monize is up to date",
+    updateUpToDateTitle: "Troškovnik je ažuran",
     updateUpToDateMessage: (version: string) =>
-      `You have the newest version, ${version}.`,
-    updateNoBuildTitle: "There is no update to install yet",
+      `Imate najnoviju verziju, ${version}.`,
+    updateNoBuildTitle: "Još nema ažuriranja za instalaciju",
     updateNoBuildMessage: (version: string) =>
-      `The newest Monize release has no download for ${computer} yet. ` +
-      `Try again later. You have version ${version}, which keeps working.`,
-    updateFailedTitle: "Monize could not check for updates",
+      `Najnovije izdanje Troškovnika još nema preuzimanje za ${computer}. ` +
+      `Pokušajte ponovo kasnije. Imate verziju ${version}, koja i dalje radi.`,
+    updateFailedTitle: "Troškovnik nije mogao da proveri ažuriranja",
     updateFailedMessage:
-      "The check or the download did not complete. Check the internet " +
-      `connection and try again from ${trayIcon}; the logs say what happened. ` +
-      "Monize keeps working as it is.",
+      "Provera ili preuzimanje nije završeno. Proverite internet " +
+      `vezu i pokušajte ponovo (${trayIcon} ima stavku Proveri ažuriranja); zapisi pokazuju šta se desilo. ` +
+      "Troškovnik nastavlja da radi kao i do sada.",
     updateReadyTitle: (version: string) =>
-      `Monize ${version} is ready to install`,
+      `Troškovnik ${version} je spreman za instalaciju`,
     updateReadyMessage:
-      "Monize closes, stops its database and installs the update, then opens " +
-      "again. This takes a minute or two; your data stays where it is.",
-    updateRestartNow: "Restart now",
-    updateLater: "Later",
-    updateNotificationBody: `Click here, or choose Restart to update in ${trayMenu}, when it suits you.`,
+      "Troškovnik se zatvara, zaustavlja bazu podataka i instalira ažuriranje, pa se ponovo " +
+      "otvara. Ovo traje minut ili dva; vaši podaci ostaju gde jesu.",
+    updateRestartNow: "Ponovo pokreni sada",
+    updateLater: "Kasnije",
+    updateNotificationBody: `Kliknite ovde ili izaberite „Ponovo pokreni i ažuriraj“ (${trayMenu}), kad vam odgovara.`,
 
     // macOS, while builds are not signed (`mac-app.ts`): the person installs it.
-    trayGetUpdate: (version: string) => `Get Monize ${version}...`,
-    updateAvailableTitle: (version: string) => `Monize ${version} is available`,
+    trayGetUpdate: (version: string) => `Preuzmi Troškovnik ${version}...`,
+    updateAvailableTitle: (version: string) =>
+      `Troškovnik ${version} je dostupan`,
     updateAvailableMessage:
-      "Your browser downloads the new version. When it has finished, quit " +
-      "Monize, open the downloaded file and drag Monize onto the Applications " +
-      "folder, replacing the old one. Your data stays where it is.",
-    updateAvailableNotificationBody: "Click here to download it.",
-    updateDownload: "Download",
+      "Vaš pregledač preuzima novu verziju. Kad se završi, zatvorite " +
+      "Troškovnik, otvorite preuzeti fajl i prevucite Troškovnik na fasciklu Applications " +
+      "i zamenite staru verziju. Vaši podaci ostaju gde jesu.",
+    updateAvailableNotificationBody: "Kliknite ovde da je preuzmete.",
+    updateDownload: "Preuzmi",
 
-    moveToApplicationsTitle: "Move Monize to the Applications folder?",
+    moveToApplicationsTitle: "Premestiti Troškovnik u fasciklu Applications?",
     moveToApplicationsMessage:
-      "Monize is running from the file it was downloaded in. It has to be in " +
-      "the Applications folder to keep working once that file is ejected or " +
-      "deleted. A Monize that is already there is replaced; your data stays " +
-      "where it is.",
-    moveToApplications: "Move and open",
-    moveToApplicationsLater: "Not now",
-    moveToApplicationsFailed: "Monize could not be moved",
+      "Troškovnik radi iz fajla u kome je preuzet. Mora biti u " +
+      "fasciklu Applications da bi nastavio da radi kad se taj fajl izbaci ili " +
+      "obriše. Troškovnik koji je već tamo biće zamenjen; vaši podaci ostaju " +
+      "gde jesu.",
+    moveToApplications: "Premesti i otvori",
+    moveToApplicationsLater: "Ne sada",
+    moveToApplicationsFailed: "Troškovnik nije mogao da se premesti",
     moveToApplicationsFailedMessage: (reason: string) =>
-      `Drag Monize onto the Applications folder yourself. ${reason}`,
+      `Prevucite Troškovnik sami na fasciklu Applications. ${reason}`,
 
     // The page composes each notification's own title and body in the reader's
     // language; only the summary for a burst is the shell's.
-    notificationsMoreTitle: "Monize",
+    notificationsMoreTitle: "Troškovnik",
     notificationsMoreBody: (count: number) =>
       count === 1
-        ? "1 more notification is waiting in Monize."
-        : `${count} more notifications are waiting in Monize.`,
+        ? "Još 1 obaveštenje čeka u Troškovniku."
+        : `Još obaveštenja koja čekaju u Troškovniku: ${count}.`,
   } as const;
 }
 

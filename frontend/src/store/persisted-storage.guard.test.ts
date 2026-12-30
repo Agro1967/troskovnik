@@ -20,29 +20,29 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 const PERSISTED_STORE_KEYS: Record<string, string> = {
   'auth-storage':
     'pre-login: the isAuthenticated flag alone. The profile is refetched from the API, the token lives in an httpOnly cookie.',
-  'monize-preferences':
+  'troskovnik-preferences':
     'pre-login: null until a session loads preferences; display settings only, cleared by logout().',
-  'monize:ai-chat-messages':
+  'troskovnik:ai-chat-messages':
     'authenticated only: written after login, removed by logout() so conversations do not cross accounts.',
-  'monize-density':
+  'troskovnik-density':
     'authenticated only: the store is imported by the list components, none of which the login page renders. One of three row-density levels -- a fact about the screen, not the account, so it survives logout deliberately.',
-  'monize-hidden-columns':
+  'troskovnik-hidden-columns':
     'authenticated only: the store is imported by the list components and Settings, none of which the login page renders. Hideable column ids per table kind -- a fact about the screen, not the account, so it survives logout deliberately. It names columns, never their contents.',
-  'monize-register-date-display':
+  'troskovnik-register-date-display':
     'authenticated only: imported by the transaction register, which the login page never renders. A single boolean (drop the year from register dates on phone widths) -- a fact about the screen, not the account, so it survives logout deliberately.',
-  'monize-settings-sections':
+  'troskovnik-settings-sections':
     'authenticated only: imported by the Settings page, which no unauthenticated route renders. One boolean per named Settings section, saying whether the reader has folded it away -- a fact about the screen, not the account, so it survives logout deliberately. It names sections, never their contents.',
-  'monize-retirement-plan-years':
+  'troskovnik-retirement-plan-years':
     'authenticated only: imported by the Retirement Accounts page, which no unauthenticated route renders. Which plans show every plan year and which years the reader has opened or folded, as plan ids, years and booleans -- a fact about the screen, not the account, so it survives logout deliberately. It holds no plan name, account or figure.',
-  'monize-view-mode':
+  'troskovnik-view-mode':
     'authenticated only: the store is imported by the Transactions, Investments and Bills & Deposits pages, none of which an unauthenticated route renders. Which of the two views a screen is on and which calendar layers are switched on -- a fact about the screen, not the account, so it survives logout deliberately. It names layers, never an account, a figure or a filter.',
-  'monize-scan-settings':
+  'troskovnik-scan-settings':
     'authenticated only: imported by the document scan dialog, which only the transaction attachment flow renders. The last-used scan finish and the two slider offsets (brightness, contrast) -- a capture habit, not account data -- so it survives logout deliberately. It holds no document and no pixels.',
-  'monize-transaction-entry':
+  'troskovnik-transaction-entry':
     'authenticated only: imported by the transaction register and the Transactions page, which no unauthenticated route renders. Whether the Money style enters a transaction in the register or in a docked form, one of two words -- a fact about the screen, not the account, so it survives logout deliberately. It holds no transaction, account or figure.',
-  'monize-hero-mask':
+  'troskovnik-hero-mask':
     'authenticated only: imported by the dashboard hero and its settings dialog, which no unauthenticated route renders. Two booleans (whether the hero\'s headline figures are hidden now, and whether every visit starts them hidden) -- a fact about who can see the screen, not the account, so it survives logout deliberately. It holds no figure.',
-  'monize-help-width':
+  'troskovnik-help-width':
     'authenticated only: written only when the reader resizes the docked help panel, which exists only in the signed-in shell, and importing the store writes nothing (checked below). A panel width in pixels -- a fact about the screen, not the account, so it survives logout deliberately. It holds no personal data.',
 };
 
@@ -50,7 +50,7 @@ const PERSISTED_STORE_KEYS: Record<string, string> = {
 // entries ZAP reports on /login.
 const PRE_LOGIN_FOOTPRINT: Record<string, string> = {
   'auth-storage': '{"state":{"isAuthenticated":false},"version":0}',
-  'monize-preferences': '{"state":{"preferences":null},"version":0}',
+  'troskovnik-preferences': '{"state":{"preferences":null},"version":0}',
 };
 
 const STORE_DIR = path.join(process.cwd(), 'src', 'store');
@@ -141,10 +141,10 @@ describe('persisted browser storage', () => {
     // The store is imported by the shell, which also renders the sign-in screens,
     // so its key may not appear merely because the module loaded.
     const { useHelpWidthStore } = await import('./helpWidthStore');
-    expect(window.localStorage.getItem('monize-help-width')).toBeNull();
+    expect(window.localStorage.getItem('troskovnik-help-width')).toBeNull();
 
     useHelpWidthStore.getState().setWidth(600);
-    expect(JSON.parse(window.localStorage.getItem('monize-help-width')!)).toEqual({
+    expect(JSON.parse(window.localStorage.getItem('troskovnik-help-width')!)).toEqual({
       state: { width: 600 },
       version: 0,
     });

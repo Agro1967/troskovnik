@@ -1,6 +1,6 @@
 # Report sign conventions task list
 
-Working draft for [#2404](https://github.com/kenlasko/monize/discussions/2404). The [contract](../specs/report-sign-conventions.md) defines expected values. The [plan](report-sign-conventions.md) names the implementation areas.
+Working draft for [#2404](https://github.com/Agro1967/troskovnik/discussions/2404). The [contract](../specs/report-sign-conventions.md) defines expected values. The [plan](report-sign-conventions.md) names the implementation areas.
 
 The open agreement and release-boundary boxes below cannot be confirmed from the code, so they stay open until they are recorded on the discussion.
 

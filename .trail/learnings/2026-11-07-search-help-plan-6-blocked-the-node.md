@@ -17,4 +17,4 @@ touches:
 
 ## Watch out
 - Before starting plan 6, check `git merge-base --is-ancestor origin/claude/issue-2050 HEAD`, or grep for `search(` in `backend/src/help/help.service.ts`.
-- Plan 4 piece C (#2051) is not merged either: `isGuideUrl` is absent from `frontend/src`. Citations stay plain monize.net links and the PR says so.
+- Plan 4 piece C (#2051) is not merged either: `isGuideUrl` is absent from `frontend/src`. Citations stay plain troskovnik.local links and the PR says so.

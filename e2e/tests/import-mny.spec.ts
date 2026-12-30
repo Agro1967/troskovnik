@@ -71,7 +71,7 @@ test.describe('Microsoft Money (.mny) import', () => {
     // table; before #2975 it said "has no BILL table" here.
     await expect(page.getByText(/has no BILL table/i)).toHaveCount(0);
 
-    // One Money investment account becomes Monize's linked cash + brokerage
+    // One Money investment account becomes Troškovnik's linked cash + brokerage
     // pair, and the cash side has no Money handle to untick.
     await expect(
       page.getByText('Investments to Watch - Brokerage'),

@@ -22,7 +22,7 @@ user configures a bank connection or invites anyone. Personal finance integratio
 adds a private accounting view to that working group. Joining a group, uploading
 a photo or selecting a split never requires sharing a bank account.
 
-The source review supports this architecture: Monize already has ledger transfers,
+The source review supports this architecture: Troškovnik already has ledger transfers,
 category splits, attachment storage, a scanner and a document viewer. It has no
 group participant/allocation journal or membership-authorized document parent.
 Those are new domain work. A category split is not a person's share, and a joint
@@ -200,7 +200,7 @@ and a repayment confirmation. A repayment attachment documents a recorded claim;
 it does not certify that a bank has settled it. A trip photo is an ordinary group
 file with no balance effect, not a separate social feed.
 
-Reuse Monize's existing [attachment section](../../frontend/src/components/transactions/AttachmentsSection.tsx),
+Reuse Troškovnik's existing [attachment section](../../frontend/src/components/transactions/AttachmentsSection.tsx),
 [document scanner](../../frontend/src/components/transactions/DocumentScanDialog.tsx)
 and [preview](../../frontend/src/components/transactions/AttachmentPreviewDialog.tsx)
 after extending their parent support. Keep the shared viewer's zoom, multipage
@@ -293,7 +293,7 @@ whose conversion is unavailable. Connecting a group therefore does not select
 every entry for personal finances, and optional group-only entries never raise
 a review count.
 
-Use Monize's existing switches for on/off options and its transaction-action
+Use Troškovnik's existing switches for on/off options and its transaction-action
 dropdown pattern for Expense and Income. Place Shared expenses between Warranties
 and Taxes. A new group starts with the profile's first name, still editable; an
 untouched default is not an unsaved edit. Remove a draft participant with an
@@ -354,7 +354,7 @@ participant rename or unchanged financial input does not require a finance revie
 Historical enablement lists unresolved mappings instead of fabricating bank
 movements or claiming the whole group is synchronized. The user can keep the
 group usable while completing their private mappings. Existing reconciled rows
-retain Monize's reconciliation lock and explain how to resolve it.
+retain Troškovnik's reconciliation lock and explain how to resolve it.
 
 ## 6. Balances and corrections that people can explain
 
@@ -417,6 +417,6 @@ automated invariants regardless of this sample.
 
 Verify 360 px width, larger text, long translated names, keyboard-only operation,
 screen-reader labels, dark mode, a software keyboard, image preview/back behavior,
-slow requests and expired login during save/upload. Use Monize's shared controls
+slow requests and expired login during save/upload. Use Troškovnik's shared controls
 and responsive Modal; no second drawer/modal framework or arbitrary theme palette.
 Final visual polish is judged against a working prototype, not this text alone.

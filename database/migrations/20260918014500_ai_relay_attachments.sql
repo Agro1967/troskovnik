@@ -5,7 +5,7 @@
 -- backend/src/ai/relay/relay-attachment.store.ts, which made the reverse relay
 -- a single-process feature in the one place it is least obvious: the browser
 -- uploads to whichever replica served the POST, and the agent then reads the
--- monize-attachment:// resource through whichever replica served its MCP
+-- troskovnik-attachment:// resource through whichever replica served its MCP
 -- request. Two different pods, and the read finds nothing.
 --
 -- These are NOT routed through ATTACHMENT_STORAGE_PROVIDER, which the design

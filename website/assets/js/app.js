@@ -1,4 +1,4 @@
-/* Monize home page: vanilla JS, no dependencies, no build step.
+/* Troškovnik home page: vanilla JS, no dependencies, no build step.
 
    The page is complete without this file. Every word and picture is in
    index.html; the script only adds behaviour: the theme switch, the phone menu,
@@ -270,7 +270,7 @@ $$('.code').forEach(function(box){
    comes near the downloads. Without an answer the page keeps its links to the
    guides' download pages, and the star count stays hidden. */
 function github(url){ return fetch(url).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
-if(window.fetch) github('https://api.github.com/repos/kenlasko/monize').then(function(repo){
+if(window.fetch) github('https://api.github.com/repos/Agro1967/troskovnik').then(function(repo){
   if(!repo || typeof repo.stargazers_count!=='number') return;
   var pill = $('#stars');
   pill.textContent = repo.stargazers_count.toLocaleString('en');
@@ -279,10 +279,10 @@ if(window.fetch) github('https://api.github.com/repos/kenlasko/monize').then(fun
 });
 
 var FILES = {
-  win:{file:/^Monize-Setup-(.+)\.exe$/, needs:'Windows 10 or 11, 64-bit.'},
-  mac:{file:/^Monize-(.+)-arm64\.dmg$/, needs:'M1 chip or later, macOS 13 or later.'}
+  win:{file:/^Troskovnik-Setup-(.+)\.exe$/, needs:'Windows 10 or 11, 64-bit.'},
+  mac:{file:/^Troskovnik-(.+)-arm64\.dmg$/, needs:'M1 chip or later, macOS 13 or later.'}
 };
-var DOWNLOADS = 'https://github.com/kenlasko/monize/releases/download/';
+var DOWNLOADS = 'https://github.com/Agro1967/troskovnik/releases/download/';
 /* A release can lack the Mac file (its build never holds one up), so each system
    gets the newest release that has a file for it. */
 function newest(releases,sys){
@@ -299,7 +299,7 @@ function offer(id,label,found,kind){
   $('[data-'+id+'-version]').textContent = kind+' '+found.version+', '+found.mb+' MB. '+FILES[id].needs;
 }
 function loadReleases(){
-  github('https://api.github.com/repos/kenlasko/monize/releases?per_page=6').then(function(list){
+  github('https://api.github.com/repos/Agro1967/troskovnik/releases?per_page=6').then(function(list){
     if(!Array.isArray(list)) return;
     var full  = list.filter(function(r){ return !r.prerelease && !r.draft; });
     /* desktop/src/ci-workflow.spec.ts reads this line, to hold it to the tags the build gives a beta. */

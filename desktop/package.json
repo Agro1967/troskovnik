@@ -1,7 +1,7 @@
 {
-  "name": "monize-desktop",
+  "name": "troskovnik-desktop",
   "version": "1.24.3",
-  "description": "Monize for Windows and macOS: the Electron shell that runs the backend, the frontend and a bundled PostgreSQL on one machine",
+  "description": "Troskovnik for Windows and macOS: the Electron shell that runs the backend, the frontend and a bundled PostgreSQL on one machine",
   "private": true,
   "license": "AGPL-3.0-only",
   "main": "dist/electron-main.js",

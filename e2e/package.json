@@ -1,5 +1,5 @@
 {
-  "name": "monize-e2e",
+  "name": "troskovnik-e2e",
   "private": true,
   "scripts": {
     "test": "playwright test",

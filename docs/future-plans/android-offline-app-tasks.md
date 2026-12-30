@@ -97,9 +97,9 @@ false; existing 502 behaviour unchanged online; every existing test green.
    `onupgradeneeded`, `switch (oldVersion)` with no fallthrough gaps),
    `get`, `getAll`, `getAllFromIndex`, `put`, `delete`, `clear`, `count`, one
    read-write transaction helper, close on `versionchange`.
-2. `offline-db.ts`: `openUserDb(userId)` opens `monize-offline-v1-<userId>`
+2. `offline-db.ts`: `openUserDb(userId)` opens `troskovnik-offline-v1-<userId>`
    with the stores and indexes of design section 4.3; `openMetaDb()` opens
-   `monize-offline-meta` with `lastUserId`; `clearMirrorOnLogout(userId)`
+   `troskovnik-offline-meta` with `lastUserId`; `clearMirrorOnLogout(userId)`
    clears `transactions`, the six reference stores, `singletons`, `meta` and
    `lastUserId`, never `outbox`, `idMap`, `syncIssues`; `deleteUserDb(userId)`.
 3. `authStore`: `login` and `setUser` write `lastUserId`; `logout()` calls
@@ -133,13 +133,13 @@ everything; coverage of the new files meets the gate.
    `axios.getAdapter(axios.defaults.adapter)`. `isNetworkFailure(e)` is
    `!e.response && e.code !== 'ECONNABORTED' && e.code !== 'ERR_CANCELED'`.
    Synthetic responses are
-   `{ data, status, statusText: 'OK', headers: { 'x-monize-offline': 'mirror' | 'queued' }, config, request: null }`.
+   `{ data, status, statusText: 'OK', headers: { 'x-troskovnik-offline': 'mirror' | 'queued' }, config, request: null }`.
    The adapter never imports `@/lib/api`. Pass-through for
-   `config.monizeOffline === 'bypass'` and for a delegate context
+   `config.troskovnikOffline === 'bypass'` and for a delegate context
    (`useAuthStore.getState().actingAsUserId !== null`). The read and write
    handlers are stubs in this task (F4 and F5 fill them) behind an exported
    `OFFLINE_ROUTES_ENABLED` constant that stays `false` until F6.
-3. `types/axios.d.ts`: `declare module 'axios' { interface AxiosRequestConfig { monizeOffline?: 'bypass' } }`.
+3. `types/axios.d.ts`: `declare module 'axios' { interface AxiosRequestConfig { troskovnikOffline?: 'bypass' } }`.
 4. `api.ts`: pass `adapter: offlineAdapter` to `axios.create`; add
    `ensureExternalId(config)` to the request interceptor for
    `POST /transactions` and `POST /transactions/transfer` when the body has
@@ -231,7 +231,7 @@ offline create with the same `externalId` adds no second entry.
 **Steps:**
 
 1. `replayOutbox(storage)`: single-flight through a module-level promise;
-   every request with `monizeOffline: 'bypass'`; the six-step algorithm of
+   every request with `troskovnikOffline: 'bypass'`; the six-step algorithm of
    design section 4.6, including `idMap` remapping, 200-as-success on a
    replayed create, GET-before-update with `deletedOnServer` and
    server-wins conflicts into `syncIssues`, DELETE 404 as done, stop on
@@ -289,15 +289,15 @@ form tests for the three guards; `ui-conventions.test.ts` green.
 
 **Steps:**
 
-1. `sw.js`: `DOC_CACHE_NAME = 'monize-docs-v1'`,
+1. `sw.js`: `DOC_CACHE_NAME = 'troskovnik-docs-v1'`,
    `OFFLINE_DOCUMENT_ROUTES = ['/dashboard', '/transactions', '/accounts', '/bills', '/settings', '/login']`,
-   `WARM_MESSAGE_TYPE = 'monize-warm-documents'`; `DOC_CACHE_NAME` joins the
+   `WARM_MESSAGE_TYPE = 'troskovnik-warm-documents'`; `DOC_CACHE_NAME` joins the
    activate keep-list.
 2. `handleNavigation`: store a `200`, non-redirected response for a listed
    pathname under `self.location.origin + pathname` and return the original;
    on rejection or timeout answer the cached document, else
    `buildOfflineResponse()`.
-3. `message` handler: beside the `monize-offline-strings` branch, accept
+3. `message` handler: beside the `troskovnik-offline-strings` branch, accept
    `{ type: WARM_MESSAGE_TYPE, routes }`, keep only strings present in
    `OFFLINE_DOCUMENT_ROUTES`, fetch each with `credentials: 'include'` and
    `cache: 'no-store'`, store 200 HTML, then fetch into `CACHE_NAME` every
@@ -358,7 +358,7 @@ the `mobile/` readme and layer index (its own `CLAUDE.md`), `.gitignore` (Androi
 2. `MainActivity.kt`: read the origin from SharedPreferences; absent, load
    `www/setup.html`; present, build the Capacitor config at runtime with that
    `server.url`, `allowNavigation` for that host only and
-   `appendUserAgent("MonizeAndroid/<versionName>")`. Verify the runtime
+   `appendUserAgent("TroskovnikAndroid/<versionName>")`. Verify the runtime
    config API of the pinned version; if unsupported, `loadUrl` after bridge
    initialisation and record it in the `mobile/` readme.
 3. `www/setup.html`: plain HTML and JS; validates an `https://` origin,
@@ -379,7 +379,7 @@ login page, signs in with 2FA, survives an app restart signed in;
 
 **Files:** `frontend/src/proxy.ts`, `frontend/src/proxy.test.ts`, `docs/frontend/README.md` (or the document the proxy section lives in).
 
-**Steps:** when the request's user agent contains `MonizeAndroid/`,
+**Steps:** when the request's user agent contains `TroskovnikAndroid/`,
 `buildCspHeader` emits `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`
 (dev keeps `'unsafe-eval'`) instead of the nonce plus `strict-dynamic` form;
 every other directive unchanged. Record the decision and its reasoning
@@ -429,7 +429,7 @@ appears in `getPending()` within seconds; `ack` removes it.
 `frontend/src/i18n/messages/en/settings.json`.
 
 **Steps:** rendered only when `isNativeShell()`; permission status and
-"Open settings"; a card mapping table (`cardLast4` or label to a Monize
+"Open settings"; a card mapping table (`cardLast4` or label to a Troškovnik
 account) stored in preferences through `frontend/src/lib/user-settings.ts`;
 "Auto-create" toggle, default on; the last ten raw captures with their parse
 result.

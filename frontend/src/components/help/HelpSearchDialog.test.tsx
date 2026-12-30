@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@/test/render';
+import { act, fireEvent, render, renderInLocale, screen, waitFor } from '@/test/render';
 import { __resetModalStateForTesting } from '@/components/ui/Modal';
+import enHelp from '@/i18n/messages/en/help.json';
 import type { HelpPage, HelpSearchAnswer } from '@/lib/help';
 
 const getPage = vi.fn();
@@ -31,7 +32,7 @@ function pageOf(slug: string): HelpPage {
       { depth: 2, id: 'alerts', heading: 'Alerts' },
       { depth: 2, id: 'rollover', heading: 'Rollover' },
     ],
-    onlineUrl: `https://www.monize.net/docs/${slug}`,
+    onlineUrl: `https://www.troskovnik.local/docs/${slug}`,
     images: {},
   };
 }
@@ -79,6 +80,16 @@ afterEach(() => {
 });
 
 describe('HelpSearchDialog', () => {
+  it('searches in the selected Serbian script', async () => {
+    await act(async () => {
+      renderInLocale(<HelpSearchDialog />, { locale: 'sr-Cyrl', messages: { help: enHelp } });
+    });
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'буџет' } });
+    await act(rest);
+
+    expect(search).toHaveBeenCalledWith('буџет', { context: undefined, limit: 10, lang: 'sr-Cyrl' });
+  });
+
   it('forces the left padding that clears the icon past the global search-input rule', async () => {
     await act(async () => {
       render(<HelpSearchDialog />);

@@ -19,7 +19,7 @@ export function isKnownBankAccountType(code: string | null): code is KnownBankAc
 }
 
 /**
- * The Monize account type a new account created from a bank account starts as
+ * The Troškovnik account type a new account created from a bank account starts as
  * (spec section 5a): a card is a credit card, savings savings, a loan a loan,
  * and anything else, or nothing stated, a chequing account. The user can change
  * it in the form.
@@ -38,31 +38,31 @@ export function suggestedAccountType(bankType: string | null | undefined): Accou
 }
 
 /**
- * Which way a bank account and a Monize account disagree about being a card:
+ * Which way a bank account and a Troškovnik account disagree about being a card:
  *
- * - `bankCard`: the bank says CARD and the Monize account is not a credit card;
- * - `monizeCard`: the Monize account is a credit card and the bank says it is
+ * - `bankCard`: the bank says CARD and the Troškovnik account is not a credit card;
+ * - `troskovnikCard`: the Troškovnik account is a credit card and the bank says it is
  *   another kind of account;
  * - `null`: they agree, or the bank did not say (an unstated type is no claim,
  *   so it is never a mismatch).
  *
  * A card's rows linked to a chequing account is the mistake this exists to stop.
  */
-export type AccountTypeMismatch = 'bankCard' | 'monizeCard';
+export type AccountTypeMismatch = 'bankCard' | 'troskovnikCard';
 
 export function accountTypeMismatch(
   bankType: string | null | undefined,
-  monizeType: AccountType | null | undefined,
+  troskovnikType: AccountType | null | undefined,
 ): AccountTypeMismatch | null {
   const bank = normalizeBankAccountType(bankType);
-  if (bank === null || !monizeType) return null;
-  if (bank === 'CARD' && monizeType !== 'CREDIT_CARD') return 'bankCard';
-  if (bank !== 'CARD' && monizeType === 'CREDIT_CARD') return 'monizeCard';
+  if (bank === null || !troskovnikType) return null;
+  if (bank === 'CARD' && troskovnikType !== 'CREDIT_CARD') return 'bankCard';
+  if (bank !== 'CARD' && troskovnikType === 'CREDIT_CARD') return 'troskovnikCard';
   return null;
 }
 
 /**
- * Whether a Monize account of this type may be linked to a bank account. A
+ * Whether a Troškovnik account of this type may be linked to a bank account. A
  * crypto wallet holds a coin, which no bank feed reports, and the server
  * refuses the link (`docs/specs/crypto-accounts.md` decision 7); offering it
  * in the picker would only lead to that refusal.

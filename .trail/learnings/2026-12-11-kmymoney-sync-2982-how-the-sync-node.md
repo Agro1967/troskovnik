@@ -21,7 +21,7 @@ touches:
 - The sync lives in backend/src/import/kmy/sync/. MnyImportService.writeAll calls prepareKmySync before its first write (holdings lock, mode, gate, entity maps, lock + fingerprint of the differing groups only, classify) and finishKmySync before markDataCommitted. Writers see `session.view`, the parsed file with mapped entities and settled groups filtered out; each writer's result is merged with the mapped ids (mergeKmy*).
 - sourceId is set on mapped transaction/investment rows in one post-pass (withSourceIds, by handle = KMyMoney transaction ordinal), not in every mapper.
 - Balance moves go through applyAccountBalanceDelta (derived-state-writers guard forbids a hand-written current_balance update; its allowlist only shrinks).
-- A mapped account is re-parsed in its Monize currency and always included (kmyMappedAccountOptions in the parser service), so preview and job agree.
+- A mapped account is re-parsed in its Troškovnik currency and always included (kmyMappedAccountOptions in the parser service), so preview and job agree.
 - A folded opening-balance transaction gets a key with zero rows, so a later upload that no longer folds it does not write it again.
 
 ## Tried and ruled out

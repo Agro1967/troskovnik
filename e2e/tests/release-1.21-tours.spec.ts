@@ -14,7 +14,7 @@ async function startTour(
   { waitForGuide = false } = {},
 ) {
   // The ? beside a page title opens the panel only once the guide index has
-  // answered; before that, a click falls through to monize.net. The tour page
+  // answered; before that, a click falls through to troskovnik.local. The tour page
   // has a ? of its own, so its prefetch fills the cache the later page reads.
   const guide = waitForGuide
     ? page.waitForResponse(

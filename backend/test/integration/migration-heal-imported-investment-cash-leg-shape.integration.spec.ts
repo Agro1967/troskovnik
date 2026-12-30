@@ -48,9 +48,9 @@ describe("migration 20261126140130_heal_imported_investment_cash_leg_shape.sql",
     const client = new Client({
       host: process.env.DATABASE_HOST || "localhost",
       port: parseInt(process.env.DATABASE_PORT || "5432", 10),
-      user: process.env.DATABASE_USER || "monize_user",
-      password: process.env.DATABASE_PASSWORD || "monize_password",
-      database: process.env.DATABASE_NAME || "monize_test",
+      user: process.env.DATABASE_USER || "troskovnik_user",
+      password: process.env.DATABASE_PASSWORD || "troskovnik_password",
+      database: process.env.DATABASE_NAME || "troskovnik_test",
     });
     const notices: string[] = [];
     client.on("notice", (notice) => notices.push(notice.message ?? ""));

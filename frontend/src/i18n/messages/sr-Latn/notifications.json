@@ -163,7 +163,7 @@
     },
     "smtpFailure": {
       "title": "Slanje e-pošte ne radi",
-      "message": "Monize nije mogao da pošalje e-poštu: {error}. Obaveštenja i podsetnici se ne isporučuju."
+      "message": "Troškovnik nije mogao da pošalje e-poštu: {error}. Obaveštenja i podsetnici se ne isporučuju."
     },
     "providerOutage": {
       "title": "{provider} ne odgovara",
@@ -186,9 +186,9 @@
     "expiringTitleToday": "{institution}: pristup banci ističe danas",
     "expiringTitleOneDay": "{institution}: pristup banci ističe za 1 dan",
     "expiringTitleDays": "{institution}: pristup banci ističe za {days} dana",
-    "expiringMessage": "Tvoja saglasnost da Monize čita podatke banke {institution} ističe {date}. Obnovi vezu u Monize-u da sinhronizacija ostane aktivna.",
+    "expiringMessage": "Tvoja saglasnost da Troškovnik čita podatke banke {institution} ističe {date}. Obnovi vezu u Troškovnik-u da sinhronizacija ostane aktivna.",
     "expiredTitle": "{institution}: pristup banci je istekao",
-    "expiredMessage": "Tvoja saglasnost da Monize čita podatke banke {institution} je istekla. Obnovi vezu u Monize-u da nastaviš sinhronizaciju.",
+    "expiredMessage": "Tvoja saglasnost da Troškovnik čita podatke banke {institution} je istekla. Obnovi vezu u Troškovnik-u da nastaviš sinhronizaciju.",
     "failedTitle": "{institution}: sinhronizacija nije uspela",
     "failedMessage": "Dnevna sinhronizacija banke {institution} nije uspela za: {accounts}. Otvori podešavanja sinhronizacije banke da vidiš zašto.",
     "failedCredentialsMessage": "Dnevna sinhronizacija banke {institution} nije mogla da se pokrene jer pristupni podaci za sinhronizaciju banke nedostaju ili su odbijeni. Proveri ih u podešavanjima sinhronizacije banke.",
@@ -214,11 +214,11 @@
   },
   "security": {
     "oauthTitle": "Povezana nova aplikacija: {clientName}",
-    "oauthMessage": "Aplikaciji {clientName} upravo je odobren pristup tvom Monize nalogu. Ako to nisi bio ti, odmah promeni lozinku: time se opoziva pristup svih povezanih aplikacija.",
-    "oauthConnectedTitle": "Nova aplikacija je povezana sa tvojim Monize nalogom",
+    "oauthMessage": "Aplikaciji {clientName} upravo je odobren pristup tvom Troškovnik nalogu. Ako to nisi bio ti, odmah promeni lozinku: time se opoziva pristup svih povezanih aplikacija.",
+    "oauthConnectedTitle": "Nova aplikacija je povezana sa tvojim Troškovnik nalogom",
     "oauthConnectedMessage": "Aplikaciji koja sebe naziva {clientName} odobren je pristup, a njena ovlašćenja idu na {destination}. Ako to nisi bio ti, opozovi je u Podešavanjima pod Povezane aplikacije.",
     "relayTitle": "Nova veza je odgovorila u tvom AI ćaskanju",
-    "relayMessage": "Veza koja ranije nije odgovarala u tvom Monize AI ćaskanju upravo je preuzela upit. Ako nisi povezao ovog asistenta, promeni lozinku."
+    "relayMessage": "Veza koja ranije nije odgovarala u tvom Troškovnik AI ćaskanju upravo je preuzela upit. Ako nisi povezao ovog asistenta, promeni lozinku."
   },
   "payrollDeduction": {
     "resetTitle": "{category}: potvrdi maksimum za sledeću godinu",
@@ -226,68 +226,68 @@
   },
   "shared": {
     "title": "Zajednički troškovi",
-    "message": "Zajednička grupa ima novost. Otvori Monize da je pregledaš."
+    "message": "Zajednička grupa ima novost. Otvori Troškovnik da je pregledaš."
   },
   "native": {
     "payments": {
       "title": "Podsetnik za plaćanje",
-      "body": "Obaveza ili zakazano plaćanje traži tvoju pažnju. Otvori Monize za detalje."
+      "body": "Obaveza ili zakazano plaćanje traži tvoju pažnju. Otvori Troškovnik za detalje."
     },
     "budgets": {
       "title": "Upozorenje o budžetu",
-      "body": "Jedan od tvojih budžeta traži tvoju pažnju. Otvori Monize za detalje."
+      "body": "Jedan od tvojih budžeta traži tvoju pažnju. Otvori Troškovnik za detalje."
     },
     "system": {
       "title": "Sistemsko obaveštenje",
-      "body": "Monize ima sistemsko obaveštenje za tebe. Otvori aplikaciju za detalje."
+      "body": "Troškovnik ima sistemsko obaveštenje za tebe. Otvori aplikaciju za detalje."
     },
     "balances": {
       "title": "Upozorenje o stanju",
-      "body": "Stanje računa prešlo je prag koji si postavio. Otvori Monize za detalje."
+      "body": "Stanje računa prešlo je prag koji si postavio. Otvori Troškovnik za detalje."
     },
     "investments": {
       "title": "Kretanje investicija",
-      "body": "Tvoje investicije su se danas pomerile. Otvori Monize za detalje."
+      "body": "Tvoje investicije su se danas pomerile. Otvori Troškovnik za detalje."
     },
     "strategies": {
       "title": "Signal strategije",
-      "body": "Jedna od tvojih strategija promenila je preporuku. Otvori Monize za detalje."
+      "body": "Jedna od tvojih strategija promenila je preporuku. Otvori Troškovnik za detalje."
     },
     "bank_sync": {
       "title": "Veza sa bankom",
-      "body": "Veza sa bankom traži tvoju pažnju. Otvori Monize za detalje."
+      "body": "Veza sa bankom traži tvoju pažnju. Otvori Troškovnik za detalje."
     },
     "bank_sync_activity": {
       "title": "Sinhronizacija banke",
-      "body": "Sinhronizacija banke ima novosti. Otvori Monize za detalje."
+      "body": "Sinhronizacija banke ima novosti. Otvori Troškovnik za detalje."
     },
     "email_receipts": {
       "title": "Potvrde iz e-pošte traže pažnju",
-      "body": "Nekim porukama u sandučetu potvrda treba profil ili ispravka. Otvori Monize za detalje."
+      "body": "Nekim porukama u sandučetu potvrda treba profil ili ispravka. Otvori Troškovnik za detalje."
     },
     "bonds": {
       "title": "Obaveštenje o obveznici",
-      "body": "Jedna od tvojih obveznica ima novosti. Otvori Monize za detalje."
+      "body": "Jedna od tvojih obveznica ima novosti. Otvori Troškovnik za detalje."
     },
     "ai_review": {
       "title": "Predlozi AI pregleda",
-      "body": "Neki predlozi AI pregleda čekaju tvoju odluku. Otvori Monize za detalje."
+      "body": "Neki predlozi AI pregleda čekaju tvoju odluku. Otvori Troškovnik za detalje."
     },
     "warranties": {
       "title": "Podsetnik o garanciji",
-      "body": "Jedna od tvojih garancija uskoro ističe. Otvori Monize za detalje."
+      "body": "Jedna od tvojih garancija uskoro ističe. Otvori Troškovnik za detalje."
     },
     "shared_expenses": {
       "title": "Zajednički troškovi",
-      "body": "Zajednička grupa ima novost. Otvori Monize da je pregledaš."
+      "body": "Zajednička grupa ima novost. Otvori Troškovnik da je pregledaš."
     },
     "security": {
       "title": "Bezbednosno obaveštenje",
-      "body": "Nešto se promenilo u tome ko može da pristupi tvom Monize nalogu. Otvori Monize za detalje."
+      "body": "Nešto se promenilo u tome ko može da pristupi tvom Troškovnik nalogu. Otvori Troškovnik za detalje."
     },
     "fallback": {
-      "title": "Monize",
-      "body": "Imaš novo obaveštenje u Monize-u."
+      "title": "Troškovnik",
+      "body": "Imaš novo obaveštenje u Troškovnik-u."
     }
   }
 }

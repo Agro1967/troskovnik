@@ -246,7 +246,7 @@ export function toDecimalString(a: Rational, places: number): string {
 export function toNumber(a: Rational, places: number): number {
   const whole = (a.num < 0n ? -a.num : a.num) / a.den;
   if (whole >= COLUMN_INTEGER_LIMIT) {
-    throw new KmyCorruptFileError("an amount is larger than Monize can store");
+    throw new KmyCorruptFileError("an amount is larger than Troškovnik can store");
   }
   return Number(toDecimalString(a, places));
 }

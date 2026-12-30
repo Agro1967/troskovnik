@@ -33,8 +33,8 @@ describe('useBillsFilters', () => {
   });
 
   it('reads the filters this browser kept before the panel', () => {
-    localStorage.setItem('monize-bills-filter-type', '"bills"');
-    localStorage.setItem('monize-bills-payee-ids', '["p1"]');
+    localStorage.setItem('troskovnik-bills-filter-type', '"bills"');
+    localStorage.setItem('troskovnik-bills-payee-ids', '["p1"]');
     const { result } = renderHook(() => useBillsFilters());
     expect(result.current[0]).toEqual({ ...EMPTY_BILLS_FILTERS, type: 'bills', payeeIds: ['p1'] });
   });

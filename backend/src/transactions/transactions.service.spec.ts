@@ -9832,7 +9832,7 @@ describe("TransactionsService", () => {
 
   describe("removeTransfer with parent split", () => {
     // The receiving leg of a split transfer is one line of the split: deleting
-    // it removes that line and re-totals the parent (kenlasko/monize#2366),
+    // it removes that line and re-totals the parent (Agro1967/troskovnik#2366),
     // through the same `removeSplit` the split editor uses. The old path deleted
     // the parent, every line and every sibling leg.
     it("removes only that transfer line through removeSplit, never the parent or sibling legs", async () => {

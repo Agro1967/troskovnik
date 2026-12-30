@@ -11,7 +11,7 @@ touches:
   - ".github/workflows/ci.yml"
   - README.md
   - desktop/README.md
-  - desktop/scripts/Backup-Monize.ps1
+  - desktop/scripts/Backup-Troskovnik.ps1
   - docs/backup-restore-contract.md
   - docs/future-plans/windows-installer-tasks.md
   - website/assets/js/app.js
@@ -36,4 +36,4 @@ For backups, Ken chose a full-folder copy script over anything pg_dump-based. A 
 
 In the code:
 - .github/workflows/ci.yml: desktop-windows (needs desktop, prepare-release, prepare-preview; if !cancelled()), release (needs desktop-windows, attaches the three files), windows-beta
-- desktop/scripts/Backup-Monize.ps1; website/docs/windows.md "Backups and Disaster Recovery"
+- desktop/scripts/Backup-Troskovnik.ps1; website/docs/windows.md "Backups and Disaster Recovery"

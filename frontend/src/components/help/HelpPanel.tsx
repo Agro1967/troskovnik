@@ -402,7 +402,7 @@ export function HelpPanel() {
           }
         >
           <div className={expanded ? 'mx-auto max-w-3xl' : undefined}>
-            {!locale.startsWith('en') && (
+            {page && !locale.startsWith('en') && (page.language ?? 'en') === 'en' && (
               <p className="mb-3 text-xs text-gray-500 dark:text-gray-400">
                 {t('englishOnly')}
               </p>

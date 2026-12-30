@@ -73,7 +73,7 @@ called out now rather than discovered during implementation:
 
 ## 3. Definitions
 
-- **Artifact.** One written backup file, `monize-backup-<tier>-<date>.<ext>`,
+- **Artifact.** One written backup file, `troskovnik-backup-<tier>-<date>.<ext>`,
   `ext` one of `mzbe` (encrypted) or `json.gz`, per `backend/src/backup/backup-file-names.ts`.
 - **Store.** The primary location of a user's artifacts: what retention prunes,
   what the owner-facing listing enumerates, and what restore's download serves.

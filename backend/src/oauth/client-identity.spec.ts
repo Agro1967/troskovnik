@@ -1,7 +1,7 @@
 import {
   CLIENT_NAME_MAX,
   boundCodePoints,
-  claimsToBeMonize,
+  claimsToBeTroskovnik,
   clientNameProblem,
   displayClientName,
   isLoopbackRedirect,
@@ -68,14 +68,14 @@ describe("client identity rules (GHSA-vmgq-326p-fprx)", () => {
     });
 
     it.each([
-      "Monize",
-      "Monize Support",
+      "Troškovnik",
+      "Troškovnik Support",
       "m o n i z e",
-      "MONIZE-sync",
+      "TROSKOVNIK-sync",
       "Ｍｏｎｉｚｅ",
-    ])("refuses a name presenting itself as Monize: %s", (name) => {
-      expect(claimsToBeMonize(name)).toBe(true);
-      expect(clientNameProblem(name)).toMatch(/Monize/);
+    ])("refuses a name presenting itself as Troškovnik: %s", (name) => {
+      expect(claimsToBeTroskovnik(name)).toBe(true);
+      expect(clientNameProblem(name)).toMatch(/Troškovnik/);
     });
   });
 

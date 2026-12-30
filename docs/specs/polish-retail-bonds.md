@@ -1,7 +1,7 @@
 # Polish Retail Treasury Bonds (TOS, ROR, COI, EDO and four more)
 
 Specification for the implementation of sovereign bond support proposed
-in discussion kenlasko/monize#1650: a small generic bond domain, and the Polish
+in discussion Agro1967/troskovnik#1650: a small generic bond domain, and the Polish
 retail savings bonds as its first products (TOS, ROR, COI, EDO, OTS, DOR, ROS
 and ROD). Written before the implementation, per
 `docs/financial-calculation-contract.md` section 9. The engine's own
@@ -87,7 +87,7 @@ member and one engine case) is added only when an instrument has a new
 economic construction, for example an inflation-indexed principal
 (`INDEX_RATIO`, US TIPS) or a day-count convention (`ACT/365F`, `BUS/252`).
 The research note behind this rule is the global sovereign bond study attached
-to discussion kenlasko/monize#1650, sections 4 to 6, 11 and 19.
+to discussion Agro1967/troskovnik#1650, sections 4 to 6, 11 and 19.
 
 Two rules make this checkable:
 

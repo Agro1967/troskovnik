@@ -44,7 +44,7 @@ describe("startedAtLogin", () => {
   it("is true for the marker argument", () => {
     expect(
       startedAtLogin({
-        argv: ["Monize.exe", LOGIN_LAUNCH_ARG],
+        argv: ["Troskovnik.exe", LOGIN_LAUNCH_ARG],
         wasOpenedAtLogin: false,
       }),
     ).toBe(true);
@@ -52,13 +52,13 @@ describe("startedAtLogin", () => {
 
   it("is true when Electron says it was opened at login", () => {
     expect(
-      startedAtLogin({ argv: ["Monize.exe"], wasOpenedAtLogin: true }),
+      startedAtLogin({ argv: ["Troskovnik.exe"], wasOpenedAtLogin: true }),
     ).toBe(true);
   });
 
   it("is false for an ordinary launch", () => {
     expect(
-      startedAtLogin({ argv: ["Monize.exe"], wasOpenedAtLogin: false }),
+      startedAtLogin({ argv: ["Troskovnik.exe"], wasOpenedAtLogin: false }),
     ).toBe(false);
   });
 });

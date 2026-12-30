@@ -7,7 +7,7 @@ import {
   timedOut,
 } from "./postgres.fake";
 
-const HOME = "/home/first last/.local/share/Monize";
+const HOME = "/home/first last/.local/share/Troškovnik";
 const DATA = `${HOME}/pgdata`;
 const PID_FILE = `${DATA}/postmaster.pid`;
 const LOG_FILE = `${HOME}/logs/postgres.log`;
@@ -33,9 +33,9 @@ function worldWithPidFile(
 ): FakeWorld {
   const world = createWorld(platform);
   world.files.set(`${DATA}/PG_VERSION`, "18\n");
-  world.files.set(`${DATA}/monize.initialized`, "2026-11-01T09:00:00.000Z\n");
+  world.files.set(`${DATA}/troskovnik.initialized`, "2026-11-01T09:00:00.000Z\n");
   world.files.set(PID_FILE, `${firstLine}\n${DATA}\n1794000000\n5433\n`);
-  world.databases.add("monize");
+  world.databases.add("troskovnik");
   return world;
 }
 
@@ -339,7 +339,7 @@ describe("createPostgresRunner: readiness", () => {
   it("reports a rejected password at once and shuts the server down again", async () => {
     const world = createWorld();
     world.on.connect = () =>
-      pgError("28P01", 'password authentication failed for user "monize"');
+      pgError("28P01", 'password authentication failed for user "troskovnik"');
     const error = await failureOf(runnerIn(world).start());
     expect(error.failure).toBe("auth");
     expect(error.message).toContain("rejected the stored password");

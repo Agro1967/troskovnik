@@ -17,7 +17,7 @@ import { menuTemplate, TrayHandlers } from "./tray";
  * The tray's menu, offered inside the window as well
  * (`docs/frontend/shell-contract.md`, "The shell menu"):
  *
- * - the menu bar (shown with Alt, the window hides it) gets a "Monize" menu
+ * - the menu bar (shown with Alt, the window hides it) gets a "Troškovnik" menu
  *   in place of Electron's File menu, holding the tray's items;
  * - the page's Help menu asks, through the preload, for the same items as a
  *   popup in the window.
@@ -25,7 +25,7 @@ import { menuTemplate, TrayHandlers } from "./tray";
  * Both are built from `windowMenuModel` with the tray's own handlers, so the
  * three never disagree, and both are rebuilt from the latest state on every
  * change the tray sees. `stop()` (a data-folder move, a quit) puts back a menu
- * bar without the Monize items and ignores further requests, as the tray is
+ * bar without the Troškovnik items and ignores further requests, as the tray is
  * removed at the same moments.
  */
 
@@ -41,12 +41,12 @@ export interface WindowMenusOptions {
 export interface WindowMenusHandle {
   /** Rebuild for a new state (the updater's item, the login checkbox). */
   setState(state: TrayState): void;
-  /** Drop the Monize items and stop answering the page. */
+  /** Drop the Troškovnik items and stop answering the page. */
   stop(): void;
 }
 
 /**
- * The menu bar: the Monize menu (or Electron's File menu once stopped), then
+ * The menu bar: the Troškovnik menu (or Electron's File menu once stopped), then
  * Electron's own Edit, View and Window menus, which carry the clipboard, zoom
  * and reload shortcuts. Electron's Help menu links to electronjs.org and is
  * left out.
@@ -86,7 +86,7 @@ export function applicationMenuTemplate(
   return [
     shellItems === null
       ? { role: "fileMenu" }
-      : { label: TEXT.appMenuMonize, submenu: shellItems },
+      : { label: TEXT.appMenuTroskovnik, submenu: shellItems },
     { role: "editMenu" },
     { role: "viewMenu" },
     { role: "windowMenu" },

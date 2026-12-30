@@ -2487,7 +2487,7 @@
     "weightingNoRate": "Nema kursa za {pairs}: dodaj ga na stranici Valute."
   },
   "provisionalData": {
-    "notice": "Uključuje procenjene iznose: {count, plural, one {# iznos u ovim zbirovima je procena} few {# iznosa u ovim zbirovima su procene} other {# iznosa u ovim zbirovima je procena}} koje je Monize napravio po istorijskom kursu za drugu stranu prenosa između valuta, dok se ne uveze datoteka tog računa ili iznos ne potvrdi. Pretraži transakcije za is:provisional da bi se izlistale."
+    "notice": "Uključuje procenjene iznose: {count, plural, one {# iznos u ovim zbirovima je procena} few {# iznosa u ovim zbirovima su procene} other {# iznosa u ovim zbirovima je procena}} koje je Troškovnik napravio po istorijskom kursu za drugu stranu prenosa između valuta, dok se ne uveze datoteka tog računa ili iznos ne potvrdi. Pretraži transakcije za is:provisional da bi se izlistale."
   },
   "sankey": {
     "help": "Novac koji je stigao teče kroz sredinu ka onome na šta je potrošen, što je ušteđeno ili uloženo i što je otplatilo dug. Podrazumevano izveštaj obuhvata otvorene tekuće, štedne, gotovinske račune, kreditne kartice i kreditne linije, a prenos između dva od njih se ne prikazuje. Izostavi štedni račun iz filtera računa da bi se videlo šta je u njega preneto. Plaćanje kreditne kartice nikad nije otplata duga: kupovine koje ono izmiruje već su računate kao rashodi.",

@@ -1,6 +1,6 @@
 # Spec: the Investment Performance report measured over its window
 
-Status: **accepted.** Scope from kenlasko/monize#2011; the approach (per-security
+Status: **accepted.** Scope from Agro1967/troskovnik#2011; the approach (per-security
 P&L by the portfolio's own invested measure, time-weighted return, period
 summary cards, closed positions as rows, close-to-close price change, the
 Investments page's ten ranges) was agreed on the issue.

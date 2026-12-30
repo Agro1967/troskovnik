@@ -12,7 +12,7 @@ const logger = createLogger('Density');
  * Row density, per view, in one store under one key.
  *
  * It used to be thirteen stores under twelve keys: every page that showed a
- * table owned its own `useLocalStorage('monize-<view>-density')`, `AccountList`
+ * table owned its own `useLocalStorage('troskovnik-<view>-density')`, `AccountList`
  * hand-rolled a thirteenth under a different prefix, and three surfaces -- the
  * investment account detail register among them -- persisted nothing at all and
  * fell through to a `useState('normal')` that reset on every remount. That is
@@ -35,7 +35,7 @@ const logger = createLogger('Density');
  * has saved nothing for it, so a new browser, phone or private window does not
  * start every table at the built-in level. A level saved here still wins.
  */
-export const DENSITY_STORAGE_KEY = 'monize-density';
+export const DENSITY_STORAGE_KEY = 'troskovnik-density';
 
 /**
  * Every surface that remembers a density of its own.
@@ -105,18 +105,18 @@ export const DENSITY_VIEWS: readonly DensityView[] = [
  * forward, which is what issue #1193 was reported against.
  */
 export const LEGACY_DENSITY_KEYS: Readonly<Record<string, DensityView>> = {
-  'monize-transactions-density': 'transactions',
+  'troskovnik-transactions-density': 'transactions',
   'accounts.filter.density': 'accounts',
-  'monize-investments-density': 'investments',
-  'monize-securities-density': 'securities',
-  'monize-payees-density': 'payees',
-  'monize-categories-density': 'categories',
-  'monize-tags-density': 'tags',
-  'monize-currencies-density': 'currencies',
-  'monize-institutions-density': 'institutions',
-  'monize-reports-density': 'reports',
-  'monize-category-detail-density': 'categoryDetail',
-  'monize-payee-detail-density': 'payeeDetail',
+  'troskovnik-investments-density': 'investments',
+  'troskovnik-securities-density': 'securities',
+  'troskovnik-payees-density': 'payees',
+  'troskovnik-categories-density': 'categories',
+  'troskovnik-tags-density': 'tags',
+  'troskovnik-currencies-density': 'currencies',
+  'troskovnik-institutions-density': 'institutions',
+  'troskovnik-reports-density': 'reports',
+  'troskovnik-category-detail-density': 'categoryDetail',
+  'troskovnik-payee-detail-density': 'payeeDetail',
 };
 
 export const DEFAULT_DENSITY: DensityLevel = BUILT_IN_VIEW_DEFAULTS.density;

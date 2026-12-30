@@ -18,7 +18,7 @@ touches:
 "Save does nothing" in the email-receipt profile editor (discussion #2109) was a 400 the editor failed to show. The server refused a sender domain typed as a full address. Validation (DTO) refusals send `message` as a list of sentences, and the editor's error parsing threw on the list inside its catch, so no error appeared. getErrorMessage now always returns a string, and a pasted address keeps only its domain, both in the form and on the server.
 
 ## Tried and ruled out
-- crypto.randomUUID over plain HTTP (#2077): the reporter was on a beta that has that fix and reached Monize over HTTPS.
+- crypto.randomUUID over plain HTTP (#2077): the reporter was on a beta that has that fix and reached Troškovnik over HTTPS.
 - Reverse proxy (Synology), CSRF or CORS settings: the request reached the backend and got a normal 400.
 - No AI provider: saving a profile written by hand never calls AI. Only the profile wizard needs it, and it says so.
 - Backend logs: a 400 refused at validation logs nothing, so "no errors in the logs" proves nothing here.

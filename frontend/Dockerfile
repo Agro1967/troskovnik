@@ -54,10 +54,10 @@ FROM mirror.gcr.io/library/node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366
 ARG GIT_SHA
 ARG BUILD_DATE
 ARG VERSION
-LABEL org.opencontainers.image.title="Monize Frontend" \
-      org.opencontainers.image.description="Frontend for Monize, a self-hosted personal finance app" \
-      org.opencontainers.image.source="https://github.com/kenlasko/monize" \
-      org.opencontainers.image.url="https://github.com/kenlasko/monize" \
+LABEL org.opencontainers.image.title="Troskovnik Frontend" \
+      org.opencontainers.image.description="Frontend for Troskovnik, a self-hosted personal finance app" \
+      org.opencontainers.image.source="https://github.com/Agro1967/troskovnik" \
+      org.opencontainers.image.url="https://github.com/Agro1967/troskovnik" \
       org.opencontainers.image.authors="ken.lasko@gmail.com" \
       org.opencontainers.image.vendor="Ken Lasko" \
       org.opencontainers.image.revision="${GIT_SHA}" \

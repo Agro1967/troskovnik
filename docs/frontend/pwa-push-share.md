@@ -6,7 +6,7 @@ Paths beginning with `src/` or `scripts/`, and layer configuration filenames, ar
 
 ## A push subscription belongs to an account; `localStorage` belongs to an origin
 
-`monize.push.registeredEndpoint` records the endpoint this browser registered
+`troskovnik.push.registeredEndpoint` records the endpoint this browser registered
 **and whose registration it was** (`rememberRegisteredEndpoint(userId,
 fingerprint)`), because two people share one browser profile: with the owner
 missing, the second account signing in saw a subscription it had no server row
@@ -62,7 +62,7 @@ the browser had refused after they had allowed it, with the Enable button hidden
 
 ## A shared file has one accept list and one reader -- `share-target.ts`, `share-inbox.ts`
 
-The Web Share Target puts Monize in the OS share sheet, and the two halves of it
+The Web Share Target puts Troškovnik in the OS share sheet, and the two halves of it
 each live in exactly one file:
 
 - **`lib/share-target.ts` is the accept list, the limits and the
@@ -199,7 +199,7 @@ button**, and `pushPromptState` (`lib/push.ts`) decides that moment.
 `PushEnableBanner` renders its three answers app-wide, and two of them carry no
 button because nothing a button could do would help: an iPhone in a Safari tab
 needs the Home Screen app first, and a browser already refusing can only be
-undone in its own settings -- **iOS Settings, then Notifications, then Monize**
+undone in its own settings -- **iOS Settings, then Notifications, then Troškovnik**
 for an installed app, not any site settings. Those two states are exactly what
 the product had nothing to say about, and the reported experience was a user
 deleting the PWA to find out.
@@ -209,10 +209,10 @@ in either surface: iOS spends the click's transient activation on the first
 suspension, so the request has to be the first thing the handler does -- written
 `async () => { setBusy(true); await enable() }` it asks for a permission the user
 is then told they did not grant, with no prompt ever shown. And the dismissal is
-remembered per account **and** per kind (`monize.push.promptDismissed`): the
+remembered per account **and** per kind (`troskovnik.push.promptDismissed`): the
 account for the reason the registered-endpoint marker carries one, and the kind
 because waving away the offer says nothing about wanting to know, later, that the
-browser has started blocking Monize.
+browser has started blocking Troškovnik.
 
 ## A notification's `badge` is a mask, its `icon` is a picture
 

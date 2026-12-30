@@ -1,5 +1,5 @@
 ---
-title: An importer maps every source feature that has a home in Monize; payee matching rules from KMyMoney become payee aliases
+title: An importer maps every source feature that has a home in Troškovnik; payee matching rules from KMyMoney become payee aliases
 author: Ken
 date: 2026-11-18
 branch: feat/kmymoney-import
@@ -22,12 +22,12 @@ touches:
 ---
 
 ## Decided
-When designing the KMyMoney importer, the first design listed payee matching rules, payee default categories and payee details as "not imported". Ken overruled that: if a source feature can be mapped onto something Monize already has, map it; "not imported" is only for things with no home at all (budgets, reports, cost centers, VAT) or sensitive data (account numbers, online-banking settings).
+When designing the KMyMoney importer, the first design listed payee matching rules, payee default categories and payee details as "not imported". Ken overruled that: if a source feature can be mapped onto something Troškovnik already has, map it; "not imported" is only for things with no home at all (budgets, reports, cost centers, VAT) or sensitive data (account numbers, online-banking settings).
 
-KMyMoney payee matching rules map to Monize payee aliases; the default category goes to the payee's default category; notes, email, address and phone go to the payee's existing columns. No migration was needed.
+KMyMoney payee matching rules map to Troškovnik payee aliases; the default category goes to the payee's default category; notes, email, address and phone go to the payee's existing columns. No migration was needed.
 
 ## Tried and ruled out
-- Dropping matching rules because KMyMoney keys are regular expressions and Monize aliases only support `*`: rejected. Translate the keys that are exactly expressible (anchors at the ends, literal text, `.*`) and skip only the individual keys that are not, each with a warning naming the payee and the key.
+- Dropping matching rules because KMyMoney keys are regular expressions and Troškovnik aliases only support `*`: rejected. Translate the keys that are exactly expressible (anchors at the ends, literal text, `.*`) and skip only the individual keys that are not, each with a warning naming the payee and the key.
 - Transaction rules as the receiver instead of aliases: rejected in the spec (section 14.6).
 
 ## Watch out

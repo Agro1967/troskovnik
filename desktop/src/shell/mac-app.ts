@@ -27,11 +27,11 @@ export function installsItsOwnUpdates(platform: NodeJS.Platform): boolean {
  */
 export function macDownloadUrl(version: string, tag = `v${version}`): string {
   const release = encodeURIComponent(tag);
-  const file = encodeURIComponent(`Monize-${version}-arm64.dmg`);
-  return `https://github.com/kenlasko/monize/releases/download/${release}/${file}`;
+  const file = encodeURIComponent(`Troskovnik-${version}-arm64.dmg`);
+  return `https://github.com/Agro1967/troskovnik/releases/download/${release}/${file}`;
 }
 
-/** `/Applications/Monize.app` for the executable inside it, else its folder. */
+/** `/Applications/Troskovnik.app` for the executable inside it, else its folder. */
 export function installDirOf(
   execPath: string,
   dirname: (path: string) => string,

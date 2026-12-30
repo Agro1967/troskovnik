@@ -45,4 +45,4 @@ In the code: docker-compose.e2e.yml (frontend target, healthcheck, postgres tmpf
 - The stack must start with `--no-build`, or compose may rebuild over the loaded image.
 - The Lighthouse workflow still builds its own images from the same compose file.
 
-In the code: .github/workflows/ci.yml jobs e2e-images and e2e-tests ("Load application images"), docker-compose.e2e.yml image: monize-e2e-frontend:local / monize-e2e-backend:local, scripts/pull-ci-images.sh case "*/*".
+In the code: .github/workflows/ci.yml jobs e2e-images and e2e-tests ("Load application images"), docker-compose.e2e.yml image: troskovnik-e2e-frontend:local / troskovnik-e2e-backend:local, scripts/pull-ci-images.sh case "*/*".

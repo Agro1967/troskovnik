@@ -40,7 +40,7 @@ export interface MappedAccount {
   readonly sourceId?: string;
   /**
    * Identity within this import. A Money account maps to `acct-<hacct>`; the
-   * cash side Monize requires for an investment account that has no Money
+   * cash side Troškovnik requires for an investment account that has no Money
    * companion is `acct-<hacct>-cash`.
    */
   readonly key: string;
@@ -49,7 +49,7 @@ export interface MappedAccount {
    * synthesized investment cash side.
    */
   readonly handle: number | null;
-  /** Name Monize will use, after de-duplication and pair suffixing. */
+  /** Name Troškovnik will use, after de-duplication and pair suffixing. */
   readonly name: string;
   /** Name as Money recorded it, for the review table and warnings. */
   readonly moneyName: string;
@@ -72,7 +72,7 @@ export interface MappedAccount {
   readonly favourite: boolean;
   /**
    * True for Money's watch accounts (`ACCT.fWatch`): they track quotes, not
-   * money, so their Monize accounts are excluded from net worth.
+   * money, so their Troškovnik accounts are excluded from net worth.
    */
   readonly excludeFromNetWorth: boolean;
   readonly description: string | null;
@@ -88,7 +88,7 @@ export interface MappedAccounts {
   readonly accounts: readonly MappedAccount[];
   /** Money `hacct` -> account key. An excluded account is absent. */
   readonly keyByHandle: ReadonlyMap<number, string>;
-  /** Money `hacct` -> currency of the Monize account it maps to. */
+  /** Money `hacct` -> currency of the Troškovnik account it maps to. */
   readonly currencyByHandle: ReadonlyMap<number, string>;
   /** Accounts left out by an unknown type or by the wizard's selection. */
   readonly skipped: number;
@@ -107,10 +107,10 @@ export interface MappedCategory {
   readonly sourceId?: string;
   /** `CAT.hcat`. */
   readonly handle: number;
-  /** Monize parent name, or null for a top-level category. */
+  /** Troškovnik parent name, or null for a top-level category. */
   readonly parentName: string | null;
   /**
-   * Monize category name. A Money tree deeper than two levels is flattened
+   * Troškovnik category name. A Money tree deeper than two levels is flattened
    * into a colon-joined child name (`Utilities:Gas:Winter` -> parent
    * `Utilities`, name `Gas:Winter`).
    */
@@ -150,7 +150,7 @@ export interface MappedPayee {
   readonly handle: number;
   readonly name: string;
   /**
-   * Monize alias globs, translated and collision-checked within the file.
+   * Troškovnik alias globs, translated and collision-checked within the file.
    * Only the KMyMoney importer sets the three optional fields below; a Money
    * payee never carries them. Absent: none.
    */
@@ -162,18 +162,18 @@ export interface MappedPayee {
   /**
    * Money's payee abbreviations (`PAY.szAls`), trimmed, at most 20 characters
    * each, unique across the file's payees ignoring case. Only the Money
-   * importer sets this; the commit adds each to the Monize payee unless
+   * importer sets this; the commit adds each to the Troškovnik payee unless
    * another payee or a category already holds it. Absent: none.
    */
   readonly abbreviations?: readonly string[];
 }
 
 // ---------------------------------------------------------------------------
-// Classifications (Money) -> tags (Monize)
+// Classifications (Money) -> tags (Troškovnik)
 // ---------------------------------------------------------------------------
 
 /**
- * One classification item, as the Monize tag it becomes. Money's classification
+ * One classification item, as the Troškovnik tag it becomes. Money's classification
  * is the tag's key and the item its value (`Properties:20 Spring Apartment`),
  * which is the `key:value` convention `tag-key-value.util.ts` already reads, so
  * the imported tags group under the classification they came from.
@@ -186,7 +186,7 @@ export interface MappedTag {
   readonly sourceId?: string;
   /** `CAT.hcat` of the classification item. */
   readonly handle: number;
-  /** Tag name Monize will use, within the `tags.name` column width. */
+  /** Tag name Troškovnik will use, within the `tags.name` column width. */
   readonly name: string;
 }
 
@@ -345,7 +345,7 @@ export interface MappedTransactions {
  *
  * Money pairs a trade with the row that funds it through `TRN_XFER`, and that
  * row is a real posting in a real account -- a paycheque's investment leg, or a
- * purchase paid for out of a chequing account. Monize's own model has a place
+ * purchase paid for out of a chequing account. Troškovnik's own model has a place
  * for both shapes, so the pairing is honoured rather than turned into a
  * transfer into the brokerage's cash sleeve plus a second cash row leaving it
  * again (issues #1211 and #1212, the split and top-level halves of the same
@@ -430,7 +430,7 @@ export interface MappedSecurity {
   /** `SEC.hsec`. */
   readonly handle: number;
   /**
-   * Symbol Monize will use: trimmed, unique within the import and within the
+   * Symbol Troškovnik will use: trimmed, unique within the import and within the
    * `securities` column width. Never shared with another security -- PR #192
    * upserted on `(user_id, symbol)` and collapsed distinct funds into one.
    */
@@ -695,7 +695,7 @@ export interface MnyMarketRate extends MnyRateGap {
 
 /**
  * Rates looked up outside the file for the trades it could not convert
- * (`MnyMarketRateService`): Monize's stored history, filled from the
+ * (`MnyMarketRateService`): Troškovnik's stored history, filled from the
  * configured rate provider.
  */
 export interface MnyMarketRates {
@@ -762,7 +762,7 @@ export interface MappedBill {
    * previous behaviour (`null`).
    */
   readonly customRecurrence?: CustomRecurrence | null;
-  /** True when Monize cannot express the exact Money recurrence interval. */
+  /** True when Troškovnik cannot express the exact Money recurrence interval. */
   readonly approximate: boolean;
   readonly nextDueDate: string;
   readonly endDate: string | null;
@@ -877,7 +877,7 @@ export interface MnyHoldingCheck {
 // ---------------------------------------------------------------------------
 
 /**
- * One file element whose name is longer than the Monize column it is written
+ * One file element whose name is longer than the Troškovnik column it is written
  * to (issue #2313). The wizard offers a field to rename it; `options.renames`
  * carries the name the import uses, the shortened one unless the user chose.
  */

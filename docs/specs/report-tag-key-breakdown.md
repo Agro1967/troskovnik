@@ -7,7 +7,7 @@ into income. Written before the implementation, per
 `docs/financial-calculation-contract.md` section 9.
 
 Approved to build: discussion
-[kenlasko/monize#1381](https://github.com/kenlasko/monize/discussions/1381)
+[Agro1967/troskovnik#1381](https://github.com/Agro1967/troskovnik/discussions/1381)
 (`approved-to-build`). The tag primitive, the `KEY:VALUE` naming convention
 (`backend/src/tags/tag-key-value.util.ts`, `frontend/src/lib/tag-key-value.ts`),
 the tag-key filter clause (`backend/src/transactions/tag-key-filter.util.ts`) and
@@ -412,8 +412,8 @@ is presentation only and is opt-in:
   use), visible only when a tag key is selected and the active bucket is not the
   untagged bucket, which is exactly when the tagged series exist. Default OFF,
   persisted per report in localStorage (`useLocalStorage`, as the other report
-  view preferences are; keys `monize-reports-income-vs-expenses-stack-tagged`
-  and `monize-reports-cash-flow-stack-tagged`).
+  view preferences are; keys `troskovnik-reports-income-vs-expenses-stack-tagged`
+  and `troskovnik-reports-cash-flow-stack-tagged`).
 - OFF: the chart is exactly section 10.5 (separate tagged bars).
 - ON: tagged inflows share a Recharts `stackId` with the Income bar (Inflows
   bar on Cash Flow) and tagged outflows share one with the Expenses bar
@@ -435,7 +435,7 @@ is presentation only and is opt-in:
 **Cash Flow parity.** Cash Flow gains what Income vs Expenses has:
 
 - `ReportAccountMultiSelect` (the same non-investment account list, empty = all
-  accounts, persisted under `monize-reports-cash-flow-accounts`). The page reads
+  accounts, persisted under `troskovnik-reports-cash-flow-accounts`). The page reads
   three endpoints, and all three receive the same `accountIds` so the cards,
   chart and the two category lists describe one scope:
   `GET /built-in-reports/cash-flow` (passed through to `getIncomeVsExpenses`),

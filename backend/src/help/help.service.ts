@@ -6,6 +6,7 @@ import {
   HELP_IMAGE_REF_RE,
   HELP_INDEX_SLUG,
   HELP_SLUG_RE,
+  HelpLanguage,
 } from "./help.constants";
 import {
   HelpImage,
@@ -52,8 +53,8 @@ interface IndexEntry {
 /**
  * Serves the user guide (`website/docs`) bundled into the backend image, so
  * in-app help matches the running version and works with no network. The
- * bundle never changes while the process runs, so the whole of it (about 25
- * small pages) is read once, on first use, and served from memory. The files
+ * bundle never changes while the process runs, so each language is read
+ * once, on first use, and served from memory. The files
  * read are the ones `nav.json` names (plus the landing page); a request only
  * looks its slug up in that cache, so nothing it supplies reaches the
  * filesystem. The screenshots are listed with the pages and read per request,
@@ -67,35 +68,42 @@ export class HelpService {
   // The guide text bundled in the image. It is read once, lazily, and never
   // written after that, so replicas (each with the same bundled copy) cannot
   // disagree; see the allowlist entries in process-local-state.guard.spec.ts.
-  private readonly pages = new Map<string, HelpPageSummary>();
+  private readonly pages = new Map<
+    HelpLanguage,
+    Map<string, HelpPageSummary>
+  >();
   /** Every page, read with the bundle; it is immutable, so none goes stale. */
-  private readonly loaded = new Map<string, HelpPage>();
+  private readonly loaded = new Map<HelpLanguage, Map<string, HelpPage>>();
   /** The bundle's pictures by name, listed with the pages; see `#pages`. */
   private readonly images = new Map<string, HelpImageEntry>();
   /** Every page's sections, in document order, for `search`; see `#pages`. */
-  private readonly sections: HelpSearchSection[] = [];
-  private state: "unloaded" | "ready" | "unavailable" = "unloaded";
+  private readonly sections: Partial<
+    Record<HelpLanguage, HelpSearchSection[]>
+  > = {};
+  private readonly state: Partial<Record<HelpLanguage, boolean>> = {};
 
-  getManifest(): HelpManifest {
-    const available = this.load();
+  getManifest(lang?: unknown): HelpManifest {
+    const language = this.resolveLanguage(lang);
+    const pages = this.pages.get(language);
     return {
       version: this.currentVersion,
-      available,
-      pages: available ? [...this.pages.values()] : [],
+      available: Boolean(pages),
+      ...(lang === undefined ? {} : { language }),
+      pages: pages ? [...pages.values()] : [],
     };
   }
 
   /** The page for a slug, or `null` for anything `nav.json` does not define. */
-  getPage(slug: string): HelpPage | null {
+  getPage(slug: string, lang?: unknown): HelpPage | null {
     if (typeof slug !== "string" || !HELP_SLUG_RE.test(slug)) {
       return null;
     }
-    if (!this.load()) {
-      return null;
-    }
+    const language = this.resolveLanguage(lang);
     // Every page was read when the bundle loaded, so a request is answered from
     // memory and nothing it supplies ever reaches a filesystem call.
-    return this.loaded.get(slug) ?? null;
+    const page = this.loaded.get(language)?.get(slug);
+    if (!page) return null;
+    return lang === undefined ? page : { ...page, language };
   }
 
   /**
@@ -110,7 +118,7 @@ export class HelpService {
     if (typeof name !== "string" || !HELP_IMAGE_NAME_RE.test(name)) {
       return null;
     }
-    if (!this.load()) {
+    if (!this.load("en")) {
       return null;
     }
     const entry = this.images.get(name);
@@ -139,16 +147,22 @@ export class HelpService {
    */
   search(
     query: string,
-    options: { contextPage?: string | null; limit?: number } = {},
+    options: {
+      contextPage?: string | null;
+      limit?: number;
+      lang?: unknown;
+    } = {},
   ): HelpSearchAnswer {
-    if (!this.load()) {
+    const language = this.resolveLanguage(options.lang);
+    const sections = this.sections[language];
+    if (!sections) {
       return { results: [], total: 0 };
     }
     const contextPage =
-      options.contextPage && this.loaded.has(options.contextPage)
+      options.contextPage && this.loaded.get(language)?.has(options.contextPage)
         ? options.contextPage
         : null;
-    return searchHelp(this.sections, query, {
+    return searchHelp(sections, query, {
       contextPage,
       limit: options.limit,
     });
@@ -157,18 +171,19 @@ export class HelpService {
   /**
    * `search_help`, for the assistant and the MCP tool alike: the scorer
    * `search` runs (no screen to boost), each hit with its section's own text
-   * capped to `LLM_HELP_TEXT_MAX_CHARS` and the monize.net link a model cites.
+   * capped to `LLM_HELP_TEXT_MAX_CHARS` and the troskovnik.local link a model cites.
    * It reads only the bundled guide, never a user's data, so it needs no
    * database scope and answers a delegate exactly as it answers the owner.
    */
   getLlmHelp(query: string, options: { limit?: number } = {}): LlmHelpAnswer {
-    const available = this.load();
+    const available = this.load("en");
+    const sections = this.sections.en ?? [];
     // A heading with no text of its own (the parent of `###` subsections) has
     // nothing to answer from, and its heading match would outrank the
     // subsections that do, so it never takes one of the model's slots.
     const { results } = available
       ? searchHelp(
-          this.sections.filter((s) => s.text.trim().length > 0),
+          sections.filter((s) => s.text.trim().length > 0),
           query,
           { limit: clampHelpLimit(options.limit) },
         )
@@ -184,7 +199,7 @@ export class HelpService {
       guideVersion: this.currentVersion,
       language: LLM_HELP_LANGUAGE,
       sections: results.map((result) => {
-        const source = this.sections.find(
+        const source = sections.find(
           (s) => s.page === result.page && s.section === result.section,
         );
         return {
@@ -197,23 +212,29 @@ export class HelpService {
     };
   }
 
-  /** Reads the bundle on first use; true when there is a usable one. */
-  private load(): boolean {
-    if (this.state === "unloaded") {
-      this.state = this.readBundle() ? "ready" : "unavailable";
+  private resolveLanguage(lang: unknown): HelpLanguage {
+    if (this.load("en") && (lang === "sr-Latn" || lang === "sr-Cyrl")) {
+      if (this.load(lang)) return lang;
     }
-    return this.state === "ready";
+    return "en";
   }
 
-  private readBundle(): boolean {
-    const directory = this.resolveDirectory();
-    if (!directory) {
+  /** Reads a bundle on first use; true when there is a usable one. */
+  private load(language: HelpLanguage): boolean {
+    this.state[language] ??= this.readBundle(language);
+    return this.state[language];
+  }
+
+  private readBundle(language: HelpLanguage): boolean {
+    const root = this.resolveDirectory();
+    if (!root) {
       this.logger.warn(
         "Help directory not found; in-app help will report itself unavailable",
       );
       return false;
     }
 
+    const directory = language === "en" ? root : path.join(root, language);
     try {
       const nav = JSON.parse(
         fs.readFileSync(path.join(directory, "nav.json"), "utf-8"),
@@ -267,9 +288,10 @@ export class HelpService {
           });
         }
       }
-      const images = readImageBundle(directory, (message) =>
-        this.logger.warn(message),
-      );
+      const images =
+        language === "en"
+          ? readImageBundle(root, (message) => this.logger.warn(message))
+          : this.images;
 
       // Read every page now, by the slugs nav.json defines. A page whose file
       // is missing is logged and left out, so it answers 404 like an unknown one.
@@ -290,6 +312,20 @@ export class HelpService {
         });
       }
 
+      if (language !== "en") {
+        const basePages = this.pages.get("en");
+        if (
+          !basePages ||
+          loaded.size !== basePages.size ||
+          [...basePages.keys()].some(
+            (slug) => !loaded.has(slug) || !titles.has(slug),
+          )
+        ) {
+          this.logger.warn(`Incomplete help bundle for ${language}`);
+          return false;
+        }
+      }
+
       // Mirrors the index's own order, which is document order within each
       // page in `nav.json`'s order, so a tie in the scorer reads as stable.
       // A page whose file went missing above is excluded here too, so search
@@ -306,20 +342,20 @@ export class HelpService {
         });
       }
 
-      for (const [slug, summary] of pages) {
-        this.pages.set(slug, summary);
+      this.pages.set(language, pages);
+      this.loaded.set(language, loaded);
+      if (language === "en") {
+        for (const [name, entry] of images) {
+          this.images.set(name, entry);
+        }
       }
-      for (const [slug, page] of loaded) {
-        this.loaded.set(slug, page);
-      }
-      for (const [name, entry] of images) {
-        this.images.set(name, entry);
-      }
-      this.sections.push(...searchSections);
+      this.sections[language] = searchSections;
       return true;
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      this.logger.warn(`Failed to load the help bundle: ${message}`);
+      this.logger.warn(
+        `Failed to load the ${language} help bundle: ${message}`,
+      );
       return false;
     }
   }

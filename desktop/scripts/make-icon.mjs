@@ -14,7 +14,7 @@
 // consumer of an .ico accepts (the NSIS compiler and the resource editor
 // included).
 //
-// The macOS icons are drawn from monize-logo-transparent.svg, the mark alone.
+// The macOS icons are drawn from troskovnik-logo-transparent.svg, the mark alone.
 // The Dock wants a rounded tile with a margin around it, in Apple's proportions
 // (824 of 1024 pixels), and shrinks anything else onto a tile of its own. The
 // menu bar wants a "template" image: one colour and transparency, which macOS
@@ -39,7 +39,7 @@ const SOURCE = path.join(repoRoot, "frontend/public/icons/icon-512x512.png");
 const BUILD = path.join(desktopRoot, "build");
 const MARK = path.join(
   repoRoot,
-  "frontend/public/icons/monize-logo-transparent.svg",
+  "frontend/public/icons/troskovnik-logo-transparent.svg",
 );
 const BRAND = "#4fa091";
 
@@ -178,7 +178,7 @@ async function main() {
   ]) {
     const edge = MENU_BAR_POINTS * factor;
     const mark = drawMark({ edge, width: 16 * factor, fill: "#000000" });
-    save(`monizeTemplate${suffix}.png`, await sharp(mark).png(png).toBuffer());
+    save(`troskovnikTemplate${suffix}.png`, await sharp(mark).png(png).toBuffer());
   }
 }
 

@@ -1,12 +1,12 @@
 # SimpleFIN Bridge bank-sync integration
 
-Scope approved in [discussion #1796](https://github.com/kenlasko/monize/discussions/1796), including use of the existing bank-sync framework. Investment holdings and trades are excluded.
+Scope approved in [discussion #1796](https://github.com/Agro1967/troskovnik/discussions/1796), including use of the existing bank-sync framework. Investment holdings and trades are excluded.
 
 Status: shipped in PR #1840 (merged 2026-10-23). An author review against the plan on 2026-12-06 found nothing outstanding; the plan is retired and this document is kept as the specification the code is held to.
 
 ## 1. Outcome and scope
 
-Add `simplefin` as a second bank-sync provider, retaining Enable Banking. A US user connects institutions in SimpleFIN Bridge, pastes a setup token into Monize, maps discovered accounts to Monize accounts, previews booked transactions, and enables daily imports.
+Add `simplefin` as a second bank-sync provider, retaining Enable Banking. A US user connects institutions in SimpleFIN Bridge, pastes a setup token into Troškovnik, maps discovered accounts to Troškovnik accounts, previews booked transactions, and enables daily imports.
 
 Release 1 supports checking, savings, and credit-card transaction imports and balance comparison in supported ISO currencies. USD is the primary acceptance case. Payment initiation, pending ledger entries, investment trades/holdings, automatic transfer pairing, foreign-exchange conversion, arbitrary SimpleFIN servers, and bank-login credential collection are excluded. Existing transfer behavior remains in effect; importing two sides must not introduce a new automatic matching policy.
 
@@ -34,7 +34,7 @@ The generic provider interface still assumes RSA credentials and a redirect/sess
 
 ## 3. User experience
 
-1. Settings → Bank sync offers Enable Banking and SimpleFIN Bridge. The provider shown by default follows the active linked accounts: SimpleFIN when every active connection that is linked to at least one open Monize account is a SimpleFIN connection, Enable Banking otherwise (including when there is none, or the connections have not loaded). An explicit selection wins for the current visit and is not stored (`defaultProvider` in `frontend/src/app/settings/bank-sync/page.tsx`).
+1. Settings → Bank sync offers Enable Banking and SimpleFIN Bridge. The provider shown by default follows the active linked accounts: SimpleFIN when every active connection that is linked to at least one open Troškovnik account is a SimpleFIN connection, Enable Banking otherwise (including when there is none, or the connections have not loaded). An explicit selection wins for the current visit and is not stored (`defaultProvider` in `frontend/src/app/settings/bank-sync/page.tsx`).
 2. SimpleFIN explains read-only access and links to the Bridge setup page. Bank selection and bank authentication happen there.
 3. User pastes a setup token into a masked input and selects Connect. The input is cleared after submission and is never persisted in browser storage or URLs.
 4. Backend claims the token, stores the encrypted access URL, and discovers institutions/accounts. UI shows institution, account name, currency, reported balance, balance timestamp, and actionable provider errors.
@@ -48,9 +48,9 @@ All new user-facing strings use existing translation catalogs. Other locale tran
 
 ### Manual account linking and type selection
 
-SimpleFIN accounts must be linked to an existing Monize account or created by the
+SimpleFIN accounts must be linked to an existing Troškovnik account or created by the
 user. Automatic identifier matching is intentionally hidden: Bridge's opaque
-account id is not a Monize account number, and the standard defines no reliable
+account id is not a Troškovnik account number, and the standard defines no reliable
 account-type or masked-number field. Names and optional provider-defined `extra`
 fields are not inferred into either value. The bank's display name and currency
 prefill a new account; its editable type defaults to chequing. The user must
@@ -122,16 +122,16 @@ Use the existing provider-health gate and sanitized failure helpers. Each reques
 
 Use explicit protocol `version=2`; reject an unexpected top-level shape. Current v2 is documented as draft, so pin fixtures to the reviewed format and handle unknown error subcodes by their documented prefix.
 
-Canonical account identity is `(SimpleFIN server origin, conn_id, account.id)`. Encode it as `sf2:` plus a SHA-256 hex digest of a JSON tuple; this fits existing 255-character fields. Do not use account name, Monize connection UUID, access credentials, or setup token in identity.
+Canonical account identity is `(SimpleFIN server origin, conn_id, account.id)`. Encode it as `sf2:` plus a SHA-256 hex digest of a JSON tuple; this fits existing 255-character fields. Do not use account name, Troškovnik connection UUID, access credentials, or setup token in identity.
 
-| SimpleFIN field | Monize interpretation |
+| SimpleFIN field | Troškovnik interpretation |
 |---|---|
 | `connections[].conn_id` | Provider institution-connection identity; preserve local mappings on repeated discovery. |
 | Account `id`, `conn_id`, `name` | Scoped external identity and display name; missing required identity refuses the account. |
 | `currency` | Valid supported ISO code. Custom currency URLs are unsupported and reported; never fetched or replaced with USD. |
 | `balance`, `balance-date` | Signed decimal and source timestamp. Display the actual timestamp; derive the existing date field using the resolved financial timezone. Available balance is not substituted for ledger balance. |
 | Transaction `id` | Required booked-row identity within the canonical account. |
-| Signed `amount` | Preserve decimal text; positive → credit, negative → debit, amount → absolute decimal text. Reject malformed/overflow/excess precision using Monize's supported money rules. |
+| Signed `amount` | Preserve decimal text; positive → credit, negative → debit, amount → absolute decimal text. Reject malformed/overflow/excess precision using Troškovnik's supported money rules. |
 | `posted` | Required positive epoch timestamp for booked rows; convert to a calendar date in the resolved financial timezone for `bookingDate`. Zero/invalid timestamp is refused, not changed to today. |
 | `transacted_at` | Optional transaction date using the resolved financial timezone; unknown stays null. |
 | `pending` | `true` is excluded from imports; booked identity is established only when it posts. |
@@ -139,7 +139,7 @@ Canonical account identity is `(SimpleFIN server origin, conn_id, account.id)`. 
 
 Keep operation type unknown unless supported metadata explicitly identifies it. Never derive an operation type that affects deduplication from free text.
 
-For SimpleFIN use a dedicated stable external key `simplefin:v1:` plus SHA-256 of `[serverOrigin, connId, accountId, transactionId]`; retain the existing unique `(Monize account_id, external_key)` database mechanism. Do not route SimpleFIN through Enable Banking-specific reference-discriminator rules.
+For SimpleFIN use a dedicated stable external key `simplefin:v1:` plus SHA-256 of `[serverOrigin, connId, accountId, transactionId]`; retain the existing unique `(Troškovnik account_id, external_key)` database mechanism. Do not route SimpleFIN through Enable Banking-specific reference-discriminator rules.
 
 Token replacement with identical provider identities preserves mappings and keys. If Bridge changes an identity after institution reconnection, require explicit account remapping and cutoff review; do not promise deduplication across changed source IDs or auto-match by name/balance. Previously imported rows remain protected when their original identity returns.
 
@@ -149,15 +149,15 @@ Token replacement with identical provider identities preserves mappings and keys
 |---|---|
 | Checking opening balance 100.00; transaction `-12.34` | Preview/import debit 12.34; resulting balance 87.66. |
 | Checking 100.00; transaction `25.00` | Credit 25.00; resulting balance 125.00. |
-| Same transaction ID on two remote accounts | Different keys; each can import once into its linked Monize account. |
+| Same transaction ID on two remote accounts | Different keys; each can import once into its linked Troškovnik account. |
 | Same booked row fetched twice | Second import writes zero transactions and leaves balance unchanged. |
 | Pending `-12.34`, later booked | Pending run writes nothing; booked run imports once. |
-| USD source linked to CAD Monize account | Refused with currency mismatch; no conversion or balance mutation. |
-| Credit-card purchase `-20`, payment `+50` | Preserve source signs; assert outcomes against Monize's existing liability-account balance rules in integration tests. |
+| USD source linked to CAD Troškovnik account | Refused with currency mismatch; no conversion or balance mutation. |
+| Credit-card purchase `-20`, payment `+50` | Preserve source signs; assert outcomes against Troškovnik's existing liability-account balance rules in integration tests. |
 
 ## 9. Windows, quota, and freshness
 
-Use one scheduled SimpleFIN batch per user per day, within the existing daily job-claim framework. Share reads across all that user's SimpleFIN institution connections; preserve current per-user job-claim semantics and user-context isolation. A batch missed while Monize was not running is caught up once, and **Sync all banks** (`POST /bank-sync/sync`) shares one read the same way (issue #3207, `docs/specs/bank-sync.md` section 8). No polling, browser heartbeat requests, or webhooks.
+Use one scheduled SimpleFIN batch per user per day, within the existing daily job-claim framework. Share reads across all that user's SimpleFIN institution connections; preserve current per-user job-claim semantics and user-context isolation. A batch missed while Troškovnik was not running is caught up once, and **Sync all banks** (`POST /bank-sync/sync`) shares one read the same way (issue #3207, `docs/specs/bank-sync.md` section 8). No polling, browser heartbeat requests, or webhooks.
 
 Each manual or scheduled operation takes the earliest required linked-account cutoff for its batch. Incremental windows overlap the last successful date by seven days, bounded by each account's cutoff. Convert inclusive financial-local day ranges to epoch intervals `[start midnight, midnight after end day)`. Use conservative UTC bounds padded to cover financial-local days, filter rows by their local booking date, and split into intervals no longer than 45 × 86,400 seconds. Process longer histories in separately reviewed complete batches, retaining committed progress when quota is exhausted. Default first preview is at most the latest 89 days, with an explicit older-history option.
 
@@ -169,7 +169,7 @@ Show `last fetched` separately from source `balance-date` and last successful im
 
 ### Stored downloads
 
-SimpleFIN allows about 24 requests a day and disables access tokens that keep asking more often, so data Monize already downloaded is not downloaded again for the same decision (issue #3134, approved by the maintainer on the issue).
+SimpleFIN allows about 24 requests a day and disables access tokens that keep asking more often, so data Troškovnik already downloaded is not downloaded again for the same decision (issue #3134, approved by the maintainer on the issue).
 
 - **What is stored.** Every read that went to the network stores the raw Account Set responses of all its windows in `bank_sync_simplefin_reads`, encrypted under `ENCRYPTION_KEY`, keyed by the credential and `hashToken(accessUrl)`, with the date range it covered, whether that range ran through the day it was fetched (`reaches_present`), whether it asked for a day more on each side (`padded`, `simplefinWindowsPadded`: a reader outside UTC) and `fetched_at`. A read SimpleFIN reported as failed (a blocking global error, an HTTP error) is not stored. Storing a read deletes the credential's expired reads, its reads made with another access URL and the reads it can stand in for (a range it covers, unpadded unless it is padded itself). Those superseded reads are deleted even when the new read is not kept, so a confirmation never answers from a download older than the one its preview showed: a read too large to keep (over 32 MiB serialized) is used for its own operation only, and a failure to store is logged, followed by a delete of its own, and never fails the read. A store takes the owner row, then the credential, `FOR KEY SHARE` before it touches any read row, the order the other SimpleFIN writers take, so it cannot deadlock with a removal of the credential that cascades into those rows; a credential already gone stores nothing.
 - **Who reuses it.** Only a preview (`POST /bank-sync/accounts/:id/preview`) and the confirmation of its plan (`POST /bank-sync/accounts/:id/sync` with `planFingerprint`), through `SimplefinProvider.withStoredReads`. A manual "Sync now" or "Sync all" and the daily sync always download, and their download is stored for the previews that follow, so the possible duplicates a sync held are reviewed without another request. When "Sync now" opens the preview instead (an account awaiting its first preview), the preview downloads (`{ "refresh": true }`, `BankSyncPreviewModal`'s `refresh`, kept for its retries) and its confirmation reuses that download. The preview's "Download again" (`{ "refresh": true }`) downloads and stores; it is offered only for a reused download, since another request for data seconds old spends the day's budget on nothing.
@@ -210,7 +210,7 @@ Enable Banking continues to match source, country and normalized bank name.
 
 Error text is sanitized, bounded, translated where app-authored, and redacted before storage or display. Scope errors before permitting unaffected accounts; a top-level error cannot be attributed optimistically.
 
-**What a failed read tells the person (issue #3134).** A refusal names the limit that was hit and when the next request can be made, never only "too many requests". Monize's own budget refusal states how many requests the read needs, how many of the 24 are left, and the instant enough reservations leave the rolling 24 hours (`SimplefinRequestBudgetService.reserve` returns it as `availableAt`); SimpleFIN's own HTTP 429 carries its `Retry-After`. Where SimpleFIN sent words (an `errlist` message that blocks the batch or the account, or a plain-text or JSON HTTP error body, at most 4 KiB read), the message quotes them after redacting the credential and bounding them (`simplefin.errors.ts`). That text was already cut to a length before Monize saw it whole, so it goes through `simplefinMessageRedactor`, which also redacts an ending that is the beginning of a secret (the cut fell inside it). A provider message is carried at most 300 characters (`MAX_BANK_SYNC_PROVIDER_MESSAGE_LENGTH`), so a message is composed with what the person cannot learn elsewhere first, the refusal and the next-request time, which are never cut; the explanation of the daily limit follows only when it fits, and SimpleFIN's quote is shortened to the room left (left out under 20 characters). The time is written in the request's language and time zone, UTC (named) without one. Such a message is marked `shownToUser`, so `mapBankSyncProviderError` answers with it under the kind's status; a rate limit is answered as `{ message, errorCode: "BANK_SYNC_RATE_LIMITED", retryAt }`, which the global exception filter passes through (it replaces only a 429 that carries no `errorCode`, the throttler's).
+**What a failed read tells the person (issue #3134).** A refusal names the limit that was hit and when the next request can be made, never only "too many requests". Troškovnik's own budget refusal states how many requests the read needs, how many of the 24 are left, and the instant enough reservations leave the rolling 24 hours (`SimplefinRequestBudgetService.reserve` returns it as `availableAt`); SimpleFIN's own HTTP 429 carries its `Retry-After`. Where SimpleFIN sent words (an `errlist` message that blocks the batch or the account, or a plain-text or JSON HTTP error body, at most 4 KiB read), the message quotes them after redacting the credential and bounding them (`simplefin.errors.ts`). That text was already cut to a length before Troškovnik saw it whole, so it goes through `simplefinMessageRedactor`, which also redacts an ending that is the beginning of a secret (the cut fell inside it). A provider message is carried at most 300 characters (`MAX_BANK_SYNC_PROVIDER_MESSAGE_LENGTH`), so a message is composed with what the person cannot learn elsewhere first, the refusal and the next-request time, which are never cut; the explanation of the daily limit follows only when it fits, and SimpleFIN's quote is shortened to the room left (left out under 20 characters). The time is written in the request's language and time zone, UTC (named) without one. Such a message is marked `shownToUser`, so `mapBankSyncProviderError` answers with it under the kind's status; a rate limit is answered as `{ message, errorCode: "BANK_SYNC_RATE_LIMITED", retryAt }`, which the global exception filter passes through (it replaces only a 429 that carries no `errorCode`, the throttler's).
 
 ## 11. Write and security invariants
 
@@ -257,7 +257,7 @@ If rollback is required, disable SimpleFIN scheduling, roll application images/s
 - [Bridge developer guide](https://beta-bridge.simplefin.org/info/developers): one-time claim, explicit v2 usage, daily request expectation, 90-day windows, overlapping fetches, variable bank history.
 - [Supported institutions](https://beta-bridge.simplefin.org/search-institutions): owner verifies intended banks before paid setup.
 
-The spec's schema, APIs, quotas, limits, keys, and UI decisions are proposed Monize implementation choices, not claims that SimpleFIN requires that exact architecture. Before build completion, capture sanitized demo fixtures confirming current v2 fields and errors. Identity survival after deleting/recreating a Bridge bank connection is not guaranteed; use the explicit remapping policy above. Investments and bank-specific account-type/sign metadata require separate contracts before extension.
+The spec's schema, APIs, quotas, limits, keys, and UI decisions are proposed Troškovnik implementation choices, not claims that SimpleFIN requires that exact architecture. Before build completion, capture sanitized demo fixtures confirming current v2 fields and errors. Identity survival after deleting/recreating a Bridge bank connection is not guaranteed; use the explicit remapping policy above. Investments and bank-specific account-type/sign metadata require separate contracts before extension.
 
 ## Implementation note: Enable Banking compatibility
 

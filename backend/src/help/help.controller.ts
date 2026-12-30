@@ -6,7 +6,7 @@ import {
   Query,
   Res,
 } from "@nestjs/common";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOperation, ApiQuery, ApiTags } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
 import { Response } from "express";
 import { tr } from "../i18n/translate";
@@ -33,7 +33,7 @@ const REVALIDATE = "public, max-age=0, must-revalidate";
  * Public, read-only endpoint serving the bundled user guide.
  *
  * Intentionally unauthenticated, like the release notes: the guide is already
- * public at www.monize.net/docs, the login and two-factor screens need help
+ * public at www.troskovnik.local/docs, the login and two-factor screens need help
  * before there is a session, and it holds no user data. It takes only a slug,
  * which must match `^[a-z0-9-]+$` and be a page `nav.json` lists, or a picture's
  * name, which must be one the bundle holds; both are safe GETs (CSRF-exempt).
@@ -49,17 +49,22 @@ export class HelpController {
     summary:
       "List the pages of the bundled user guide (public; works offline).",
   })
-  getManifest(): HelpManifest {
-    return this.helpService.getManifest();
+  @ApiQuery({ name: "lang", required: false, type: String })
+  getManifest(@Query("lang") lang?: unknown): HelpManifest {
+    return this.helpService.getManifest(lang);
   }
 
   @Get("pages/:slug")
   @ApiOperation({
     summary: "Get one page of the bundled user guide as Markdown (public).",
   })
-  getPage(@Param("slug") slug: string): HelpPage {
+  @ApiQuery({ name: "lang", required: false, type: String })
+  getPage(
+    @Param("slug") slug: string,
+    @Query("lang") lang?: unknown,
+  ): HelpPage {
     const page = HELP_SLUG_RE.test(slug)
-      ? this.helpService.getPage(slug)
+      ? this.helpService.getPage(slug, lang)
       : null;
     if (!page) {
       throw new NotFoundException(
@@ -77,6 +82,7 @@ export class HelpController {
     return this.helpService.search(query.q, {
       contextPage: query.context,
       limit: query.limit,
+      lang: query.lang,
     });
   }
 

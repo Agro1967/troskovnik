@@ -6,7 +6,7 @@ the app shows it in a side panel beside the screen it explains, searches it
 from any screen, links to it from tooltips, empty states and error messages,
 and lets the assistant and MCP clients answer usage questions from it with a
 citation. Before this work the guide was published only at
-www.monize.net/docs, every link opened a new browser tab, and an instance that
+www.troskovnik.local/docs, every link opened a new browser tab, and an instance that
 was offline or a version behind got help that did not match it. It shipped as
 seven plans: plans 1 and 2 in PR #2047 (merge 78574426a), plan 3 in PR #2064
 (df0516117), plan 4 in PR #2066 (f3799f089), plan 5's mechanism in PR #2058
@@ -60,7 +60,7 @@ Verified against the tree in 2026-11, when the plans were written.
    internet-isolated instance and needs no CSP change. Rejected: committing a
    second generated copy into `frontend/` (duplicates about 0.7 MB that must be
    kept in step, and the backend would still need its own copy for the
-   assistant); fetching from monize.net (CSP change, version drift, fails
+   assistant); fetching from troskovnik.local (CSP change, version drift, fails
    offline).
 2. **Screenshots in both themes, as WebP.** This superseded the first
    decision, "text only" (issue #2057). The backend image converts
@@ -68,7 +68,7 @@ Verified against the tree in 2026-11, when the plans were written.
    13 MB) and the help API serves it; the panel shows the picture matching the
    app's theme, the dark one where a picture has no `.light` twin, as the
    website does. A picture the bundle lacks still shows its caption and a link
-   to the same section on monize.net. Section 10 has the details.
+   to the same section on troskovnik.local. Section 10 has the details.
 3. **One search, on the server.** The help panel's search, the command palette
    and the assistant tool all call the same backend scorer, so they cannot rank
    differently and no client-side search dependency is added.
@@ -167,7 +167,7 @@ The rules held here are the renderer's and the scroller's.
   - Raw HTML other than the anchor is dropped. The website build already
     refuses it, so nothing is lost.
   - A picture renders per section 10, falling back to its caption and "View
-    screenshot on monize.net".
+    screenshot on troskovnik.local".
 - **Scroll by `scrollTop`, never `scrollIntoView`.** Opening at a section
   moves the panel's own scroller; `scrollIntoView` scrolls every ancestor (the
   website's `rewind()` lesson). Focus moves to the heading.
@@ -247,8 +247,8 @@ in the top three; it doubles as the assistant tool's retrieval bar (section 9).
   mapped tour id not in `ALL_TOURS` or a tour's key not in `DOCS_LINKS`.
 - **Guide links in release notes and assistant answers open in the panel**
   through `isGuideUrl` and `onGuideLinkClick` (`docs/frontend/ui-conventions.md`).
-- **Version stamp.** The panel footer reads "Guide for Monize {version}" from
-  the manifest, plus a pointer to the latest guide on monize.net, since the
+- **Version stamp.** The panel footer reads "Guide for Troškovnik {version}" from
+  the manifest, plus a pointer to the latest guide on troskovnik.local, since the
   website can describe newer features than the instance has.
 - **Every page offers help.** `frontend/src/app/page-help.guard.test.ts` fails
   a `PageHeader` without `help`. Its exemptions are a constant with a reason
@@ -288,7 +288,7 @@ covers every key a batch adds, and nothing new is needed per batch.
 
 `search_help` is a shared AI tool over `HelpService.getLlmHelp`: the plan 3
 scorer with no context boost, each hit's section text capped at about 1,500
-characters, its title, heading and monize.net `url`, the guide version and
+characters, its title, heading and troskovnik.local `url`, the guide version and
 `language: "en"`. The assistant adapter is in `FINANCIAL_TOOLS` and the MCP
 adapter is `backend/src/mcp/tools/help.tool.ts` with an output schema and
 read-only annotations. It reads only the public guide (no database, no
@@ -375,7 +375,7 @@ Every plan is built. These items are still open:
 - **H1: the share page has no help link.** `frontend/src/app/share/page.tsx`
   (Web Share Target intake) is exempt in
   `frontend/src/app/page-help.guard.test.ts` as having no guide page yet, but
-  `website/docs/getting-started.md` already has "Sharing Files into Monize"
+  `website/docs/getting-started.md` already has "Sharing Files into Troškovnik"
   (added in 3ffb1a9fa). Closing it needs a `DOCS_LINKS` key for that section,
   `help=` on the share page's `PageHeader`, and the exemption removed.
 - **H2: no `docs/backend/` entry describes the help module** (slug lookup,
@@ -384,7 +384,7 @@ Every plan is built. These items are still open:
   for the model's use of `search_help` to be checked by hand on two providers
   with the transcripts in the PR; the PR #2067 body says it was not done.
 - **H4: `docs/backend/ai-and-payees.md` is out of date on citations.** It still
-  says guide citations are "ordinary links to monize.net until the assistant's
+  says guide citations are "ordinary links to troskovnik.local until the assistant's
   renderer opens guide links in the help panel"; that renderer
   (`AssistantMarkdown.tsx`, `onGuideLinkClick`) has shipped.
 - **H5: `e2e/tests/help-search.spec.ts`'s header comment** still says

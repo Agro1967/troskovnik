@@ -21,5 +21,5 @@ touches:
 ## Watch out
 - The attachment_blobs RLS policy reads transaction_attachments.user_id directly, not the transaction, so generalising the parent does NOT touch the blob policy, the tombstone trigger, the orphan sweeper, the storage migrator or the backup transfer (all keyed by attachment id). Only the register count, has:attachment search, rule-facts attachment presence and the tool-prep cap are transaction-bound and must stay so.
 - Tools-menu links are gated for delegates by CAPABILITY (payees/categories/tags), main-nav links by SECTION; a section-gated Tools link is new and needs a toolsSectionByHref map in AppHeader and MobileNavDrawer.
-- Integration specs run against the dev postgres: monize_test role, password test_password, on docker network monize_finance-network with DATABASE_HOST=postgres; they rebuild monize_test so serialise them with flock.
+- Integration specs run against the dev postgres: troskovnik_test role, password test_password, on docker network troskovnik_finance-network with DATABASE_HOST=postgres; they rebuild troskovnik_test so serialise them with flock.
 - A new currency_code column must join both CURRENCY_REFERENCE_COLUMNS and the SQL function currency_codes_referenced_by_user (migration 137) or currency-references.spec.ts fails.

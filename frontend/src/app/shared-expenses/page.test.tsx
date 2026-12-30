@@ -47,7 +47,7 @@ describe("Shared group overview", () => {
       screen.getByRole("link", { name: "How this works" }),
     ).toHaveAttribute(
       "href",
-      "https://www.monize.net/docs/shared-expenses#creating-a-group",
+      "https://www.troskovnik.local/docs/shared-expenses#creating-a-group",
     );
   });
 

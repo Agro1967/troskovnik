@@ -239,7 +239,7 @@ describe("BillReminderService", () => {
     describe("when SMTP is configured", () => {
       beforeEach(() => {
         emailService.getStatus.mockReturnValue({ configured: true });
-        configService.get.mockReturnValue("https://app.monize.com");
+        configService.get.mockReturnValue("https://app.troskovnik.com");
         emailService.sendMail.mockResolvedValue(undefined);
       });
 
@@ -439,7 +439,7 @@ describe("BillReminderService", () => {
         expect(emailService.sendMail).toHaveBeenCalledTimes(1);
         expect(emailService.sendMail).toHaveBeenCalledWith(
           "user1@example.com",
-          "Monize: 1 upcoming bill needs attention",
+          "Troškovnik: 1 upcoming bill needs attention",
           expect.any(String),
         );
       });
@@ -498,7 +498,7 @@ describe("BillReminderService", () => {
         expect(emailService.sendMail).toHaveBeenCalledTimes(1);
         expect(emailService.sendMail).toHaveBeenCalledWith(
           "user1@example.com",
-          "Monize: 2 upcoming bills need attention",
+          "Troškovnik: 2 upcoming bills need attention",
           expect.any(String),
         );
       });
@@ -817,7 +817,7 @@ describe("BillReminderService", () => {
         });
 
         it("passes appUrl from config to email template", async () => {
-          configService.get.mockReturnValue("https://custom.monize.app");
+          configService.get.mockReturnValue("https://custom.troskovnik.local");
 
           const bill = makeBill({
             userId: userId1,
@@ -833,7 +833,7 @@ describe("BillReminderService", () => {
           await service.sendBillReminders();
 
           const htmlArg = emailService.sendMail.mock.calls[0][2];
-          expect(htmlArg).toContain("https://custom.monize.app");
+          expect(htmlArg).toContain("https://custom.troskovnik.local");
         });
 
         it("passes user firstName to the email template", async () => {
@@ -1190,7 +1190,7 @@ describe("BillReminderService", () => {
             expect(emailService.sendMail).toHaveBeenCalledTimes(1);
             expect(emailService.sendMail).toHaveBeenCalledWith(
               "user1@example.com",
-              "Monize: 1 upcoming bill needs attention",
+              "Troškovnik: 1 upcoming bill needs attention",
               expect.any(String),
             );
             expect(jobClaims.markDelivered).toHaveBeenCalled();
@@ -1324,7 +1324,7 @@ describe("BillReminderService", () => {
           // Counted from the body, not from what pass one selected.
           expect(emailService.sendMail).toHaveBeenCalledWith(
             "user1@example.com",
-            "Monize: 1 upcoming bill needs attention",
+            "Troškovnik: 1 upcoming bill needs attention",
             expect.any(String),
           );
           const html = String(emailService.sendMail.mock.calls[0][2]);
@@ -1373,7 +1373,7 @@ describe("BillReminderService", () => {
           expect(emailService.sendMail).toHaveBeenCalledTimes(1);
           expect(emailService.sendMail).toHaveBeenCalledWith(
             "user1@example.com",
-            "Monize: 2 upcoming bills need attention",
+            "Troškovnik: 2 upcoming bills need attention",
             expect.any(String),
           );
         });

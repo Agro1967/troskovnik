@@ -39,7 +39,7 @@ const windowMenus =
 const { applicationMenuTemplate, createWindowMenus } = windowMenus;
 
 const ORIGIN = "http://127.0.0.1:43123";
-const CHANNEL = "monize:shell-menu";
+const CHANNEL = "troskovnik:shell-menu";
 
 function setup(state: TrayState = idle()) {
   built.length = 0;
@@ -79,9 +79,9 @@ function idle(): TrayState {
   };
 }
 
-function monizeMenu(menu: FakeMenu): MenuItemConstructorOptions[] {
+function troskovnikMenu(menu: FakeMenu): MenuItemConstructorOptions[] {
   const entry = menu.template[0];
-  expect(entry.label).toBe(TEXT.appMenuMonize);
+  expect(entry.label).toBe(TEXT.appMenuTroskovnik);
   return entry.submenu as MenuItemConstructorOptions[];
 }
 
@@ -89,10 +89,10 @@ const ids = (items: MenuItemConstructorOptions[]) =>
   items.map((item) => item.id ?? item.type);
 
 describe("applicationMenuTemplate", () => {
-  it("puts the Monize menu first, then Electron's Edit, View and Window menus", () => {
+  it("puts the Troškovnik menu first, then Electron's Edit, View and Window menus", () => {
     const items: MenuItemConstructorOptions[] = [{ id: "quit" }];
     const template = applicationMenuTemplate(items, "win32");
-    expect(template[0]).toEqual({ label: "&Monize", submenu: items });
+    expect(template[0]).toEqual({ label: "&Troškovnik", submenu: items });
     expect(template.slice(1).map((entry) => entry.role)).toEqual([
       "editMenu",
       "viewMenu",
@@ -100,7 +100,7 @@ describe("applicationMenuTemplate", () => {
     ]);
   });
 
-  it("falls back to Electron's File menu without the Monize items", () => {
+  it("falls back to Electron's File menu without the Troškovnik items", () => {
     expect(
       applicationMenuTemplate(null, "win32").map((entry) => entry.role),
     ).toEqual(["fileMenu", "editMenu", "viewMenu", "windowMenu"]);
@@ -135,7 +135,7 @@ describe("applicationMenuTemplate", () => {
       expect(others.map((entry) => entry.role)).toEqual(rest);
     });
 
-    it("keeps an application menu without the Monize items", () => {
+    it("keeps an application menu without the Troškovnik items", () => {
       expect(
         applicationMenuTemplate(null, "darwin").map((entry) => entry.role),
       ).toEqual(["appMenu", ...rest]);
@@ -144,10 +144,10 @@ describe("applicationMenuTemplate", () => {
 });
 
 describe("createWindowMenus", () => {
-  it("sets a menu bar whose Monize menu holds the tray's items but Open Monize", () => {
+  it("sets a menu bar whose Troškovnik menu holds the tray's items but Open Troškovnik", () => {
     setup();
     expect(applied).toHaveLength(1);
-    const items = monizeMenu(applied[0]);
+    const items = troskovnikMenu(applied[0]);
     expect(ids(items)).toEqual([
       "open-in-browser",
       "separator",
@@ -170,7 +170,7 @@ describe("createWindowMenus", () => {
 
   it("runs the tray's own handler for a menu bar item", () => {
     const { clicked } = setup();
-    const quit = monizeMenu(applied[0]).find((item) => item.id === "quit");
+    const quit = troskovnikMenu(applied[0]).find((item) => item.id === "quit");
     (quit?.click as () => void)();
     expect(clicked).toEqual(["quit"]);
   });
@@ -181,7 +181,7 @@ describe("createWindowMenus", () => {
     const popup = built.at(-1);
     expect(popup?.popup).toHaveBeenCalledWith({ window });
     expect(popup?.template.map((item) => item.id ?? item.type)).toEqual(
-      ids(monizeMenu(applied[0])),
+      ids(troskovnikMenu(applied[0])),
     );
   });
 
@@ -205,7 +205,7 @@ describe("createWindowMenus", () => {
     const update = (items: MenuItemConstructorOptions[]) =>
       items.find((item) => item.id === "check-for-updates")?.label;
     expect(applied).toHaveLength(2);
-    expect(update(monizeMenu(applied[1]))).toBe(
+    expect(update(troskovnikMenu(applied[1]))).toBe(
       TEXT.trayRestartToUpdate("1.22.0"),
     );
     request(contents, `${ORIGIN}/`);
@@ -214,7 +214,7 @@ describe("createWindowMenus", () => {
     );
   });
 
-  it("drops the Monize items and stops answering once stopped", () => {
+  it("drops the Troškovnik items and stops answering once stopped", () => {
     const { menus, contents, request } = setup();
     menus.stop();
     expect(applied.at(-1)?.template[0]).toEqual({ role: "fileMenu" });

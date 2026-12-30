@@ -38,7 +38,7 @@ A wallet that holds several coins is several `CRYPTO` accounts, one per coin,
 exactly as a bank customer with a USD and a CAD account holds two accounts.
 This is a modelling choice, not a property of wallets: a hardware or exchange
 wallet does hold many coins, and the one-coin-per-account rule is what lets the
-account carry a currency and a balance the rest of Monize already understands.
+account carry a currency and a balance the rest of Troškovnik already understands.
 
 ## 2. What exists, and what this composes
 
@@ -78,7 +78,7 @@ account carry a currency and a balance the rest of Monize already understands.
    VARCHAR(20)` holds the `<COIN>-<FIAT>` symbol the coin is priced from, such
    as `BTC-EUR`; a CHECK keeps it NULL on a `FIAT` row. The fiat leg is the pair
    the Currencies page shows as the coin's reference; the coin leg is the Yahoo
-   coin ticker, which need not equal the three-letter Monize code (decision 3).
+   coin ticker, which need not equal the three-letter Troškovnik code (decision 3).
    The form verifies the symbol through the existing security lookup
    (`GET /securities/lookup`), which must report `securityType = 'CRYPTO'`, and
    prefills the currency's name from it. A `CRYPTO` currency without a
@@ -111,7 +111,7 @@ account carry a currency and a balance the rest of Monize already understands.
    `<coin ticker>-<fiat code>` (the coin ticker is the coin leg of
    `quote_symbol`; the fiat is whichever fiat the pair names, so `BTC` mapped to
    `BTC-EUR` is priced against CAD through `BTC-CAD`); for a pair of two coins it
-   asks `<coinA>-<coinB>` once. An observation is `from = <Monize coin code>`,
+   asks `<coinA>-<coinB>` once. An observation is `from = <Troškovnik coin code>`,
    `to = <fiat code>`, dated by the quote's UTC day, at the quote's last price.
    `fetchDailySeries` is the same symbol over the window. `null` is "did not
    answer"; a symbol Yahoo reports as not found is "answered, nothing there"

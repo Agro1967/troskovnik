@@ -25,5 +25,5 @@ touches:
 
 ## Watch out
 - A category-only report update deliberately skips the review and the digest (updatesParent is false); a parent edit with no partial split also needs no digest. Only a partial split or a supplied digest forces the comparison.
-- Integration locally: postgres:18-alpine with DATABASE_* env vars matching ci.yml (user monize_test / test_password) on a spare port; `npm run test:integration -- <pattern>`.
+- Integration locally: postgres:18-alpine with DATABASE_* env vars matching ci.yml (user troskovnik_test / test_password) on a spare port; `npm run test:integration -- <pattern>`.
 - The page discards a review via two guards on selectionKey (the setReportReview(null) line and the render condition); the page test was checked to fail with both removed; either one alone may still hide a stale review.

@@ -22,7 +22,7 @@ export type SimplefinReviewCode = "partial_data" | "identity_review";
 /** One thing to review: which institution, and what to do about it. */
 export interface SimplefinDiscoveryIssue {
   code: SimplefinReviewCode;
-  /** Null when SimpleFIN's report is about no institution Monize knows. */
+  /** Null when SimpleFIN's report is about no institution Troškovnik knows. */
   connectionId: string | null;
   institution: string | null;
   /** Translated, redacted, and ends in what the person can do. */
@@ -116,7 +116,7 @@ function nameList(names: readonly string[]): string {
   return more > 0 ? `${shown} (+${more})` : shown;
 }
 
-/** An institution the response lists, against the rows Monize has for it. */
+/** An institution the response lists, against the rows Troškovnik has for it. */
 export function reviewListedInstitution(input: {
   connectionId: string;
   accounts: readonly SimplefinAccount[];
@@ -192,7 +192,7 @@ export function reviewListedInstitution(input: {
 }
 
 /**
- * An institution Monize knows and the response does not list. Only a response
+ * An institution Troškovnik knows and the response does not list. Only a response
  * with no error that could explain the absence says it was taken away.
  */
 export function reviewUnlistedInstitution(

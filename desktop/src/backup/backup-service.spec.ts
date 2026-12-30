@@ -24,7 +24,7 @@ import {
 import { readBackupSettings } from "./backup-settings";
 
 const ANN = "11111111-1111-4111-8111-111111111111";
-const FILE = "monize-backup-daily-2026-12-28.mzbe";
+const FILE = "troskovnik-backup-daily-2026-12-28.mzbe";
 
 const STATUS: ServerBackupStatus = {
   accounts: 1,
@@ -51,7 +51,7 @@ describe("createBackupService", () => {
 
   const settingsFile = () => join(dataDir, "backup-copies.json");
   const accountDir = () => join(dataDir, "backups", "11", "11", ANN);
-  const copyOf = (name = FILE) => join(folder, "Monize backups", ANN, name);
+  const copyOf = (name = FILE) => join(folder, "Troškovnik backups", ANN, name);
 
   /** The server writes a backup, then says so. */
   function serverWrites(text = "backup", fingerprint: string | null = "f1") {
@@ -86,7 +86,7 @@ describe("createBackupService", () => {
   }
 
   beforeEach(async () => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), "monize-backups-")));
+    root = realpathSync(mkdtempSync(join(tmpdir(), "troskovnik-backups-")));
     dataDir = join(root, "data");
     folder = join(root, "cloud");
     mkdirSync(join(dataDir, "backups"), { recursive: true });

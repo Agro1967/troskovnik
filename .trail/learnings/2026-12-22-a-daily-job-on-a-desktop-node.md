@@ -22,7 +22,7 @@ touches:
 ---
 
 ## Decided
-Issue #3207: Monize for Windows is off at night, so the bank sync's fixed 05:17 UTC cron never ran. The job now looks every five minutes and 60 seconds after a start, works out each user's newest due occurrence, and runs it once if accounts have not synced since. Accounts synced by hand since then are not read again, which keeps SimpleFIN's 24 requests a day. The user's chosen time is stored on their preferences; no value keeps 05:17 UTC, so existing servers behave as before.
+Issue #3207: Troškovnik for Windows is off at night, so the bank sync's fixed 05:17 UTC cron never ran. The job now looks every five minutes and 60 seconds after a start, works out each user's newest due occurrence, and runs it once if accounts have not synced since. Accounts synced by hand since then are not read again, which keeps SimpleFIN's 24 requests a day. The user's chosen time is stored on their preferences; no value keeps 05:17 UTC, so existing servers behave as before.
 In the code: `lastDailySyncOccurrence` and `missedOccurrence` in backend/src/bank-sync/daily-sync-schedule.ts, `BankSyncCronService.runDueSyncs`, `BankSyncScheduleService.setTime`.
 A review of issue #3207 found that changing the daily bank sync time and then changing it back lost a missed sync. Choosing a time now only asks whether the old time's newest occurrence already ran. If it ran, the new time's past occurrence is claimed, so nothing syncs at once. If it never ran, nothing is left claimed and the next look decides per account.
 In the code: `BankSyncScheduleService.setTime` claims the old key and hands it back in the same transaction with `releasePermanentClaim`.

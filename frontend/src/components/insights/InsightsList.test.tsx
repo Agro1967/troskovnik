@@ -80,7 +80,7 @@ describe('InsightsList', () => {
     });
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/ai#financial-insights',
+      'https://www.troskovnik.local/docs/ai#financial-insights',
     );
   });
 
@@ -453,7 +453,7 @@ describe('InsightsList', () => {
     });
 
     expect(
-      screen.getByText(/claude mcp add --transport http monize/),
+      screen.getByText(/claude mcp add --transport http troskovnik/),
     ).toBeInTheDocument();
   });
 

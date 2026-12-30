@@ -1,6 +1,6 @@
 # Plan: Windows installer (Electron shell, embedded PostgreSQL)
 
-Design for shipping Monize to Windows as one installer that a person runs and
+Design for shipping Troškovnik to Windows as one installer that a person runs and
 then opens like any other desktop application. The task list is
 `docs/future-plans/windows-installer-tasks.md`.
 
@@ -17,8 +17,8 @@ earlier section.
 
 ## 1. Goal
 
-A Windows 10/11 x64 user downloads one file, `Monize-Setup-<version>.exe`,
-runs it without administrator rights, and gets Monize as an application with a
+A Windows 10/11 x64 user downloads one file, `Troskovnik-Setup-<version>.exe`,
+runs it without administrator rights, and gets Troškovnik as an application with a
 Start Menu entry, a tray icon, automatic updates and an uninstaller. Nothing
 else is installed first: no Docker, no WSL, no Node, no PostgreSQL. The
 backend, the frontend and the migration pipeline run exactly as they do in the
@@ -41,28 +41,28 @@ confirms or corrects.
 | D3 | **PostgreSQL 18 comes from `@embedded-postgres/windows-x64` (the zonky binaries), driven directly through `initdb` and `pg_ctl`; the `embedded-postgres` wrapper is not used (section 12).** Pinned to an exact 18.x version, the major the production cluster runs (section 12, item 20). | Real PostgreSQL, so RLS, the identity GUCs, advisory locks and the four contrib extensions behave exactly as in production. PGlite was rejected: one connection at a time, extensions must be preloaded, and it is untested against TypeORM pooling and the per-transaction RLS context. |
 | D4 | **Single machine, single origin, loopback only.** Every listener binds `127.0.0.1`. | Windows Firewall never prompts, the database and the API are unreachable from the LAN, and cookies and CSP need no change. A LAN toggle is a later proposal. |
 | D5 | **Same repository, a new `desktop/` workspace** with its own manifest, like `backend/`, `frontend/` and `e2e/`. | Lock-step with the two layers it bundles; the release workflow builds it from the same gated revision (REL-003, `docs/release-integrity.md`). |
-| D6 | **Data lives under `%LOCALAPPDATA%\Monize\`**: `pgdata`, `backups`, `attachments`, `logs` and a `config.json`. The uninstaller keeps it unless the user ticks "Remove my data". | Per-user, so the installer needs no elevation (`perMachine: false`). |
+| D6 | **Data lives under `%LOCALAPPDATA%\Troškovnik\`**: `pgdata`, `backups`, `attachments`, `logs` and a `config.json`. The uninstaller keeps it unless the user ticks "Remove my data". | Per-user, so the installer needs no elevation (`perMachine: false`). |
 | D7 | **`JWT_SECRET`, `ENCRYPTION_KEY` and `DATABASE_PASSWORD` are generated on first run and stored encrypted with Electron `safeStorage`** in the config file. A tray item reveals `ENCRYPTION_KEY` as a recovery key. | Losing `ENCRYPTION_KEY` makes TOTP secrets and every encrypted column unreadable (`docs/backup-restore-contract.md` section 8). DPAPI binds the stored copy to the Windows account, so the person must be able to export it. |
 | D8 | **Ports are chosen once on first run and persisted** (defaults 3380 frontend, 3381 backend, 5433 PostgreSQL; a busy default is probed past and the result saved). | `PUBLIC_APP_URL` is a stable origin used by OIDC redirect registration, the MCP issuer and service-worker caches. A new port on every launch would break all three. |
-| D9 | **Code signing through SignPath Foundation's free open-source programme first; Azure Artifact Signing is the paid alternative.** | Monize is AGPL, which qualifies. EV hardware tokens cannot run on GitHub-hosted runners. Unsigned builds work but sit behind SmartScreen. |
+| D9 | **Code signing through SignPath Foundation's free open-source programme first; Azure Artifact Signing is the paid alternative.** | Troškovnik is AGPL, which qualifies. EV hardware tokens cannot run on GitHub-hosted runners. Unsigned builds work but sit behind SmartScreen. |
 | D10 | **Web Push does not work inside the Electron window** (there is no push service). The tray offers "Open in browser", where the installed PWA and push keep working against the same local servers. A native notification bridge is a later task (built in D9: section 12, item 17). | The push handlers in `frontend/public/sw.js` need a browser push service; the rest of the worker (offline cache, share target) is irrelevant on loopback. |
 | D11 | **The Windows shell (Electron) and the Android shell (Capacitor, planned separately) stay independent.** They share one written contract that the web app offers to any shell, not a framework. | Capacitor has no Windows target: its desktop route is Electron underneath (`@capawesome/capacitor-electron` 0.2.2, pre-1.0, three months old; `@capacitor-community/electron` unmaintained since 2023). The shells do different jobs: Android is a thin client to a remote server, Windows hosts the server. Tauri 2 was the only single-codebase option and was declined. |
 
 ## 3. Relationship to the Android plan
 
 `docs/future-plans/android-offline-app.md` puts a Capacitor WebView in a new
-`mobile/` layer that loads a remote Monize origin, and adds an offline layer
+`mobile/` layer that loads a remote Troškovnik origin, and adds an offline layer
 to the frontend. The Windows app starts the server locally and shows it.
 Their shells share nothing. What they share is a contract the web app exposes
 to any shell, written once as `docs/frontend/shell-contract.md` (task F1) and
 consumed by both:
 
 - how a shell announces itself: Electron sets
-  `window.__MONIZE_SHELL__ = { kind, version }` from its preload script; the
+  `window.__TROSKOVNIK_SHELL__ = { kind, version }` from its preload script; the
   Android plan already duck-types `window.Capacitor`, so the page's one
   detection helper reads the flag first and falls back to that, and the
   Android plan needs no change;
-- the `monize://` deep-link scheme and which routes accept it;
+- the `troskovnik://` deep-link scheme and which routes accept it;
 - how a shell asks the page to open external links natively;
 - the notification policy per shell (Web Push in a browser, a native bridge in
   Electron, FCM in Capacitor), so `PushEnableBanner` can hide itself where
@@ -124,7 +124,7 @@ Read from the code on 2026-10-19.
 ## 6. Architecture
 
 ```text
-Monize.exe (Electron main process)
+Troskovnik.exe (Electron main process)
   supervisor/postgres.ts   embedded-postgres: initdb once, pg_ctl start on 127.0.0.1:5433, pg_ctl stop on quit
   supervisor/backend.ts    ELECTRON_RUN_AS_NODE child: db-init.js, db-migrate.js, main.js on 127.0.0.1:3381
   supervisor/frontend.ts   ELECTRON_RUN_AS_NODE child: server.js on 127.0.0.1:3380, INTERNAL_API_URL -> :3381
@@ -133,7 +133,7 @@ Monize.exe (Electron main process)
   updater.ts               electron-updater, GitHub provider
 
 <install dir>\resources\   backend\  frontend\  postgres\   (extraResources, outside the asar)
-%LOCALAPPDATA%\Monize\     pgdata\  backups\  attachments\  logs\  config.json
+%LOCALAPPDATA%\Troškovnik\     pgdata\  backups\  attachments\  logs\  config.json
 ```
 
 Boot order: PostgreSQL ready, then db-init, then db-migrate, then the backend
@@ -146,12 +146,12 @@ by the code named in section 4):
 
 ```text
 NODE_ENV=production  PORT=3381  HOST=127.0.0.1  TZ=UTC
-DATABASE_HOST=127.0.0.1  DATABASE_PORT=5433  DATABASE_USER=monize  DATABASE_PASSWORD=<generated>  DATABASE_NAME=monize
-RLS_MODE=enforce  DATABASE_APP_USER=monize_app  DATABASE_APP_PASSWORD=<generated>   (section 12, item 16)
+DATABASE_HOST=127.0.0.1  DATABASE_PORT=5433  DATABASE_USER=troskovnik  DATABASE_PASSWORD=<generated>  DATABASE_NAME=troskovnik
+RLS_MODE=enforce  DATABASE_APP_USER=troskovnik_app  DATABASE_APP_PASSWORD=<generated>   (section 12, item 16)
 JWT_SECRET=<generated>  ENCRYPTION_KEY=<generated>
 PUBLIC_APP_URL=http://127.0.0.1:3380  CORS_ORIGIN=http://127.0.0.1:3380  DISABLE_HTTPS_HEADERS=true
-BACKUP_CONTAINER_DIR=%LOCALAPPDATA%\Monize\backups  ATTACHMENT_CONTAINER_DIR=%LOCALAPPDATA%\Monize\attachments
-BACKUP_ALLOWED_ROOTS=%LOCALAPPDATA%\Monize\backups
+BACKUP_CONTAINER_DIR=%LOCALAPPDATA%\Troškovnik\backups  ATTACHMENT_CONTAINER_DIR=%LOCALAPPDATA%\Troškovnik\attachments
+BACKUP_ALLOWED_ROOTS=%LOCALAPPDATA%\Troškovnik\backups
 UPDATE_CHECK_ENABLED=false
 ```
 
@@ -326,7 +326,7 @@ Each is a decision the build made against the text above, with its reason.
     backend's production `node_modules` is 279 MB of it.
 16. **Row-level security is enforced** (decided by the maintainer on
     2026-11-14). The cluster's owner is a superuser, and a superuser bypasses
-    every policy, so the backend connects as the unprivileged `monize_app`
+    every policy, so the backend connects as the unprivileged `troskovnik_app`
     role with `RLS_MODE=enforce`. A fourth secret, the role's password, is
     generated on first run and stored like the other three; db-init creates
     the role and rotates its password on every start. The container
@@ -360,16 +360,16 @@ Each is a decision the build made against the text above, with its reason.
     `desktop/README.md`, "Moving the data folder", has the sequence and the
     table of every failure.
     - **The pointer is a file beside the default data folder**,
-      `%LOCALAPPDATA%\Monize-location.ini`, in UTF-16 INI form. Beside, not
+      `%LOCALAPPDATA%\Troskovnik-location.ini`, in UTF-16 INI form. Beside, not
       inside: a pointer in the old folder dies when the person deletes the
-      old copy by hand, and the next start would be an empty Monize. Not
+      old copy by hand, and the next start would be an empty Troškovnik. Not
       `%APPDATA%`, which roams. Not the registry: the shell would have to
       start a process to read it before doing anything else, and the move
       could not be tested off Windows. INI in UTF-16 because NSIS reads it
       natively and in Unicode, so the installer carries no parser. Read
       strictly, and a pointer to a folder without `config.json` stops the
       launch instead of creating a database there. Precedence is
-      `MONIZE_DATA_DIR`, then the pointer, then the default: the variable is
+      `TROSKOVNIK_DATA_DIR`, then the pointer, then the default: the variable is
       one launch's explicit choice (development, the smoke tests) and must
       stay immune to what a machine has recorded; such a launch neither
       reads nor writes the pointer. The single-instance lock stays keyed on
@@ -395,7 +395,7 @@ Each is a decision the build made against the text above, with its reason.
       both copies; a new folder that fails its first start can be left for
       the previous one ("Go back", offered only until the new folder has
       once reached `ready`); and the old copy is deleted only on request,
-      only when it carries that note, and only what Monize created in it.
+      only when it carries that note, and only what Troškovnik created in it.
       Refused targets: non-empty, a drive root, a `\\server\share` path,
       inside the current, default or installation folder, or without room.
       A mapped network drive or a removable one is not detected (that needs
@@ -404,10 +404,10 @@ Each is a decision the build made against the text above, with its reason.
     - **The installer reads the pointer** for the installation-folder
       refusal, the uninstaller's last check and "Remove my data", which now
       also empties the moved folder (and the copy a move left) of what
-      Monize created, recognised by `config.json` plus
-      `pgdata\monize.initialized`, and deletes the pointer. Stopping the
+      Troškovnik created, recognised by `config.json` plus
+      `pgdata\troskovnik.initialized`, and deletes the pointer. Stopping the
       running application needed nothing: `--quit` resolves the folder as
-      any launch does. Building this found that `MonizeRelation` in
+      any launch does. Building this found that `TroskovnikRelation` in
       `desktop/build/installer.nsh` returned with two registers swapped, so
       of the two answers for the default folder only the first was ever
       compared; fixed here, and it is what made the moved folder comparable

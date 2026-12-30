@@ -113,7 +113,7 @@ export class TriviaPoolBuilder {
             (!a.isClosed || valuedAccountIds.has(a.id)),
         ),
       }),
-      // Spending, income, records and warranties: the rest of Monize.
+      // Spending, income, records and warranties: the rest of Troškovnik.
       ...buildLedgerTriviaFacts(ledger),
       // The top and ranked categories, payees and sources, over a rotating window.
       ...buildRankedTriviaFacts({

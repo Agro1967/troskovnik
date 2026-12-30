@@ -609,7 +609,7 @@ export function SecurityList({
               header is dropped -- but the controls in that header row must not
               go with it: these `<th>`s are how the list is sorted, the chosen
               field is persisted by the Securities page
-              (`monize-securities-sort-field`), and five of the ten sortable
+              (`troskovnik-securities-sort-field`), and five of the ten sortable
               columns are invisible at phone width (Exchange and Currency below
               `sm`, Provider and Source below `md`, ISIN below `lg`), so a phone could be left
               sorted by a field it can neither see nor undo. A slim control

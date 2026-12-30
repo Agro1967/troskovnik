@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// README capture: screenshots and short screen recordings of a running Monize
+// README capture: screenshots and short screen recordings of a running Troškovnik
 // instance that holds the built-in demo data. Not part of the test suite -- the
 // main `playwright.config.ts` only looks in `./tests`, so these specs never run
 // there. See `readme/README.md` for the prerequisites and the two commands.

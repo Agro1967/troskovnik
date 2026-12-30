@@ -21,10 +21,10 @@ export type TransactionsPanel = 'chart' | 'accountWidget' | 'payeeWidget' | 'cat
  * means this browser has made no choice and the account default applies.
  */
 export const TRANSACTIONS_PANEL_STORAGE_KEYS: Readonly<Record<TransactionsPanel, string>> = {
-  chart: 'monize-transactions-chart-collapsed',
-  accountWidget: 'monize-transactions-account-widget-collapsed',
-  payeeWidget: 'monize-transactions-payee-widget-collapsed',
-  categoryWidget: 'monize-transactions-category-widget-collapsed',
+  chart: 'troskovnik-transactions-chart-collapsed',
+  accountWidget: 'troskovnik-transactions-account-widget-collapsed',
+  payeeWidget: 'troskovnik-transactions-payee-widget-collapsed',
+  categoryWidget: 'troskovnik-transactions-category-widget-collapsed',
 };
 
 /**

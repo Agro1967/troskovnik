@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Monize: a self-hosted replacement for Microsoft Money and Quicken</title>
+<title>Troškovnik: a self-hosted replacement for Microsoft Money and Quicken</title>
 <meta name="description" content="Replace Microsoft Money or Quicken with one free, open source program on your own PC, Mac or server: accounts, bills, budgets, investments, loans and taxes. Bring your history with you.">
 <meta name="theme-color" content="#070b16" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f7fd" media="(prefers-color-scheme: light)">
-<link rel="icon" type="image/svg+xml" href="assets/img/monize-logo.svg">
+<link rel="icon" type="image/svg+xml" href="assets/img/troskovnik-logo.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Monize">
-<meta property="og:title" content="Monize: a self-hosted replacement for Microsoft Money and Quicken">
+<meta property="og:site_name" content="Troškovnik">
+<meta property="og:title" content="Troškovnik: a self-hosted replacement for Microsoft Money and Quicken">
 <meta property="og:description" content="Accounts, bills, budgets, investments, loans and taxes in one program on your own PC, Mac or server. Free and open source. Bring your Money or Quicken history with you.">
-<meta property="og:url" content="https://monize.net/">
-<meta property="og:image" content="https://monize.net/docs/images/dashboard-overview.png">
+<meta property="og:url" content="https://troskovnik.local/">
+<meta property="og:image" content="https://troskovnik.local/docs/images/dashboard-overview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script>(function(){var r=document.documentElement;r.classList.add('js');/* Without a working app.js the page has to stand on its own. */addEventListener('error',function(e){if((e.target===window||e.target.tagName==='SCRIPT')&&!document.querySelector('.shot.on'))r.classList.remove('js');},true);try{var t=localStorage.getItem("mz-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}r.setAttribute("data-theme",t);}catch(e){r.setAttribute("data-theme","dark");}})();</script>
@@ -42,15 +42,15 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header id="hdr">
-  <a class="brand" href="#top" id="brand"><img class="logo" src="assets/img/monize-logo.svg" width="30" height="30" alt="Monize, back to top"><span aria-hidden="true">Monize</span></a>
+  <a class="brand" href="#top" id="brand"><img class="logo" src="assets/img/troskovnik-logo.svg" width="30" height="30" alt="Troškovnik, back to top"><span aria-hidden="true">Troškovnik</span></a>
   <button id="burger" class="icobtn only-m" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
   <nav id="nav" aria-label="Main">
-    <a href="#migrate">Switching</a><a href="#styles">Looks</a><a href="#features">Features</a><a href="#tour">Screens</a><a href="#reports">Reports</a><a href="#selfhost">Get Monize</a><a href="#faq">FAQ</a><a href="/docs/">Guide</a>
+    <a href="#migrate">Switching</a><a href="#styles">Looks</a><a href="#features">Features</a><a href="#tour">Screens</a><a href="#reports">Reports</a><a href="#selfhost">Get Troškovnik</a><a href="#faq">FAQ</a><a href="/docs/">Guide</a>
   </nav>
   <div class="hdr-cta">
     <button id="theme" class="icobtn" type="button" aria-label="Switch theme"><svg class="i to-light" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i to-dark" aria-hidden="true"><use href="#i-moon"/></svg></button>
-    <a class="btn ghost" href="https://github.com/kenlasko/monize" target="_blank" rel="noopener">GitHub <span class="pill" id="stars" hidden></span></a>
-    <a class="btn primary" href="https://demo.monize.net" target="_blank" rel="noopener">Live demo</a>
+    <a class="btn ghost" href="https://github.com/Agro1967/troskovnik" target="_blank" rel="noopener">GitHub <span class="pill" id="stars" hidden></span></a>
+    <a class="btn primary" href="https://demo.troskovnik.local" target="_blank" rel="noopener">Live demo</a>
   </div>
 </header>
 
@@ -62,13 +62,13 @@
       <p class="lede">Accounts, bills, budgets, investments, loans and taxes in one program that runs on your own PC, Mac or server. Free and open source, with no subscription.</p>
     </div>
     <div class="hero-art">
-      <a class="zoom desk" href="docs/images/dashboard-overview.png" data-zoom="hero" data-cap="The dashboard: net worth at the top, then the widgets you choose."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/dashboard-overview.light.png"><img src="docs/images/dashboard-overview.png" width="1600" height="1000" alt="The Monize dashboard: net worth with its chart over a year, what makes it up month by month, and the bills coming up" fetchpriority="high"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a>
+      <a class="zoom desk" href="docs/images/dashboard-overview.png" data-zoom="hero" data-cap="The dashboard: net worth at the top, then the widgets you choose."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/dashboard-overview.light.png"><img src="docs/images/dashboard-overview.png" width="1600" height="1000" alt="The Troškovnik dashboard: net worth with its chart over a year, what makes it up month by month, and the bills coming up" fetchpriority="high"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a>
       <a class="zoom hand" href="docs/images/transactions-phone-list.png" data-zoom="hero" data-cap="The same ledger on a phone."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/transactions-phone-list.light.png"><img src="docs/images/transactions-phone-list.png" width="780" height="1688" alt="The transaction register on a phone, one card for each transaction"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a>
     </div>
     <div class="hero-copy-bottom">
       <div class="row">
-        <a class="btn primary big" href="https://demo.monize.net" target="_blank" rel="noopener">Live demo</a>
-        <a class="btn big" href="#selfhost">Get Monize</a>
+        <a class="btn primary big" href="https://demo.troskovnik.local" target="_blank" rel="noopener">Live demo</a>
+        <a class="btn big" href="#selfhost">Get Troškovnik</a>
       </div>
       <p class="tiny">The demo needs no sign-up and resets every day at 4:00&nbsp;AM&nbsp;UTC.</p>
       <ul class="facts">
@@ -78,7 +78,7 @@
     </div>
   </div>
   <div class="wrap">
-    <ul class="does" aria-label="What Monize does">
+    <ul class="does" aria-label="What Troškovnik does">
       <li><a href="#tour" data-tour="Accounts"><svg class="i" aria-hidden="true"><use href="#i-building-library"/></svg>Accounts</a></li>
       <li><a href="#tour" data-tour="Transactions"><svg class="i" aria-hidden="true"><use href="#i-arrows-right-left"/></svg>Transactions</a></li>
       <li><a href="#tour" data-tour="Bills &amp; Deposits"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg>Bills</a></li>
@@ -111,7 +111,7 @@
     <div class="grid beside">
         <div class="stack">
         <figure class="pad"><a class="zoom" href="docs/images/import-mny-bills.png" data-zoom="migrate" data-cap="Step 2: the scheduled bills found in the file. Untick the ones you have stopped paying."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/import-mny-bills.light.png"><img src="docs/images/import-mny-bills.png" width="1152" height="278" alt="The scheduled bills found in a Money file, each with its account, frequency, next due date and amount, and a box to untick" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Step 2: the scheduled bills found in the file. Untick the ones you have stopped paying.</figcaption></figure>
-        <figure><a class="zoom crop" href="docs/images/import-mny-verification.png" data-zoom="migrate" data-cap="After an import, Monize lists every account’s balance in the Money file beside its own."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/import-mny-verification.light.png"><img src="docs/images/import-mny-verification.png" width="1600" height="1000" alt="Monize’s report after importing a Money file: each account’s balance from the file beside the imported balance, with a difference of 0.00" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Step 4: Monize’s own report after importing a sample Money file. The last column is the one that matters.</figcaption></figure>
+        <figure><a class="zoom crop" href="docs/images/import-mny-verification.png" data-zoom="migrate" data-cap="After an import, Troškovnik lists every account’s balance in the Money file beside its own."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/import-mny-verification.light.png"><img src="docs/images/import-mny-verification.png" width="1600" height="1000" alt="Troškovnik’s report after importing a Money file: each account’s balance from the file beside the imported balance, with a difference of 0.00" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Step 4: Troškovnik’s own report after importing a sample Money file. The last column is the one that matters.</figcaption></figure>
         </div>
       <div>
         <h3>A Money file, start to finish</h3>
@@ -119,7 +119,7 @@
           <li>Choose the file. It asks for the password if there is one.</li>
           <li>Look over the accounts, the balances and the bills it found, and leave out what you do not want.</li>
           <li>Let it run. You can leave the page and come back.</li>
-          <li>Read the report: every account, the balance in Money, the balance in Monize, and the difference.</li>
+          <li>Read the report: every account, the balance in Money, the balance in Troškovnik, and the difference.</li>
         </ol>
         <p>And if you ever want to leave, each account exports to CSV or QIF. You will not need a tool like this one to get out.</p>
       </div>
@@ -135,7 +135,7 @@
     </div>
     <div class="grid g2">
       <figure><a class="zoom" href="docs/images/ui-style-money-register.png" data-zoom="looks" data-cap="MS Money: The tabs, the rows in alternating blue, and Payment and Deposit in columns of their own, as you left them."><img src="docs/images/ui-style-money-register.png" width="1600" height="1000" alt="The transaction register in the MS Money style: a pale blue, tabbed window with separate Payment and Deposit columns" loading="lazy" decoding="async"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption><b>MS Money</b> The tabs, the rows in alternating blue, and Payment and Deposit in columns of their own, as you left them.</figcaption></figure>
-      <figure><a class="zoom" href="docs/images/transactions-list.png" data-zoom="looks" data-cap="Standard: The one Monize starts in."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/transactions-list.light.png"><img src="docs/images/transactions-list.png" width="1600" height="1000" alt="The transaction register in the Standard style, with a coloured label for each category" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption><b>Standard</b> The one Monize starts in.</figcaption></figure>
+      <figure><a class="zoom" href="docs/images/transactions-list.png" data-zoom="looks" data-cap="Standard: The one Troškovnik starts in."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/transactions-list.light.png"><img src="docs/images/transactions-list.png" width="1600" height="1000" alt="The transaction register in the Standard style, with a coloured label for each category" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption><b>Standard</b> The one Troškovnik starts in.</figcaption></figure>
       <figure><a class="zoom" href="docs/images/ui-style-folio-register.png" data-zoom="looks" data-cap="Folio: A printed statement: serif headings, ruled tables, square corners."><img src="docs/images/ui-style-folio-register.png" width="1600" height="1000" alt="The transaction register in the Folio style, set as ruled tables with serif headings" loading="lazy" decoding="async"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption><b>Folio</b> A printed statement: serif headings, ruled tables, square corners.</figcaption></figure>
       <figure><a class="zoom" href="docs/images/ui-style-pebble-register.png" data-zoom="looks" data-cap="Pebble: Bold type and rounded blocks, with the selected transaction beside the list."><img src="docs/images/ui-style-pebble-register.png" width="1600" height="1000" alt="The transaction register in the Pebble style, with the selected transaction in a panel beside the list" loading="lazy" decoding="async"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption><b>Pebble</b> Bold type and rounded blocks, with the selected transaction beside the list.</figcaption></figure>
     </div>
@@ -146,7 +146,7 @@
   <div class="wrap">
     <div class="sec-h">
       <h2>It has to match the statement</h2>
-      <p>Tick off what the bank says until the difference reads zero, then lock it. The rest of Monize is built around that ledger, and nothing in it needs a second program.</p>
+      <p>Tick off what the bank says until the difference reads zero, then lock it. The rest of Troškovnik is built around that ledger, and nothing in it needs a second program.</p>
     </div>
     <figure><a class="zoom" href="docs/images/account-reconciliation.png" data-zoom="ledger" data-cap="Reconciling an account against its statement."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/account-reconciliation.light.png"><img src="docs/images/account-reconciliation.png" width="1600" height="1000" alt="Reconciling an account: the statement balance, the reconciled balance and the difference above the list of transactions to tick" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Reconciling an account. <a href="/docs/accounts#account-reconciliation">How reconciling works</a></figcaption></figure>
     <dl class="index">
@@ -177,59 +177,59 @@
       <div id="screens">
         <article class="screen" data-name="Dashboard">
           <h3>Dashboard</h3>
-          <p>Net worth, what is due next and where the money went, on a page you arrange yourself. <a href="https://demo.monize.net/dashboard" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/dashboard">read the guide</a>.</p>
+          <p>Net worth, what is due next and where the money went, on a page you arrange yourself. <a href="https://demo.troskovnik.local/dashboard" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/dashboard">read the guide</a>.</p>
           <figure class="shot" data-name="Overview"><a class="zoom" href="docs/images/dashboard-overview.png" data-zoom="tour" data-cap="Dashboard: Net worth at the top, then the widgets you choose."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/dashboard-overview.light.png"><img src="docs/images/dashboard-overview.png" width="1600" height="1000" alt="The dashboard: net worth over the year, a chart by month and the bills coming up" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Net worth at the top, then the widgets you choose.</figcaption></figure>
           <figure class="shot" data-name="Arranging it"><a class="zoom" href="docs/images/dashboard-customize.png" data-zoom="tour" data-cap="Dashboard: Add, resize and move widgets, and keep more than one page of them."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/dashboard-customize.light.png"><img src="docs/images/dashboard-customize.png" width="1600" height="1000" alt="The dashboard while it is being arranged, each widget with its width and height controls" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Add, resize and move widgets, and keep more than one page of them.</figcaption></figure>
         </article>
         <article class="screen" data-name="Transactions">
           <h3>Transactions</h3>
-          <p>Every account in one register: split a purchase, tag it, attach the receipt, or change many rows at once. <a href="https://demo.monize.net/transactions" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/transactions">read the guide</a>.</p>
+          <p>Every account in one register: split a purchase, tag it, attach the receipt, or change many rows at once. <a href="https://demo.troskovnik.local/transactions" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/transactions">read the guide</a>.</p>
           <figure class="shot" data-name="Register"><a class="zoom" href="docs/images/transactions-list.png" data-zoom="tour" data-cap="Transactions: Filter by clicking a payee, category, account or tag in any row."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/transactions-list.light.png"><img src="docs/images/transactions-list.png" width="1600" height="1000" alt="The transaction register: date, account, payee, category, tags and amount for each row" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Filter by clicking a payee, category, account or tag in any row.</figcaption></figure>
           <figure class="shot" data-name="Calendar"><a class="zoom" href="docs/images/transactions-calendar.png" data-zoom="tour" data-cap="Transactions: The same transactions on a calendar, with your notes and what is scheduled."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/transactions-calendar.light.png"><img src="docs/images/transactions-calendar.png" width="1600" height="1000" alt="A month of transactions laid out on a calendar, each with its payee and amount" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>The same transactions on a calendar, with your notes and what is scheduled.</figcaption></figure>
         </article>
         <article class="screen" data-name="Accounts">
           <h3>Accounts</h3>
-          <p>Assets on one side, debts on the other, and when each account was last reconciled. <a href="https://demo.monize.net/accounts" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/accounts">read the guide</a>.</p>
+          <p>Assets on one side, debts on the other, and when each account was last reconciled. <a href="https://demo.troskovnik.local/accounts" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/accounts">read the guide</a>.</p>
           <figure class="shot" data-name="All accounts"><a class="zoom" href="docs/images/accounts-list.png" data-zoom="tour" data-cap="Accounts: Grouped by type or by bank, with a subtotal for each group."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/accounts-list.light.png"><img src="docs/images/accounts-list.png" width="1600" height="1000" alt="The accounts list grouped by type, with net worth, assets and liabilities at the top" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Grouped by type or by bank, with a subtotal for each group.</figcaption></figure>
           <figure class="shot" data-name="A loan"><a class="zoom" href="docs/images/loan-detail-page.png" data-zoom="tour" data-cap="Accounts: A loan knows its rate, its payoff date and what an extra payment would save."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/loan-detail-page.light.png"><img src="docs/images/loan-detail-page.png" width="1600" height="1000" alt="A car loan: balance, rate, payment, payoff date and a simulator for extra payments" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>A loan knows its rate, its payoff date and what an extra payment would save.</figcaption></figure>
         </article>
         <article class="screen" data-name="Bills &amp; Deposits">
           <h3>Bills &amp; Deposits</h3>
-          <p>Bills, pay and transfers on a schedule, with the balance they lead to. <a href="https://demo.monize.net/bills" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/bills-and-deposits">read the guide</a>.</p>
+          <p>Bills, pay and transfers on a schedule, with the balance they lead to. <a href="https://demo.troskovnik.local/bills" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/bills-and-deposits">read the guide</a>.</p>
           <figure class="shot" data-name="Forecast"><a class="zoom" href="docs/images/bills-deposits-page.png" data-zoom="tour" data-cap="Bills &amp; Deposits: The forecast marks the lowest balance before you get there."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/bills-deposits-page.light.png"><img src="docs/images/bills-deposits-page.png" width="1600" height="1000" alt="The cash flow forecast chart above the list of scheduled bills and deposits" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>The forecast marks the lowest balance before you get there.</figcaption></figure>
           <figure class="shot" data-name="Calendar"><a class="zoom" href="docs/images/bills-calendar.png" data-zoom="tour" data-cap="Bills &amp; Deposits: What is due, day by day."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/bills-calendar.light.png"><img src="docs/images/bills-calendar.png" width="1600" height="1000" alt="Scheduled bills and deposits on a month calendar below the forecast" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>What is due, day by day.</figcaption></figure>
         </article>
         <article class="screen" data-name="Investments">
           <h3>Investments</h3>
-          <p>What you hold, what it cost and what it has earned, with deposits kept out of the return. <a href="https://demo.monize.net/investments" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/investments">read the guide</a>.</p>
+          <p>What you hold, what it cost and what it has earned, with deposits kept out of the return. <a href="https://demo.troskovnik.local/investments" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/investments">read the guide</a>.</p>
           <figure class="shot" data-name="Portfolio"><a class="zoom" href="docs/images/investments-page.png" data-zoom="tour" data-cap="Investments: Value, gain and allocation across every brokerage account."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/investments-page.light.png"><img src="docs/images/investments-page.png" width="1600" height="1000" alt="The portfolio: total value, return and allocation of the holdings" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Value, gain and allocation across every brokerage account.</figcaption></figure>
           <figure class="shot" data-name="One security"><a class="zoom" href="docs/images/security-detail.png" data-zoom="tour" data-cap="Investments: What you hold, what it cost and what it has gained, with the price behind it."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/security-detail.light.png"><img src="docs/images/security-detail.png" width="1600" height="1000" alt="One security’s page: market value, cost and gain above a price chart, with its sectors beside it" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>What you hold, what it cost and what it has gained, with the price behind it.</figcaption></figure>
         </article>
         <article class="screen" data-name="Budgets">
           <h3>Budgets</h3>
-          <p>A budget built from what you spent before, with a daily figure you can still spend. <a href="https://demo.monize.net/budgets" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/budgets">read the guide</a>.</p>
+          <p>A budget built from what you spent before, with a daily figure you can still spend. <a href="https://demo.troskovnik.local/budgets" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/budgets">read the guide</a>.</p>
           <figure class="shot" data-name="This month"><a class="zoom" href="docs/images/budget-dashboard.png" data-zoom="tour" data-cap="Budgets: Budgeted, spent and remaining, category by category."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/budget-dashboard.light.png"><img src="docs/images/budget-dashboard.png" width="1600" height="1000" alt="A budget’s dashboard: budgeted, spent and remaining, with a bar for each category" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Budgeted, spent and remaining, category by category.</figcaption></figure>
           <figure class="shot" data-name="The whole year"><a class="zoom" href="docs/images/budget-annual-plan.png" data-zoom="tour" data-cap="Budgets: Give a month its own amount. Here the salary doubles in April and October."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/budget-annual-plan.light.png"><img src="docs/images/budget-annual-plan.png" width="1600" height="1000" alt="A budget planned for the year: a row for each category, a column for each month" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Give a month its own amount. Here the salary doubles in April and October.</figcaption></figure>
         </article>
         <article class="screen" data-name="Reports">
           <h3>Reports</h3>
-          <p>The catalogue, with your favourites first, and a builder for the report that is missing. <a href="https://demo.monize.net/reports" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/reports">read the guide</a>.</p>
+          <p>The catalogue, with your favourites first, and a builder for the report that is missing. <a href="https://demo.troskovnik.local/reports" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/reports">read the guide</a>.</p>
           <figure class="shot" data-name="Catalogue"><a class="zoom" href="docs/images/reports-page.png" data-zoom="tour" data-cap="Reports: Search it, or keep your favourites at the top."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/reports-page.light.png"><img src="docs/images/reports-page.png" width="1600" height="1000" alt="The report catalogue, with a filter for each subject" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Search it, or keep your favourites at the top.</figcaption></figure>
           <figure class="shot" data-name="Build your own"><a class="zoom" href="docs/images/custom-report-builder.png" data-zoom="tour" data-cap="Reports: Choose the chart, the grouping, the period and the filters."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/custom-report-builder.light.png"><img src="docs/images/custom-report-builder.png" width="1600" height="1000" alt="The custom report builder: chart type, grouping, period and filters" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>Choose the chart, the grouping, the period and the filters.</figcaption></figure>
         </article>
         <article class="screen" data-name="Rules">
           <h3>Rules</h3>
-          <p>Tell Monize once how a payee should be filed. <a href="https://demo.monize.net/rules" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/rules">read the guide</a>.</p>
+          <p>Tell Troškovnik once how a payee should be filed. <a href="https://demo.troskovnik.local/rules" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/rules">read the guide</a>.</p>
           <figure class="shot" data-name="A rule"><a class="zoom" href="docs/images/rules-editor.png" data-zoom="tour" data-cap="Rules: This one files Costco receipts as they are entered or imported."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/rules-editor.light.png"><img src="docs/images/rules-editor.png" width="1600" height="1000" alt="A rule being edited: its name, when it runs and which transactions it matches" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>This one files Costco receipts as they are entered or imported.</figcaption></figure>
         </article>
         <article class="screen" data-name="Shared expenses">
           <h3>Shared expenses</h3>
-          <p>Who paid, who owes whom and what has been repaid, for a trip or a household. <a href="https://demo.monize.net/shared-expenses" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/shared-expenses">read the guide</a>.</p>
+          <p>Who paid, who owes whom and what has been repaid, for a trip or a household. <a href="https://demo.troskovnik.local/shared-expenses" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/shared-expenses">read the guide</a>.</p>
           <figure class="shot" data-name="A group"><a class="zoom" href="docs/images/shared-expenses-group.png" data-zoom="tour" data-cap="Shared expenses: A cabin weekend: who paid for what, and who still owes."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/shared-expenses-group.light.png"><img src="docs/images/shared-expenses-group.png" width="1600" height="1000" alt="A shared expenses group for a cabin weekend: what you are owed, your cost and each expense" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>A cabin weekend: who paid for what, and who still owes.</figcaption></figure>
         </article>
         <article class="screen" data-name="Warranties">
           <h3>Warranties</h3>
-          <p>What you bought, where the receipt is, and when the coverage ends. <a href="https://demo.monize.net/warranties" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/warranties">read the guide</a>.</p>
+          <p>What you bought, where the receipt is, and when the coverage ends. <a href="https://demo.troskovnik.local/warranties" target="_blank" rel="noopener">Open in the demo</a> or <a href="/docs/warranties">read the guide</a>.</p>
           <figure class="shot" data-name="Coverage"><a class="zoom" href="docs/images/warranties-list.png" data-zoom="tour" data-cap="Warranties: In order of when the coverage ends, with what runs out soon marked."><picture><source media="(prefers-color-scheme: light)" srcset="docs/images/warranties-list.light.png"><img src="docs/images/warranties-list.png" width="1600" height="1000" alt="The warranties list, with counts of what is expiring soon, active, expired and lifetime" loading="lazy" decoding="async"></picture><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></a><figcaption>In order of when the coverage ends, with what runs out soon marked.</figcaption></figure>
         </article>
       </div>
@@ -292,7 +292,7 @@
         <li><b>It shows its changes first</b> Ask it to file, tag or merge something and you get a card with exactly what will be written. Approve it or cancel it.</li>
         <li><b>Only what the question needs</b> Your question and the figures that answer it go to the provider you chose. Nothing is sent in advance.</li>
         <li><b>It speaks up on its own</b> Insights point out unusual spending, new subscriptions and budgets running ahead of the month.</li>
-        <li><b>Works from Claude Desktop too</b> Monize has an MCP server, so other assistants can read your ledger with a token you can revoke. <a href="/docs/ai">Read the AI guide</a></li>
+        <li><b>Works from Claude Desktop too</b> Troškovnik has an MCP server, so other assistants can read your ledger with a token you can revoke. <a href="/docs/ai">Read the AI guide</a></li>
       </ul>
     </div>
   </div>
@@ -301,8 +301,8 @@
 <section class="sec" id="selfhost">
   <div class="wrap">
     <div class="sec-h">
-      <h2>Get Monize</h2>
-      <p>One computer at home, or a server the whole household can reach. It is the same Monize, and a backup moves you from one to the other.</p>
+      <h2>Get Troškovnik</h2>
+      <p>One computer at home, or a server the whole household can reach. It is the same Troškovnik, and a backup moves you from one to the other.</p>
     </div>
     <div class="grid g2 ways">
       <div class="way">
@@ -312,21 +312,21 @@
           <a class="btn primary" href="/docs/windows#download" data-win-download>Download for Windows</a>
           <p class="tiny" data-win-version>Windows 10 or 11, 64-bit.</p>
           <p class="tiny">Windows will warn you about it. The installer is signed with a test certificate until SignPath Foundation issues the real one, so SmartScreen does not recognize it yet: choose <b>More info</b>, then <b>Run anyway</b>. <a href="/docs/windows#code-signing-policy">What is signed, and by whom</a></p>
-          <p class="tiny">Want to try what is next? <a href="https://github.com/kenlasko/monize/releases" data-win-beta>Windows beta</a></p>
+          <p class="tiny">Want to try what is next? <a href="https://github.com/Agro1967/troskovnik/releases" data-win-beta>Windows beta</a></p>
         </div>
         <div class="dl">
           <a class="btn" href="/docs/macos#download" data-mac-download>Download for Mac</a>
           <p class="tiny" data-mac-version>M1 chip or later, macOS 13 or later.</p>
           <p class="tiny">Apple has not signed it yet, so you allow it once in System Settings. <a href="/docs/macos#installing">How to install it on a Mac</a></p>
         </div>
-        <p class="tiny">Some things need a server, such as reaching Monize from outside your home. What the app cannot do: <a href="/docs/windows#what-the-windows-app-cannot-do">Windows</a>, <a href="/docs/macos#what-the-mac-app-cannot-do">Mac</a>.</p>
+        <p class="tiny">Some things need a server, such as reaching Troškovnik from outside your home. What the app cannot do: <a href="/docs/windows#what-the-windows-app-cannot-do">Windows</a>, <a href="/docs/macos#what-the-mac-app-cannot-do">Mac</a>.</p>
       </div>
       <div class="way">
         <h3>On your own server</h3>
         <p>Three steps with Docker Compose, on a NAS, a VPS or a spare PC. The database is included.</p>
         <p><b>1. Get the files, and make two keys.</b></p>
-        <div class="code"><pre tabindex="0" role="group" aria-label="Commands for step 1"><code>git clone https://github.com/kenlasko/monize.git
-cd monize
+        <div class="code"><pre tabindex="0" role="group" aria-label="Commands for step 1"><code>git clone https://github.com/Agro1967/troskovnik.git
+cd troskovnik
 cp .env.example .env
 
 openssl rand -base64 32
@@ -342,9 +342,9 @@ DISABLE_HTTPS_HEADERS=true</code></pre></div>
         <div class="code"><pre tabindex="0" role="group" aria-label="Command for step 3"><code>docker compose -f docker-compose.prod.yml up -d</code></pre></div>
         <p>Using your own domain, or already have a database? <a href="/docs/getting-started#installation">The installation guide</a> covers both.</p>
         <details><summary>On Kubernetes, with Helm</summary>
-          <div class="code"><pre tabindex="0" role="group" aria-label="Helm command"><code>helm install monize oci://ghcr.io/kenlasko/charts/monize \
-  -n monize --create-namespace</code></pre></div>
-          <p>The two keys and your address go in the values. <a href="https://github.com/kenlasko/monize/blob/main/helm/README.md" target="_blank" rel="noopener">Read the chart’s notes</a> first.</p>
+          <div class="code"><pre tabindex="0" role="group" aria-label="Helm command"><code>helm install troskovnik oci://ghcr.io/agro1967/charts/troskovnik \
+  -n troskovnik --create-namespace</code></pre></div>
+          <p>The two keys and your address go in the values. <a href="https://github.com/Agro1967/troskovnik/blob/main/helm/README.md" target="_blank" rel="noopener">Read the chart’s notes</a> first.</p>
         </details>
       </div>
       <div class="safe">
@@ -365,12 +365,12 @@ DISABLE_HTTPS_HEADERS=true</code></pre></div>
     <div>
       <h2>Who wrote it, and should that worry you?</h2>
       <blockquote class="said"><p>“This project is 100% written by AI. I’ve done practically zero manual changes. I am not a programmer by trade, but have dabbled in various languages over the years.”</p><p>“I can’t personally guarantee the security of this code.”</p></blockquote>
-      <p class="mut">That is the author, in the <a href="https://github.com/kenlasko/monize#readme" target="_blank" rel="noopener">README</a>, and it is better to read it here than to find out later.</p>
+      <p class="mut">That is the author, in the <a href="https://github.com/Agro1967/troskovnik#readme" target="_blank" rel="noopener">README</a>, and it is better to read it here than to find out later.</p>
     </div>
     <ul class="points">
       <li><b>What has been done about it</b> Security audits, by AI and by a third party. Every build has to pass package audits and security scans before it is published.</li>
-      <li><b>What you can check</b> <a href="https://github.com/kenlasko/monize" target="_blank" rel="noopener">All of the source</a>, the tests, and <a href="https://github.com/kenlasko/monize/blob/main/docs/system-invariants.md" target="_blank" rel="noopener">a list of the rules the money has to obey</a>, including the ones not enforced yet.</li>
-      <li><b>What you can do</b> Try the <a href="https://demo.monize.net" target="_blank" rel="noopener">demo</a>, run it beside your current program for a month, and compare the balances.</li>
+      <li><b>What you can check</b> <a href="https://github.com/Agro1967/troskovnik" target="_blank" rel="noopener">All of the source</a>, the tests, and <a href="https://github.com/Agro1967/troskovnik/blob/main/docs/system-invariants.md" target="_blank" rel="noopener">a list of the rules the money has to obey</a>, including the ones not enforced yet.</li>
+      <li><b>What you can do</b> Try the <a href="https://demo.troskovnik.local" target="_blank" rel="noopener">demo</a>, run it beside your current program for a month, and compare the balances.</li>
     </ul>
   </div>
 </section>
@@ -379,13 +379,13 @@ DISABLE_HTTPS_HEADERS=true</code></pre></div>
   <div class="wrap">
     <div class="sec-h"><h2>Questions people ask first</h2></div>
     <div class="faq">
-      <details><summary>Is Monize free?</summary><div class="body"><p>Yes. It is open source under the <a href="https://github.com/kenlasko/monize/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0 licence</a>: no subscription, no paid tier, and nothing held back.</p></div></details>
+      <details><summary>Is Troškovnik free?</summary><div class="body"><p>Yes. It is open source under the <a href="https://github.com/Agro1967/troskovnik/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0 licence</a>: no subscription, no paid tier, and nothing held back.</p></div></details>
       <details><summary>Does it connect to my bank?</summary><div class="body"><p>If you want it to. <a href="/docs/settings-and-security#bank-sync">Bank sync</a> goes through Enable Banking for banks in the European Economic Area, or through SimpleFIN Bridge. It is read-only, you bring your own account with either service, and it stays off until you set it up. Files from your bank work without any of it: <a href="/docs/importing-transactions">CSV, OFX, QFX or QIF</a>.</p></div></details>
-      <details><summary>Where does my data live?</summary><div class="body"><p>In a PostgreSQL database on the machine you run Monize on. There is no Monize cloud and no telemetry. <a href="https://github.com/kenlasko/monize/blob/main/PRIVACY.md" target="_blank" rel="noopener">The privacy page</a> lists every outside service Monize can contact, when, and what it receives.</p></div></details>
+      <details><summary>Where does my data live?</summary><div class="body"><p>In a PostgreSQL database on the machine you run Troškovnik on. There is no Troškovnik cloud and no telemetry. <a href="https://github.com/Agro1967/troskovnik/blob/main/PRIVACY.md" target="_blank" rel="noopener">The privacy page</a> lists every outside service Troškovnik can contact, when, and what it receives.</p></div></details>
       <details><summary>Can I take my data out again?</summary><div class="body"><p>Yes. Any account exports to CSV or QIF from its edit form, the register exports whatever you have filtered to CSV, and reports export to CSV or PDF. A <a href="/docs/backup-and-restore">backup</a> holds everything.</p></div></details>
       <details><summary>Can it really open a 30-year-old Money file?</summary><div class="body"><p>The largest file tested is a real 30-year profile: 56 accounts and about 37,000 transactions. The guide lists <a href="/docs/importing-from-microsoft-money#tested-money-versions">each version of Money that has been tested</a>, and what a very old file cannot bring across.</p></div></details>
       <details><summary>Do I have to use the AI?</summary><div class="body"><p>No. It is off until you add a provider, and nothing else depends on it. A model running on your own machine works too, so no question leaves your network. <a href="/docs/ai">The AI guide</a> covers both.</p></div></details>
-      <details><summary>Will it work on my phone?</summary><div class="body"><p>Yes, in the browser, or <a href="/docs/getting-started#installing-as-a-progressive-web-app">installed to your home screen</a> with its own icon. Your phone has to be able to reach the machine Monize runs on.</p></div></details>
+      <details><summary>Will it work on my phone?</summary><div class="body"><p>Yes, in the browser, or <a href="/docs/getting-started#installing-as-a-progressive-web-app">installed to your home screen</a> with its own icon. Your phone has to be able to reach the machine Troškovnik runs on.</p></div></details>
       <details><summary>Can my partner or accountant see my accounts?</summary><div class="body"><p>Yes. With <a href="/docs/shared-access">shared access</a> you choose the accounts and whether they can only look or also edit. A joint account can appear in your partner’s own list instead. Each person has their own login.</p></div></details>
     </div>
   </div>
@@ -396,8 +396,8 @@ DISABLE_HTTPS_HEADERS=true</code></pre></div>
     <h2>Retire your spreadsheet. Retire Microsoft Money.</h2>
     <p>Try the demo with somebody else’s money, then bring your own.</p>
     <div class="row">
-      <a class="btn primary big" href="https://demo.monize.net" target="_blank" rel="noopener">Live demo</a>
-      <a class="btn big" href="#selfhost">Get Monize</a>
+      <a class="btn primary big" href="https://demo.troskovnik.local" target="_blank" rel="noopener">Live demo</a>
+      <a class="btn big" href="#selfhost">Get Troškovnik</a>
     </div>
   </div>
 </section>
@@ -407,11 +407,11 @@ DISABLE_HTTPS_HEADERS=true</code></pre></div>
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <div class="brand"><img class="logo" src="assets/img/monize-logo.svg" width="30" height="30" alt=""><span>Monize</span></div>
+        <div class="brand"><img class="logo" src="assets/img/troskovnik-logo.svg" width="30" height="30" alt=""><span>Troškovnik</span></div>
         <p style="max-width:34ch">Personal finance on your own machine. Free and open source.</p>
       </div>
       <div><h3>Look around</h3><ul>
-        <li><a href="https://demo.monize.net" target="_blank" rel="noopener">Live demo</a></li>
+        <li><a href="https://demo.troskovnik.local" target="_blank" rel="noopener">Live demo</a></li>
         <li><a href="#tour">Screens</a></li><li><a href="#reports">Reports</a></li><li><a href="#ai">AI assistant</a></li></ul></div>
       <div><h3>Get started</h3><ul>
         <li><a href="/docs/getting-started">Installation</a></li>
@@ -419,13 +419,13 @@ DISABLE_HTTPS_HEADERS=true</code></pre></div>
         <li><a href="/docs/importing-from-quicken">From Quicken</a></li>
         <li><a href="/docs/">User guide</a></li></ul></div>
       <div><h3>Project</h3><ul>
-        <li><a href="https://github.com/kenlasko/monize" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://github.com/kenlasko/monize/discussions" target="_blank" rel="noopener">Discussions</a></li>
-        <li><a href="https://github.com/kenlasko/monize/issues" target="_blank" rel="noopener">Issues</a></li>
-        <li><a href="https://github.com/kenlasko/monize/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li>
+        <li><a href="https://github.com/Agro1967/troskovnik" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/Agro1967/troskovnik/discussions" target="_blank" rel="noopener">Discussions</a></li>
+        <li><a href="https://github.com/Agro1967/troskovnik/issues" target="_blank" rel="noopener">Issues</a></li>
+        <li><a href="https://github.com/Agro1967/troskovnik/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li>
         <li><a href="/docs/windows#code-signing-policy">Code signing policy</a></li></ul></div>
     </div>
-    <div class="fbot"><span>Released under the <a href="https://github.com/kenlasko/monize/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0 licence</a>.</span>
+    <div class="fbot"><span>Released under the <a href="https://github.com/Agro1967/troskovnik/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0 licence</a>.</span>
       <span>Pictures from the <a href="/docs/">user guide</a>, taken with the demo data.</span></div>
   </div>
 </footer>

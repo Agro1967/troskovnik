@@ -18,10 +18,10 @@ is held to; the questions it answered "not in v1" are recorded under
 Follow-ups at the end.
 
 Inspiration: Warracker (https://github.com/sassanix/Warracker), a standalone
-warranty manager. Inside Monize most warranties start as a transaction that is
+warranty manager. Inside Troškovnik most warranties start as a transaction that is
 already in the register, with the receipt already attached and scanned, and the
 reminder can ride the notification centre that already exists. The point of
-doing it here rather than beside Monize is that the purchase, the proof and
+doing it here rather than beside Troškovnik is that the purchase, the proof and
 the reminder are one record.
 
 ## 1. Goal

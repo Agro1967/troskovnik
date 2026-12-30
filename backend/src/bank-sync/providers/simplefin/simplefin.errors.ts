@@ -17,7 +17,7 @@ import { SimplefinTransportError } from "./simplefin.transport";
  * (`shownToUser`).
  */
 
-/** How much of SimpleFIN's own text a message quotes; the rest of it is Monize's. */
+/** How much of SimpleFIN's own text a message quotes; the rest of it is Troškovnik's. */
 const QUOTED_DETAIL_MAX_LENGTH = 160;
 
 type Redact = (value: string | null) => string | null;
@@ -125,7 +125,7 @@ function fitted(
 }
 
 /**
- * Monize's own rolling budget refused the read before anything was sent: name
+ * Troškovnik's own rolling budget refused the read before anything was sent: name
  * the limit, why it exists, and when enough requests free up.
  */
 export function simplefinBudgetRefusal(
@@ -138,7 +138,7 @@ export function simplefinBudgetRefusal(
     fitted(
       tr(
         "errors.bankSync.simplefinDailyLimitReached",
-        `Nothing was downloaded: this read needs ${needed} SimpleFIN requests and only ${reservation.remaining} of the ${SIMPLEFIN_DAILY_REQUEST_LIMIT} that Monize allows itself in any 24 hours are left.`,
+        `Nothing was downloaded: this read needs ${needed} SimpleFIN requests and only ${reservation.remaining} of the ${SIMPLEFIN_DAILY_REQUEST_LIMIT} that Troškovnik allows itself in any 24 hours are left.`,
         {
           needed: String(needed),
           remaining: String(reservation.remaining),
@@ -164,7 +164,7 @@ export function simplefinReadTooLarge(needed: number): BankSyncProviderError {
     "rate_limited",
     tr(
       "errors.bankSync.simplefinReadTooLarge",
-      `Nothing was downloaded: this read needs ${needed} SimpleFIN requests, more than the ${SIMPLEFIN_DAILY_REQUEST_LIMIT} that Monize allows itself in any 24 hours. Set a later cut-off date for this bank account.`,
+      `Nothing was downloaded: this read needs ${needed} SimpleFIN requests, more than the ${SIMPLEFIN_DAILY_REQUEST_LIMIT} that Troškovnik allows itself in any 24 hours. Set a later cut-off date for this bank account.`,
       {
         needed: String(needed),
         limit: String(SIMPLEFIN_DAILY_REQUEST_LIMIT),

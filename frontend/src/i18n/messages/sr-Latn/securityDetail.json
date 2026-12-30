@@ -184,7 +184,7 @@
     "sectorTab": "Sektor",
     "countryTab": "Zemlja",
     "assetClassTab": "Klasa imovine",
-    "sectorEmpty": "Raspodela po sektorima nije sačuvana. Monize je popunjava od provajdera za fondove i ETF-ove.",
+    "sectorEmpty": "Raspodela po sektorima nije sačuvana. Troškovnik je popunjava od provajdera za fondove i ETF-ove.",
     "countryEmpty": "Raspodela po zemljama nije sačuvana. Možeš da je uneseš pri izmeni hartije od vrednosti.",
     "assetClassEmpty": "Raspodela po klasama imovine još nije sačuvana.",
     "remainder": "{percent} nije klasifikovano",
@@ -515,7 +515,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Ova serija može da se kupi samo od {from} do {to}. Ovaj lot je kupljen {purchaseDate}, pa nije vrednovan.",
       "PURCHASE_AFTER_MATURITY": "Ova serija je dospela {maturityDate}. Ovaj lot je kupljen {purchaseDate}, na taj dan ili posle njega, pa nije vrednovan."
     },
-    "marketPriceRequired": "Ova hartija od vrednosti sadrži seriju kojom se trguje na tržištu, pa njena cena nije funkcija njenih uslova. Monize za nju ne upisuje cenu: unesi cenu sam/a. Vrednosti lotova u nastavku izračunate su iz uslova i nisu tržišne vrednosti.",
+    "marketPriceRequired": "Ova hartija od vrednosti sadrži seriju kojom se trguje na tržištu, pa njena cena nije funkcija njenih uslova. Troškovnik za nju ne upisuje cenu: unesi cenu sam/a. Vrednosti lotova u nastavku izračunate su iz uslova i nisu tržišne vrednosti.",
     "partial": {
       "title": "Ovo vrednovanje je nepotpuno, pa iznose čitaj kao delimične.",
       "terms": "Uslovi obveznice su nepotpuni (na primer, kalendar nije instaliran).",

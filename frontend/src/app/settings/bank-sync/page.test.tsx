@@ -56,7 +56,7 @@ const status = (over: Partial<BankSyncStatus> = {}): BankSyncStatus => ({
     applicationId: "app-1",
     privateKeySet: true,
   },
-  redirectUrl: "https://monize.example/settings/bank-sync/callback",
+  redirectUrl: "https://troskovnik.example/settings/bank-sync/callback",
   ...over,
 });
 
@@ -314,7 +314,7 @@ describe("BankSyncSettingsPage", () => {
     await renderPage();
 
     const [first, second] = screen
-      .getAllByLabelText("Monize account")
+      .getAllByLabelText("Troškovnik account")
       .map(nativeSelectOf);
     expect(selectOptionLabels(first)).toEqual([
       "Not linked",

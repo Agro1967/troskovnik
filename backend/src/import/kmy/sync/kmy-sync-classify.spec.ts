@@ -7,7 +7,7 @@ import type {
 } from "../../mny/model/mny-import-model";
 import {
   KmySyncClassifyInput,
-  KmySyncMonizeGroup,
+  KmySyncTroskovnikGroup,
   KmySyncStoredKey,
   classifyKmySync,
   kmySyncDifferingKeys,
@@ -109,7 +109,7 @@ function storedKey(over: Partial<KmySyncStoredKey> = {}): KmySyncStoredKey {
     kmyTransactionId: "T2",
     hashVersion: 1,
     sourceHash: "old",
-    monizeFingerprint: "fp",
+    troskovnikFingerprint: "fp",
     rowCount: 1,
     sourceDeletedAt: null,
     rowsPresent: 1,
@@ -127,7 +127,7 @@ function input(over: {
   transactions?: MappedTransaction[];
   investments?: MappedInvestmentTransaction[];
   stored?: KmySyncStoredKey[];
-  monize?: Map<string, KmySyncMonizeGroup>;
+  troskovnik?: Map<string, KmySyncTroskovnikGroup>;
 }): KmySyncClassifyInput {
   return {
     fileHashes: over.fileHashes ?? new Map([["T2", "new"]]),
@@ -139,8 +139,8 @@ function input(over: {
     stored: new Map(
       (over.stored ?? [storedKey()]).map((key) => [key.kmyTransactionId, key]),
     ),
-    monize:
-      over.monize ?? new Map([["T2", { fingerprint: "fp", group: GROUP }]]),
+    troskovnik:
+      over.troskovnik ?? new Map([["T2", { fingerprint: "fp", group: GROUP }]]),
     accountIdByKey: ACCOUNTS,
   };
 }
@@ -164,10 +164,10 @@ describe("classifyKmySync: the truth table (spec 5.2)", () => {
     expect(result.counts.new).toBe(0);
   });
 
-  it("row 3: an equal source hash is unchanged, whatever Monize did", () => {
+  it("row 3: an equal source hash is unchanged, whatever Troškovnik did", () => {
     const result = classifyKmySync(
       input({
-        stored: [storedKey({ sourceHash: "new", monizeFingerprint: "other" })],
+        stored: [storedKey({ sourceHash: "new", troskovnikFingerprint: "other" })],
       }),
     );
     expect(result.outcomes).toMatchObject([
@@ -191,21 +191,21 @@ describe("classifyKmySync: the truth table (spec 5.2)", () => {
     ).toMatchObject([{ kind: "updated", clearDeleted: true }]);
   });
 
-  it("row 4: a changed transaction with a row deleted in Monize is a conflict", () => {
+  it("row 4: a changed transaction with a row deleted in Troškovnik is a conflict", () => {
     expect(
       classifyKmySync(input({ stored: [storedKey({ rowsPresent: 0 })] }))
         .outcomes,
-    ).toMatchObject([{ kind: "conflict", reason: "deletedInMonize" }]);
+    ).toMatchObject([{ kind: "conflict", reason: "deletedInTroskovnik" }]);
   });
 
-  it("row 5: a changed transaction Monize changed too is a conflict", () => {
+  it("row 5: a changed transaction Troškovnik changed too is a conflict", () => {
     expect(
       classifyKmySync(
         input({
-          monize: new Map([["T2", { fingerprint: "edited", group: GROUP }]]),
+          troskovnik: new Map([["T2", { fingerprint: "edited", group: GROUP }]]),
         }),
       ).outcomes,
-    ).toMatchObject([{ kind: "conflict", reason: "changedInMonize" }]);
+    ).toMatchObject([{ kind: "conflict", reason: "changedInTroskovnik" }]);
   });
 
   it("row 6: a reconciled row is never rewritten", () => {
@@ -218,10 +218,10 @@ describe("classifyKmySync: the truth table (spec 5.2)", () => {
     expect(
       classifyKmySync(
         input({
-          monize: new Map([["T2", { fingerprint: "fp", group: reconciled }]]),
+          troskovnik: new Map([["T2", { fingerprint: "fp", group: reconciled }]]),
         }),
       ).outcomes,
-    ).toMatchObject([{ kind: "conflict", reason: "reconciledInMonize" }]);
+    ).toMatchObject([{ kind: "conflict", reason: "reconciledInTroskovnik" }]);
   });
 
   it("row 7: an investment row on either side is a conflict", () => {
@@ -246,7 +246,7 @@ describe("classifyKmySync: the truth table (spec 5.2)", () => {
     expect(
       classifyKmySync(
         input({
-          monize: new Map([
+          troskovnik: new Map([
             ["T2", { fingerprint: "fp", group: withInvestment }],
           ]),
         }),
@@ -308,7 +308,7 @@ describe("classifyKmySync: the truth table (spec 5.2)", () => {
     expect(result.counts.deletedInKmy).toBe(1);
   });
 
-  it("row 11: already reported, or nothing left in Monize, is no outcome", () => {
+  it("row 11: already reported, or nothing left in Troškovnik, is no outcome", () => {
     for (const stored of [
       storedKey({ sourceDeletedAt: new Date() }),
       storedKey({ rowsPresent: 0 }),

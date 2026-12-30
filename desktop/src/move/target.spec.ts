@@ -14,51 +14,51 @@ import {
 
 const WIN: TargetRules = {
   platform: "win32",
-  source: "C:\\Users\\a\\AppData\\Local\\Monize",
-  defaultDataDir: "C:\\Users\\a\\AppData\\Local\\Monize",
-  installDir: "C:\\Users\\a\\AppData\\Local\\Programs\\Monize",
+  source: "C:\\Users\\a\\AppData\\Local\\Troskovnik",
+  defaultDataDir: "C:\\Users\\a\\AppData\\Local\\Troskovnik",
+  installDir: "C:\\Users\\a\\AppData\\Local\\Programs\\Troskovnik",
   homeDir: "C:\\Users\\a",
 };
 
 describe("relationOf", () => {
   it("compares whole names, and as Windows does", () => {
-    expect(relationOf("C:\\a\\Monize", "c:\\A\\monize\\", "win32")).toBe(
+    expect(relationOf("C:\\a\\Troskovnik", "c:\\A\\troskovnik\\", "win32")).toBe(
       "same",
     );
-    expect(relationOf("C:\\a\\Monize\\x", "C:\\a\\Monize", "win32")).toBe(
+    expect(relationOf("C:\\a\\Troskovnik\\x", "C:\\a\\Troskovnik", "win32")).toBe(
       "inside",
     );
-    expect(relationOf("C:\\a", "C:\\a\\Monize", "win32")).toBe("contains");
-    expect(relationOf("C:\\a\\Monize2", "C:\\a\\Monize", "win32")).toBe(
+    expect(relationOf("C:\\a", "C:\\a\\Troskovnik", "win32")).toBe("contains");
+    expect(relationOf("C:\\a\\Troskovnik2", "C:\\a\\Troskovnik", "win32")).toBe(
       "apart",
     );
-    expect(relationOf("/a/Monize", "/a/monize", "linux")).toBe("apart");
+    expect(relationOf("/a/Troskovnik", "/a/troskovnik", "linux")).toBe("apart");
     // A Mac's disk ignores case too, unless someone formatted it otherwise.
-    expect(relationOf("/a/Monize", "/a/monize", "darwin")).toBe("same");
+    expect(relationOf("/a/Troskovnik", "/a/troskovnik", "darwin")).toBe("same");
     expect(relationOf("D:\\x", "D:\\", "win32")).toBe("inside");
   });
 });
 
 describe("checkTargetPath", () => {
   it.each([
-    ["D:\\Monize", null],
-    ["Monize", "not-absolute"],
-    ["\\\\nas\\share\\Monize", "network"],
-    ["C:\\Users\\a\\OneDrive\\Monize", "synced"],
+    ["D:\\Troskovnik", null],
+    ["Troskovnik", "not-absolute"],
+    ["\\\\nas\\share\\Troskovnik", "network"],
+    ["C:\\Users\\a\\OneDrive\\Troskovnik", "synced"],
     ["D:\\", "root"],
     ['D:\\My "data"', "unstorable"],
-    ["C:\\Users\\a\\AppData\\Local\\MONIZE", "same"],
-    ["C:\\Users\\a\\AppData\\Local\\Monize\\pgdata\\x", "inside-data"],
+    ["C:\\Users\\a\\AppData\\Local\\TROSKOVNIK", "same"],
+    ["C:\\Users\\a\\AppData\\Local\\Troskovnik\\pgdata\\x", "inside-data"],
     ["C:\\Users\\a\\AppData\\Local", "inside-data"],
-    ["C:\\Users\\a\\AppData\\Local\\Programs\\Monize\\data", "inside-install"],
-    ["C:\\Users\\a\\AppData\\Local\\Programs\\Monize", "inside-install"],
+    ["C:\\Users\\a\\AppData\\Local\\Programs\\Troskovnik\\data", "inside-install"],
+    ["C:\\Users\\a\\AppData\\Local\\Programs\\Troskovnik", "inside-install"],
     ["C:\\Users\\a\\AppData\\Local\\Programs", "inside-install"],
   ])("%s -> %s", (target, problem) => {
     expect(checkTargetPath(target, WIN)).toBe(problem);
   });
 
   it("allows moving back to the default folder, and nothing inside it", () => {
-    const moved: TargetRules = { ...WIN, source: "D:\\Monize" };
+    const moved: TargetRules = { ...WIN, source: "D:\\Troskovnik" };
     expect(checkTargetPath(WIN.defaultDataDir, moved)).toBeNull();
     expect(checkTargetPath(`${WIN.defaultDataDir}\\new`, moved)).toBe(
       "inside-default",
@@ -68,13 +68,13 @@ describe("checkTargetPath", () => {
   it("refuses what pg_ctl cannot quote on POSIX", () => {
     const rules: TargetRules = {
       platform: "linux",
-      source: "/home/a/.local/share/Monize",
-      defaultDataDir: "/home/a/.local/share/Monize",
+      source: "/home/a/.local/share/Troskovnik",
+      defaultDataDir: "/home/a/.local/share/Troskovnik",
       installDir: null,
       homeDir: "/home/a",
     };
-    expect(checkTargetPath("/mnt/big/Monize", rules)).toBeNull();
-    expect(checkTargetPath("/mnt/$big/Monize", rules)).toBe("unstorable");
+    expect(checkTargetPath("/mnt/big/Troskovnik", rules)).toBeNull();
+    expect(checkTargetPath("/mnt/$big/Troskovnik", rules)).toBe("unstorable");
     expect(checkTargetPath("/", rules)).toBe("root");
   });
 });

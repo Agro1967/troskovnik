@@ -1,6 +1,6 @@
 # Spec: bonds on sale and the history of their terms
 
-Status: requested by the owner on 2026-10-11 (WMP/monize#24), built with
+Status: requested by the owner on 2026-10-11 (WMP/troskovnik#24), built with
 `polish-retail-bonds.md` and `bond-series-fetch.md`.
 
 ## 1. Goal

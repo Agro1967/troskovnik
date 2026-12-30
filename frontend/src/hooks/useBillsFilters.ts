@@ -3,11 +3,11 @@ import type { BillsFilterState, BillsTypeFilter } from '@/lib/bills-filters';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 
 const STORAGE_KEYS = {
-  type: 'monize-bills-filter-type',
-  search: 'monize-bills-name-search',
-  payeeIds: 'monize-bills-payee-ids',
-  accountIds: 'monize-bills-account-ids',
-  categoryIds: 'monize-bills-category-ids',
+  type: 'troskovnik-bills-filter-type',
+  search: 'troskovnik-bills-name-search',
+  payeeIds: 'troskovnik-bills-payee-ids',
+  accountIds: 'troskovnik-bills-account-ids',
+  categoryIds: 'troskovnik-bills-category-ids',
 } as const;
 
 const NONE: string[] = [];

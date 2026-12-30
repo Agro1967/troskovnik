@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react';
 import { BootSplash, BOOT_SPLASH_ID, type BootSplashStrings } from './BootSplash';
 
 const strings: BootSplashStrings = {
-  loading: 'Loading Monize',
+  loading: 'Loading Troškovnik',
   slowMessage: 'This is taking longer than expected. Check your connection.',
   reload: 'Reload the app',
 };
@@ -15,7 +15,7 @@ describe('BootSplash', () => {
     render(<BootSplash bootTheme={null} strings={strings} />);
     const splash = screen.getByRole('status');
     expect(splash).toHaveAttribute('id', BOOT_SPLASH_ID);
-    expect(splash).toHaveAttribute('aria-label', 'Loading Monize');
+    expect(splash).toHaveAttribute('aria-label', 'Loading Troškovnik');
   });
 
   it('marks the palette as system-driven when no theme cookie was present', () => {
@@ -56,11 +56,11 @@ describe('BootSplash', () => {
     const { container } = render(<BootSplash bootTheme={null} strings={strings} />);
     const css = container.querySelector('style')?.textContent ?? '';
     const motion = css.slice(css.indexOf('(prefers-reduced-motion: no-preference)'));
-    expect(motion).toContain('monize-boot-logo-in');
-    expect(motion).toContain('monize-boot-halo');
+    expect(motion).toContain('troskovnik-boot-logo-in');
+    expect(motion).toContain('troskovnik-boot-halo');
     // Outside that block the logo is plainly visible, with no animation to wait on.
     expect(css.slice(0, css.indexOf('(prefers-reduced-motion: no-preference)'))).not.toMatch(
-      /animation:\s*monize-boot-(logo|halo)/,
+      /animation:\s*troskovnik-boot-(logo|halo)/,
     );
     expect(css).toContain('var(--color-blue-500');
   });
@@ -78,7 +78,7 @@ describe('BootSplash', () => {
     // A file would leave the halo glowing around nothing on a slow connection.
     expect(container.querySelector('img')).toBeNull();
     const source = readFileSync(
-      resolve(process.cwd(), 'public/icons/monize-logo-transparent.svg'),
+      resolve(process.cwd(), 'public/icons/troskovnik-logo-transparent.svg'),
       'utf8',
     );
     const drawn = container.querySelector('svg.boot-splash-logo path');

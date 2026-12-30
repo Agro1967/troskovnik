@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-26T15:24:36.356Z",
-  "title": "Design System: Monize",
+  "title": "Design System: Troškovnik",
   "extensions": {
     "colorMeta": {
       "accent-blue": {
@@ -606,7 +606,7 @@
   ],
   "narrative": {
     "northStar": "The Working Ledger",
-    "overview": "Monize is a tool people keep open and write in every day. Rows, columns and aligned figures come first, and everything else is there to help someone read them or add the next one. Decoration stays out of the way. A screen is good when a person with thousands of transactions can find one, trust the number beside it, and move on.\n\nOne set of components carries four UI styles. **Standard** is the plain, modern look. **Folio** is a ledger book, with serif titles, ink rules and banded rows. **Pebble** is blocks of colour with heavy type and pill controls. **MS Money** follows Microsoft Money's later releases, with a sky-blue header, section tabs and a task pane. Each is the same ledger, set differently, so a change that works in one style has to work in all four.\n\nThe look rejects three things. It isn't consumer fintech gloss: few rows, oversized numbers, celebrations and mascots. It isn't a stat-card template, where rows of identical cards push the table aside. And it doesn't borrow marketing-site effects such as gradient text, blurred orbs, hover-lift buttons and glow shadows.",
+    "overview": "Troškovnik is a tool people keep open and write in every day. Rows, columns and aligned figures come first, and everything else is there to help someone read them or add the next one. Decoration stays out of the way. A screen is good when a person with thousands of transactions can find one, trust the number beside it, and move on.\n\nOne set of components carries four UI styles. **Standard** is the plain, modern look. **Folio** is a ledger book, with serif titles, ink rules and banded rows. **Pebble** is blocks of colour with heavy type and pill controls. **MS Money** follows Microsoft Money's later releases, with a sky-blue header, section tabs and a task pane. Each is the same ledger, set differently, so a change that works in one style has to work in all four.\n\nThe look rejects three things. It isn't consumer fintech gloss: few rows, oversized numbers, celebrations and mascots. It isn't a stat-card template, where rows of identical cards push the table aside. And it doesn't borrow marketing-site effects such as gradient text, blurred orbs, hover-lift buttons and glow shadows.",
     "keyCharacteristics": [
       "Dense, scannable tables with three row densities",
       "Aligned digits everywhere, and money set plainly",

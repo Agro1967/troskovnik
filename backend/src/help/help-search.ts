@@ -135,7 +135,7 @@ function foldCase(text: string): string {
 /** Splits folded text on anything that is not a letter or a digit. */
 function tokenize(text: string): string[] {
   return foldCase(text)
-    .split(/[^a-z0-9]+/)
+    .split(/[^\p{L}\p{N}]+/u)
     .filter((token) => token.length > 0);
 }
 

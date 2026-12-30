@@ -91,7 +91,7 @@ describe("backup fingerprint (integration)", () => {
     );
   });
 
-  it("ignores what Monize writes by itself, but not a price typed in", async () => {
+  it("ignores what Troškovnik writes by itself, but not a price typed in", async () => {
     expect(
       await changes(
         `UPDATE accounts SET updated_at = updated_at + interval '1 day'

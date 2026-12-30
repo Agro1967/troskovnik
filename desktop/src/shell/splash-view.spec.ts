@@ -154,7 +154,7 @@ describe("splash views", () => {
       "jwtSecret",
       "The stored jwtSecret cannot be decrypted.",
     ),
-    new AppPathsError("MONIZE_DATA_DIR must be an absolute path."),
+    new AppPathsError("TROSKOVNIK_DATA_DIR must be an absolute path."),
   ])("shows a typed startup error as it is: %s", (error) => {
     const view = startupErrorView(error);
     expect(view.detail).toBe(error.message);

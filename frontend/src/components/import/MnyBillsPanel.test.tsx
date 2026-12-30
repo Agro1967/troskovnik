@@ -97,7 +97,7 @@ describe('MnyBillsPanel', () => {
     expect(screen.getByText('2 splits')).toBeInTheDocument();
   });
 
-  it('flags a bill whose Money interval Monize cannot express exactly', () => {
+  it('flags a bill whose Money interval Troškovnik cannot express exactly', () => {
     render(
       <MnyBillsPanel
         {...defaultProps}
@@ -105,7 +105,7 @@ describe('MnyBillsPanel', () => {
       />,
     );
 
-    expect(screen.getByText('Closest Monize frequency')).toBeInTheDocument();
+    expect(screen.getByText('Closest Troškovnik frequency')).toBeInTheDocument();
   });
 
   it('explains that a Money 2001 file has no bills to import', () => {

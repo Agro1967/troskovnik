@@ -73,7 +73,7 @@ const both = (spec) =>
 
 /** A package directory holding `files`, a map of path to bytes. */
 function packageDir(files) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "monize-slim-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "troskovnik-slim-test-"));
   for (const [name, data] of Object.entries(files)) {
     const file = path.join(dir, name);
     fs.mkdirSync(path.dirname(file), { recursive: true });

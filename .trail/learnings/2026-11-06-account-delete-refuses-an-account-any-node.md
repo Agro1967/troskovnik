@@ -26,4 +26,4 @@ Running the real loan delete in an integration spec: the integration schema is b
 ## Watch out
 `investment_funding_account_id` has no ON DELETE action, so before this change, deleting a funding account failed with a raw FK error.
 This machine's TZ is America/Toronto: `loan-payment-frequency.guard.spec.ts` fails under `test:changed` locally and passes with `TZ=UTC`, as CI runs it.
-Docker works on this worker: `docker run -p 55432:5432 mirror.gcr.io/library/postgres:16` with `DATABASE_PORT=55432 DATABASE_USER=monize_test DATABASE_PASSWORD=test_password` runs one integration spec via `npx jest --config ./test/jest-integration.json --runInBand <path>`.
+Docker works on this worker: `docker run -p 55432:5432 mirror.gcr.io/library/postgres:16` with `DATABASE_PORT=55432 DATABASE_USER=troskovnik_test DATABASE_PASSWORD=test_password` runs one integration spec via `npx jest --config ./test/jest-integration.json --runInBand <path>`.

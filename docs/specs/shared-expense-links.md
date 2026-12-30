@@ -2,8 +2,8 @@
 
 Specification of linking a shared expense to the person's own bank transaction,
 and a transaction to a shared expense, as asked in
-[discussion #3081](https://github.com/kenlasko/monize/discussions/3081).
-Status: **shipped** ([tracker #3213](https://github.com/kenlasko/monize/issues/3213)).
+[discussion #3081](https://github.com/Agro1967/troskovnik/discussions/3081).
+Status: **shipped** ([tracker #3213](https://github.com/Agro1967/troskovnik/issues/3213)).
 The plan and task list are retired; this document is the specification the code
 is held to. The maintainer answered the four product questions on 2026-12-22
 (D1 to D4 below) and approved the rest by merging the plan.

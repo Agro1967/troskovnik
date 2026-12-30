@@ -4,7 +4,7 @@ Specification for the `ADJUST_COST_BASIS` investment action (issue #3344): a
 dated correction of what a position cost, with no shares, no cash and no income.
 Written per `docs/financial-calculation-contract.md` section 9.
 
-A broker's statement can show another cost basis than Monize computes, although
+A broker's statement can show another cost basis than Troškovnik computes, although
 both agree on the shares: a corporate action allocated the cost differently, a
 fund reported a notional distribution, a transfer arrived with another cost, or
 the broker rounds. Before this action the only ways to correct it were to
@@ -150,7 +150,7 @@ in the account's currency is then unknown rather than a guess.
 
 ## 6. Limits the documentation states
 
-- **Average cost only.** Monize keeps an average cost. A broker that sells by
+- **Average cost only.** Troškovnik keeps an average cost. A broker that sells by
   FIFO or by specific lots shows another basis after a partial sale without
   either being wrong; adjusting for that difference moves a gain between the
   sold and the held shares.

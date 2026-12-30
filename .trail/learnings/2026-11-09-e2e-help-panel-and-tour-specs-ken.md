@@ -23,7 +23,7 @@ touches:
 ## Decided
 Specs that wait on a network response before acting must tie the wait to the navigation or click that causes it.
 
-- The help-panel specs count `/help` manifest responses only after this document's main frame has committed. `waitForResponse` otherwise accepts the read from the previous page, the "?" gets clicked before the guide is known, and the anchor natively opens monize.net in a popup.
+- The help-panel specs count `/help` manifest responses only after this document's main frame has committed. `waitForResponse` otherwise accepts the read from the previous page, the "?" gets clicked before the guide is known, and the anchor natively opens troskovnik.local in a popup.
 - The tour spec waits for the POST to `/updates/tours/progress` after Done. The next `goto` cancelled it (status -1), so the reload showed the tour as never completed.
 
 ## Tried and ruled out

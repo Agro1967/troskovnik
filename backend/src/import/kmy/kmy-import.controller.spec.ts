@@ -172,7 +172,7 @@ describe("KmyImportController", () => {
       expect(error).toBeInstanceOf(InternalServerErrorException);
       expect(error.getResponse()).toMatchObject({
         errorCode: "kmyMappingFailed",
-        message: expect.stringContaining("fault in Monize"),
+        message: expect.stringContaining("fault in Troškovnik"),
       });
       expect(staging.stage).not.toHaveBeenCalled();
     });

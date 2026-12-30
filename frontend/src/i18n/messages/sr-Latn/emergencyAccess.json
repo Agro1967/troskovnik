@@ -6,7 +6,7 @@
   "backToSignIn": "Nazad na prijavu",
   "ownerFallback": "vlasnik naloga",
   "ownerFirstNameFallback": "vlasnik",
-  "intro": "Zdravo {contactName}, određen/a si kao kontakt za hitne slučajeve na Monize nalogu navedenom u imejlu koji te je doveo ovde.",
+  "intro": "Zdravo {contactName}, određen/a si kao kontakt za hitne slučajeve na Troškovnik nalogu navedenom u imejlu koji te je doveo ovde.",
   "introDetail": "Postavljanjem lozinke ovde prijavljuješ se kao vlasnik naloga i dobijaš potpun pristup nalogu. Postojeće sesije se opozivaju, a prethodni pristupni podaci se zamenjuju.",
   "messageHeading": "Poruka od {name}",
   "newPasswordLabel": "Nova lozinka",

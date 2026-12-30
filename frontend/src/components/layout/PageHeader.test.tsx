@@ -104,12 +104,12 @@ describe('PageHeader', () => {
     expect(screen.getByRole('link', HELP_LINK)).toBeInTheDocument();
   });
 
-  it('keeps the help link pointing at the same page on monize.net, for a new tab or a copied link', () => {
+  it('keeps the help link pointing at the same page on troskovnik.local, for a new tab or a copied link', () => {
     render(<PageHeader title="My Page" help="institutions" />);
     const helpLink = screen.getByRole('link', HELP_LINK);
     expect(helpLink).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/accounts#financial-institutions',
+      'https://www.troskovnik.local/docs/accounts#financial-institutions',
     );
     expect(helpLink).toHaveAttribute('target', '_blank');
     expect(helpLink).toHaveAttribute('rel', 'noopener noreferrer');
@@ -149,14 +149,14 @@ describe('PageHeader', () => {
       ]);
     });
 
-    it('lets the anchor open monize.net when the manifest has not arrived yet', () => {
+    it('lets the anchor open troskovnik.local when the manifest has not arrived yet', () => {
       getManifest.mockReturnValue(new Promise(() => {}));
       render(<PageHeader title="My Page" help="budgets" />);
       expect(clickAndReport()).toBe(false);
       expect(useHelpStore.getState().open).toBe(false);
     });
 
-    it('lets the anchor open monize.net when the server has no bundled guide', async () => {
+    it('lets the anchor open troskovnik.local when the server has no bundled guide', async () => {
       getManifest.mockResolvedValue({ version: '1', available: false, pages: [] });
       render(<PageHeader title="My Page" help="budgets" />);
       await waitFor(() => expect(useHelpStore.getState().guideAvailable).toBe(false));

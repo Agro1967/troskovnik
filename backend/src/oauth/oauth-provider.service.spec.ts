@@ -519,12 +519,12 @@ describe("OAuthProviderService", () => {
 
         expect(register("Claude")).not.toThrow();
         expect(register(undefined)).not.toThrow();
-        expect(register("Monize Support")).toThrow(/Monize/);
+        expect(register("Troškovnik Support")).toThrow(/Troškovnik/);
         expect(register("Claude\u202E")).toThrow(/control/);
         expect(register("   ")).toThrow(/blank/);
         expect(register("x".repeat(101))).toThrow(/100/);
         expect(() =>
-          validator(undefined, "client_name", "Monize Support"),
+          validator(undefined, "client_name", "Troškovnik Support"),
         ).not.toThrow();
       });
 
@@ -859,7 +859,7 @@ describe("OAuthProviderService", () => {
         isExpired: false,
         accountId: "u",
         aud: "https://other/mcp",
-        scope: "monize:read",
+        scope: "troskovnik:read",
       });
       expect(await svc.validateAccessToken("t")).toBeNull();
     });
@@ -874,7 +874,7 @@ describe("OAuthProviderService", () => {
         isExpired: false,
         accountId: "u",
         aud: ["https://x/y", "https://z/w"],
-        scope: "monize:read",
+        scope: "troskovnik:read",
       });
       expect(await svc.validateAccessToken("t")).toBeNull();
     });
@@ -889,7 +889,7 @@ describe("OAuthProviderService", () => {
         isExpired: false,
         accountId: ACCOUNT_ID,
         aud: "https://app.test/api/v1/mcp",
-        scope: "monize:read monize:write",
+        scope: "troskovnik:read troskovnik:write",
       });
       expect(await svc.validateAccessToken("t")).toEqual({
         userId: ACCOUNT_ID,
@@ -907,7 +907,7 @@ describe("OAuthProviderService", () => {
         isExpired: false,
         accountId: ACCOUNT_ID,
         aud: ["https://app.test/api/v1/mcp", "extra"],
-        scope: "monize:read",
+        scope: "troskovnik:read",
       });
       expect(await svc.validateAccessToken("t")).toEqual({
         userId: ACCOUNT_ID,
@@ -925,7 +925,7 @@ describe("OAuthProviderService", () => {
         isExpired: false,
         accountId: ACCOUNT_ID,
         resource: "https://app.test/api/v1/mcp",
-        scope: "monize:read",
+        scope: "troskovnik:read",
       });
       expect(await svc.validateAccessToken("t")).toEqual({
         userId: ACCOUNT_ID,
@@ -943,12 +943,12 @@ describe("OAuthProviderService", () => {
         isExpired: false,
         accountId: ACCOUNT_ID,
         aud: "https://app.test/api/v1/mcp",
-        scope: "monize:read",
+        scope: "troskovnik:read",
       });
       expect(await svc.validateAccessToken("t")).toBeNull();
     });
 
-    it("treats a non-monize: scope as a bare scope", async () => {
+    it("treats a non-troskovnik: scope as a bare scope", async () => {
       const { svc, find } = await setup({
         id: ACCOUNT_ID,
         isActive: true,

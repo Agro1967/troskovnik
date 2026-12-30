@@ -1,6 +1,6 @@
 # Sovereign Bonds: Plan
 
-Shipped in WMP/monize#24 (origin: discussion kenlasko/monize#1650) and kept as
+Shipped in WMP/troskovnik#24 (origin: discussion Agro1967/troskovnik#1650) and kept as
 the specification of the country-agnostic bond engine: its assumptions,
 architecture, the adapter contract, the global-readiness seams and the
 second-country check. The Polish products and their formulas are
@@ -9,7 +9,7 @@ country is [`docs/backend/bond-adapters.md`](../backend/bond-adapters.md).
 
 ## Goal
 
-One country-agnostic bond engine for every jurisdiction Monize users hold
+One country-agnostic bond engine for every jurisdiction Troškovnik users hold
 bonds in, with Polish retail treasury bonds (TOS, ROR, COI, EDO) as the first
 adapter. Value them from their issue terms and official reference data, not
 from a market quote. Implement only the primitives the Polish products need,
@@ -32,7 +32,7 @@ primitive (spec section 2.0).
 - The UI language never selects bond logic: a Polish-language user may hold US
   TIPS. The instrument's issuer country, program and series decide it.
 - The global research note (attached to the discussion) lists the 21
-  jurisdictions of the Monize locales and the primitives they need; this plan
+  jurisdictions of the Troškovnik locales and the primitives they need; this plan
   does not freeze that list.
 
 ## Architecture
@@ -153,7 +153,7 @@ test:integration`.
 
 ## Follow-ups
 
-Open after WMP/monize#24; none blocks the Polish products.
+Open after WMP/troskovnik#24; none blocks the Polish products.
 
 - A valuation dated after the newest published observation shows `null` for a
   started period (INV-BOND-002). Offer a projected value for a future `asOf`,

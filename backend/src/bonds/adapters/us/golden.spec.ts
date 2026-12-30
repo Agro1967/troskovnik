@@ -19,7 +19,7 @@ import {
 // Every expected figure is computed from the official formula named in its
 // `source` (31 CFR 356 Appendix B, Treasury's bill price formula), never from
 // the engine's output. The bill is the constructed fixture of the bill of
-// kenlasko/monize#1908 read through the adapter's own fetch; the notes are
+// Agro1967/troskovnik#1908 read through the adapter's own fetch; the notes are
 // hand-written terms on the adapter's NOTE template with the dates and rates
 // the appendix gives.
 

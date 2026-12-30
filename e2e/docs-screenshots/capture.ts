@@ -51,7 +51,7 @@ export async function openDocsSession(
   // The demo data saves the demo user's theme as dark; "system" hands the
   // choice back to the browser, where each project sets it.
   await apiFor(page).patch("/users/preferences", { theme: "system" });
-  await page.evaluate(() => window.localStorage.removeItem("monize-theme"));
+  await page.evaluate(() => window.localStorage.removeItem("troskovnik-theme"));
   await page.close();
   return context;
 }
@@ -105,7 +105,7 @@ export function cardOf(inner: Locator): Locator {
  * (website/README.md, "Screenshots"); the demo user itself is not an admin.
  */
 export const DOCS_ADMIN = {
-  email: "sam.taylor@monize.example",
+  email: "sam.taylor@troskovnik.example",
   password: E2E_DEFAULT_PASSWORD,
   firstName: "Sam",
   lastName: "Taylor",
@@ -179,7 +179,7 @@ export async function openFreshDocsUser(browser: Browser, user: DocsUser) {
     await loginUser(page, email, user.password);
     await dismissNotificationPrompt(page);
     await apiFor(page).patch("/users/preferences", { theme: "system" });
-    await page.evaluate(() => window.localStorage.removeItem("monize-theme"));
+    await page.evaluate(() => window.localStorage.removeItem("troskovnik-theme"));
     await page.close();
     return { context, close };
   } catch (error) {

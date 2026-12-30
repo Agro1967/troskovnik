@@ -10,7 +10,7 @@ import { useAuthStore } from '@/store/authStore';
 import type { User } from '@/types/auth';
 import { BankSyncRegistrationValues } from './BankSyncRegistrationValues';
 
-const REDIRECT = 'https://monize.example/settings/bank-sync/callback';
+const REDIRECT = 'https://troskovnik.example/settings/bank-sync/callback';
 const EMAIL = 'owner@example.test';
 
 const user = (over: Partial<User> = {}): User => ({
@@ -38,7 +38,7 @@ const LABELS = [
 const VALUES = [
   'Production',
   'Generate in the browser (using SubtleCrypto) and export private key',
-  'Monize',
+  'Troškovnik',
   REDIRECT,
   ENABLE_BANKING_REGISTRATION.description,
   EMAIL,
@@ -86,7 +86,7 @@ describe('BankSyncRegistrationValues', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'The two URLs point to the Monize templates. In restricted mode Enable Banking does not check them. If other people use your Monize instance, publish your own pages with your name instead.',
+        'The two URLs point to the Troškovnik templates. In restricted mode Enable Banking does not check them. If other people use your Troškovnik instance, publish your own pages with your name instead.',
       ),
     ).toBeInTheDocument();
   });
@@ -108,7 +108,7 @@ describe('BankSyncRegistrationValues', () => {
   });
 
   it.each([
-    [2, 'Monize'],
+    [2, 'Troškovnik'],
     [3, REDIRECT],
     [4, ENABLE_BANKING_REGISTRATION.description],
     [5, EMAIL],

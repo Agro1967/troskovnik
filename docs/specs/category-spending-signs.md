@@ -1,6 +1,6 @@
 # Signed net spending for an expense category
 
-Specification of how an expense category's spending keeps its sign when its refunds exceed its purchases, under [discussion #2404](https://github.com/kenlasko/monize/discussions/2404). It shipped in 720c7e33b (this definition), 33d3e42db (Spending by Category and its consumers), 2b9765cfa and f9f7e7592 (Monthly Spending Trend totals and Monthly Comparison), with the last task, the Cash Flow table, closed in PR #2870. Custom Reports were covered separately by PR #2427. The plan is retired and this document is kept as the specification the code is held to.
+Specification of how an expense category's spending keeps its sign when its refunds exceed its purchases, under [discussion #2404](https://github.com/Agro1967/troskovnik/discussions/2404). It shipped in 720c7e33b (this definition), 33d3e42db (Spending by Category and its consumers), 2b9765cfa and f9f7e7592 (Monthly Spending Trend totals and Monthly Comparison), with the last task, the Cash Flow table, closed in PR #2870. Custom Reports were covered separately by PR #2427. The plan is retired and this document is kept as the specification the code is held to.
 
 For an existing expense category, the Spending by Category report shows the negative of the signed sum of its eligible postings in the report currency. Keep a group that has qualifying activity even if its net expense is zero or negative. A category with a purchase of 100 and a classified refund of 150 has net spending of −50. A purchase and full refund leave a visible zero group. A category with no activity has no row.
 
@@ -16,7 +16,7 @@ Monthly Comparison keeps the money change of +30 when net expenses move from −
 
 ## Examples
 
-In one expense category, a purchase of −100 and a classified refund of +30 net to spending of 70. A refund of +100 against that purchase leaves a visible zero, and a refund of +150 a visible −50, in the category row and in the headline. Before this change the report omitted a category whose net was not positive and reported zero, because [PR #1135](https://github.com/kenlasko/monize/pull/1135) filtered out nonpositive groups, in part to exclude income categories. A refund from an earlier period can produce a negative figure on its own, with no purchase in the period.
+In one expense category, a purchase of −100 and a classified refund of +30 net to spending of 70. A refund of +100 against that purchase leaves a visible zero, and a refund of +150 a visible −50, in the category row and in the headline. Before this change the report omitted a category whose net was not positive and reported zero, because [PR #1135](https://github.com/Agro1967/troskovnik/pull/1135) filtered out nonpositive groups, in part to exclude income categories. A refund from an earlier period can produce a negative figure on its own, with no purchase in the period.
 
 Cash Flow's Spending After Refunds by Category table, and its PDF rows, show −50 for a category with a 100 purchase and a 150 refund.
 

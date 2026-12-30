@@ -408,7 +408,7 @@ describe("AutoBackupService", () => {
     });
     jest.setSystemTime(SUITE_CLOCK);
 
-    root = mkdtempSync(join(tmpdir(), "monize-backup-spec-"));
+    root = mkdtempSync(join(tmpdir(), "troskovnik-backup-spec-"));
     defaultEnv = { BACKUP_CONTAINER_DIR: root };
 
     isDemo = false;
@@ -661,13 +661,13 @@ describe("AutoBackupService", () => {
 
     it("should default the folder path to BACKUP_CONTAINER_DIR when configured", async () => {
       service = await createService({
-        BACKUP_CONTAINER_DIR: "/mnt/monize-backups",
+        BACKUP_CONTAINER_DIR: "/mnt/troskovnik-backups",
       });
       mockSettingsRepo.findOne.mockResolvedValue(null);
 
       const result = await service.getSettings(userId);
 
-      expect(result.folderPath).toBe("/mnt/monize-backups");
+      expect(result.folderPath).toBe("/mnt/troskovnik-backups");
     });
 
     it("should trim a configured BACKUP_CONTAINER_DIR", async () => {
@@ -857,7 +857,7 @@ describe("AutoBackupService", () => {
     });
 
     it("refuses to enable a folder outside the permitted roots", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-elsewhere-"));
+      const outside = mkdtempSync(join(tmpdir(), "troskovnik-elsewhere-"));
       try {
         storePolicy({ folderPath: outside });
 
@@ -941,7 +941,7 @@ describe("AutoBackupService", () => {
      * `validateFolder` probes the *shared* root, so every user validating the
      * same folder writes a test file into one directory -- and the cron probes a
      * per-user folder that every replica fires for. The probe name was
-     * `.monize-write-test-${Date.now()}`, which two calls in the same millisecond
+     * `.troskovnik-write-test-${Date.now()}`, which two calls in the same millisecond
      * pick identically: both writes succeed, the first unlink removes the file,
      * and the second gets ENOENT and reports the folder as not writable.
      *
@@ -961,7 +961,7 @@ describe("AutoBackupService", () => {
     it("leaves no probe file behind", async () => {
       await service.validateFolder(root);
       const left = readdirSync(root).filter((name) =>
-        name.startsWith(".monize-write-test-"),
+        name.startsWith(".troskovnik-write-test-"),
       );
       expect(left).toEqual([]);
     });
@@ -1132,11 +1132,11 @@ describe("AutoBackupService", () => {
     it("counts the artifacts the current store already holds", async () => {
       await fs.mkdir(folderFor(), { recursive: true });
       await fs.writeFile(
-        join(folderFor(), "monize-backup-daily-2026-04-15.json.gz"),
+        join(folderFor(), "troskovnik-backup-daily-2026-04-15.json.gz"),
         "artifact",
       );
       await fs.writeFile(
-        join(folderFor(), "monize-backup-weekly-2026-04-14.mzbe"),
+        join(folderFor(), "troskovnik-backup-weekly-2026-04-14.mzbe"),
         "artifact",
       );
 
@@ -1151,7 +1151,7 @@ describe("AutoBackupService", () => {
       // than /data/backups. Probing only the default reported "no storage" for
       // a working configured root, and the banner then refused to re-arm a
       // schedule that would have saved and run.
-      const other = mkdtempSync(join(tmpdir(), "monize-backup-other-"));
+      const other = mkdtempSync(join(tmpdir(), "troskovnik-backup-other-"));
       try {
         const svc = await createService({
           BACKUP_CONTAINER_DIR: join(root, "does-not-exist", "nested"),
@@ -1175,7 +1175,7 @@ describe("AutoBackupService", () => {
       // the same containment the write does -- before touching the filesystem,
       // or it leaves a probe file outside the approved volume and then reports a
       // configuration available that `resolveUserFolder` refuses.
-      const outside = mkdtempSync(join(tmpdir(), "monize-capability-outside-"));
+      const outside = mkdtempSync(join(tmpdir(), "troskovnik-capability-outside-"));
       // Observe the real `writeFile` rather than replacing it: an empty
       // directory afterwards is also what a probe that cleaned up after itself
       // would leave, so the directory listing alone cannot tell "never wrote"
@@ -1201,7 +1201,7 @@ describe("AutoBackupService", () => {
     });
 
     it("refuses a stored root symlinked out of the permitted roots (F3RB-R1-001)", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-capability-target-"));
+      const outside = mkdtempSync(join(tmpdir(), "troskovnik-capability-target-"));
       const link = join(root, "stored-escape");
       try {
         await fs.symlink(outside, link);
@@ -1220,7 +1220,7 @@ describe("AutoBackupService", () => {
     it("still reports an enabled-but-out-of-policy row as unavailable rather than throwing", async () => {
       // The admin has to be able to load the page and switch such a schedule
       // off; capability answering "no" is what the banner needs, not an error.
-      const outside = mkdtempSync(join(tmpdir(), "monize-capability-enabled-"));
+      const outside = mkdtempSync(join(tmpdir(), "troskovnik-capability-enabled-"));
       try {
         storePolicy({ enabled: true, folderPath: outside });
 
@@ -1235,7 +1235,7 @@ describe("AutoBackupService", () => {
     it("leaves no probe file behind when reporting the capability", async () => {
       await service.describeCapability(userId);
       expect(
-        readdirSync(root).filter((n) => n.startsWith(".monize-write-test-")),
+        readdirSync(root).filter((n) => n.startsWith(".troskovnik-write-test-")),
       ).toEqual([]);
     });
   });
@@ -1277,7 +1277,7 @@ describe("AutoBackupService", () => {
 
   describe("permitted roots", () => {
     it("refuses a writable directory outside every permitted root", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-elsewhere-"));
+      const outside = mkdtempSync(join(tmpdir(), "troskovnik-elsewhere-"));
       try {
         const result = await service.validateFolder(outside);
 
@@ -1299,7 +1299,7 @@ describe("AutoBackupService", () => {
     });
 
     it("accepts a directory an operator has permitted", async () => {
-      const second = mkdtempSync(join(tmpdir(), "monize-second-root-"));
+      const second = mkdtempSync(join(tmpdir(), "troskovnik-second-root-"));
       try {
         service = await createService({ BACKUP_ALLOWED_ROOTS: second });
 
@@ -1313,7 +1313,7 @@ describe("AutoBackupService", () => {
     });
 
     it("refuses a symlink inside a permitted root that points out of it", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-symlink-target-"));
+      const outside = mkdtempSync(join(tmpdir(), "troskovnik-symlink-target-"));
       const escape = join(root, "escape");
       try {
         await fs.symlink(outside, escape);
@@ -1342,7 +1342,7 @@ describe("AutoBackupService", () => {
         // a symlink anywhere in `<root>/<ab>/<cd>/<userId>` used to redirect the
         // write while the base still looked clean. The final path has to be
         // canonicalised too.
-        const outside = mkdtempSync(join(tmpdir(), "monize-shard-target-"));
+        const outside = mkdtempSync(join(tmpdir(), "troskovnik-shard-target-"));
         const linkPath = pick(folderFor());
         try {
           await fs.mkdir(join(linkPath, ".."), { recursive: true });
@@ -1435,15 +1435,15 @@ describe("AutoBackupService", () => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: true }),
       );
-      await seed("monize-backup-daily-2026-04-14.json.gz", userId, "older");
-      await seed("monize-backup-daily-2026-04-15.mzbe", userId, "newer-file");
+      await seed("troskovnik-backup-daily-2026-04-14.json.gz", userId, "older");
+      await seed("troskovnik-backup-daily-2026-04-15.mzbe", userId, "newer-file");
       await fs.utimes(
-        join(folderFor(), "monize-backup-daily-2026-04-14.json.gz"),
+        join(folderFor(), "troskovnik-backup-daily-2026-04-14.json.gz"),
         new Date("2026-04-14T02:00:00Z"),
         new Date("2026-04-14T02:00:00Z"),
       );
       await fs.utimes(
-        join(folderFor(), "monize-backup-daily-2026-04-15.mzbe"),
+        join(folderFor(), "troskovnik-backup-daily-2026-04-15.mzbe"),
         new Date("2026-04-15T02:00:00Z"),
         new Date("2026-04-15T02:00:00Z"),
       );
@@ -1453,13 +1453,13 @@ describe("AutoBackupService", () => {
       expect(result.enabled).toBe(true);
       expect(result.backups).toEqual([
         {
-          filename: "monize-backup-daily-2026-04-15.mzbe",
+          filename: "troskovnik-backup-daily-2026-04-15.mzbe",
           modifiedAt: "2026-04-15T02:00:00.000Z",
           size: "newer-file".length,
           encrypted: true,
         },
         {
-          filename: "monize-backup-daily-2026-04-14.json.gz",
+          filename: "troskovnik-backup-daily-2026-04-14.json.gz",
           modifiedAt: "2026-04-14T02:00:00.000Z",
           size: "older".length,
           encrypted: false,
@@ -1498,19 +1498,19 @@ describe("AutoBackupService", () => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: true }),
       );
-      await seed("monize-backup-daily-2026-04-15.json.gz", otherUserId);
+      await seed("troskovnik-backup-daily-2026-04-15.json.gz", otherUserId);
       // Written by a version before per-user folders: the name carries no user
       // id, so nothing there can be attributed to anybody.
       await fs.writeFile(
-        join(root, "monize-backup-daily-2026-04-13.json.gz"),
+        join(root, "troskovnik-backup-daily-2026-04-13.json.gz"),
         "legacy",
       );
-      await seed("monize-backup-weekly-2026-04-14.json.gz");
+      await seed("troskovnik-backup-weekly-2026-04-14.json.gz");
 
       const result = await service.listStoredBackups(userId);
 
       expect(result.backups.map((b) => b.filename)).toEqual([
-        "monize-backup-weekly-2026-04-14.json.gz",
+        "troskovnik-backup-weekly-2026-04-14.json.gz",
       ]);
     });
 
@@ -1518,15 +1518,15 @@ describe("AutoBackupService", () => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: true }),
       );
-      await seed("monize-backup-daily-2026-04-15.json.gz");
-      await seed(".monize-backup-daily-2026-04-15.json.gz.tmp-abc");
+      await seed("troskovnik-backup-daily-2026-04-15.json.gz");
+      await seed(".troskovnik-backup-daily-2026-04-15.json.gz.tmp-abc");
       await seed("notes.txt");
-      await fs.mkdir(join(folderFor(), "monize-backup-daily-2026-04-12.mzbe"));
+      await fs.mkdir(join(folderFor(), "troskovnik-backup-daily-2026-04-12.mzbe"));
 
       const result = await service.listStoredBackups(userId);
 
       expect(result.backups.map((b) => b.filename)).toEqual([
-        "monize-backup-daily-2026-04-15.json.gz",
+        "troskovnik-backup-daily-2026-04-15.json.gz",
       ]);
     });
 
@@ -1534,8 +1534,8 @@ describe("AutoBackupService", () => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: true }),
       );
-      await seed("monize-backup-daily-2026-04-14.json.gz", userId, "older");
-      await seed("monize-backup-weekly-2026-04-15.mzbe", userId, "newer-file");
+      await seed("troskovnik-backup-daily-2026-04-14.json.gz", userId, "older");
+      await seed("troskovnik-backup-weekly-2026-04-15.mzbe", userId, "newer-file");
 
       await expect(service.summarizeStoredBackups(userId)).resolves.toEqual({
         enabled: true,
@@ -1548,13 +1548,13 @@ describe("AutoBackupService", () => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: true }),
       );
-      await seed("monize-backup-daily-2026-04-15.json.gz", userId, "mine");
+      await seed("troskovnik-backup-daily-2026-04-15.json.gz", userId, "mine");
       // Another user's namespace, the pre-namespacing flat folder whose name
       // carries no owner, and a file this module never wrote: none of the three
       // is attributable to this user, so none of them may be billed to them.
-      await seed("monize-backup-daily-2026-04-15.json.gz", otherUserId, "hers");
+      await seed("troskovnik-backup-daily-2026-04-15.json.gz", otherUserId, "hers");
       await fs.writeFile(
-        join(root, "monize-backup-daily-2026-04-13.json.gz"),
+        join(root, "troskovnik-backup-daily-2026-04-13.json.gz"),
         "legacy",
       );
       await seed("notes.txt", userId, "not-an-artifact");
@@ -1581,7 +1581,7 @@ describe("AutoBackupService", () => {
     });
 
     it("reports a store it cannot enumerate as unknown rather than as empty", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-unreadable-"));
+      const outside = mkdtempSync(join(tmpdir(), "troskovnik-unreadable-"));
       try {
         mockSettingsRepo.findOne.mockResolvedValue(
           createSettings({ enabled: true, folderPath: outside }),
@@ -1604,7 +1604,7 @@ describe("AutoBackupService", () => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: false }),
       );
-      await seed("monize-backup-daily-2026-04-15.json.gz", userId, "kept");
+      await seed("troskovnik-backup-daily-2026-04-15.json.gz", userId, "kept");
 
       // Switched off last week, still occupying what retention has not aged
       // out: "off" is not "nothing stored".
@@ -1619,14 +1619,14 @@ describe("AutoBackupService", () => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: true }),
       );
-      await seed("monize-backup-monthly-26-04.json.gz", userId, "bytes");
+      await seed("troskovnik-backup-monthly-26-04.json.gz", userId, "bytes");
 
       const artifact = await service.openStoredBackup(
         userId,
-        "monize-backup-monthly-26-04.json.gz",
+        "troskovnik-backup-monthly-26-04.json.gz",
       );
 
-      expect(artifact.filename).toBe("monize-backup-monthly-26-04.json.gz");
+      expect(artifact.filename).toBe("troskovnik-backup-monthly-26-04.json.gz");
       expect(artifact.sizeBytes).toBe("bytes".length);
       // A path would be no use to a store that has none. The stream is read to
       // the end here because that is what proves it is the artifact's bytes and
@@ -1640,20 +1640,20 @@ describe("AutoBackupService", () => {
     it.each([
       ["../../../etc/passwd", "a traversal"],
       [
-        "monize-backup-daily-2026-04-15.json.gz/../../secret",
+        "troskovnik-backup-daily-2026-04-15.json.gz/../../secret",
         "a nested escape",
       ],
       ["notes.txt", "a name this module does not write"],
-      [".monize-backup-daily-2026-04-15.json.gz.tmp-abc", "a partial write"],
+      [".troskovnik-backup-daily-2026-04-15.json.gz.tmp-abc", "a partial write"],
       [
-        "monize-backup-daily-2026-04-16.json.gz",
+        "troskovnik-backup-daily-2026-04-16.json.gz",
         "an artifact that is not there",
       ],
     ])("refuses %s (%s)", async (filename) => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: true }),
       );
-      await seed("monize-backup-daily-2026-04-15.json.gz");
+      await seed("troskovnik-backup-daily-2026-04-15.json.gz");
 
       // An unrecognised name and an absent file answer alike on purpose: the
       // difference tells a caller nothing they may act on.
@@ -1666,7 +1666,7 @@ describe("AutoBackupService", () => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: true }),
       );
-      await seed("monize-backup-daily-2026-04-15.json.gz", userId, "bytes");
+      await seed("troskovnik-backup-daily-2026-04-15.json.gz", userId, "bytes");
       // The listing is what decides: a file on disk that this user's folder
       // does not enumerate is not served, because the string that reaches the
       // filesystem is the entry `readdir` returned and not the one the caller
@@ -1676,7 +1676,7 @@ describe("AutoBackupService", () => {
       await expect(
         service.openStoredBackup(
           userId,
-          "monize-backup-daily-2026-04-15.json.gz",
+          "troskovnik-backup-daily-2026-04-15.json.gz",
         ),
       ).rejects.toThrow(NotFoundException);
 
@@ -1688,14 +1688,14 @@ describe("AutoBackupService", () => {
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({ enabled: true }),
       );
-      await seed("monize-backup-daily-2026-04-15.json.gz", otherUserId);
+      await seed("troskovnik-backup-daily-2026-04-15.json.gz", otherUserId);
 
       // The folder is server-computed from the caller's id; the name decides
       // nothing about whose directory is opened.
       await expect(
         service.openStoredBackup(
           userId,
-          "monize-backup-daily-2026-04-15.json.gz",
+          "troskovnik-backup-daily-2026-04-15.json.gz",
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -1742,7 +1742,7 @@ describe("AutoBackupService", () => {
         mockSettingsRepo.findOne.mockResolvedValue(
           createSettings({ enabled: true }),
         );
-        const filename = "monize-backup-daily-2026-04-15.mzbe";
+        const filename = "troskovnik-backup-daily-2026-04-15.mzbe";
         await seed(filename, userId, "bytes");
         const digest = "a".repeat(64);
         // Newest first, as `order: { createdAt: "DESC" }` returns them.
@@ -1774,7 +1774,7 @@ describe("AutoBackupService", () => {
         mockSettingsRepo.findOne.mockResolvedValue(
           createSettings({ enabled: true }),
         );
-        await seed("monize-backup-daily-2026-04-15.mzbe");
+        await seed("troskovnik-backup-daily-2026-04-15.mzbe");
         mockOffsiteUploadRepo.find.mockResolvedValue([]);
 
         const result = await service.listStoredBackups(userId);
@@ -1790,7 +1790,7 @@ describe("AutoBackupService", () => {
         mockSettingsRepo.findOne.mockResolvedValue(
           createSettings({ enabled: true }),
         );
-        const filename = "monize-backup-daily-2026-04-15.mzbe";
+        const filename = "troskovnik-backup-daily-2026-04-15.mzbe";
         await seed(filename);
         // A same-day re-export writes a second S3 row under a new digest -- a
         // different object key that still round-trips to this same filename. The
@@ -1872,7 +1872,7 @@ describe("AutoBackupService", () => {
         }),
       );
       expect(await listBackups(folderFor())).toEqual([
-        expect.stringMatching(/^monize-backup-daily-/),
+        expect.stringMatching(/^troskovnik-backup-daily-/),
       ]);
     });
 
@@ -1885,7 +1885,7 @@ describe("AutoBackupService", () => {
 
       expect(await listBackups(folderFor())).toEqual([
         expect.stringMatching(
-          /^monize-backup-daily-\d{4}-\d{2}-\d{2}\.json\.gz$/,
+          /^troskovnik-backup-daily-\d{4}-\d{2}-\d{2}\.json\.gz$/,
         ),
       ]);
     });
@@ -1901,7 +1901,7 @@ describe("AutoBackupService", () => {
       // Nothing lands flat in the base: only the shard directory appears there.
       expect(
         (await listBackups(root)).filter((name) =>
-          name.startsWith("monize-backup-"),
+          name.startsWith("troskovnik-backup-"),
         ),
       ).toEqual([]);
     });
@@ -2052,7 +2052,7 @@ describe("AutoBackupService", () => {
       expect(result.usersBackedUp).toBe(1);
       expect(result.usersFailed).toBe(0);
       expect(result.filename).toMatch(
-        /^monize-backup-daily-\d{4}-\d{2}-\d{2}\.json\.gz$/,
+        /^troskovnik-backup-daily-\d{4}-\d{2}-\d{2}\.json\.gz$/,
       );
       // Only the outcome columns: a whole-entity save wrote back a
       // `next_backup_at` read before the export and could revert another
@@ -2095,7 +2095,7 @@ describe("AutoBackupService", () => {
         key,
       );
       expect(result.filename).toMatch(
-        /^monize-backup-daily-\d{4}-\d{2}-\d{2}\.mzbe$/,
+        /^troskovnik-backup-daily-\d{4}-\d{2}-\d{2}\.mzbe$/,
       );
       expect(await listBackups(folderFor())).toEqual([
         expect.stringMatching(/\.mzbe$/),
@@ -2446,7 +2446,7 @@ describe("AutoBackupService", () => {
       expect(seen).toEqual([
         {
           userId,
-          filename: expect.stringMatching(/^monize-backup-daily-/),
+          filename: expect.stringMatching(/^troskovnik-backup-daily-/),
           complete: true,
           fingerprint: "digest",
         },
@@ -2474,7 +2474,7 @@ describe("AutoBackupService", () => {
       await service.handleAutoBackupCron();
 
       expect(await listBackups(folderFor())).toEqual([
-        expect.stringMatching(/^monize-backup-partial-/),
+        expect.stringMatching(/^troskovnik-backup-partial-/),
       ]);
       expect(mockOffsiteDispatch.dispatchAfterBackup).not.toHaveBeenCalled();
     });
@@ -2507,7 +2507,7 @@ describe("AutoBackupService", () => {
 
   /**
    * Every user keeping the default folder wrote
-   * `monize-backup-daily-<date>.json.gz` to the same path, so the second job of
+   * `troskovnik-backup-daily-<date>.json.gz` to the same path, so the second job of
    * the day replaced the first's artifact -- and retention then enumerated the
    * whole folder and applied whichever user's counts it was running for. One
    * replica and two users was enough.
@@ -2534,7 +2534,7 @@ describe("AutoBackupService", () => {
       await fs.mkdir(folderFor(), { recursive: true });
       for (const day of ["01", "02", "03"]) {
         await fs.writeFile(
-          join(folderFor(), `monize-backup-daily-2026-04-${day}.json.gz`),
+          join(folderFor(), `troskovnik-backup-daily-2026-04-${day}.json.gz`),
           "A",
         );
       }
@@ -2552,9 +2552,9 @@ describe("AutoBackupService", () => {
 
       // B's aggressive retention must not touch A's history.
       expect(await listBackups(folderFor())).toEqual([
-        "monize-backup-daily-2026-04-01.json.gz",
-        "monize-backup-daily-2026-04-02.json.gz",
-        "monize-backup-daily-2026-04-03.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-02.json.gz",
+        "troskovnik-backup-daily-2026-04-03.json.gz",
       ]);
     });
   });
@@ -2610,7 +2610,7 @@ describe("AutoBackupService", () => {
       await service.handleAutoBackupCron();
 
       expect(await listBackups(folderFor())).toEqual([
-        expect.stringMatching(/^monize-backup-daily-/),
+        expect.stringMatching(/^troskovnik-backup-daily-/),
       ]);
     });
 
@@ -2659,7 +2659,7 @@ describe("AutoBackupService", () => {
 
       const left = await listBackups(folderFor());
       expect(left).toHaveLength(1);
-      expect(left[0]).toMatch(/^monize-backup-daily-/);
+      expect(left[0]).toMatch(/^troskovnik-backup-daily-/);
       expect(left.filter((n) => n.startsWith("."))).toEqual([]);
     });
 
@@ -2938,8 +2938,8 @@ describe("AutoBackupService", () => {
         ]);
         await fs.mkdir(folderFor(), { recursive: true });
         const existing = [
-          "monize-backup-daily-2026-04-01.json.gz",
-          "monize-backup-daily-2026-04-02.json.gz",
+          "troskovnik-backup-daily-2026-04-01.json.gz",
+          "troskovnik-backup-daily-2026-04-02.json.gz",
         ];
         for (const name of existing) {
           await fs.writeFile(join(folderFor(), name), "x");
@@ -2997,7 +2997,7 @@ describe("AutoBackupService", () => {
       const result = await service.runManualBackup(userId);
 
       expect(result.filename).toMatch(
-        /^monize-backup-partial-\d{4}-\d{2}-\d{2}\.json\.gz$/,
+        /^troskovnik-backup-partial-\d{4}-\d{2}-\d{2}\.json\.gz$/,
       );
       expect(await listBackups(folderFor())).toEqual([result.filename]);
     });
@@ -3089,18 +3089,18 @@ describe("AutoBackupService", () => {
       });
       // Three complete dailies already on disk, retention set to keep 1.
       await seed([
-        "monize-backup-daily-2026-04-01.json.gz",
-        "monize-backup-daily-2026-04-02.json.gz",
-        "monize-backup-daily-2026-04-03.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-02.json.gz",
+        "troskovnik-backup-daily-2026-04-03.json.gz",
       ]);
 
       await service.runManualBackup(userId);
 
       // A complete backup would have deleted the two oldest; a partial must not.
       const remaining = await listBackups(folderFor());
-      expect(remaining).toContain("monize-backup-daily-2026-04-01.json.gz");
-      expect(remaining).toContain("monize-backup-daily-2026-04-02.json.gz");
-      expect(remaining).toContain("monize-backup-daily-2026-04-03.json.gz");
+      expect(remaining).toContain("troskovnik-backup-daily-2026-04-01.json.gz");
+      expect(remaining).toContain("troskovnik-backup-daily-2026-04-02.json.gz");
+      expect(remaining).toContain("troskovnik-backup-daily-2026-04-03.json.gz");
     });
 
     it("does not promote a partial to weekly or monthly", async () => {
@@ -3128,8 +3128,8 @@ describe("AutoBackupService", () => {
         }),
       ]);
       await seed([
-        "monize-backup-daily-2026-04-01.json.gz",
-        "monize-backup-daily-2026-04-02.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-02.json.gz",
       ]);
 
       await service.handleAutoBackupCron();
@@ -3140,8 +3140,8 @@ describe("AutoBackupService", () => {
         expect.objectContaining({ lastBackupStatus: "partial" }),
       );
       const remaining = await listBackups(folderFor());
-      expect(remaining).toContain("monize-backup-daily-2026-04-01.json.gz");
-      expect(remaining).toContain("monize-backup-daily-2026-04-02.json.gz");
+      expect(remaining).toContain("troskovnik-backup-daily-2026-04-01.json.gz");
+      expect(remaining).toContain("troskovnik-backup-daily-2026-04-02.json.gz");
     });
 
     it("a later complete backup resumes normal promotion and retention", async () => {
@@ -3153,13 +3153,13 @@ describe("AutoBackupService", () => {
         retentionMonthly: 0,
       });
       await seed([
-        "monize-backup-daily-2026-04-01.json.gz",
-        "monize-backup-daily-2026-04-02.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-02.json.gz",
       ]);
       // First run partial: everything preserved.
       await service.runManualBackup(userId);
       expect(await listBackups(folderFor())).toContain(
-        "monize-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
       );
 
       // Storage recovers; the next backup is complete and retention runs.
@@ -3176,7 +3176,7 @@ describe("AutoBackupService", () => {
       await service.runManualBackup(userId);
 
       const remaining = await listBackups(folderFor());
-      expect(remaining).not.toContain("monize-backup-daily-2026-04-01.json.gz");
+      expect(remaining).not.toContain("troskovnik-backup-daily-2026-04-01.json.gz");
       expect(mockSettingsRepo.save).toHaveBeenLastCalledWith(
         expect.objectContaining({ lastBackupStatus: "success" }),
       );
@@ -3250,7 +3250,7 @@ describe("AutoBackupService", () => {
           "enforceRetention",
         )
         .mockReturnValue([
-          "monize-backup-daily-2026-04-01.json.gz: EACCES: permission denied",
+          "troskovnik-backup-daily-2026-04-01.json.gz: EACCES: permission denied",
         ]);
 
       await service.handleAutoBackupCron();
@@ -3264,7 +3264,7 @@ describe("AutoBackupService", () => {
           data: expect.objectContaining({
             reason: "retention",
             error: expect.stringContaining(
-              "monize-backup-daily-2026-04-01.json.gz",
+              "troskovnik-backup-daily-2026-04-01.json.gz",
             ),
           }),
         }),
@@ -3360,8 +3360,8 @@ describe("AutoBackupService", () => {
       await service.handleAutoBackupCron();
 
       expect(await contents()).toEqual({
-        "monize-backup-daily-2026-04-15.json.gz": "complete-02:00",
-        "monize-backup-partial-2026-04-15.json.gz": "partial-08:00",
+        "troskovnik-backup-daily-2026-04-15.json.gz": "complete-02:00",
+        "troskovnik-backup-partial-2026-04-15.json.gz": "partial-08:00",
       });
     });
 
@@ -3379,9 +3379,9 @@ describe("AutoBackupService", () => {
           retentionMonthly: 0,
         }),
       );
-      await put("monize-backup-daily-2026-04-01.json.gz", "complete-day-1");
-      await put("monize-backup-daily-2026-04-02.json.gz", "complete-day-2");
-      await put("monize-backup-daily-2026-04-03.json.gz", "complete-day-3");
+      await put("troskovnik-backup-daily-2026-04-01.json.gz", "complete-day-1");
+      await put("troskovnik-backup-daily-2026-04-02.json.gz", "complete-day-2");
+      await put("troskovnik-backup-daily-2026-04-03.json.gz", "complete-day-3");
 
       for (const day of ["04", "05", "06"]) {
         await withClockAt(`2026-04-${day}T02:00:00Z`, async () => {
@@ -3421,10 +3421,10 @@ describe("AutoBackupService", () => {
       // directory somebody else mounted. A fresh service instance and a settings
       // row that remembers nothing must sweep both tiers correctly from the
       // listing alone.
-      await put("monize-backup-daily-2026-04-01.json.gz", "complete-day-1");
-      await put("monize-backup-daily-2026-04-02.json.gz", "complete-day-2");
-      await put("monize-backup-partial-2026-04-03.json.gz", "partial-day-3");
-      await put("monize-backup-partial-2026-04-04.json.gz", "partial-day-4");
+      await put("troskovnik-backup-daily-2026-04-01.json.gz", "complete-day-1");
+      await put("troskovnik-backup-daily-2026-04-02.json.gz", "complete-day-2");
+      await put("troskovnik-backup-partial-2026-04-03.json.gz", "partial-day-3");
+      await put("troskovnik-backup-partial-2026-04-04.json.gz", "partial-day-4");
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({
           enabled: true,
@@ -3441,8 +3441,8 @@ describe("AutoBackupService", () => {
       await restarted.runManualBackup(userId);
 
       expect(await contents()).toEqual({
-        "monize-backup-daily-2026-04-15.json.gz": "complete-today",
-        "monize-backup-partial-2026-04-04.json.gz": "partial-day-4",
+        "troskovnik-backup-daily-2026-04-15.json.gz": "complete-today",
+        "troskovnik-backup-partial-2026-04-04.json.gz": "partial-day-4",
       });
     });
 
@@ -3461,8 +3461,8 @@ describe("AutoBackupService", () => {
       // Two replicas, or a manual run beside a cron one: sharing one filename
       // made the outcome a race whose loser was a whole recovery point.
       expect(await contents()).toEqual({
-        "monize-backup-daily-2026-04-15.json.gz": "complete-bytes",
-        "monize-backup-partial-2026-04-15.json.gz": "partial-bytes",
+        "troskovnik-backup-daily-2026-04-15.json.gz": "complete-bytes",
+        "troskovnik-backup-partial-2026-04-15.json.gz": "partial-bytes",
       });
     });
 
@@ -3480,11 +3480,11 @@ describe("AutoBackupService", () => {
         await service.runManualBackup(userId);
 
         expect(await contents()).toEqual({
-          [`monize-backup-daily-2026-04-${weeklyDay}.json.gz`]:
+          [`troskovnik-backup-daily-2026-04-${weeklyDay}.json.gz`]:
             "complete-promoted",
-          [`monize-backup-weekly-2026-04-${weeklyDay}.json.gz`]:
+          [`troskovnik-backup-weekly-2026-04-${weeklyDay}.json.gz`]:
             "complete-promoted",
-          [`monize-backup-partial-2026-04-${weeklyDay}.json.gz`]:
+          [`troskovnik-backup-partial-2026-04-${weeklyDay}.json.gz`]:
             "partial-later",
         });
       });
@@ -3494,10 +3494,10 @@ describe("AutoBackupService", () => {
       // The other half of giving partials a tier: they must not accumulate
       // without bound while storage is broken. The only thing a partial run may
       // delete is an older partial.
-      await put("monize-backup-daily-2026-04-01.json.gz", "complete-day-1");
-      await put("monize-backup-daily-2026-04-02.json.gz", "complete-day-2");
-      await put("monize-backup-partial-2026-04-03.json.gz", "partial-day-3");
-      await put("monize-backup-partial-2026-04-04.json.gz", "partial-day-4");
+      await put("troskovnik-backup-daily-2026-04-01.json.gz", "complete-day-1");
+      await put("troskovnik-backup-daily-2026-04-02.json.gz", "complete-day-2");
+      await put("troskovnik-backup-partial-2026-04-03.json.gz", "partial-day-3");
+      await put("troskovnik-backup-partial-2026-04-04.json.gz", "partial-day-4");
       mockSettingsRepo.findOne.mockResolvedValue(
         createSettings({
           enabled: true,
@@ -3512,9 +3512,9 @@ describe("AutoBackupService", () => {
       await service.runManualBackup(userId);
 
       expect(await contents()).toEqual({
-        "monize-backup-daily-2026-04-01.json.gz": "complete-day-1",
-        "monize-backup-daily-2026-04-02.json.gz": "complete-day-2",
-        "monize-backup-partial-2026-04-15.json.gz": "partial-today",
+        "troskovnik-backup-daily-2026-04-01.json.gz": "complete-day-1",
+        "troskovnik-backup-daily-2026-04-02.json.gz": "complete-day-2",
+        "troskovnik-backup-partial-2026-04-15.json.gz": "partial-today",
       });
     });
   });
@@ -4107,16 +4107,16 @@ describe("AutoBackupService", () => {
         }),
       );
       await seed([
-        "monize-backup-daily-2026-04-01.json.gz",
-        "monize-backup-daily-2026-04-02.json.gz",
-        "monize-backup-daily-2026-04-03.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-02.json.gz",
+        "troskovnik-backup-daily-2026-04-03.json.gz",
       ]);
 
       await service.runManualBackup(userId);
 
       const remaining = await listBackups(folderFor());
-      expect(remaining).not.toContain("monize-backup-daily-2026-04-01.json.gz");
-      expect(remaining).toContain("monize-backup-daily-2026-04-03.json.gz");
+      expect(remaining).not.toContain("troskovnik-backup-daily-2026-04-01.json.gz");
+      expect(remaining).toContain("troskovnik-backup-daily-2026-04-03.json.gz");
     });
 
     it("should keep the most recent N weekly backups independently", async () => {
@@ -4130,18 +4130,18 @@ describe("AutoBackupService", () => {
         }),
       );
       await seed([
-        "monize-backup-weekly-2026-03-07.json.gz",
-        "monize-backup-weekly-2026-03-14.json.gz",
-        "monize-backup-weekly-2026-03-21.json.gz",
+        "troskovnik-backup-weekly-2026-03-07.json.gz",
+        "troskovnik-backup-weekly-2026-03-14.json.gz",
+        "troskovnik-backup-weekly-2026-03-21.json.gz",
       ]);
 
       await service.runManualBackup(userId);
 
       const remaining = await listBackups(folderFor());
       expect(remaining).not.toContain(
-        "monize-backup-weekly-2026-03-07.json.gz",
+        "troskovnik-backup-weekly-2026-03-07.json.gz",
       );
-      expect(remaining).toContain("monize-backup-weekly-2026-03-21.json.gz");
+      expect(remaining).toContain("troskovnik-backup-weekly-2026-03-21.json.gz");
     });
 
     it("should keep the most recent N monthly backups independently", async () => {
@@ -4155,15 +4155,15 @@ describe("AutoBackupService", () => {
         }),
       );
       await seed([
-        "monize-backup-monthly-26-01.json.gz",
-        "monize-backup-monthly-26-02.json.gz",
+        "troskovnik-backup-monthly-26-01.json.gz",
+        "troskovnik-backup-monthly-26-02.json.gz",
       ]);
 
       await service.runManualBackup(userId);
 
       const remaining = await listBackups(folderFor());
-      expect(remaining).not.toContain("monize-backup-monthly-26-01.json.gz");
-      expect(remaining).toContain("monize-backup-monthly-26-02.json.gz");
+      expect(remaining).not.toContain("troskovnik-backup-monthly-26-01.json.gz");
+      expect(remaining).toContain("troskovnik-backup-monthly-26-02.json.gz");
     });
 
     it("never deletes a file left flat in the base folder by an older version", async () => {
@@ -4179,12 +4179,12 @@ describe("AutoBackupService", () => {
         }),
       );
       await seed([
-        "monize-backup-daily-2026-04-03.json.gz",
-        "monize-backup-daily-2026-04-04.json.gz",
+        "troskovnik-backup-daily-2026-04-03.json.gz",
+        "troskovnik-backup-daily-2026-04-04.json.gz",
       ]);
       const legacyNames = [
-        "monize-backup-daily-2026-04-01.json.gz",
-        "monize-backup-daily-2026-04-02.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-02.json.gz",
       ];
       for (const name of legacyNames) {
         await fs.writeFile(join(root, name), "legacy");
@@ -4199,8 +4199,8 @@ describe("AutoBackupService", () => {
         await expect(fs.access(join(root, name))).resolves.toBeUndefined();
       }
       const remaining = await listBackups(folderFor());
-      expect(remaining).toContain("monize-backup-daily-2026-04-03.json.gz");
-      expect(remaining).toContain("monize-backup-daily-2026-04-04.json.gz");
+      expect(remaining).toContain("troskovnik-backup-daily-2026-04-03.json.gz");
+      expect(remaining).toContain("troskovnik-backup-daily-2026-04-04.json.gz");
     });
 
     it("still prunes the user's own sharded files to the limit beside legacy ones", async () => {
@@ -4215,10 +4215,10 @@ describe("AutoBackupService", () => {
         }),
       );
       await seed([
-        "monize-backup-daily-2026-04-03.json.gz",
-        "monize-backup-daily-2026-04-04.json.gz",
+        "troskovnik-backup-daily-2026-04-03.json.gz",
+        "troskovnik-backup-daily-2026-04-04.json.gz",
       ]);
-      const legacy = join(root, "monize-backup-daily-2026-04-05.json.gz");
+      const legacy = join(root, "troskovnik-backup-daily-2026-04-05.json.gz");
       await fs.writeFile(legacy, "legacy");
 
       await service.runManualBackup(userId);
@@ -4227,8 +4227,8 @@ describe("AutoBackupService", () => {
       // own oldest sharded file is still pruned.
       await expect(fs.access(legacy)).resolves.toBeUndefined();
       const remaining = await listBackups(folderFor());
-      expect(remaining).not.toContain("monize-backup-daily-2026-04-03.json.gz");
-      expect(remaining).toContain("monize-backup-daily-2026-04-04.json.gz");
+      expect(remaining).not.toContain("troskovnik-backup-daily-2026-04-03.json.gz");
+      expect(remaining).toContain("troskovnik-backup-daily-2026-04-04.json.gz");
     });
 
     it("keeps both the sharded and the legacy copy on an equal date", async () => {
@@ -4243,9 +4243,9 @@ describe("AutoBackupService", () => {
           retentionMonthly: 0,
         }),
       );
-      const legacy = join(root, "monize-backup-daily-2026-04-01.json.gz");
+      const legacy = join(root, "troskovnik-backup-daily-2026-04-01.json.gz");
       await fs.writeFile(legacy, "legacy");
-      await seed(["monize-backup-daily-2026-04-01.json.gz"]);
+      await seed(["troskovnik-backup-daily-2026-04-01.json.gz"]);
 
       await service.runManualBackup(userId);
 
@@ -4253,7 +4253,7 @@ describe("AutoBackupService", () => {
       // not this user's to delete, whatever its date.
       await expect(fs.access(legacy)).resolves.toBeUndefined();
       expect(await listBackups(folderFor())).toContain(
-        "monize-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
       );
     });
 
@@ -4266,8 +4266,8 @@ describe("AutoBackupService", () => {
         await service.runManualBackup(userId);
 
         expect(await listBackups(folderFor())).toEqual([
-          "monize-backup-daily-2026-04-14.json.gz",
-          "monize-backup-weekly-2026-04-14.json.gz",
+          "troskovnik-backup-daily-2026-04-14.json.gz",
+          "troskovnik-backup-weekly-2026-04-14.json.gz",
         ]);
       });
     });
@@ -4281,8 +4281,8 @@ describe("AutoBackupService", () => {
         await service.runManualBackup(userId);
 
         expect(await listBackups(folderFor())).toEqual([
-          "monize-backup-daily-2026-04-01.json.gz",
-          "monize-backup-monthly-26-04.json.gz",
+          "troskovnik-backup-daily-2026-04-01.json.gz",
+          "troskovnik-backup-monthly-26-04.json.gz",
         ]);
       });
     });
@@ -4322,8 +4322,8 @@ describe("AutoBackupService", () => {
         }),
       );
       await seed([
-        "monize-backup-daily-2026-04-01.json.gz",
-        ".monize-backup-tmp-999-1-monize-backup-daily-2026-04-02.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
+        ".troskovnik-backup-tmp-999-1-troskovnik-backup-daily-2026-04-02.json.gz",
       ]);
 
       await service.runManualBackup(userId);
@@ -4331,7 +4331,7 @@ describe("AutoBackupService", () => {
       // Two real artifacts now exist (April 1 and today), which is the limit --
       // so April 1 survives. Had the temp file been counted, it would not have.
       expect(await listBackups(folderFor())).toContain(
-        "monize-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
       );
     });
 
@@ -4345,10 +4345,10 @@ describe("AutoBackupService", () => {
           retentionMonthly: 0,
         }),
       );
-      await seed(["monize-backup-daily-2026-04-01.json.gz"]);
+      await seed(["troskovnik-backup-daily-2026-04-01.json.gz"]);
       await fs.mkdir(folderFor(otherUserId), { recursive: true });
       await fs.writeFile(
-        join(folderFor(otherUserId), "monize-backup-daily-2026-04-01.json.gz"),
+        join(folderFor(otherUserId), "troskovnik-backup-daily-2026-04-01.json.gz"),
         "theirs",
       );
 
@@ -4358,7 +4358,7 @@ describe("AutoBackupService", () => {
       // and still never crossed into the other user's folder.
       expect(await listBackups(folderFor())).toEqual([result.filename]);
       expect(await listBackups(folderFor(otherUserId))).toEqual([
-        "monize-backup-daily-2026-04-01.json.gz",
+        "troskovnik-backup-daily-2026-04-01.json.gz",
       ]);
     });
   });
@@ -4524,7 +4524,7 @@ describe("AutoBackupService", () => {
    * about an object store.
    */
   describe("a store with no location to choose", () => {
-    const DISPLAY = "s3://monize-store/backups/";
+    const DISPLAY = "s3://troskovnik-store/backups/";
 
     let fixedStore: BackupStorageTarget;
     let published: Array<{ filename: string; bytes: Buffer }>;

@@ -265,7 +265,7 @@ describe('InfoTooltip', () => {
       const link = screen.getByRole('link', { name: 'Learn more' });
       expect(link).toHaveAttribute(
         'href',
-        'https://www.monize.net/docs/currency-management#home-currency',
+        'https://www.troskovnik.local/docs/currency-management#home-currency',
       );
 
       fireEvent.click(link);

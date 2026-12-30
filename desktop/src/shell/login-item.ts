@@ -13,7 +13,7 @@
  * The argument a login launch carries, so it can tell itself from a
  * double-click. macOS passes none and reports `wasOpenedAtLogin` instead.
  */
-export const LOGIN_LAUNCH_ARG = "--monize-login";
+export const LOGIN_LAUNCH_ARG = "--troskovnik-login";
 
 export function loginItemOffered(input: {
   readonly platform: string;

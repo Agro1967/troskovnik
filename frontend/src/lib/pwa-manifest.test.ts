@@ -41,8 +41,8 @@ describe('buildManifest', () => {
     const dark = buildManifest('dark', 'midnight');
 
     expect(light.id).toBe('/');
-    expect(light.name).toBe('Monize - Personal Finance Manager');
-    expect(light.short_name).toBe('Monize');
+    expect(light.name).toBe('Troškovnik - Personal Finance Manager');
+    expect(light.short_name).toBe('Troškovnik');
     expect(light.start_url).toBe('/');
     expect(light.display).toBe('standalone');
     expect(light.icons).toHaveLength(4);
@@ -89,7 +89,7 @@ describe('buildManifest share_target', () => {
     }
   });
 
-  // Section 3.4 of the plan: declaring these would put Monize in the share
+  // Section 3.4 of the plan: declaring these would put Troškovnik in the share
   // sheet for every piece of text on the device, with nowhere to put it.
   it('declares no text, title or url parameters', () => {
     const params = buildManifest('light').share_target.params as Record<

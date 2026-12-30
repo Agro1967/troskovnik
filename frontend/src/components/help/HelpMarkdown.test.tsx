@@ -8,7 +8,7 @@ import type { HelpImage, HelpTocEntry } from '@/lib/help';
 import { githubSlug } from '@/lib/markdown/remark-help';
 
 const DOCS_DIR = join(process.cwd(), '..', 'website', 'docs');
-const ONLINE = 'https://www.monize.net/docs/budgets';
+const ONLINE = 'https://www.troskovnik.local/docs/budgets';
 
 interface RenderOptions {
   toc?: HelpTocEntry[];
@@ -105,7 +105,7 @@ describe('HelpMarkdown: links', () => {
   it('follows name.md#anchor inside the panel on a plain click', () => {
     const { onNavigate } = renderMarkdown('See [Reports](reports.md#budget-reports).');
     const link = screen.getByRole('link', { name: 'Reports' });
-    expect(link).toHaveAttribute('href', 'https://www.monize.net/docs/reports#budget-reports');
+    expect(link).toHaveAttribute('href', 'https://www.troskovnik.local/docs/reports#budget-reports');
     expect(link).not.toHaveAttribute('target');
     fireEvent.click(link);
     expect(onNavigate).toHaveBeenCalledWith({ page: 'reports', section: 'budget-reports' });
@@ -116,7 +116,7 @@ describe('HelpMarkdown: links', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Tags' }));
     expect(onNavigate).toHaveBeenLastCalledWith({ page: 'tags' });
     const home = screen.getByRole('link', { name: 'Home' });
-    expect(home).toHaveAttribute('href', 'https://www.monize.net/docs/');
+    expect(home).toHaveAttribute('href', 'https://www.troskovnik.local/docs/');
     fireEvent.click(home);
     expect(onNavigate).toHaveBeenLastCalledWith({ page: 'index' });
   });
@@ -138,7 +138,7 @@ describe('HelpMarkdown: links', () => {
   });
 
   it('opens an absolute link in a new tab without opener access', () => {
-    const { onNavigate } = renderMarkdown('[GitHub](https://github.com/kenlasko/monize)');
+    const { onNavigate } = renderMarkdown('[GitHub](https://github.com/Agro1967/troskovnik)');
     const link = screen.getByRole('link', { name: 'GitHub' });
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -171,8 +171,8 @@ describe('HelpMarkdown: images', () => {
   const DARK_SRC = '/api/v1/help/images/budget-dashboard?v=1.2.3-a';
   const LIGHT_SRC = '/api/v1/help/images/budget-dashboard.light?v=1.2.3-b';
 
-  beforeEach(() => localStorage.setItem('monize-theme', 'dark'));
-  afterEach(() => localStorage.removeItem('monize-theme'));
+  beforeEach(() => localStorage.setItem('troskovnik-theme', 'dark'));
+  afterEach(() => localStorage.removeItem('troskovnik-theme'));
 
   it('shows the bundled picture with its size, lazily, then its caption and no online link', () => {
     const { container } = renderMarkdown(md, { toc, images: BOTH });
@@ -187,11 +187,11 @@ describe('HelpMarkdown: images', () => {
     // reader, which has just read it as the picture's name.
     expect(img.nextElementSibling).toHaveTextContent('The budget dashboard');
     expect(img.nextElementSibling).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.queryByRole('link', { name: /View screenshot on monize.net/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /View screenshot on troskovnik.local/ })).toBeNull();
   });
 
   it('shows the light twin in the light theme, with its own size', () => {
-    localStorage.setItem('monize-theme', 'light');
+    localStorage.setItem('troskovnik-theme', 'light');
     renderMarkdown(md, { toc, images: BOTH });
     const img = screen.getByRole('img', { name: 'The budget dashboard' });
     expect(img).toHaveAttribute('src', LIGHT_SRC);
@@ -199,7 +199,7 @@ describe('HelpMarkdown: images', () => {
   });
 
   it('shows the dark picture in the light theme when there is no light twin', () => {
-    localStorage.setItem('monize-theme', 'light');
+    localStorage.setItem('troskovnik-theme', 'light');
     renderMarkdown(md, { toc, images: DARK_ONLY });
     const img = screen.getByRole('img', { name: 'The budget dashboard' });
     expect(img).toHaveAttribute('src', '/api/v1/help/images/budget-dashboard?v=1.2.3-c');
@@ -241,7 +241,7 @@ describe('HelpMarkdown: images', () => {
     const { container } = renderMarkdown(md, { toc, images: {} });
     expect(container.querySelector('img')).toBeNull();
     expect(container).toHaveTextContent('The budget dashboard');
-    const link = screen.getByRole('link', { name: /View screenshot on monize.net/ });
+    const link = screen.getByRole('link', { name: /View screenshot on troskovnik.local/ });
     expect(link).toHaveAttribute('href', `${ONLINE}#dashboard`);
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -252,7 +252,7 @@ describe('HelpMarkdown: images', () => {
     act(() => fireEvent.error(screen.getByRole('img', { name: 'The budget dashboard' })));
     expect(container.querySelector('img')).toBeNull();
     expect(container).toHaveTextContent('The budget dashboard');
-    expect(screen.getByRole('link', { name: /View screenshot on monize.net/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /View screenshot on troskovnik.local/ })).toHaveAttribute(
       'href',
       `${ONLINE}#dashboard`,
     );

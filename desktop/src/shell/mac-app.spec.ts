@@ -8,7 +8,7 @@ import {
   runsFromTemporaryPlace,
 } from "./mac-app";
 
-const INSTALLED = "/Applications/Monize.app/Contents/MacOS/Monize";
+const INSTALLED = "/Applications/Troskovnik.app/Contents/MacOS/Troškovnik";
 
 describe("installsItsOwnUpdates", () => {
   it("does everywhere but on an unsigned Mac build", () => {
@@ -21,22 +21,22 @@ describe("installsItsOwnUpdates", () => {
 describe("macDownloadUrl", () => {
   it("is the disk image of that version's release", () => {
     expect(macDownloadUrl("1.25.0-beta.7")).toBe(
-      "https://github.com/kenlasko/monize/releases/download/v1.25.0-beta.7/Monize-1.25.0-beta.7-arm64.dmg",
+      "https://github.com/Agro1967/troskovnik/releases/download/v1.25.0-beta.7/Troskovnik-1.25.0-beta.7-arm64.dmg",
     );
   });
 
   it("follows the release it was found in when that has a longer tag", () => {
     expect(macDownloadUrl("1.25.0-beta.7", "v1.25.0-beta.7.2")).toBe(
-      "https://github.com/kenlasko/monize/releases/download/v1.25.0-beta.7.2/Monize-1.25.0-beta.7-arm64.dmg",
+      "https://github.com/Agro1967/troskovnik/releases/download/v1.25.0-beta.7.2/Troskovnik-1.25.0-beta.7-arm64.dmg",
     );
   });
 
   it("cannot be led elsewhere by a version or a tag", () => {
     expect(new URL(macDownloadUrl("1", "../../x?y#z")).pathname).toMatch(
-      /^\/kenlasko\/monize\/releases\/download\/\.\.%2F/,
+      /^\/Agro1967\/troskovnik\/releases\/download\/\.\.%2F/,
     );
     expect(new URL(macDownloadUrl("1/../../../x?y#z")).pathname).toMatch(
-      /^\/kenlasko\/monize\/releases\/download\/v1%2F/,
+      /^\/Agro1967\/troskovnik\/releases\/download\/v1%2F/,
     );
   });
 });
@@ -44,14 +44,14 @@ describe("macDownloadUrl", () => {
 describe("installDirOf", () => {
   it("is the whole bundle on macOS", () => {
     expect(installDirOf(INSTALLED, posix.dirname, "darwin")).toBe(
-      "/Applications/Monize.app",
+      "/Applications/Troskovnik.app",
     );
   });
 
   it("is the executable's folder anywhere else", () => {
     expect(
-      installDirOf("C:\\Programs\\Monize\\Monize.exe", win32.dirname, "win32"),
-    ).toBe("C:\\Programs\\Monize");
+      installDirOf("C:\\Programs\\Troškovnik\\Troskovnik.exe", win32.dirname, "win32"),
+    ).toBe("C:\\Programs\\Troškovnik");
     expect(
       installDirOf("/x/electron/dist/electron", posix.dirname, "darwin"),
     ).toBe("/x/electron/dist");
@@ -62,12 +62,12 @@ describe("runsFromTemporaryPlace", () => {
   it("knows the disk image and macOS's own temporary copy", () => {
     expect(
       runsFromTemporaryPlace(
-        "/Volumes/Monize 1.25.0/Monize.app/Contents/MacOS/Monize",
+        "/Volumes/Troškovnik 1.25.0/Troskovnik.app/Contents/MacOS/Troškovnik",
       ),
     ).toBe(true);
     expect(
       runsFromTemporaryPlace(
-        "/private/var/folders/x/T/AppTranslocation/1-2/d/Monize.app/Contents/MacOS/Monize",
+        "/private/var/folders/x/T/AppTranslocation/1-2/d/Troskovnik.app/Contents/MacOS/Troškovnik",
       ),
     ).toBe(true);
   });

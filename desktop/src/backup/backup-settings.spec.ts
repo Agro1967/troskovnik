@@ -12,7 +12,7 @@ import {
 
 describe("backup settings", () => {
   let dir: string;
-  beforeEach(() => (dir = mkdtempSync(join(tmpdir(), "monize-settings-"))));
+  beforeEach(() => (dir = mkdtempSync(join(tmpdir(), "troskovnik-settings-"))));
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
   it("reads back what it wrote", async () => {

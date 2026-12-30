@@ -99,8 +99,8 @@
       "incomeSurplusMonths": "Bulan dalam {windowMonths} bulan terakhir ketika uang yang masuk lebih banyak daripada yang keluar: {surplusMonths}.",
       "incomeTopSource": "{topSourceName} menyumbang {topSourcePercent} dari pemasukan Anda dalam dua belas bulan terakhir.",
       "activityTransactions": "Transaksi di register Anda: {transactionCount}, sejak {firstTransactionMonth}.",
-      "activityPayees": "Penerima yang Anda simpan di Monize: {payeeCount}. Kategori: {categoryCount}.",
-      "activityScheduled": "Transaksi terjadwal yang dipantau Monize untuk Anda: {scheduledCount}.",
+      "activityPayees": "Penerima yang Anda simpan di Troškovnik: {payeeCount}. Kategori: {categoryCount}.",
+      "activityScheduled": "Transaksi terjadwal yang dipantau Troškovnik untuk Anda: {scheduledCount}.",
       "warrantiesCovered": "Garansi yang Anda catat dan masih berlaku: {warrantyCount}.",
       "warrantiesNextExpiry": "Garansi berikutnya yang akan berakhir adalah {nextWarrantyName}, pada {nextWarrantyMonth}.",
       "spendingMonthToDateLess": "Hingga {mtdThrough}, Anda telah membelanjakan {mtdSpent} bulan ini, {mtdDifference} lebih sedikit daripada pada hari yang sama bulan lalu ({mtdPreviousSpent}).",
@@ -115,8 +115,8 @@
       "spendingBudgetPace": "{budgetName} — Pengeluaran bersih: {budgetSpent} ({budgetUsedPercent}). Anggaran: {budgetTotal}. Bulan berjalan: {budgetMonthPercent}.",
       "investmentsTopMoverUp": "Pergerakan terbesar Anda pada {moverSession} adalah {moverSymbol}, naik {moverPercent}, yang menambah {moverValueChange} pada posisi Anda.",
       "investmentsTopMoverDown": "Pergerakan terbesar Anda pada {moverSession} adalah {moverSymbol}, turun {moverPercent}, yang mengurangi {moverValueChange} dari posisi Anda.",
-      "activityAnniversary": "Minggu ini genap {anniversaryYears} sejak transaksi pertama Anda di Monize, pada {anniversaryFirstDate}.",
-      "activityAccountAnniversary": "Minggu ini akun {anniversaryAccountName} Anda genap {anniversaryAccountYears} di Monize: transaksi pertamanya pada {anniversaryAccountSince}.",
+      "activityAnniversary": "Minggu ini genap {anniversaryYears} sejak transaksi pertama Anda di Troškovnik, pada {anniversaryFirstDate}.",
+      "activityAccountAnniversary": "Minggu ini akun {anniversaryAccountName} Anda genap {anniversaryAccountYears} di Troškovnik: transaksi pertamanya pada {anniversaryAccountSince}.",
       "netWorthMilestone": "Pada {milestoneMonth}, kekayaan bersih Anda melampaui {milestoneAmount}.",
       "activityTransactionMilestone": "Dalam 30 hari terakhir Anda mencatat transaksi nomor {transactionMilestone}.",
       "warrantiesExpiresSoon": "Garansi {expiringWarrantyName} Anda berakhir dalam {expiringWarrantyDays}, pada {expiringWarrantyDate}.",
@@ -224,12 +224,12 @@
         "c": "Sejak {firstTransactionMonth}, transaksi yang Anda catat: {transactionCount}."
       },
       "activityPayees": {
-        "b": "Jumlah yang Anda simpan di Monize: penerima {payeeCount}, kategori {categoryCount}.",
-        "c": "Monize menyimpan penerima Anda ({payeeCount}) dan kategori Anda ({categoryCount})."
+        "b": "Jumlah yang Anda simpan di Troškovnik: penerima {payeeCount}, kategori {categoryCount}.",
+        "c": "Troškovnik menyimpan penerima Anda ({payeeCount}) dan kategori Anda ({categoryCount})."
       },
       "activityScheduled": {
-        "b": "Monize memantau transaksi terjadwal Anda, totalnya {scheduledCount}.",
-        "c": "Diatur di Monize dan dijadwalkan untuk Anda: {scheduledCount}."
+        "b": "Troškovnik memantau transaksi terjadwal Anda, totalnya {scheduledCount}.",
+        "c": "Diatur di Troškovnik dan dijadwalkan untuk Anda: {scheduledCount}."
       },
       "warrantiesCovered": {
         "b": "Garansi yang Anda catat dan masih berlaku: {warrantyCount}.",
@@ -288,12 +288,12 @@
         "c": "Pada {moverSession}, pergerakan terbesar Anda adalah {moverSymbol}, turun {moverPercent}, kerugian {moverValueChange} pada posisi Anda."
       },
       "activityAnniversary": {
-        "b": "Transaksi pertama Anda di Monize adalah pada {anniversaryFirstDate}, dan minggu ini genap {anniversaryYears} sejak itu.",
-        "c": "Minggu ini genap {anniversaryYears} sejak Anda mencatat transaksi pertama di Monize, pada {anniversaryFirstDate}."
+        "b": "Transaksi pertama Anda di Troškovnik adalah pada {anniversaryFirstDate}, dan minggu ini genap {anniversaryYears} sejak itu.",
+        "c": "Minggu ini genap {anniversaryYears} sejak Anda mencatat transaksi pertama di Troškovnik, pada {anniversaryFirstDate}."
       },
       "activityAccountAnniversary": {
-        "b": "Akun {anniversaryAccountName} Anda pertama muncul di Monize pada {anniversaryAccountSince}, dan minggu ini genap {anniversaryAccountYears}.",
-        "c": "Minggu ini akun {anniversaryAccountName} Anda mencapai {anniversaryAccountYears} di Monize, dihitung dari transaksi pertamanya pada {anniversaryAccountSince}."
+        "b": "Akun {anniversaryAccountName} Anda pertama muncul di Troškovnik pada {anniversaryAccountSince}, dan minggu ini genap {anniversaryAccountYears}.",
+        "c": "Minggu ini akun {anniversaryAccountName} Anda mencapai {anniversaryAccountYears} di Troškovnik, dihitung dari transaksi pertamanya pada {anniversaryAccountSince}."
       },
       "netWorthMilestone": {
         "b": "Kekayaan bersih Anda melampaui {milestoneAmount} pada {milestoneMonth}.",

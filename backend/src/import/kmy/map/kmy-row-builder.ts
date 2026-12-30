@@ -73,7 +73,7 @@ export function sharesOf(
   return split.shares;
 }
 
-/** The Monize currency of the account a split is on (imported accounts only). */
+/** The Troškovnik currency of the account a split is on (imported accounts only). */
 export function currencyOfSplit(
   split: KmySplit,
   context: KmyMapContext,

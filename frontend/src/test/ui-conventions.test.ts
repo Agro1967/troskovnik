@@ -1723,7 +1723,7 @@ describe("an auth page renders inside AuthShell", () => {
     const shell = sources[SHELL];
     expect(shell, `${SHELL} not found -- update SHELL in this test`).toBeTruthy();
     expect(shell.includes(HAND_ROLLED_SHELL)).toBe(true);
-    expect(shell.includes("monize-logo-transparent")).toBe(true);
+    expect(shell.includes("troskovnik-logo-transparent")).toBe(true);
   });
 });
 
@@ -2707,7 +2707,7 @@ describe("a payee contact lookup surface asks whether a lookup can run", () => {
 
 describe("a random id comes from newClientId, never a bare crypto.randomUUID", () => {
   /**
-   * `crypto.randomUUID()` exists only in a secure context, and Monize is
+   * `crypto.randomUUID()` exists only in a secure context, and Troškovnik is
    * routinely served over plain HTTP on a LAN address, where a bare call
    * throws: the split editor's "Add Split" did nothing there (issue #2077).
    * `newClientId()` (`lib/client-id.ts`) calls it when it exists and builds the
@@ -3577,7 +3577,7 @@ describe("a relative time is read through useRelativeTime", () => {
 describe("a documentation URL is built in one place", () => {
   /**
    * `docsUrl` / `DOCS_BASE_URL` (`lib/docs-links.ts`) construct the one
-   * monize.net URL for a `DOCS_LINKS` key. A call site building its own `<a
+   * troskovnik.local URL for a `DOCS_LINKS` key. A call site building its own `<a
    * href={docsUrl(...)}>` reaches the website every time, never the bundled
    * guide, and the "Learn more" copy and the `onHelpLinkClick` interception
    * drift with each one hand-rolled. `HelpLink` is the inline link,

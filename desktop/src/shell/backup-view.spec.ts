@@ -67,7 +67,7 @@ describe("backupView", () => {
     const { folder, folderNote } = view({}, "/home/me/Dropbox");
     expect(folder).toBe("/home/me/Dropbox");
     expect(folderNote).toContain(T.folderSynced("Dropbox"));
-    expect(folderNote).toContain("Monize backups");
+    expect(folderNote).toContain("Troškovnik backups");
   });
 
   it("says when the last backup and copy were, and what is happening", () => {

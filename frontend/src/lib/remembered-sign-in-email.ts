@@ -12,7 +12,7 @@ import { remembersSignInEmail } from '@/lib/shell';
  * It outlives a sign-out on purpose, which is why the key is not in
  * `IDENTITY_SCOPED_LOCAL_KEYS`: the sign-in after a sign-out is what it is for.
  */
-export const REMEMBERED_SIGN_IN_EMAIL_KEY = 'monize-sign-in-email';
+export const REMEMBERED_SIGN_IN_EMAIL_KEY = 'troskovnik-sign-in-email';
 
 /** The remembered address, or null when there is none or this is a browser. */
 export function readRememberedSignInEmail(): string | null {

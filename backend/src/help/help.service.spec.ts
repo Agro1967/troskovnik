@@ -178,6 +178,106 @@ describe("HelpService", () => {
     });
   });
 
+  describe("localized help", () => {
+    function writeTranslation(lang: string, title: string, heading: string) {
+      const directory = path.join(helpDir, lang);
+      fs.mkdirSync(directory);
+      fs.writeFileSync(path.join(directory, "nav.json"), JSON.stringify(NAV));
+      fs.writeFileSync(
+        path.join(directory, "search-index.json"),
+        JSON.stringify(
+          INDEX.map((entry) =>
+            entry.p === "First Page"
+              ? {
+                  ...entry,
+                  p: title,
+                  h: entry.h === "Alpha" ? heading : entry.h,
+                }
+              : entry,
+          ),
+        ),
+      );
+      fs.copyFileSync(
+        path.join(helpDir, "index.md"),
+        path.join(directory, "index.md"),
+      );
+      fs.copyFileSync(
+        path.join(helpDir, "second-page.md"),
+        path.join(directory, "second-page.md"),
+      );
+      fs.writeFileSync(
+        path.join(directory, "first-page.md"),
+        FIRST_PAGE.replace("# First Page", `# ${title}`).replace(
+          "## Alpha",
+          `## ${heading}`,
+        ),
+      );
+      return directory;
+    }
+
+    beforeEach(writeBundle);
+
+    it("serves each script independently with searchable headings and shared images", async () => {
+      writeTranslation("sr-Latn", "Računi", "Unos stavke");
+      writeTranslation("sr-Cyrl", "Рачуни", "Унос ставке");
+
+      for (const [lang, title, heading] of [
+        ["sr-Latn", "Računi", "Unos stavke"],
+        ["sr-Cyrl", "Рачуни", "Унос ставке"],
+      ]) {
+        expect(service.getManifest(lang)).toMatchObject({
+          language: lang,
+          pages: expect.arrayContaining([expect.objectContaining({ title })]),
+        });
+        expect(service.getPage("first-page", lang)).toMatchObject({
+          language: lang,
+          title,
+          markdown: expect.stringContaining(`# ${title}`),
+          toc: expect.arrayContaining([{ depth: 2, id: "alpha", heading }]),
+          images: expect.objectContaining({ alpha: expect.any(Object) }),
+        });
+        expect(
+          service.search(heading.slice(0, -1), { lang }).results[0],
+        ).toMatchObject({
+          page: "first-page",
+          section: "alpha",
+          heading,
+        });
+      }
+
+      expect(service.getPage("first-page")?.title).toBe("First Page");
+      await expect(service.getImage("alpha")).resolves.toMatchObject({
+        contentType: "image/webp",
+      });
+    });
+
+    it.each(["nav.json", "search-index.json", "second-page.md"])(
+      "uses English throughout when a Serbian bundle is missing %s",
+      (file) => {
+        const directory = writeTranslation("sr-Cyrl", "Рачуни", "Унос ставке");
+        fs.unlinkSync(path.join(directory, file));
+
+        expect(service.getManifest("sr-Cyrl").language).toBe("en");
+        expect(service.getPage("first-page", "sr-Cyrl")).toMatchObject({
+          language: "en",
+          title: "First Page",
+        });
+        expect(
+          service.search("Alpha", { lang: "sr-Cyrl" }).results[0],
+        ).toMatchObject({
+          heading: "Alpha",
+        });
+      },
+    );
+
+    it.each(["../sr-Cyrl", ["sr-Cyrl"], "de"])(
+      "uses English for an unsupported language parameter %j",
+      (lang) => {
+        expect(service.getManifest(lang).language).toBe("en");
+      },
+    );
+  });
+
   describe("getPage", () => {
     beforeEach(writeBundle);
 
@@ -190,7 +290,7 @@ describe("HelpService", () => {
         group: "Getting started",
         markdown: FIRST_PAGE,
         toc: expect.any(Array),
-        onlineUrl: "https://www.monize.net/docs/first-page",
+        onlineUrl: "https://www.troskovnik.local/docs/first-page",
         images: expect.any(Object),
       });
     });
@@ -210,7 +310,7 @@ describe("HelpService", () => {
         slug: "index",
         title: "Landing",
         group: "",
-        onlineUrl: "https://www.monize.net/docs/",
+        onlineUrl: "https://www.troskovnik.local/docs/",
       });
       expect(page?.toc).toEqual([{ depth: 2, id: "intro", heading: "Intro" }]);
     });
@@ -522,7 +622,7 @@ describe("HelpService", () => {
       }));
     }
 
-    it("answers each matched section's own text with its monize.net link", () => {
+    it("answers each matched section's own text with its troskovnik.local link", () => {
       writeBundle();
 
       expect(service.getLlmHelp("alpha")).toEqual({
@@ -533,7 +633,7 @@ describe("HelpService", () => {
           {
             pageTitle: "First Page",
             heading: "Alpha",
-            url: "https://www.monize.net/docs/first-page#alpha",
+            url: "https://www.troskovnik.local/docs/first-page#alpha",
             text: "A.",
           },
         ],
@@ -549,9 +649,9 @@ describe("HelpService", () => {
 
       expect(urls).toEqual(
         expect.arrayContaining([
-          "https://www.monize.net/docs/",
-          "https://www.monize.net/docs/first-page",
-          "https://www.monize.net/docs/second-page",
+          "https://www.troskovnik.local/docs/",
+          "https://www.troskovnik.local/docs/first-page",
+          "https://www.troskovnik.local/docs/second-page",
         ]),
       );
     });
@@ -607,7 +707,7 @@ describe("HelpService", () => {
 
       expect(
         service.getLlmHelp("ledger", { limit: 1 }).sections.map((s) => s.url),
-      ).toEqual(["https://www.monize.net/docs/first-page#ledger-steps"]);
+      ).toEqual(["https://www.troskovnik.local/docs/first-page#ledger-steps"]);
     });
 
     it("sends a question in another script back for an English search", () => {

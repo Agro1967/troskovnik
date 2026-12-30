@@ -221,7 +221,7 @@ known links under the incomplete banner.
   incoming link of width 50. The table and tooltip identify the category as
   an expense refund. With a refund of 100, the table, CSV and PDF keep a zero
   row and the diagram draws no link. See the
-  [agreed examples](https://github.com/kenlasko/monize/discussions/2404#discussioncomment-19932437).
+  [agreed examples](https://github.com/Agro1967/troskovnik/discussions/2404#discussioncomment-19932437).
 
 ## 10. Frontend structure
 

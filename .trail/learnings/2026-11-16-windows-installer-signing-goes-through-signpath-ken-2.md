@@ -18,12 +18,12 @@ touches:
   - desktop/scripts/lib/update-info.mjs
   - desktop/scripts/signed-update-info.mjs
   - desktop/scripts/update-info.test.mjs
-  - desktop/signpath/monize-exe.xml
-  - desktop/signpath/monize-installer.xml
+  - desktop/signpath/troskovnik-exe.xml
+  - desktop/signpath/troskovnik-installer.xml
 ---
 
 ## Decided
-- SignPath, with the Foundation's test certificate until the release one is granted. SignPath signs only files it fetches from the run's own GitHub artifacts, so electron-builder signs nothing itself. The job signs Monize.exe from release/win-unpacked, rebuilds the installer around it with `electron-builder --prepackaged`, then signs the installer.
+- SignPath, with the Foundation's test certificate until the release one is granted. SignPath signs only files it fetches from the run's own GitHub artifacts, so electron-builder signs nothing itself. The job signs Troskovnik.exe from release/win-unpacked, rebuilds the installer around it with `electron-builder --prepackaged`, then signs the installer.
 - After signing, the blockmap and latest.yml/beta.yml are regenerated. Signing appends to the .exe, so electron-updater would refuse the sha512 electron-builder recorded.
 - Submissions come from a SignPath CI user's API token. With trusted build system verification on (required for OSS), interactive users cannot be Submitters, so a personal token is refused.
 - No publisherName in app-update.yml while the test certificate is in use: Windows does not trust it, so the updater's Authenticode check would fail every update.
@@ -40,4 +40,4 @@ touches:
 
 In the code:
 - .github/workflows/ci.yml desktop-windows signing steps; desktop/signpath/*.xml; desktop/scripts/signed-update-info.mjs
-- secret SIGNPATH_API_TOKEN; variables SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG (monize), SIGNPATH_SIGNING_POLICY_SLUG (test-signing)
+- secret SIGNPATH_API_TOKEN; variables SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG (troskovnik), SIGNPATH_SIGNING_POLICY_SLUG (test-signing)

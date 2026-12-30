@@ -1,7 +1,7 @@
 -- KMyMoney sync keys (docs/specs/kmymoney-sync.md section 4.3, issue #2977):
--- four user-owned tables that remember which Monize rows each KMyMoney id of
+-- four user-owned tables that remember which Troškovnik rows each KMyMoney id of
 -- each KMyMoney file produced, so a second upload of the same file adds what
--- is new, updates what KMyMoney changed and Monize did not, and doubles
+-- is new, updates what KMyMoney changed and Troškovnik did not, and doubles
 -- nothing (INV-IMPORT-005).
 --
 -- Pure expand: four new tables and one data backfill; nothing existing is
@@ -15,15 +15,15 @@
 --     such a profile (spec 6.3).
 --
 -- kmy_sync_entities
---   * One row per Monize entity a KMyMoney id produced; exactly one target
+--   * One row per Troškovnik entity a KMyMoney id produced; exactly one target
 --     column is set and it is the one the kind names. Every target is ON
---     DELETE CASCADE: an entity deleted in Monize reads as unmapped.
+--     DELETE CASCADE: an entity deleted in Troškovnik reads as unmapped.
 --
 -- kmy_sync_transactions / kmy_sync_transaction_rows
---   * One key per KMyMoney transaction, with its source hash and the Monize
---     fingerprint of its group, and one row per top-level Monize row of the
---     group. A row deleted in Monize cascades its link away, which is how a
---     sync sees "deleted in Monize" (spec 5.2).
+--   * One key per KMyMoney transaction, with its source hash and the Troškovnik
+--     fingerprint of its group, and one row per top-level Troškovnik row of the
+--     group. A row deleted in Troškovnik cascades its link away, which is how a
+--     sync sees "deleted in Troškovnik" (spec 5.2).
 --
 -- None references import_jobs, which the backup does not carry. Every foreign
 -- key column is indexed, so a cascade from accounts or transactions does not
@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS kmy_sync_transactions (
     kmy_transaction_id VARCHAR(100) NOT NULL,
     hash_version SMALLINT NOT NULL,
     source_hash CHAR(64) NOT NULL,
-    monize_fingerprint CHAR(64) NOT NULL,
+    troskovnik_fingerprint CHAR(64) NOT NULL,
     row_count SMALLINT NOT NULL,
     source_deleted_at TIMESTAMPTZ,
     synced_at TIMESTAMPTZ NOT NULL,

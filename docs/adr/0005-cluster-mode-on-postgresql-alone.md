@@ -6,7 +6,7 @@ Date: 2026-09-19 (retrospective: the decision was taken with
 
 ## Context
 
-Monize was written to run as one backend process, and it shows in the places
+Troškovnik was written to run as one backend process, and it shows in the places
 that count. A survey before any of this work began
 (`docs/specs/horizontal-scaling.md`, "Why this is non-trivial here")
 found most of the hard parts already right -- every cron has a durable claim,
@@ -36,7 +36,7 @@ fallbacks behind them.
 automatic backups, and the 2025-era MCP session bound to a socket on one pod.
 
 The question this ADR settles is the second kind: whether running more than one
-replica of Monize should require a second stateful service.
+replica of Troškovnik should require a second stateful service.
 
 ## Decision
 
@@ -113,7 +113,7 @@ a rate limiter whose table or grant is missing must not turn into an outage of
 the product. `/health` reports `rateLimiting: disabled` the moment it happens.
 
 **`single` stays an assertion, but no longer a silent one.** Every backend
-session carries `application_name = monize-backend:<instance id>@<start>`
+session carries `application_name = troskovnik-backend:<instance id>@<start>`
 (`backend/src/common/cluster/instance-id.ts`), and a `single` process that
 finds another long-running backend process on its database
 (`backend/src/common/cluster/replica-census.service.ts`) says so in its log

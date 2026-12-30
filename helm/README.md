@@ -1,10 +1,10 @@
-# Monize Helm Chart
+# Troskovnik Helm Chart
 
-A Helm chart for deploying the Monize personal finance application on Kubernetes.
+A Helm chart for deploying the Troskovnik personal finance application on Kubernetes.
 
 ## Architecture
 
-Monize is a two-tier application:
+Troskovnik is a two-tier application:
 - **Backend**: Node.js API server (port 3001) connected to a PostgreSQL database
 - **Frontend**: Web application (port 3000) that communicates with the backend internally
 
@@ -23,15 +23,15 @@ release and pinning that release's images:
 
 ```bash
 # Install a released chart (omit --version for the newest)
-helm install monize oci://ghcr.io/kenlasko/charts/monize --version 1.24.1 \
-  -n monize --create-namespace
+helm install troskovnik oci://ghcr.io/agro1967/charts/troskovnik --version 1.24.1 \
+  -n troskovnik --create-namespace
 ```
 
 The chart is signed with cosign (keyless, bound to the release workflow):
 
 ```bash
-cosign verify ghcr.io/kenlasko/charts/monize:1.24.1 \
-  --certificate-identity-regexp '^https://github.com/kenlasko/monize/' \
+cosign verify ghcr.io/agro1967/charts/troskovnik:1.24.1 \
+  --certificate-identity-regexp '^https://github.com/Agro1967/troskovnik/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -39,16 +39,16 @@ From a source checkout, the same chart installs the `latest` images:
 
 ```bash
 # Install with default values (HTTPRoute enabled)
-helm install monize ./helm -n monize --create-namespace
+helm install troskovnik ./helm -n troskovnik --create-namespace
 
 # Install with Ingress instead of HTTPRoute
-helm install monize ./helm -n monize --create-namespace \
+helm install troskovnik ./helm -n troskovnik --create-namespace \
   --set httpRoute.enabled=false \
   --set ingress.enabled=true \
   --set ingress.className=nginx
 
 # Dry-run to preview rendered templates
-helm template monize ./helm -n monize
+helm template troskovnik ./helm -n troskovnik
 ```
 
 ## Routing Options
@@ -82,9 +82,9 @@ ingress:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
   tls:
-    - secretName: monize-tls
+    - secretName: troskovnik-tls
       hosts:
-        - monize.yourdomain.com
+        - troskovnik.yourdomain.com
 ```
 
 > **Note**: Both can technically be enabled simultaneously, but it is recommended to only enable one.
@@ -113,7 +113,7 @@ the edge to pin each session to one replica -- an `nginx.ingress.kubernetes.io/a
 Ingress of its own when `ingress.enabled` is set, and an HTTPRoute rule carrying
 `sessionPersistence` when `httpRoute.enabled` is. The route bypasses the frontend
 on purpose: every other path is served by the frontend, which proxies to
-`monize-backend-service` with a server-side fetch, so affinity at the edge would
+`troskovnik-backend-service` with a server-side fetch, so affinity at the edge would
 pin the frontend pod while kube-proxy still spread that fetch across backend
 replicas.
 
@@ -148,9 +148,9 @@ are ignored, so check the spelling if a setting seems to have no effect.
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| `global.namespace` | Namespace for all resources | `monize` |
+| `global.namespace` | Namespace for all resources | `troskovnik` |
 | `global.domain` | Application domain | `yourdomain.com` |
-| `global.hostname` | Full hostname override | `monize.<domain>` |
+| `global.hostname` | Full hostname override | `troskovnik.<domain>` |
 | `global.timezone` | Container timezone | `""` |
 
 ### Namespace
@@ -165,7 +165,7 @@ are ignored, so check the spelling if a setting seems to have no effect.
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `backend.image.registry` | Image registry | `ghcr.io` |
-| `backend.image.repository` | Image repository | `kenlasko/monize-backend` |
+| `backend.image.repository` | Image repository | `Agro1967/troskovnik-backend` |
 | `backend.image.tag` | Image tag | chart `appVersion` |
 | `backend.image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `backend.replicas` | Number of replicas | `1` |
@@ -298,7 +298,7 @@ limit **and** the ceiling: raising either alone achieves nothing.
 **A restore upload needs a ticket, and the ingress should have a body limit.**
 The backend's upload admission has to run in front of its body parser, which is in
 front of every guard — so it cannot authenticate the request whose memory it is
-budgeting for. Since Monize 1.16 it does not have to: the client first asks
+budgeting for. Since Troskovnik 1.16 it does not have to: the client first asks
 `POST /api/v1/backup/restore/ticket` (ordinary authenticated JSON) for a short-lived
 signed ticket, and an upload without one is refused `403` before a byte is buffered.
 Nothing to configure — it is on whenever `JWT_SECRET` is set, which is always.
@@ -363,7 +363,7 @@ backend:
     - name: ATTACHMENT_STORAGE_PROVIDER
       value: "s3"
     - name: ATTACHMENT_S3_BUCKET
-      value: "my-monize-attachments"
+      value: "my-troskovnik-attachments"
     # ...the other ATTACHMENT_S3_* variables from .env.example
     # - name: ATTACHMENT_STORAGE_MIGRATE_ON_SWITCH
     #   value: "false"          # leave them where they are instead
@@ -431,7 +431,7 @@ Notes on sizing and behaviour:
   default, and each is a gzipped dump of that user's whole dataset -- so size
   against the number of users, not the number of files.
 - A backup that could not include every attachment is kept apart, as
-  `monize-backup-partial-<date>`, so it can never take a complete artifact's
+  `troskovnik-backup-partial-<date>`, so it can never take a complete artifact's
   retention slot. Those are bounded by the same daily count, counted separately,
   so a deployment whose attachment storage is failing can hold up to 7 more
   artifacts per user than the figures above until it is fixed.
@@ -454,14 +454,14 @@ Notes on sizing and behaviour:
 |-----------|-------------|---------|
 | `mcp.stickySessions.enabled` | Pin 2025-era MCP sessions to one backend replica | `false` |
 | `mcp.stickySessions.path` | Path prefix routed straight to the backend | `/api/v1/mcp` |
-| `mcp.stickySessions.cookieName` | Name of the affinity cookie the edge sets | `monize-mcp-affinity` |
+| `mcp.stickySessions.cookieName` | Name of the affinity cookie the edge sets | `troskovnik-mcp-affinity` |
 
 ### Frontend
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `frontend.image.registry` | Image registry | `ghcr.io` |
-| `frontend.image.repository` | Image repository | `kenlasko/monize-frontend` |
+| `frontend.image.repository` | Image repository | `Agro1967/troskovnik-frontend` |
 | `frontend.image.tag` | Image tag | chart `appVersion` |
 | `frontend.image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `frontend.replicas` | Number of replicas | `1` |
@@ -540,8 +540,8 @@ and none of them reports an error where it goes wrong:
   second time and hears none of the first one's wake-ups;
 - a `topologySpreadConstraints` entry whose `labelSelector` matches no pod --
   which is not a weaker constraint but no constraint at all, satisfied by every
-  placement including all replicas on one node. Select `app: monize-backend` or
-  `app: monize-frontend`, the labels the pods actually carry;
+  placement including all replicas on one node. Select `app: troskovnik-backend` or
+  `app: troskovnik-frontend`, the labels the pods actually carry;
 - a `podDisruptionBudget` that permits no eviction (`minAvailable` equal to the
   replica count, or `maxUnavailable: 0`), which turns a brief interruption into
   a node drain that blocks until somebody deletes the budget by hand.
@@ -577,8 +577,8 @@ cost was a slower rollout.
 The one-time step, before the upgrade:
 
 ```bash
-kubectl delete statefulset monize-backend monize-frontend \
-  --namespace monize --cascade=orphan
+kubectl delete statefulset troskovnik-backend troskovnik-frontend \
+  --namespace troskovnik --cascade=orphan
 ```
 
 `--cascade=orphan` leaves the running pods alone, so the service keeps
@@ -592,13 +592,13 @@ and `kubectl get pods` shows both generations.
 Delete the orphans by name once the new pods are `Ready`:
 
 ```bash
-kubectl get pods --namespace monize
-kubectl delete pod monize-backend-0 monize-frontend-0 --namespace monize
+kubectl get pods --namespace troskovnik
+kubectl delete pod troskovnik-backend-0 troskovnik-frontend-0 --namespace troskovnik
 ```
 
 The ordinal names are the giveaway: a Deployment's pods are
-`monize-backend-<replicaset>-<random>`, so anything still named
-`monize-backend-<n>` is an orphan. Leaving one running is not harmless at
+`troskovnik-backend-<replicaset>-<random>`, so anything still named
+`troskovnik-backend-<n>` is an orphan. Leaving one running is not harmless at
 `cluster.mode: single` -- it is the second replica the mode is not built for.
 
 The PersistentVolumeClaims are untouched by any of this: they are ordinary
@@ -615,7 +615,7 @@ needs no changes here. See `docs/specs/row-level-security.md` (design) and
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `backend.rls.RLS_MODE` | `off` \| `shadow` \| `enforce` (rendered into the backend ConfigMap) | `off` |
-| `backend.rls.DATABASE_APP_USER` | Name of the unprivileged runtime role (rendered into the ConfigMap) | `monize_app` |
+| `backend.rls.DATABASE_APP_USER` | Name of the unprivileged runtime role (rendered into the ConfigMap) | `troskovnik_app` |
 
 `RLS_MODE` and `DATABASE_APP_USER` are non-secret and go in the
 `env-vars-backend` ConfigMap. The role's password, `DATABASE_APP_PASSWORD`, is a
@@ -625,7 +625,7 @@ in `values.yaml`.
 
 **CNPG `DatabaseRole` requirement.** On the CloudNativePG deployment the
 database owner (`DATABASE_USER`) is not a superuser and has **no `CREATEROLE`**,
-so the application cannot create the `monize_app` role at startup. Provision it
+so the application cannot create the `troskovnik_app` role at startup. Provision it
 declaratively with the `DatabaseRole` CRD (CloudNativePG **1.30+**), which gives
 the role its own object and reconciliation loop rather than nesting it in the
 `Cluster` spec's older `managed.roles` stanza:
@@ -634,18 +634,18 @@ the role its own object and reconciliation loop rather than nesting it in the
 apiVersion: postgresql.cnpg.io/v1
 kind: DatabaseRole
 metadata:
-  name: monize-app
-  namespace: monize
+  name: troskovnik-app
+  namespace: troskovnik
 spec:
   cluster:
     name: home            # your CNPG Cluster name (matches DATABASE_HOST)
-  name: monize_app        # must equal backend.rls.DATABASE_APP_USER
+  name: troskovnik_app        # must equal backend.rls.DATABASE_APP_USER
   ensure: present
   login: true
   # Leave superuser/bypassrls at their defaults (false): the runtime role must
   # NOT bypass RLS -- that is the whole point of the unprivileged role.
   passwordSecret:
-    name: monize-app-role # a kubernetes.io/basic-auth Secret (username+password)
+    name: troskovnik-app-role # a kubernetes.io/basic-auth Secret (username+password)
 ```
 
 The referenced Secret (`kubernetes.io/basic-auth`, keys `username` +
@@ -658,7 +658,7 @@ backend:
     - name: DATABASE_APP_PASSWORD
       valueFrom:
         secretKeyRef:
-          name: monize-app-role
+          name: troskovnik-app-role
           key: password
 ```
 
@@ -685,13 +685,13 @@ All containers enforce the `restricted` Pod Security Standard:
 helm lint ./helm
 
 # Render templates without deploying
-helm template monize ./helm -n monize
+helm template troskovnik ./helm -n troskovnik
 
 # Dry-run install
-helm install monize ./helm -n monize --dry-run
+helm install troskovnik ./helm -n troskovnik --dry-run
 
 # Test with Ingress instead of HTTPRoute
-helm template monize ./helm -n monize \
+helm template troskovnik ./helm -n troskovnik \
   --set httpRoute.enabled=false \
   --set ingress.enabled=true \
   --set ingress.className=nginx

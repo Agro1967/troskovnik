@@ -25,7 +25,7 @@ import { followsPrereleases } from "./shell/version-policy";
  * electron-updater wired to `shell/update-policy.ts`, which makes every
  * decision. The feed is the GitHub provider that electron-builder writes into
  * `resources/app-update.yml` from the `publish` block of `electron-builder.yml`
- * (owner `kenlasko`, repo `monize`); nothing here names a URL.
+ * (owner `Agro1967`, repo `troskovnik`); nothing here names a URL.
  *
  * Off in development unless `dev-app-update.yml` sits beside `package.json`:
  * its presence is the opt-in, and electron-updater reads the feed from it
@@ -58,7 +58,7 @@ function configure(logger: Logger, forced: boolean): UpdaterPort {
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.allowDowngrade = false;
   autoUpdater.allowPrerelease = followsPrereleases(app.getVersion());
-  // Monize ships a full installer; a web installer is never accepted.
+  // Troškovnik ships a full installer; a web installer is never accepted.
   autoUpdater.disableWebInstaller = true;
   return autoUpdater;
 }

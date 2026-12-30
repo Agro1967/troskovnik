@@ -618,7 +618,7 @@ export class MsnFinanceService implements QuoteProvider {
       "primaryExchange",
     );
     const exchange =
-      this.mapMsnExchangeToMonize(rawExchange) || this.scanExchangeCode(item);
+      this.mapMsnExchangeToTroskovnik(rawExchange) || this.scanExchangeCode(item);
 
     // Name candidates. Ordering matters: MSN's `DisplayName` is unreliable
     // for mutual funds (it's often the *ticker* like "TDB164", not the
@@ -759,7 +759,7 @@ export class MsnFinanceService implements QuoteProvider {
     return preferred.length;
   }
 
-  private mapMsnExchangeToMonize(
+  private mapMsnExchangeToTroskovnik(
     msnExchange: string | undefined,
   ): string | null {
     if (!msnExchange) return null;
@@ -783,8 +783,8 @@ export class MsnFinanceService implements QuoteProvider {
       if (typeof val !== "string") continue;
       const trimmed = val.trim().toUpperCase();
       if (!/^X[A-Z]{3}$|^[A-Z]{4}$/.test(trimmed)) continue;
-      const monize = this.mapMsnExchangeToMonize(trimmed);
-      if (monize) return monize;
+      const troskovnik = this.mapMsnExchangeToTroskovnik(trimmed);
+      if (troskovnik) return troskovnik;
     }
     return null;
   }

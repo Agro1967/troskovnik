@@ -54,7 +54,7 @@ function buildDiagnostics(fields: {
   const userAgent =
     typeof navigator === 'undefined' ? 'unknown' : navigator.userAgent;
   return [
-    'Monize diagnostics',
+    'Troškovnik diagnostics',
     `UI version: ${fields.uiVersion}`,
     `API version: ${fields.apiVersion ?? 'unknown'}`,
     `Locale: ${fields.locale}`,
@@ -166,7 +166,7 @@ export function AboutSection() {
 
       <div className="flex items-center gap-4 mb-4">
         <Image
-          src="/icons/monize-logo-transparent.svg"
+          src="/icons/troskovnik-logo-transparent.svg"
           alt=""
           width={56}
           height={56}

@@ -18,7 +18,7 @@ touches:
 ## Tried and ruled out
 - Slow plan nodes, I/O, missing indexes: the plan touches ~2,800 shared buffers, all hits, and no node accounts for the time. The 15 s shows up as the startup time of the first leaf scan, which is what JIT compile looks like in EXPLAIN ANALYZE with TIMING on. EXPLAIN (ANALYZE) with costs shows the `JIT: Functions: 2693, Inlining true, Optimization true` block.
 ## Watch out
-- Reproduce as the app role with the GUCs set, or RLS (and so the cost blow-up) disappears: `SET LOCAL ROLE monize_app; set_config('app.current_user_id', <id>, true); set_config('app.real_user_id', <id>, true)`.
+- Reproduce as the app role with the GUCs set, or RLS (and so the cost blow-up) disappears: `SET LOCAL ROLE troskovnik_app; set_config('app.current_user_id', <id>, true); set_config('app.real_user_id', <id>, true)`.
 - `investment_transactions.transaction_split_id` is the FK for the split's investment join; there is no `transaction_splits.investment_transaction_id`.
 - Candidate fixes (none applied): `jit = off` for the app role/database or via connection options; or a lighter count query that joins only the aliases a filter references.
 In the code: backend/src/transactions/transactions.service.ts (findAll, registerRowsQuery), backend/src/common/db/scoped-db.ts.

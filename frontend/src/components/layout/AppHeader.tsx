@@ -327,14 +327,14 @@ export function AppHeader() {
               className="ui-wordmark hidden xl:flex items-center gap-2 text-2xl font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
             >
               <Image
-                src="/icons/monize-logo-transparent.svg"
-                alt="Monize"
+                src="/icons/troskovnik-logo-transparent.svg"
+                alt="Troškovnik"
                 width={32}
                 height={32}
                 className="ui-wordmark-logo rounded"
                 priority
               />
-              <span className="hidden xl:inline">Monize</span>
+              <span className="hidden xl:inline">Troškovnik</span>
             </button>
             {renderForStyle(uiStyle, HEADER_HISTORY_VARIANTS, {})}
             {(!isDelegateView ||

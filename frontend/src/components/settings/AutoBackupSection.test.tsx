@@ -267,7 +267,7 @@ describe('AutoBackupSection', () => {
       usersSkipped: 0,
       usersFailed: 0,
       usersPartial: 0,
-      filename: 'monize-backup-daily-2026-04-02.json.gz',
+      filename: 'troskovnik-backup-daily-2026-04-02.json.gz',
     });
 
     await renderAutoBackupSection();
@@ -701,7 +701,7 @@ describe('AutoBackupSection', () => {
         backupApi.getAutoBackupCapability as ReturnType<typeof vi.fn>
       ).mockResolvedValue({
         available: true,
-        folderPath: 's3://monize-backups/store/',
+        folderPath: 's3://troskovnik-backups/store/',
         locationSelectable: false,
         storageProvider: 's3',
         artifactCount: 4,
@@ -712,7 +712,7 @@ describe('AutoBackupSection', () => {
       expect(
         screen.getByText('S3-compatible object storage'),
       ).toBeInTheDocument();
-      expect(screen.getByText('s3://monize-backups/store/')).toBeInTheDocument();
+      expect(screen.getByText('s3://troskovnik-backups/store/')).toBeInTheDocument();
       expect(screen.queryByLabelText('Backup Folder')).not.toBeInTheDocument();
       expect(screen.queryByText('Browse...')).not.toBeInTheDocument();
       expect(screen.queryByText('Validate')).not.toBeInTheDocument();
@@ -726,7 +726,7 @@ describe('AutoBackupSection', () => {
         backupApi.getAutoBackupCapability as ReturnType<typeof vi.fn>
       ).mockResolvedValue({
         available: true,
-        folderPath: 's3://monize-backups/store/',
+        folderPath: 's3://troskovnik-backups/store/',
         locationSelectable: false,
         storageProvider: 's3',
       });
