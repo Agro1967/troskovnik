@@ -1,4 +1,7 @@
+import "../bonds/test-support/install-test-adapter";
+import { TEST_BOND_ADAPTER } from "../bonds/test-support/test-adapter";
 import { EntityManager } from "typeorm";
+import { BondProgramDefinition } from "../bonds/bond-adapter";
 import {
   BOND_CASH_PRICE_BAND,
   BOND_UNIT_PRICE_BAND,
@@ -6,6 +9,16 @@ import {
   findQuantitiesNotBonds,
   hasQuantitiesThatAreNotBonds,
 } from "./bond-link.util";
+
+// A cash-priced program the PL fixture adapter does not declare.
+(TEST_BOND_ADAPTER.programs as BondProgramDefinition[]).push({
+  issuerCountryCode: "XX",
+  issuerCode: "XX_TREASURY",
+  programCode: "CASH",
+  currency: "XXX",
+  faceValue: "100",
+  cashPriced: true,
+});
 
 const manager = (rows: unknown[]) => {
   const query = jest.fn().mockResolvedValue(rows);
@@ -197,9 +210,9 @@ describe("hasQuantitiesThatAreNotBonds (the price band across the series of a pr
   it("reads a marketable coupon series against the cash-price band, by its stored terms and by its template", async () => {
     const { manager: m, query } = bandManager({
       program: {
-        issuer_country_code: "US",
-        issuer_code: "US_TREASURY",
-        program_code: "TIPS",
+        issuer_country_code: "XX",
+        issuer_code: "XX_TREASURY",
+        program_code: "CASH",
       },
       offenders: [
         { id: "t1", price: "612.5000", face: "100", cash_price: true },
@@ -210,7 +223,7 @@ describe("hasQuantitiesThatAreNotBonds (the price band across the series of a pr
       { rowId: "t1", price: "612.5000", faceValue: "100", cashPrice: true },
     ]);
     const [sql, params] = query.mock.calls[1];
-    // The template of the US TIPS program says its price is a cash price (the
+    // The template of the cash-priced program says its price is a cash price (the
     // seventh parameter) when the row has no stored series ...
     expect((params as unknown[])[6]).toBe(true);
     // ... and a stored series says so by its own terms.

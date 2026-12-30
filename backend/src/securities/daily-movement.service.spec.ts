@@ -1,3 +1,5 @@
+import "../bonds/test-support/install-test-adapter";
+import { TEST_BOND_ADAPTER } from "../bonds/test-support/test-adapter";
 import { Test, TestingModule } from "@nestjs/testing";
 import { DataSource } from "typeorm";
 
@@ -5,8 +7,19 @@ import { createScopedDbMocks } from "../test-helpers/scoped-db-testing";
 import { NetWorthService } from "../net-worth/net-worth.service";
 import { PricePoint } from "../common/time-series/price-boundary.util";
 import { UserPreference } from "../users/entities/user-preference.entity";
+import { BondProgramDefinition } from "../bonds/bond-adapter";
 import { Security } from "./entities/security.entity";
 import { DailyMovementService } from "./daily-movement.service";
+
+// A cash-priced program the PL fixture adapter does not declare.
+(TEST_BOND_ADAPTER.programs as BondProgramDefinition[]).push({
+  issuerCountryCode: "XX",
+  issuerCode: "XX_TREASURY",
+  programCode: "CASH",
+  currency: "XXX",
+  faceValue: "100",
+  cashPriced: true,
+});
 
 jest.mock("../common/db/scoped-db", () =>
   jest.requireActual("../test-helpers/scoped-db-testing").scopedDbMockModule(),
@@ -636,14 +649,14 @@ describe("DailyMovementService", () => {
     });
 
     it("gives a marketable coupon bond a row from the person's own prices, the previous close carried to the previous day", async () => {
-      // A US Treasury note: the engine writes no price for it, so the manual
+      // A marketable coupon bond: the engine writes no price for it, so the manual
       // prices are its closes. 40 on 09-09, none on 09-10, 52 on 09-11: the
       // move of 100 units is 100 x (52 - 40) = 1200.
       programRows = [
         {
-          issuer_country_code: "US",
-          issuer_code: "US_TREASURY",
-          program_code: "NOTE",
+          issuer_country_code: "XX",
+          issuer_code: "XX_TREASURY",
+          program_code: "CASH",
         },
       ];
       replayRows = [buy("ust", 100, "2026-09-01")];

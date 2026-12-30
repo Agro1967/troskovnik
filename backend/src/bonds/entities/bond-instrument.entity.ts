@@ -16,7 +16,7 @@ import { BondProgram } from "./bond-program.entity";
  *
  * Global reference data: no `userId` and no RLS policy -- one instrument serves
  * every account, as an exchange rate does. Insert only. See
- * `docs/specs/polish-retail-bonds.md` and the exemption note at the foot of
+ * the former polish-retail-bonds spec and the exemption note at the foot of
  * `database/schema.sql`.
  */
 @Entity("bond_instruments")

@@ -306,7 +306,7 @@ export class BondOfferService {
  * How many units of face the projection buys: one bond, or, on the
  * `REFERENCE_AMOUNT` basis, one reference amount, because one unit of a
  * savings bond is a cent the money grid cannot value
- * (`docs/specs/us-savings-bonds.md` section 9).
+ * (the former us-savings-bonds spec section 9).
  */
 function unitsProjected(terms: BondTerms): number {
   return terms.rounding.basis === "REFERENCE_AMOUNT"

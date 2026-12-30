@@ -782,7 +782,7 @@ describe("AiInsightsService", () => {
 
       expect(mockAggregatorService.computeAggregates).toHaveBeenCalledWith(
         userId,
-        "USD",
+        "RSD",
       );
     });
 

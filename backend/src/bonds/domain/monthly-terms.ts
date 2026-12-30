@@ -11,7 +11,7 @@ import { ExactDecimal } from "./exact-decimal";
 
 /**
  * A rate made of a fixed rate and the semiannual value of a benchmark
- * (`docs/specs/us-savings-bonds.md` 3.3):
+ * (the former us-savings-bonds spec 3.3):
  * `max(0, round(fixedRate + 2 x i + fixedRate x i, rateDecimals))`, `i` the
  * value of the `STEP` benchmark in force on the first day of the period. The
  * benchmark value may be negative; the rate never is.
@@ -81,7 +81,7 @@ export function isMonthlyCompound(terms: Pick<BondTerms, "accrual">): boolean {
 
 /**
  * What `WHOLE_MONTHS_COMPOUND` needs beside it, and what exists only with it
- * (`docs/specs/us-savings-bonds.md` 3.2, 3.6, 3.7): the value of a reference
+ * (the former us-savings-bonds spec 3.2, 3.6, 3.7): the value of a reference
  * amount is rounded at each period end, so the schedule is counted from the
  * first of the purchase month, the interest capitalises with the base rounded
  * per period, and the rounding basis is `REFERENCE_AMOUNT`.

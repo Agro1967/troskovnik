@@ -75,7 +75,7 @@ describe("ReplicaCensusService", () => {
     expect(sql).toMatch(/substring\(application_name FROM \$2\)::bigint/);
     expect(sql).not.toMatch(/backend_start/);
     expect(params).toEqual([
-      "troskovnik-backend:",
+      "troskovnik-api:",
       "@([0-9]{1,12})$",
       REPLICA_CENSUS_MIN_AGE_MINUTES,
     ]);
@@ -176,7 +176,7 @@ describe("instance identity", () => {
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
     );
     expect(APPLICATION_NAME).toBe(
-      `troskovnik-backend:${INSTANCE_ID}@${PROCESS_STARTED_AT_EPOCH_S}`,
+      `troskovnik-api:${INSTANCE_ID}@${PROCESS_STARTED_AT_EPOCH_S}`,
     );
     // NAMEDATALEN - 1: a longer name is silently cut, which would drop the
     // start time the census reads back.

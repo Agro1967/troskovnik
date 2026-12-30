@@ -151,8 +151,9 @@ describe("TransactionAnalyticsService", () => {
       ]),
     };
 
+    // USD unless a case says otherwise (the unset fallback is RSD).
     userPreferenceRepository = {
-      findOne: jest.fn().mockResolvedValue(null),
+      findOne: jest.fn().mockResolvedValue({ defaultCurrency: "USD" }),
     };
 
     // The FX fee summary reads its account's currency; CAD unless a case

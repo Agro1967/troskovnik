@@ -70,9 +70,9 @@ describe("client identity rules (GHSA-vmgq-326p-fprx)", () => {
     it.each([
       "Troškovnik",
       "Troškovnik Support",
-      "m o n i z e",
+      "T r o š k o v n i k",
       "TROSKOVNIK-sync",
-      "Ｍｏｎｉｚｅ",
+      "Ｔｒｏｓｋｏｖｎｉｋ",
     ])("refuses a name presenting itself as Troškovnik: %s", (name) => {
       expect(claimsToBeTroskovnik(name)).toBe(true);
       expect(clientNameProblem(name)).toMatch(/Troškovnik/);

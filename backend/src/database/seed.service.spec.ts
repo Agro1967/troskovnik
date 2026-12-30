@@ -74,8 +74,8 @@ describe("SeedService", () => {
       const currencyInserts = calls.filter((sql: string) =>
         sql.includes("INSERT INTO currencies"),
       );
-      // Thirty-one fiat currencies and the demo coin.
-      expect(currencyInserts.length).toBe(32);
+      // Thirty-two fiat currencies and the demo coin.
+      expect(currencyInserts.length).toBe(33);
 
       // Verify demo user check
       const userSelect = calls.filter((sql: string) =>
@@ -133,14 +133,14 @@ describe("SeedService", () => {
       expect(userInsert.length).toBe(0);
     });
 
-    it("seeds 31 fiat currencies and the demo coin, each ON CONFLICT DO UPDATE", async () => {
+    it("seeds 32 fiat currencies and the demo coin, each ON CONFLICT DO UPDATE", async () => {
       await service.seedAll();
 
       const currencyCalls = dataSource.query.mock.calls.filter(
         (call: string[]) => call[0].includes("INSERT INTO currencies"),
       );
 
-      expect(currencyCalls.length).toBe(32);
+      expect(currencyCalls.length).toBe(33);
 
       // Verify ON CONFLICT clause
       for (const call of currencyCalls) {
@@ -156,6 +156,7 @@ describe("SeedService", () => {
       expect(currencyCodes).toContain("EUR");
       expect(currencyCodes).toContain("GBP");
       expect(currencyCodes).toContain("JPY");
+      expect(currencyCodes).toContain("RSD");
     });
 
     it("seeds BTC as a CRYPTO currency priced from BTC-CAD at eight places", async () => {

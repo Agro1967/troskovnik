@@ -25,7 +25,7 @@ export function integerRoot(value: bigint, degree: bigint): bigint {
  * `base ^ (numerator / denominator)` for a positive base and whole, non-negative
  * exponent parts. Exact when the exponent is whole; otherwise `base ^ numerator`
  * is exact and its root is truncated at `ROOT_DECIMALS` decimals, the one
- * approximation of the engine (`docs/specs/us-savings-bonds.md` 3.2).
+ * approximation of the engine (the former us-savings-bonds spec 3.2).
  */
 export function fractionalPower(
   base: ExactDecimal,

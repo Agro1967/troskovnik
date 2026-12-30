@@ -34,7 +34,7 @@ export interface BondAuctionOptions {
 
 /**
  * Lists a bond program's auctions from its official source for a person
- * choosing which series a purchase was (`docs/specs/us-treasury-securities.md`
+ * choosing which series a purchase was (the former us-treasury-securities spec
  * section 11). Asked only by a person, charged against the series fetch
  * allowance, gated like a series fetch, and nothing is stored (INV-BOND-008).
  */

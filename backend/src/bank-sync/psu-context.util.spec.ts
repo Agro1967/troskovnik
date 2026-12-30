@@ -23,12 +23,12 @@ describe("psuContextOf", () => {
     expect(psuContextOf(request(undefined), "UA")).toBeNull();
   });
 
-  it("names the product when the browser sent no user agent", () => {
+  it("names the product (ASCII, it is an HTTP header) when the browser sent no user agent", () => {
     expect(psuContextOf(request("203.0.113.4"), undefined)?.userAgent).toBe(
-      "Troškovnik",
+      "Troskovnik",
     );
     expect(psuContextOf(request("203.0.113.4"), "   ")?.userAgent).toBe(
-      "Troškovnik",
+      "Troskovnik",
     );
   });
 

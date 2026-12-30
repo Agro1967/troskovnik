@@ -76,7 +76,7 @@ function build(opts: {
         sourceUrl: "u",
         hosts: ["x"],
         unit: "RATE_FRACTION",
-        providerId: "gus",
+        providerId: "obligacjeskarbowe",
       },
     ],
     fetchBenchmark: (code, fetch) => fetchers[code](fetch),
@@ -597,7 +597,7 @@ describe("BenchmarkRefreshService", () => {
     await expect(service.refreshAll({ adapters: [adapter] })).rejects.toThrow();
     expect(health.recordDataFailure).toHaveBeenCalledTimes(1);
     expect(health.recordDataFailure).toHaveBeenCalledWith(
-      "gus",
+      "obligacjeskarbowe",
       expect.stringMatching(/CPI_X: .*stale.*last stored 2026-10-06/),
     );
     expect(health.recordDataRecovered).not.toHaveBeenCalled();
@@ -617,7 +617,9 @@ describe("BenchmarkRefreshService", () => {
       "nbp",
       expect.stringContaining("never stored"),
     );
-    expect(never.health.recordDataRecovered).toHaveBeenCalledWith("gus");
+    expect(never.health.recordDataRecovered).toHaveBeenCalledWith(
+      "obligacjeskarbowe",
+    );
     expect(never.health.recordDataRecovered).not.toHaveBeenCalledWith("nbp");
   });
 

@@ -86,6 +86,7 @@ describe("outbound provider calls are answerable to the breaker", () => {
       "bank-sync/providers/enable-banking/enable-banking.client.ts",
       "bonds/series-http.ts",
       "currencies/providers/frankfurter-v2-fx.provider.ts",
+      "currencies/providers/nbs-fx.provider.ts",
       "payees/lookup/google-places/google-places.client.ts",
       "securities/deutsche-boerse-finance.service.ts",
       "securities/html-table-finance.service.ts",

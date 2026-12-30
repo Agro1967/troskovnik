@@ -1,7 +1,7 @@
 -- Link a security to a bond program, and a share-moving investment transaction
 -- to the series it acts on (docs/specs/bond-program-securities.md sections 2.2
 -- and 2.3; supersedes the one-security-per-series link of
--- docs/specs/polish-retail-bonds.md section 12.1, which never shipped). A
+-- the former polish-retail-bonds spec section 12.1, which never shipped). A
 -- linked security is priced by the bond engine and never by a quote provider;
 -- the link is refused unless the two currencies agree (INV-PRICE-001), which
 -- the application checks in the write's own transaction.

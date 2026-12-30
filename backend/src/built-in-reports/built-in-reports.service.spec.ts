@@ -367,12 +367,12 @@ describe("BuiltInReportsService", () => {
       expect(result.data[0].total).toBeGreaterThanOrEqual(result.data[1].total);
     });
 
-    it("uses default currency USD when user preference not found", async () => {
+    it("uses default currency RSD when user preference not found", async () => {
       userPreferenceRepository.findOne.mockResolvedValue(null);
       scopedManager.query.mockResolvedValue([
         {
           category_id: "cat-parent",
-          currency_code: "USD",
+          currency_code: "RSD",
           tx_date: FIXTURE_TX_DATE,
           total: "100.00",
         },
@@ -385,7 +385,7 @@ describe("BuiltInReportsService", () => {
         "2025-12-31",
       );
 
-      // USD to USD = no conversion, still 100
+      // RSD to RSD = no conversion, still 100
       expect(result.data[0].total).toBe(100);
     });
 

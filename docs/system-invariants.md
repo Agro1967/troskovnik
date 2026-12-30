@@ -6605,7 +6605,7 @@ documented in `docs/frontend/financial-figures.md`).
 
 ## Sovereign bonds
 
-The bond engine is country-agnostic (`docs/specs/polish-retail-bonds.md`
+The bond engine is country-agnostic (the former polish-retail-bonds spec
 section 2.0); these invariants hold for every adapter.
 
 ### INV-BOND-001 -- published terms, period rates, instruments and programs are immutable
@@ -6683,7 +6683,7 @@ Enforcement         resolvePeriodRates (backend/src/bonds/engine/rate-resolution
                     period is PROJECTED from a named assumption, structured as
                     { benchmarkId, value, basis, observation }.
                     One bounded exception, under WHOLE_MONTHS_COMPOUND only
-                    (US savings bonds, docs/specs/us-savings-bonds.md 7): in
+                    (US savings bonds, the former us-savings-bonds spec 7): in
                     the first whole month (m = 0) of a started period with no
                     rate, inputsOnDay (engine/prepared-lot.ts) passes 0 as that
                     period's rate so the earlier periods can be valued. The

@@ -6,7 +6,7 @@ import type { PricedPeriod } from "./accrual";
 import { toMoney, unitsPerReference } from "./rounding";
 
 /**
- * The `WHOLE_MONTHS_COMPOUND` accrual (`docs/specs/us-savings-bonds.md` 3.2):
+ * The `WHOLE_MONTHS_COMPOUND` accrual (the former us-savings-bonds spec 3.2):
  * the value of one reference amount of face is rounded at every period end and
  * on the first day of every month, and a unit's value is that figure divided by
  * the units of a reference amount, so `roundLot` scales it to the holding.

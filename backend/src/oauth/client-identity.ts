@@ -56,13 +56,14 @@ export function displayClientName(
 }
 
 /**
- * Whether a name presents itself as Troškovnik. Compatibility-folded and
- * lower-cased with everything but letters and digits removed, so "M o n i z e",
+ * Whether a name presents itself as Troškovnik. Compatibility-decomposed (so
+ * the caron on š goes with the combining marks removed below) and lower-cased
+ * with everything but letters and digits removed, so "T r o š k o v n i k",
  * "TROSKOVNIK-Support" and fullwidth letters all match.
  */
 export function claimsToBeTroskovnik(name: string): boolean {
   return name
-    .normalize("NFKC")
+    .normalize("NFKD")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, "")
     .includes("troskovnik");

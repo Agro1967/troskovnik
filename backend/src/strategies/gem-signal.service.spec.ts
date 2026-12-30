@@ -81,6 +81,13 @@ function seriesFor(growthPercent: number) {
   return points;
 }
 
+// The fixtures report in USD; the library default is the RSD fallback.
+const usdFingerprint = (
+  strategy: Parameters<typeof gemConfigFingerprint>[0],
+  assets: Parameters<typeof gemConfigFingerprint>[1],
+  currency = "USD",
+) => gemConfigFingerprint(strategy, assets, currency);
+
 describe("GemSignalService", () => {
   let service: GemSignalService;
   let manager: ManagerMock;
@@ -206,7 +213,7 @@ describe("GemSignalService", () => {
         .mockResolvedValueOnce([
           {
             id: "sig-latest",
-            configFingerprint: gemConfigFingerprint(strategy(), assets()),
+            configFingerprint: usdFingerprint(strategy(), assets()),
             algorithmVersion: GEM_SIGNAL_ALGORITHM_VERSION,
           } as GemStrategySignal,
         ]);
@@ -337,7 +344,7 @@ describe("GemSignalService", () => {
           id: "sig-1",
           evaluatedOn: "2025-07-31",
           targetRole: "EM_EQUITY",
-          configFingerprint: gemConfigFingerprint(strategy(), assets()),
+          configFingerprint: usdFingerprint(strategy(), assets()),
           algorithmVersion: GEM_SIGNAL_ALGORITHM_VERSION,
         } as GemStrategySignal,
       ]);
@@ -363,7 +370,7 @@ describe("GemSignalService", () => {
             targetSecurityId: "sec-emim",
             executed: true,
             executedAt: new Date("2025-08-02T00:00:00Z"),
-            configFingerprint: gemConfigFingerprint(strategy(), assets()),
+            configFingerprint: usdFingerprint(strategy(), assets()),
             algorithmVersion: GEM_SIGNAL_ALGORITHM_VERSION,
             ...overrides,
           } as GemStrategySignal,
@@ -390,7 +397,7 @@ describe("GemSignalService", () => {
         // Same row, not a second answer for the same month.
         expect(rewritten.id).toBe("sig-1");
         expect(rewritten.configFingerprint).toBe(
-          gemConfigFingerprint(strategy({ lookbackMonths: 6 }), assets()),
+          usdFingerprint(strategy({ lookbackMonths: 6 }), assets()),
         );
       });
 
@@ -407,7 +414,7 @@ describe("GemSignalService", () => {
           .map(([row]) => row)
           .find((row) => row.evaluatedOn === "2025-07-31");
         expect(rewritten?.configFingerprint).toBe(
-          gemConfigFingerprint(strategy(), assets(), "PLN"),
+          usdFingerprint(strategy(), assets(), "PLN"),
         );
       });
 
@@ -439,7 +446,7 @@ describe("GemSignalService", () => {
         );
         expect(replacement).toMatchObject({
           algorithmVersion: GEM_SIGNAL_ALGORITHM_VERSION,
-          configFingerprint: gemConfigFingerprint(strategy(), assets()),
+          configFingerprint: usdFingerprint(strategy(), assets()),
           targetRole: "EM_EQUITY",
         });
         // And the trade the user reported making carries over, because this
@@ -460,7 +467,7 @@ describe("GemSignalService", () => {
             state: "RISK_ON",
             targetRole: "EM_EQUITY",
             targetSecurityId: "sec-emim",
-            configFingerprint: gemConfigFingerprint(
+            configFingerprint: usdFingerprint(
               strategy({ cadence: "QUARTERLY" }),
               assets(),
             ),
@@ -609,7 +616,7 @@ describe("GemSignalService", () => {
         // won the map. When that was the old one, the next period was stored
         // naming a target the current rules never chose, and the history table
         // renders exactly that as "switched out of".
-        const fingerprint = gemConfigFingerprint(strategy(), assets());
+        const fingerprint = usdFingerprint(strategy(), assets());
         signalRepo.find.mockResolvedValue([
           {
             id: "sig-jun-current",
@@ -648,7 +655,7 @@ describe("GemSignalService", () => {
         // out of" by position in this array, so a stale row wedged between two
         // fresh ones was named as the predecessor of a period computed against
         // an earlier one.
-        const fingerprint = gemConfigFingerprint(strategy(), assets());
+        const fingerprint = usdFingerprint(strategy(), assets());
         signalRepo.find.mockResolvedValue([
           {
             id: "sig-jul",
@@ -723,7 +730,7 @@ describe("GemSignalService", () => {
             [
               {
                 ...stale,
-                configFingerprint: gemConfigFingerprint(strategy(), assets()),
+                configFingerprint: usdFingerprint(strategy(), assets()),
                 algorithmVersion: GEM_SIGNAL_ALGORITHM_VERSION,
               },
             ],
@@ -738,32 +745,30 @@ describe("GemSignalService", () => {
 
     describe("gemConfigFingerprint", () => {
       it("changes with every input that changes what a signal says", () => {
-        const base = gemConfigFingerprint(strategy(), assets());
+        const base = usdFingerprint(strategy(), assets());
         expect(
-          gemConfigFingerprint(strategy({ lookbackMonths: 6 }), assets()),
+          usdFingerprint(strategy({ lookbackMonths: 6 }), assets()),
         ).not.toBe(base);
         expect(
-          gemConfigFingerprint(strategy({ cadence: "QUARTERLY" }), assets()),
+          usdFingerprint(strategy({ cadence: "QUARTERLY" }), assets()),
         ).not.toBe(base);
         const swapped = assets().map((asset) =>
           asset.role === "EM_EQUITY"
             ? ({ ...asset, securityId: "sec-eem" } as GemStrategyAsset)
             : asset,
         );
-        expect(gemConfigFingerprint(strategy(), swapped)).not.toBe(base);
+        expect(usdFingerprint(strategy(), swapped)).not.toBe(base);
         // Clearing the risk-free leg moves the absolute test onto the safe
         // asset, which is a different comparison, not a cosmetic change.
         expect(
-          gemConfigFingerprint(strategy(), [
+          usdFingerprint(strategy(), [
             ...assets(),
             { role: "RISK_FREE", securityId: "sec-bil" } as GemStrategyAsset,
           ]),
         ).not.toBe(base);
         // Closes are compared in the reporting currency, so a preference
         // change must retire the signals stored under the old one.
-        expect(gemConfigFingerprint(strategy(), assets(), "PLN")).not.toBe(
-          base,
-        );
+        expect(usdFingerprint(strategy(), assets(), "PLN")).not.toBe(base);
       });
 
       it("leaves the algorithm version out: that is a column, not a hash", () => {
@@ -771,7 +776,7 @@ describe("GemSignalService", () => {
         // recomputed in place, a rules change is not -- so the fingerprint
         // cannot be the place that carries both. It hashes the settings only,
         // and `algorithm_version` is stored beside it.
-        expect(gemConfigFingerprint(strategy(), assets())).toBe(
+        expect(usdFingerprint(strategy(), assets())).toBe(
           createHash("sha256")
             .update(
               `MONTHLY|12|` +
@@ -793,17 +798,15 @@ describe("GemSignalService", () => {
 
       it("ignores what cannot change a signal", () => {
         // Correcting a commission must not rewrite the evaluation history.
-        const base = gemConfigFingerprint(strategy(), assets());
+        const base = usdFingerprint(strategy(), assets());
         expect(
-          gemConfigFingerprint(
+          usdFingerprint(
             strategy({ commissionAmount: 9.9, taxRatePercent: 23 }),
             assets(),
           ),
         ).toBe(base);
         // Nor does the order the roles happen to come back in.
-        expect(gemConfigFingerprint(strategy(), [...assets()].reverse())).toBe(
-          base,
-        );
+        expect(usdFingerprint(strategy(), [...assets()].reverse())).toBe(base);
       });
     });
 
@@ -814,7 +817,7 @@ describe("GemSignalService", () => {
       const stored = [
         {
           id: "sig-1",
-          configFingerprint: gemConfigFingerprint(strategy(), unassigned),
+          configFingerprint: usdFingerprint(strategy(), unassigned),
           algorithmVersion: GEM_SIGNAL_ALGORITHM_VERSION,
         } as GemStrategySignal,
       ];
@@ -845,7 +848,7 @@ describe("GemSignalService", () => {
       const stored = [
         {
           id: "sig-1",
-          configFingerprint: gemConfigFingerprint(strategy(), assets()),
+          configFingerprint: usdFingerprint(strategy(), assets()),
           algorithmVersion: GEM_SIGNAL_ALGORITHM_VERSION,
         } as GemStrategySignal,
       ];
@@ -914,7 +917,7 @@ describe("GemSignalService", () => {
       // without the winner's row in hand, the period after it is *stored*
       // believing nothing preceded it, and the final re-read cannot undo that.
       // History would call it a BUY for as long as the row lives.
-      const fingerprint = gemConfigFingerprint(strategy(), assets());
+      const fingerprint = usdFingerprint(strategy(), assets());
       const winner = {
         id: "sig-winner",
         evaluatedOn: "2023-08-31",
@@ -972,7 +975,7 @@ describe("GemSignalService", () => {
       // wrote, so that is the row to read back; an unversioned lookup could
       // return the older one instead, fail the configuration check and abandon
       // a materialization that had lost the race to a perfectly valid winner.
-      const fingerprint = gemConfigFingerprint(strategy(), assets());
+      const fingerprint = usdFingerprint(strategy(), assets());
       const rows = [
         // First, so an unversioned findOne would answer with this one.
         {
@@ -1110,10 +1113,7 @@ describe("GemSignalService", () => {
 
       await service.materialize(userId, strategy(), assets(), "2025-08-14");
 
-      const stored = gemConfigFingerprint(
-        strategy({ lookbackMonths: 6 }),
-        assets(),
-      );
+      const stored = usdFingerprint(strategy({ lookbackMonths: 6 }), assets());
       expect(savedSignals.length).toBeGreaterThan(0);
       for (const row of savedSignals) {
         expect(row.configFingerprint).toBe(stored);
@@ -1152,7 +1152,7 @@ describe("GemSignalService", () => {
       // exist and this request's snapshot predates them. Returning the
       // snapshot rendered a report without the period the user came for -- and
       // the next read, finding it answered, had no reason to look again.
-      const fingerprint = gemConfigFingerprint(strategy(), assets());
+      const fingerprint = usdFingerprint(strategy(), assets());
       insertedRows = []; // every insert loses
       signalRepo.find
         .mockResolvedValueOnce([]) // the snapshot this request started from
@@ -1245,7 +1245,7 @@ describe("GemSignalService", () => {
 
   describe("currentSignal", () => {
     it("picks the signal governing the period the date falls in", () => {
-      const fingerprint = gemConfigFingerprint(strategy(), assets());
+      const fingerprint = usdFingerprint(strategy(), assets());
       const signals = [
         {
           evaluatedOn: "2025-07-31",
@@ -1276,7 +1276,7 @@ describe("GemSignalService", () => {
       const signals = [
         {
           evaluatedOn: "2025-07-31",
-          configFingerprint: gemConfigFingerprint(strategy(), assets()),
+          configFingerprint: usdFingerprint(strategy(), assets()),
           algorithmVersion: GEM_SIGNAL_ALGORITHM_VERSION - 1,
         },
       ] as GemStrategySignal[];

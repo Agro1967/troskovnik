@@ -84,7 +84,7 @@ export function inputsFor(
  * whose own rate is unknown, the earlier periods with that rate taken as zero:
  * no interest is added before the first day of the period's second month, so
  * the value is the period's start value, which only the earlier rates decide
- * (`docs/specs/us-savings-bonds.md` 3.2, `m = 0`). The zero is never reported
+ * (the former us-savings-bonds spec 3.2, `m = 0`). The zero is never reported
  * as the period's rate; the rate schedule still says it is unknown.
  */
 function inputsOnDay(
@@ -284,7 +284,7 @@ function purchaseRefusal(
   if (
     window === null ||
     // An assumed purchase date (an unpaired transfer in) restarts the lot at
-    // the transfer by design (docs/specs/polish-retail-bonds.md 12.2); the
+    // the transfer by design (the former polish-retail-bonds spec 12.2); the
     // window refuses only a stated purchase (2.6).
     input.lot.purchaseDateAssumed === true ||
     (compareYMD(purchaseDate, window.from) >= 0 &&

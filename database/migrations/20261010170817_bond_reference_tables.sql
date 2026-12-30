@@ -1,4 +1,4 @@
--- Country-agnostic reference tables for sovereign bonds (docs/specs/polish-retail-bonds.md
+-- Country-agnostic reference tables for sovereign bonds (the former polish-retail-bonds spec
 -- sections 3 and 7; Polish retail bonds are the first instruments, not the schema).
 --
 -- A bond instrument's terms, a published period rate, an NBP reference rate or a

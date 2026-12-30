@@ -4,7 +4,7 @@ import { BondEngineInput } from "./bond-engine-types";
 
 /**
  * Terms and data for the specs of the monthly-compounding primitives
- * (`docs/specs/us-savings-bonds.md`). Neutral names: the engine knows no
+ * (the former us-savings-bonds spec). Neutral names: the engine knows no
  * country. The benchmark values are the semiannual rates section 6 lists.
  */
 

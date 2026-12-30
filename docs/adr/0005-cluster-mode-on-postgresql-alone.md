@@ -113,7 +113,7 @@ a rate limiter whose table or grant is missing must not turn into an outage of
 the product. `/health` reports `rateLimiting: disabled` the moment it happens.
 
 **`single` stays an assertion, but no longer a silent one.** Every backend
-session carries `application_name = troskovnik-backend:<instance id>@<start>`
+session carries `application_name = troskovnik-api:<instance id>@<start>`
 (`backend/src/common/cluster/instance-id.ts`), and a `single` process that
 finds another long-running backend process on its database
 (`backend/src/common/cluster/replica-census.service.ts`) says so in its log

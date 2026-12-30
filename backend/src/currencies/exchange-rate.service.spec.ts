@@ -883,7 +883,7 @@ describe("ExchangeRateService", () => {
       expect(result.totalRatesLoaded).toBe(0);
     });
 
-    it("defaults to USD when user has no preference", async () => {
+    it("defaults to RSD when user has no preference", async () => {
       userPreferenceRepository.findOne.mockResolvedValue(null);
       dataSource.query
         .mockResolvedValueOnce([
@@ -894,10 +894,10 @@ describe("ExchangeRateService", () => {
 
       const result = await service.backfillHistoricalRates("user-1");
 
-      // Should query for EUR->USD pair (default currency is USD)
+      // Should query for EUR->RSD pair (default currency is RSD)
       expect(result.totalPairs).toBe(1);
       expect(result.successful).toBe(1);
-      expect(result.results[0].pair).toBe("EUR/USD");
+      expect(result.results[0].pair).toBe("EUR/RSD");
       expect(result.results[0].ratesLoaded).toBe(0); // skipped because existing
     });
 

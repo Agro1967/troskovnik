@@ -1,4 +1,5 @@
 import { NbsFxProvider } from "./nbs-fx.provider";
+import { ProviderHealthService } from "../../provider-health/provider-health.service";
 
 function mockFetch(body: unknown, ok = true) {
   const fn = jest.fn().mockResolvedValue({ ok, json: async () => body });
@@ -6,8 +7,16 @@ function mockFetch(body: unknown, ok = true) {
   return fn;
 }
 
+const health = {
+  assertAvailable: jest.fn().mockReturnValue("open-gate"),
+  recordSuccess: jest.fn(),
+  recordFailure: jest.fn().mockReturnValue(true),
+  releaseProbe: jest.fn(),
+  logFailure: jest.fn(),
+} as unknown as ProviderHealthService;
+
 describe("NbsFxProvider", () => {
-  const provider = new NbsFxProvider();
+  const provider = new NbsFxProvider(health);
 
   it("returns dinars per unit, dividing by parity", async () => {
     mockFetch({
@@ -90,7 +99,7 @@ describe("NbsFxProvider", () => {
         },
       ],
     });
-    const list = await new NbsFxProvider().fetchList();
+    const list = await new NbsFxProvider(health).fetchList();
     expect(list?.date).toBe("2026-12-30");
     expect(list?.rows.map((r) => r.code)).toEqual(["JPY", "USD"]);
     expect(list?.rows[0]).toMatchObject({ parity: 100, buy: 68, sell: 70 });
@@ -98,6 +107,6 @@ describe("NbsFxProvider", () => {
 
   it("gives null for the list when the source does not answer", async () => {
     mockFetch({}, false);
-    await expect(new NbsFxProvider().fetchList()).resolves.toBeNull();
+    await expect(new NbsFxProvider(health).fetchList()).resolves.toBeNull();
   });
 });

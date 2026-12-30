@@ -271,9 +271,9 @@ describe("AiForecastService", () => {
 
       expect(mockAggregatorService.computeAggregates).toHaveBeenCalledWith(
         userId,
-        "USD",
+        "RSD",
       );
-      expect(result.currency).toBe("USD");
+      expect(result.currency).toBe("RSD");
     });
 
     it("passes months parameter correctly", async () => {

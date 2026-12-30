@@ -6227,10 +6227,10 @@ describe("AccountsService", () => {
 
         const r = await service.getLlmAccounts("user-1");
 
-        expect(r.defaultCurrency).toBe("USD");
+        expect(r.defaultCurrency).toBe("RSD");
         expect(exchangeRateService.getRateForDate).toHaveBeenCalledWith(
           "CAD",
-          "USD",
+          "RSD",
           expect.any(String),
         );
       });

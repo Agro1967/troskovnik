@@ -122,32 +122,32 @@ describe("ReportCurrencyService", () => {
       });
     });
 
-    it("returns USD when user preference is null", async () => {
+    it("returns RSD when user preference is null", async () => {
       userPreferenceRepository.findOne.mockResolvedValue(null);
 
       const result = await service.getDefaultCurrency(mockUserId);
 
-      expect(result).toBe("USD");
+      expect(result).toBe("RSD");
     });
 
-    it("returns USD when user preference has no defaultCurrency", async () => {
+    it("returns RSD when user preference has no defaultCurrency", async () => {
       userPreferenceRepository.findOne.mockResolvedValue({
         defaultCurrency: undefined,
       });
 
       const result = await service.getDefaultCurrency(mockUserId);
 
-      expect(result).toBe("USD");
+      expect(result).toBe("RSD");
     });
 
-    it("returns USD when defaultCurrency is empty string", async () => {
+    it("returns RSD when defaultCurrency is empty string", async () => {
       userPreferenceRepository.findOne.mockResolvedValue({
         defaultCurrency: "",
       });
 
       const result = await service.getDefaultCurrency(mockUserId);
 
-      expect(result).toBe("USD");
+      expect(result).toBe("RSD");
     });
 
     it("returns the correct currency for different users", async () => {

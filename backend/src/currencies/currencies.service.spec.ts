@@ -514,18 +514,18 @@ describe("CurrenciesService", () => {
   });
 
   describe("onApplicationBootstrap()", () => {
-    it("ensures the default USD currency exists on startup", async () => {
+    it("ensures the default RSD currency exists on startup", async () => {
       mockCurrencyRepo.findOne!.mockResolvedValue(null);
 
       await service.onApplicationBootstrap();
 
       expect(mockDataSource.query).toHaveBeenCalledWith(
         expect.stringContaining("INSERT INTO currencies"),
-        ["USD", "US Dollar", "$", 2, "FIAT"],
+        ["RSD", "Serbian Dinar", "din.", 2, "FIAT"],
       );
     });
 
-    it("creates the default USD inactive, so no user is offered it unasked (#2186)", async () => {
+    it("creates the default RSD inactive, so no user is offered it unasked (#2186)", async () => {
       mockCurrencyRepo.findOne!.mockResolvedValue(null);
 
       await service.onApplicationBootstrap();

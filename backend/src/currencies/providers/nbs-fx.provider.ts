@@ -1,4 +1,8 @@
 import { Injectable, Logger } from "@nestjs/common";
+import {
+  ProviderAdmission,
+  ProviderHealthService,
+} from "../../provider-health/provider-health.service";
 import { isCalendarDate } from "../../common/validators/is-calendar-date.validator";
 import { isRecord } from "../../common/helpers/is-record";
 import { isPositiveFinite } from "../../common/helpers/is-positive-finite";
@@ -8,6 +12,9 @@ import {
   FxProviderName,
   FxRateProvider,
 } from "./fx-provider.interface";
+
+/** The id this adapter reports under. Must match `TRACKED_PROVIDERS`. */
+export const NBS_PROVIDER = "nbs";
 
 const RSD = "RSD";
 const BASE_URL = "https://kurs.resenje.org/api/v1";
@@ -39,14 +46,16 @@ export interface NbsList {
  * `exchange_middle` is dinars per `parity` units of the foreign currency
  * (parity is 100 for a few, e.g. JPY), so the observation is
  * `{ from: foreign, to: RSD, rate: middle / parity }`.
- * shortcut: no circuit breaker (`ProviderHealthService`), a failed call is
- * just "did not answer"; add one if the mirror proves flaky.
+ * Every call goes through the `ProviderHealthService` breaker; a refused or
+ * failed call is "did not answer".
  */
 @Injectable()
 export class NbsFxProvider implements FxRateProvider {
   readonly name: FxProviderName = "nbs";
   readonly source = "nbs";
   private readonly logger = new Logger(NbsFxProvider.name);
+
+  constructor(private readonly health: ProviderHealthService) {}
 
   async carries(code: string): Promise<boolean> {
     return CODE.test(code.toUpperCase());
@@ -172,17 +181,32 @@ export class NbsFxProvider implements FxRateProvider {
 
   /** Parsed JSON body, or `null` for "did not answer" (a 404 is also `null`: nothing to store). */
   private async get(path: string): Promise<unknown | null> {
+    let admission: ProviderAdmission;
+    try {
+      admission = this.health.assertAvailable(NBS_PROVIDER);
+    } catch (error) {
+      this.health.logFailure(this.logger, NBS_PROVIDER, path, error);
+      return null;
+    }
     try {
       const res = await fetch(`${BASE_URL}/${path}`, {
         signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { "User-Agent": "Troskovnik" },
       });
-      if (!res.ok) return null;
-      return await res.json();
+      if (!res.ok) {
+        // The host answered, so it is up whatever it said.
+        this.health.recordSuccess(NBS_PROVIDER);
+        return null;
+      }
+      const body = await res.json();
+      this.health.recordSuccess(NBS_PROVIDER);
+      return body;
     } catch (error) {
-      this.logger.warn(
-        `NBS rate call failed for ${path}: ${error instanceof Error ? error.message : String(error)}`,
-      );
+      const counted = this.health.recordFailure(NBS_PROVIDER, error);
+      if (!counted && admission === "probe") {
+        this.health.releaseProbe(NBS_PROVIDER);
+      }
+      this.health.logFailure(this.logger, NBS_PROVIDER, path, error);
       return null;
     }
   }

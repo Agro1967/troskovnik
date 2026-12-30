@@ -15,7 +15,7 @@ import { compositeRate } from "./rate-resolution";
 
 /**
  * The monthly-compounding primitives against the numbered examples of
- * `docs/specs/us-savings-bonds.md` section 6. Every expected figure is the
+ * the former us-savings-bonds spec section 6. Every expected figure is the
  * spec's (the regulation's formula and Treasury's published value), never the
  * engine's output. A quantity is a purchase amount in cents: 2,500 units are
  * one reference amount of 25.00.

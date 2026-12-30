@@ -28,6 +28,9 @@ const EXPECTED: Record<string, QuickAddVocabularyLanguage> = {
   pt: "pt",
   "pt-BR": "pt",
   ru: "ru",
+  // No Serbian vocabulary yet: Quick Add reads English, as for any language without one.
+  "sr-Latn": "en",
+  "sr-Cyrl": "en",
   tr: "tr",
   uk: "uk",
   vi: "vi",

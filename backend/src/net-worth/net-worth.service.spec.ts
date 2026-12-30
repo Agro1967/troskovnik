@@ -2348,13 +2348,13 @@ describe("NetWorthService", () => {
           account_id: "a1",
           account_type: AccountType.CHEQUING,
           account_sub_type: null,
-          currency_code: "USD",
+          currency_code: "RSD",
         },
       ]);
 
       const result = await service.getMonthlyNetWorth("user-1");
 
-      // No currency conversion needed (USD to USD), so no rate query
+      // No currency conversion needed (RSD to RSD), so no rate query
       expect(result[0].assets).toBe(1000);
     });
 

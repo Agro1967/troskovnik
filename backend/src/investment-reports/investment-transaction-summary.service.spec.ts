@@ -559,6 +559,6 @@ describe("InvestmentTransactionSummaryService", () => {
     preferences.findOne.mockResolvedValue(null);
     returnRows([]);
     const summary = await service.summarize("u1", {}, undefined);
-    expect(summary.currencyCode).toBe("USD");
+    expect(summary.currencyCode).toBe("RSD");
   });
 });

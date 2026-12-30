@@ -9,14 +9,11 @@
  * for every user, the same fan-out shape. Frankfurter (its v2 API, id
  * `frankfurter_v2`) is the first exchange rate provider on the chain: the daily
  * refresh asks it once per base currency for every pair in use, and a gap fill
- * once per window. NBP and GUS
- * publish the benchmark series (reference rate, CPI) that bond valuations read;
- * obligacjeskarbowe.pl publishes the Polish retail bond series terms that a
- * series fetch reads; TreasuryDirect publishes the auction terms and results of
- * the US Treasury securities that a series fetch reads; the Bureau of Labor
- * Statistics publishes the CPI-U levels that Treasury inflation-protected
- * securities read; Treasury's Fiscal Data API publishes the semiannual
- * inflation rates that Series I savings bonds read.
+ * once per window. The NBS
+ * list (via kurs.resenje.org, id `nbs`) answers dinar pairs ahead of it. NBP
+ * publishes the benchmark series (reference rate) that bond valuations read;
+ * obligacjeskarbowe.pl publishes the retail bond series terms that a series
+ * fetch reads.
  *
  * The id is what goes in `provider_health.provider` and must stay stable -- it
  * is the primary key of the durable notification state, so renaming one starts
@@ -32,12 +29,9 @@ export const TRACKED_PROVIDERS = {
   enable_banking: "Enable Banking",
   simplefin: "SimpleFIN Bridge",
   frankfurter_v2: "Frankfurter",
+  nbs: "Narodna banka Srbije (kurs.resenje.org)",
   nbp: "Narodowy Bank Polski",
-  gus: "Główny Urząd Statystyczny",
   obligacjeskarbowe: "Obligacje skarbowe (obligacjeskarbowe.pl)",
-  treasurydirect: "TreasuryDirect (treasurydirect.gov)",
-  bls: "U.S. Bureau of Labor Statistics (api.bls.gov)",
-  fiscaldata: "Fiscal Data (api.fiscaldata.treasury.gov)",
 } as const;
 
 export type TrackedProviderId = keyof typeof TRACKED_PROVIDERS;

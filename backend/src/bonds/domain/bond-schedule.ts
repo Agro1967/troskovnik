@@ -21,7 +21,7 @@ import {
 /**
  * Periods counted from each lot's purchase date (`ANCHOR_DAY_CLAMPED`), or from
  * the first day of the month it was bought in (`FIRST_OF_PURCHASE_MONTH`: a
- * savings bond's issue date, `docs/specs/us-savings-bonds.md` 3.1).
+ * savings bond's issue date, the former us-savings-bonds spec 3.1).
  */
 export interface LotAnchoredSchedule {
   readonly anchor: "LOT_PURCHASE_DATE";

@@ -84,7 +84,7 @@ describe("SectorWeightingService", () => {
       find: jest.fn().mockResolvedValue([]),
     };
     prefsRepo = {
-      findOne: jest.fn().mockResolvedValue(null),
+      findOne: jest.fn().mockResolvedValue({ defaultCurrency: "USD" }),
     };
     yahooService = {
       fetchStockSectorInfo: jest.fn().mockResolvedValue(null),

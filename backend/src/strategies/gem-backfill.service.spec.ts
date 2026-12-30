@@ -74,7 +74,12 @@ describe("GemBackfillService", () => {
     };
     const mocks = createScopedDbMocks([
       [Security, securityRepo],
-      [UserPreference, { findOne: jest.fn().mockResolvedValue(null) }],
+      [
+        UserPreference,
+        {
+          findOne: jest.fn().mockResolvedValue({ defaultCurrency: "USD" }),
+        },
+      ],
     ]);
     // No prices at all unless a test supplies them.
     priceService = { loadSeries: jest.fn().mockResolvedValue(new Map()) };

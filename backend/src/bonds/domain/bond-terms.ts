@@ -204,7 +204,7 @@ export type Penalty =
        * Redeemed fewer than `untilMonthsAfterPurchase` whole months after the
        * lot's first period starts, the lot pays the value it had `months`
        * months earlier, never earlier than that start
-       * (`docs/specs/us-savings-bonds.md` 3.6).
+       * (the former us-savings-bonds spec 3.6).
        */
       readonly type: "FORFEIT_LAST_MONTHS_INTEREST";
       readonly months: number;
@@ -242,7 +242,7 @@ export type Redemption =
  * `ACTUAL_360_DAILY_SUM`: a period's interest is the sum of its days' accruals
  * (`DAILY_INDEX_PLUS_SPREAD` only). `WHOLE_MONTHS_COMPOUND`: interest is added
  * on the first day of each month, `PV x (1 + r / F) ^ (m / periodMonths)` on a
- * reference amount (`docs/specs/us-savings-bonds.md` 3.2).
+ * reference amount (the former us-savings-bonds spec 3.2).
  */
 export type AccrualType =
   | "ACTUAL_DAYS_IN_PERIOD"

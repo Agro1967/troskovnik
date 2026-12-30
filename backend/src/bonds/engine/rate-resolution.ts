@@ -79,7 +79,7 @@ function addendOf(rule: BenchmarkRule): ExactDecimal {
 
 /**
  * The rate of a composite rule for the benchmark value `i`
- * (`docs/specs/us-savings-bonds.md` 3.3): `fixed + 2 x i + fixed x i`, rounded
+ * (the former us-savings-bonds spec 3.3): `fixed + 2 x i + fixed x i`, rounded
  * half up to the rule's decimals and never below zero.
  */
 export function compositeRate(

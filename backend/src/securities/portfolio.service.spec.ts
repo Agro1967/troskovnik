@@ -3226,7 +3226,7 @@ describe("PortfolioService", () => {
         expect(result).toHaveLength(1);
         expect(result[0].symbol).toBe("Unknown");
         expect(result[0].name).toBe("Unknown");
-        expect(result[0].currencyCode).toBe("USD");
+        expect(result[0].currencyCode).toBe("RSD");
       });
     });
 
