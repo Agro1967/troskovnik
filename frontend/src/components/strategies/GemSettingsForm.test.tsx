@@ -2,6 +2,12 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, act, fireEvent, waitFor, within } from "@/test/render";
 import { GemSettingsForm } from "./GemSettingsForm";
 import { gemAssets, gemReport } from "@/test/gem-fixtures";
+import { usePreferencesStore } from '@/store/preferencesStore';
+
+// The fallback currency is RSD; these cases label an account by what differs from USD.
+beforeEach(() => {
+  usePreferencesStore.setState({ preferences: { defaultCurrency: 'USD' } as never, isLoaded: true });
+});
 
 const mockGetAccounts = vi.fn();
 vi.mock("@/lib/accounts", () => ({

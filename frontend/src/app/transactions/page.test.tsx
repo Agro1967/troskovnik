@@ -4674,7 +4674,7 @@ describe('TransactionsPage', () => {
       });
 
       const [filename] = mockExportToCsv.mock.calls[0];
-      expect(filename).toMatch(/^Troškovnik/);
+      expect(filename).toMatch(/^Troskovnik/);
       expect(filename).toMatch(/\.csv$/);
     });
 

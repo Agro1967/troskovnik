@@ -300,7 +300,7 @@ describe('share review screen', () => {
 
     await renderPage();
 
-    expect(await screen.findByText(/did not reach troskovnik/i)).toBeInTheDocument();
+    expect(await screen.findByText(/did not reach troškovnik/i)).toBeInTheDocument();
     // Nothing is read from the stash on this path: there is nothing in it.
     expect(mocks.readSharedBundle).not.toHaveBeenCalled();
   });

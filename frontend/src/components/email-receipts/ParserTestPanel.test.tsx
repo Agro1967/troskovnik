@@ -4,6 +4,12 @@ import { render, screen, fireEvent, act, within } from '@/test/render';
 import type { EmailReceiptListItem } from '@/types/email-receipts';
 import { ParserTestPanel } from './ParserTestPanel';
 import { makeReceipt, PARSED_RECEIPT, PARSED_TRADE } from './email-receipts-fixtures';
+import { usePreferencesStore } from '@/store/preferencesStore';
+
+// The fallback currency is RSD; these cases state their figures in dollars.
+beforeEach(() => {
+  usePreferencesStore.setState({ preferences: { defaultCurrency: 'USD' } as never, isLoaded: true });
+});
 
 const api = vi.hoisted(() => ({ test: vi.fn() }));
 vi.mock('@/lib/email-receipts-api', () => ({

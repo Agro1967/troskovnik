@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { screen } from '@testing-library/react';
 import { render } from '@/test/render';
 import {
@@ -7,6 +7,12 @@ import {
   PortfolioHeadlineStandard,
   type PortfolioHeadlineViewProps,
 } from './PortfolioHeadline';
+import { usePreferencesStore } from '@/store/preferencesStore';
+
+// The fallback currency is RSD; these cases state their figures in dollars.
+beforeEach(() => {
+  usePreferencesStore.setState({ preferences: { defaultCurrency: 'USD' } as never, isLoaded: true });
+});
 
 const props: PortfolioHeadlineViewProps = {
   label: 'Total Portfolio Value',

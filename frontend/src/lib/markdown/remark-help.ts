@@ -47,6 +47,7 @@ function textOf(node: MdNode): string {
 export function githubSlug(text: string): string {
   return text
     .toLowerCase()
+    .replaceAll('troškovnik', 'troskovnik')
     .replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '')
     .replace(/ /g, '-');
 }

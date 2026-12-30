@@ -3,6 +3,12 @@ import toast from 'react-hot-toast';
 import { render, screen, fireEvent, act, within } from '@/test/render';
 import { EmailReceiptDetailDialog } from './EmailReceiptDetailDialog';
 import { makeDetail, PARSED_DIVIDEND, PARSED_RECEIPT, PARSED_TRADE } from './email-receipts-fixtures';
+import { usePreferencesStore } from '@/store/preferencesStore';
+
+// The fallback currency is RSD; these cases state their figures in dollars.
+beforeEach(() => {
+  usePreferencesStore.setState({ preferences: { defaultCurrency: 'USD' } as never, isLoaded: true });
+});
 
 const api = vi.hoisted(() => ({ get: vi.fn(), link: vi.fn(), attachPdfs: vi.fn() }));
 const txApi = vi.hoisted(() => ({ getAll: vi.fn() }));

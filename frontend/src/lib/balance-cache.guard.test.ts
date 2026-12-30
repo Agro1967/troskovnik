@@ -73,6 +73,7 @@ export const MOVES_NO_MONEY: readonly Classified[] = [
     route: /^\/tax-forms(\/:x(\/lines(\/:x)?)?)?$/,
     why: "tax forms and lines, and a category's link to them; a row keeps its amount, account and category",
   },
+  { route: /^\/tax-rates(\/:x)?$/, why: 'the tax rate table; a row keeps its amount, account and category' },
   { route: /^\/institutions/, why: 'institution names, logos and account grouping' },
   {
     route: /^\/categories(\/:x|\/import-defaults|\/joint\/:x)?$/,

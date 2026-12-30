@@ -1,9 +1,15 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen } from '@testing-library/react';
 import { render } from '@/test/render';
 import { NetWorthHeroFolio } from './NetWorthHeroFolio';
 import { NetWorthHeroPebble } from './NetWorthHeroPebble';
 import type { NetWorthHeroViewProps } from './net-worth-hero-view';
+import { usePreferencesStore } from '@/store/preferencesStore';
+
+// The fallback currency is RSD; these cases state their figures in dollars.
+beforeEach(() => {
+  usePreferencesStore.setState({ preferences: { defaultCurrency: 'USD' } as never, isLoaded: true });
+});
 
 vi.mock('@/hooks/useCollapsingHeaderTitle', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/hooks/useCollapsingHeaderTitle')>()),

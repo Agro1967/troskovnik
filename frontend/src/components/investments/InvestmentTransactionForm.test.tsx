@@ -179,6 +179,8 @@ describe('InvestmentTransactionForm', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    // The fallback currency is RSD; the security labels below assume USD.
+    usePreferencesStore.setState({ preferences: { defaultCurrency: 'USD' } as never, isLoaded: true });
     // A case that lists other securities must not leak them into the next:
     // the Security field shows what it was given, by symbol.
     vi.mocked(investmentsApi.getSecurities).mockResolvedValue([

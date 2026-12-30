@@ -5,6 +5,9 @@ import { useDensityStore } from '@/store/densityStore';
 import { FALLBACK_DEFAULT_CURRENCY } from '@/lib/default-currency';
 import { formatCurrency } from '@/lib/format';
 
+// getByText collapses a no-break space in the node, not in the string it is given.
+const plainSpaces = (text: string) => text.replace(/\u00a0/g, ' ');
+
 /**
  * Model B: on a phone the density toggle picks the LAYOUT, not only the row
  * height. At Normal density each security is a wrapped card in a single `<td>`
@@ -185,7 +188,7 @@ describe('the securities list on a phone', () => {
     }
     expect(within(row).getByText('2.5').textContent).toBe('2.5');
     expect(within(row).getByText('NASDAQ').textContent).toBe('NASDAQ');
-    expect(within(row).getByText(formatCurrency(25, READER_CURRENCY)).textContent).toBe(
+    expect(within(row).getByText(plainSpaces(formatCurrency(25, READER_CURRENCY))).textContent).toBe(
       formatCurrency(25, READER_CURRENCY),
     );
 
@@ -212,7 +215,7 @@ describe('the securities list on a phone', () => {
 
     const [row] = bodyRows(container);
     expect(within(row).getByTestId('unknown-amount')).toBeInTheDocument();
-    expect(within(row).queryByText(formatCurrency(0, READER_CURRENCY))).not.toBeInTheDocument();
+    expect(within(row).queryByText(plainSpaces(formatCurrency(0, READER_CURRENCY)))).not.toBeInTheDocument();
   });
 
   it('draws a security nobody holds as a measured zero', () => {
@@ -225,7 +228,7 @@ describe('the securities list on a phone', () => {
 
     const [row] = bodyRows(container);
     expect(within(row).queryByTestId('unknown-amount')).not.toBeInTheDocument();
-    expect(within(row).getByText(formatCurrency(0, READER_CURRENCY))).toBeInTheDocument();
+    expect(within(row).getByText(plainSpaces(formatCurrency(0, READER_CURRENCY)))).toBeInTheDocument();
   });
 
   it('names the currency of a value quoted in one that is not the reader own', () => {
@@ -455,7 +458,7 @@ describe('the securities list on a phone', () => {
     // the figure in two, and it is never truncated: a silently cut amount is
     // worse than a crowded one.
     const valueCell = within(row)
-      .getByText(formatCurrency(123456.78, READER_CURRENCY))
+      .getByText(plainSpaces(formatCurrency(123456.78, READER_CURRENCY)))
       .parentElement!;
     expect(valueCell.className).toContain('whitespace-nowrap');
     expect(valueCell.className).not.toContain('truncate');

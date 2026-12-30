@@ -191,8 +191,8 @@
         },
         "typedDates": {
           "title": "Upiši datum onako kako ga izgovaraš",
-          "body": "Ne moraš da upisuješ datum u svom formatu datuma. Izaberi polje **Datum**, upiši **5. apr** i pritisni **Tab**: datum se menja u tvoj format kad napustiš polje. Radi i **apr 5**. Godina koja nedostaje uzima se iz datuma već upisanog u polju, a ako je polje prazno, iz današnjeg datuma.",
-          "fallbackBody": "Ne moraš da upisuješ datum u svom formatu datuma. Upiši **5. apr** ili **apr 5** u bilo koje polje za datum i on se menja u tvoj format kad napustiš polje. Godina koja nedostaje, ili mesec koji nedostaje kada upišeš samo dan, uzima se iz datuma već upisanog u polju, a ako je polje prazno, iz današnjeg datuma."
+          "body": "Ne moraš da upisuješ datum u svom formatu datuma. Izaberi polje **Datum**, upiši **5 apr** i pritisni **Tab**: datum se menja u tvoj format kad napustiš polje. Radi i **Apr 5**. Godina koja nedostaje uzima se iz datuma već upisanog u polju, a ako je polje prazno, iz današnjeg datuma.",
+          "fallbackBody": "Ne moraš da upisuješ datum u svom formatu datuma. Upiši **5 apr** ili **Apr 5** u bilo koje polje za datum i on se menja u tvoj format kad napustiš polje. Godina koja nedostaje, ili mesec koji nedostaje kada upišeš samo dan, uzima se iz datuma već upisanog u polju, a ako je polje prazno, iz današnjeg datuma."
         },
         "dateKeys": {
           "title": "Jedan taster za uobičajene datume",

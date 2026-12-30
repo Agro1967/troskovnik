@@ -34,6 +34,8 @@ export const VIEW_DEFAULT_FIELDS = {
       "categories",
       "securities",
       "currencies",
+      "nbsRates",
+      "taxRates",
       "institutions",
       "tags",
       "warranties",

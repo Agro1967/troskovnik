@@ -66,7 +66,7 @@ vi.mock('@/store/authStore', () => ({
 vi.mock('@/store/preferencesStore', () => ({
   usePreferencesStore: (selector?: any) => {
     const state = {
-      preferences: { twoFactorEnabled: true, theme: 'system' },
+      preferences: { twoFactorEnabled: true, theme: 'system', defaultCurrency: 'USD' },
       isLoaded: true,
       _hasHydrated: true,
     };

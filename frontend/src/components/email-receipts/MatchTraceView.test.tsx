@@ -1,7 +1,13 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen } from '@/test/render';
 import { MatchTraceView } from './MatchTraceView';
 import type { ReceiptMatchTrace } from '@/types/email-receipts';
+import { usePreferencesStore } from '@/store/preferencesStore';
+
+// The fallback currency is RSD; these cases state their figures in dollars.
+beforeEach(() => {
+  usePreferencesStore.setState({ preferences: { defaultCurrency: 'USD' } as never, isLoaded: true });
+});
 
 const trace = (over: Partial<ReceiptMatchTrace> = {}): ReceiptMatchTrace => ({
   window: { from: '2026-03-07', to: '2026-03-24' },

@@ -8,6 +8,12 @@ import type {
   SharedOriginalBank,
 } from "@/types/shared-expense";
 import { SharedBankPaymentEditor } from "./SharedBankPaymentEditor";
+import { usePreferencesStore } from '@/store/preferencesStore';
+
+// The fallback currency is RSD; these cases state their figures in dollars.
+beforeEach(() => {
+  usePreferencesStore.setState({ preferences: { defaultCurrency: 'USD' } as never, isLoaded: true });
+});
 
 vi.mock("@/lib/transactions", () => ({
   transactionsApi: { getById: vi.fn() },

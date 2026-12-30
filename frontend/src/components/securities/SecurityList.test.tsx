@@ -31,7 +31,10 @@ const money = (value: number, currencyCode: string, locale = TEST_LOCALE) =>
     style: 'currency',
     currency: currencyCode,
     currencyDisplay: 'narrowSymbol',
-  }).format(value);
+  })
+    .format(value)
+    // getByText collapses a no-break space in the node, not in the string it is given.
+    .replace(/\u00a0/g, ' ');
 
 /** Put a real preference row in the store, as a signed-in reader has. */
 const setNumberPreferences = (numberFormat: string, language?: string) => {
