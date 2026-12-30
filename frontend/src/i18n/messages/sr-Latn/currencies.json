@@ -171,5 +171,17 @@
       "providerFloor": "Provajder nema kurseve za {pair} pre {date}",
       "failed": "Istorija kurseva nije mogla da se popuni"
     }
+  },
+  "nbsList": {
+    "title": "NBS kursna lista",
+    "subtitle": "Zvanični kursevi Narodne banke Srbije u dinarima (RSD). Čitaju se uživo; ništa se ne čuva.",
+    "colCurrency": "Valuta",
+    "colUnits": "Jedinica",
+    "colBuy": "Kupovni",
+    "colMiddle": "Srednji",
+    "colSell": "Prodajni",
+    "asOf": "Kursna lista od {date}",
+    "loadFailed": "Kursna lista NBS nije mogla da se učita. Pokušajte kasnije.",
+    "retry": "Pokušaj ponovo"
   }
 }

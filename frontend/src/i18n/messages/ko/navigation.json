@@ -98,5 +98,6 @@
     "find": "무엇이든 찾기",
     "balanceAccount": "계정 조정하기",
     "importStatement": "명세서 가져오기"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

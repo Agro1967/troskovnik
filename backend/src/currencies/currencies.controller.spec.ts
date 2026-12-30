@@ -10,6 +10,7 @@ import { CurrenciesController } from "./currencies.controller";
 import { ExchangeRateService } from "./exchange-rate.service";
 import { ExchangeRateHistoryService } from "./exchange-rate-history.service";
 import { CurrenciesService } from "./currencies.service";
+import { NbsFxProvider } from "./providers/nbs-fx.provider";
 import { FxProviderChain } from "./providers/fx-provider-chain";
 import { CurrencyDetailService } from "./currency-detail.service";
 
@@ -24,6 +25,7 @@ describe("CurrenciesController", () => {
   let mockCurrenciesService: Partial<
     Record<keyof CurrenciesService, jest.Mock>
   >;
+  const mockNbs = { fetchList: jest.fn() };
   let mockFxProviders: Partial<Record<keyof FxProviderChain, jest.Mock>>;
   let mockCurrencyDetailService: Partial<
     Record<keyof CurrencyDetailService, jest.Mock>
@@ -92,6 +94,7 @@ describe("CurrenciesController", () => {
           provide: CurrencyDetailService,
           useValue: mockCurrencyDetailService,
         },
+        { provide: NbsFxProvider, useValue: mockNbs },
       ],
     }).compile();
 
@@ -588,5 +591,11 @@ describe("CurrenciesController", () => {
         ],
       });
     });
+  });
+
+  it("serves the NBS list from the provider", async () => {
+    const list = { date: "2026-12-30", rows: [] };
+    mockNbs.fetchList.mockResolvedValue(list);
+    await expect(controller.getNbsList()).resolves.toBe(list);
   });
 });

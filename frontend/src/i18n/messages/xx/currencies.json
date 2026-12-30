@@ -171,5 +171,17 @@
       "providerFloor": "[XX-The provider has no rates for {pair} before {date}-XX]",
       "failed": "[XX-Could not fill the rate history-XX]"
     }
+  },
+  "nbsList": {
+    "title": "[XX-NBS exchange rate list-XX]",
+    "subtitle": "[XX-Official rates of the National Bank of Serbia, in dinars (RSD). Read live; nothing is stored.-XX]",
+    "colCurrency": "[XX-Currency-XX]",
+    "colUnits": "[XX-Units-XX]",
+    "colBuy": "[XX-Buying-XX]",
+    "colMiddle": "[XX-Middle-XX]",
+    "colSell": "[XX-Selling-XX]",
+    "asOf": "[XX-List of {date}-XX]",
+    "loadFailed": "[XX-The NBS list could not be loaded. Try again later.-XX]",
+    "retry": "[XX-Try again-XX]"
   }
 }

@@ -98,5 +98,6 @@
     "find": "Cari apa saja",
     "balanceAccount": "Rekonsiliasi akun",
     "importStatement": "Impor rekening koran"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

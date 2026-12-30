@@ -98,5 +98,6 @@
     "find": "Pronađi bilo šta",
     "balanceAccount": "Usaglasi račun",
     "importStatement": "Uvezi izvod"
-  }
+  },
+  "nbsRates": "NBS kursna lista"
 }

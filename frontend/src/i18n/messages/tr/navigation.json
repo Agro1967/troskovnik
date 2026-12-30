@@ -98,5 +98,6 @@
     "find": "Her şeyi bul",
     "balanceAccount": "Hesap mutabakatı yap",
     "importStatement": "Ekstre içe aktar"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

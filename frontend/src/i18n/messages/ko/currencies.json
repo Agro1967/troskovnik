@@ -171,5 +171,17 @@
       "providerFloor": "공급자에 {date} 이전의 {pair} 환율이 없습니다",
       "failed": "환율 이력을 채우지 못했습니다"
     }
+  },
+  "nbsList": {
+    "title": "NBS exchange rate list",
+    "subtitle": "Official rates of the National Bank of Serbia, in dinars (RSD). Read live; nothing is stored.",
+    "colCurrency": "Currency",
+    "colUnits": "Units",
+    "colBuy": "Buying",
+    "colMiddle": "Middle",
+    "colSell": "Selling",
+    "asOf": "List of {date}",
+    "loadFailed": "The NBS list could not be loaded. Try again later.",
+    "retry": "Try again"
   }
 }

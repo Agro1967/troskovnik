@@ -98,5 +98,6 @@
     "find": "すべてを検索",
     "balanceAccount": "口座を照合する",
     "importStatement": "明細書をインポート"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

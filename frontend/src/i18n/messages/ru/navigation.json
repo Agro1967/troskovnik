@@ -98,5 +98,6 @@
     "find": "Найти что угодно",
     "balanceAccount": "Согласовать счёт",
     "importStatement": "Импортировать выписку"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

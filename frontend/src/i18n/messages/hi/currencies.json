@@ -171,5 +171,17 @@
       "providerFloor": "प्रदाता के पास {date} से पहले {pair} की कोई दर नहीं है",
       "failed": "दर इतिहास भरा नहीं जा सका"
     }
+  },
+  "nbsList": {
+    "title": "NBS exchange rate list",
+    "subtitle": "Official rates of the National Bank of Serbia, in dinars (RSD). Read live; nothing is stored.",
+    "colCurrency": "Currency",
+    "colUnits": "Units",
+    "colBuy": "Buying",
+    "colMiddle": "Middle",
+    "colSell": "Selling",
+    "asOf": "List of {date}",
+    "loadFailed": "The NBS list could not be loaded. Try again later.",
+    "retry": "Try again"
   }
 }

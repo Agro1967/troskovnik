@@ -61,6 +61,7 @@ import {
   FxProviderChain,
   FxProviderDescription,
 } from "./providers/fx-provider-chain";
+import { NbsFxProvider, NbsList } from "./providers/nbs-fx.provider";
 import { AllowPat, NoPat } from "../auth/pat-access/pat-access.decorator";
 
 export interface ExchangeRateStatus {
@@ -80,6 +81,7 @@ export class CurrenciesController {
     private readonly currenciesService: CurrenciesService,
     private readonly fxProviders: FxProviderChain,
     private readonly currencyDetailService: CurrencyDetailService,
+    private readonly nbs: NbsFxProvider,
   ) {}
 
   // ── Currency list ───────────────────────────────────────────────
@@ -117,6 +119,22 @@ export class CurrenciesController {
   @ApiResponse({ status: 200, description: "Known currency catalog" })
   getCatalog(): CurrencyCatalogEntry[] {
     return this.currenciesService.getCatalog();
+  }
+
+  @Get("nbs-list")
+  @AllowDelegate()
+  @Throttle({ default: { ttl: 60000, limit: 20 } })
+  @ApiOperation({
+    summary: "National Bank of Serbia exchange-rate list",
+    description:
+      "Today's NBS list (buying, middle and selling rate in dinars per currency), read live; nothing is stored.",
+  })
+  @ApiResponse({
+    status: 200,
+    description: "The NBS list, or null when the source did not answer",
+  })
+  getNbsList(): Promise<NbsList | null> {
+    return this.nbs.fetchList();
   }
 
   @Get("lookup")

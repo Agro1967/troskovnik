@@ -67,4 +67,37 @@ describe("NbsFxProvider", () => {
     );
     expect(series?.map((p) => p.date)).toEqual(["2026-12-01", "2026-12-02"]);
   });
+
+  it("lists today's buying, middle and selling rates and drops retired currencies", async () => {
+    mockFetch({
+      rates: [
+        {
+          code: "USD",
+          date: "2026-12-30",
+          parity: 1,
+          exchange_buy: 109,
+          exchange_middle: 109.5,
+          exchange_sell: 110,
+        },
+        { code: "ATS", date: "2026-12-30", parity: 1, exchange_middle: 8.5 },
+        {
+          code: "JPY",
+          date: "2026-12-30",
+          parity: 100,
+          exchange_buy: 68,
+          exchange_middle: 69,
+          exchange_sell: 70,
+        },
+      ],
+    });
+    const list = await new NbsFxProvider().fetchList();
+    expect(list?.date).toBe("2026-12-30");
+    expect(list?.rows.map((r) => r.code)).toEqual(["JPY", "USD"]);
+    expect(list?.rows[0]).toMatchObject({ parity: 100, buy: 68, sell: 70 });
+  });
+
+  it("gives null for the list when the source does not answer", async () => {
+    mockFetch({}, false);
+    await expect(new NbsFxProvider().fetchList()).resolves.toBeNull();
+  });
 });

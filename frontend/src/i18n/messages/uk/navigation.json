@@ -98,5 +98,6 @@
     "find": "Знайти будь-що",
     "balanceAccount": "Звірити рахунок",
     "importStatement": "Імпортувати виписку"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

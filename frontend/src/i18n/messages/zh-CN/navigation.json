@@ -98,5 +98,6 @@
     "find": "查找任何内容",
     "balanceAccount": "核对账户",
     "importStatement": "导入对账单"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

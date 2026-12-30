@@ -98,5 +98,6 @@
     "find": "Procurar qualquer coisa",
     "balanceAccount": "Reconciliar uma conta",
     "importStatement": "Importar um extrato"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

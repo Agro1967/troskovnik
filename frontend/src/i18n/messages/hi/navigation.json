@@ -98,5 +98,6 @@
     "find": "कुछ भी खोजें",
     "balanceAccount": "किसी खाते का समाधान करें",
     "importStatement": "स्टेटमेंट आयात करें"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

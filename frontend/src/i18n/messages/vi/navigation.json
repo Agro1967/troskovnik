@@ -98,5 +98,6 @@
     "find": "Tìm mọi thứ",
     "balanceAccount": "Đối soát tài khoản",
     "importStatement": "Nhập sao kê"
-  }
+  },
+  "nbsRates": "NBS exchange rates"
 }

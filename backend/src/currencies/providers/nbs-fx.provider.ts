@@ -16,6 +16,20 @@ const TIMEOUT_MS = 15_000;
 const WINDOW_DAYS = 365;
 const CODE = /^[A-Z]{3}$/;
 
+/** One line of the NBS exchange-rate list: dinars per `parity` units of `code`. */
+export interface NbsListRow {
+  readonly code: string;
+  readonly parity: number;
+  readonly buy: number;
+  readonly middle: number;
+  readonly sell: number;
+}
+
+export interface NbsList {
+  readonly date: string;
+  readonly rows: readonly NbsListRow[];
+}
+
 /**
  * Official middle exchange rates of the National Bank of Serbia (NBS), read
  * through kurs.resenje.org, a public no-key JSON mirror of the NBS web
@@ -92,6 +106,40 @@ export class NbsFxProvider implements FxRateProvider {
     }
     const unique = new Map(points.map((p) => [p.date, p]));
     return [...unique.values()].sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  /**
+   * The NBS list in force today (buy, middle, sell per currency), or `null`
+   * when the mirror did not answer. Retired currencies carry only a middle
+   * rate and are left out.
+   */
+  async fetchList(): Promise<NbsList | null> {
+    const body = await this.get("rates/today");
+    if (!isRecord(body) || !Array.isArray(body.rates)) return null;
+    const rows: NbsListRow[] = [];
+    let date = "";
+    for (const row of body.rates) {
+      if (!isRecord(row)) continue;
+      const { code, parity, exchange_buy: buy, exchange_middle: middle } = row;
+      const sell = row.exchange_sell;
+      if (typeof code !== "string" || !CODE.test(code)) continue;
+      if (
+        ![buy, middle, sell].every(
+          (n) => typeof n === "number" && isPositiveFinite(n),
+        )
+      )
+        continue;
+      if (isCalendarDate(row.date) && row.date > date) date = row.date;
+      rows.push({
+        code,
+        parity: typeof parity === "number" && parity > 0 ? parity : 1,
+        buy: buy as number,
+        middle: middle as number,
+        sell: sell as number,
+      });
+    }
+    rows.sort((a, b) => a.code.localeCompare(b.code));
+    return date === "" ? null : { date, rows };
   }
 
   /** The non-dinar side of a pair that has the dinar on exactly one side, else `null`. */

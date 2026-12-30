@@ -98,5 +98,6 @@
     "find": "Пронађи било шта",
     "balanceAccount": "Усагласи рачун",
     "importStatement": "Увези извод"
-  }
+  },
+  "nbsRates": "НБС курсна листа"
 }
