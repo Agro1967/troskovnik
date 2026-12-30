@@ -59,7 +59,9 @@ describe("LocalBackupStorageTarget", () => {
     });
 
     it("creates nothing on the read path", async () => {
-      const other = mkdtempSync(join(tmpdir(), "troskovnik-local-target-read-"));
+      const other = mkdtempSync(
+        join(tmpdir(), "troskovnik-local-target-read-"),
+      );
       try {
         const readOnly = new LocalBackupStorageTarget(config(other));
         const read = await readOnly.resolveLocation(USER_ID, null, {
@@ -332,7 +334,9 @@ describe("folder path validation across platforms", () => {
           "troskovnik-backup-daily-2026-09-14.json.gz",
           win32,
         ),
-      ).toBe("C:\\Troškovnik\\backups\\troskovnik-backup-daily-2026-09-14.json.gz");
+      ).toBe(
+        "C:\\Troškovnik\\backups\\troskovnik-backup-daily-2026-09-14.json.gz",
+      );
     });
 
     it("refuses Windows traversal, a drive change, a UNC path and a prefix sibling", () => {

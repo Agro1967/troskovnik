@@ -99,5 +99,6 @@
     "balanceAccount": "核對帳戶",
     "importStatement": "匯入對帳單"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

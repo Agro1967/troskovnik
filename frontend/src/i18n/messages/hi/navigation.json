@@ -99,5 +99,6 @@
     "balanceAccount": "किसी खाते का समाधान करें",
     "importStatement": "स्टेटमेंट आयात करें"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

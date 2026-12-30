@@ -3,8 +3,8 @@
 Shipped in WMP/troskovnik#24 (origin: discussion Agro1967/troskovnik#1650) and kept as
 the specification of the country-agnostic bond engine: its assumptions,
 architecture, the adapter contract, the global-readiness seams and the
-second-country check. The Polish products and their formulas are
-[`docs/specs/polish-retail-bonds.md`](./polish-retail-bonds.md); adding a
+second-country check. The Polish and US adapters and their specs were removed
+(`INSTALLED_BOND_ADAPTERS` is empty); adding a
 country is [`docs/backend/bond-adapters.md`](../backend/bond-adapters.md).
 
 ## Goal

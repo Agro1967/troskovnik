@@ -401,7 +401,9 @@ describe("GooglePlacesClient", () => {
 
       // Origin plus a trailing slash: Google matches patterns like
       // `*.laskonet.com/*`, and a path would only narrow what matches.
-      expect(headersOfLastCall().Referer).toBe("https://troskovnik.laskonet.com/");
+      expect(headersOfLastCall().Referer).toBe(
+        "https://troskovnik.laskonet.com/",
+      );
     });
 
     it("reduces a URL carrying a path to its origin", async () => {
@@ -414,7 +416,9 @@ describe("GooglePlacesClient", () => {
         maxResults: 3,
       });
 
-      expect(headersOfLastCall().Referer).toBe("https://troskovnik.laskonet.com/");
+      expect(headersOfLastCall().Referer).toBe(
+        "https://troskovnik.laskonet.com/",
+      );
     });
 
     it("sends no Referer at all when PUBLIC_APP_URL is unset", async () => {

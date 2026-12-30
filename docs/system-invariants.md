@@ -7366,7 +7366,7 @@ Required tests      backend/src/bonds/engine/redemption-split.spec.ts (the
                     table of the spec, a day-by-day sweep of the identity for a
                     compounding bond, a coupon bond and a discount bill, refusals,
                     unknown rates, per-bond rounding) and
-                    backend/src/bonds/adapters/pl/redemption-split.golden.spec.ts
+                    backend/src/bonds/adapters/pl/redemption-split.golden.spec.ts (removed with the Polish adapter)
                     (the maturity value of EDO0423 stated by the Ministry, early
                     redemptions of EDO and COI worked by hand from the letters).
                     The endpoint (GET /bonds/securities/:id/redemption-split,
@@ -7428,7 +7428,7 @@ Required tests      backend/src/securities/portfolio-calculation.service.spec.ts
                     unknown lot, a valuation that throws);
                     backend/test/integration/bond-holding-value.integration.spec.ts
                     (including a series valued by the person's price),
-                    backend/test/integration/us-treasury-flow.integration.spec.ts
+                    backend/test/integration/us-treasury-flow.integration.spec.ts (removed with the US adapter)
                     (a bill, a note and a TIPS through the write path)
 Status              partial. The holdings surfaces (portfolio holdings and totals,
                     account market values, the account balances report, sector

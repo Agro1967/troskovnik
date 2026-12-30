@@ -22,7 +22,10 @@ export class McpCategoryTreeResource {
         if (!user) {
           return {
             contents: [
-              { uri: "troskovnik://categories", text: "Error: No user context" },
+              {
+                uri: "troskovnik://categories",
+                text: "Error: No user context",
+              },
             ],
           };
         }

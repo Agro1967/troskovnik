@@ -144,7 +144,11 @@ export class BackupController {
       "x-export-password",
     );
 
-    this.setBackupDownloadHeaders(res, !!encryptionPassword, "troskovnik-backup");
+    this.setBackupDownloadHeaders(
+      res,
+      !!encryptionPassword,
+      "troskovnik-backup",
+    );
     await this.backupService.streamExport(req.user.id, res, encryptionPassword);
   }
 

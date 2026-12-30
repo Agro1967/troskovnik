@@ -1,5 +1,5 @@
 import { BenchmarkData } from "../domain/benchmark";
-import { lotInput } from "../adapters/pl/pl-test-input";
+import { lotInput } from "../test-support/test-input";
 import { valueBondLot } from "./bond-engine";
 import { BondEngineInput } from "./bond-engine-types";
 

@@ -1,7 +1,8 @@
 /** English fallbacks for notification email copy; kept in parity with the catalog by tests. */
 export const NOTIFICATION_EMAIL_MESSAGES = {
   "shared.title": "Shared expenses",
-  "shared.message": "A shared group has an update. Open Troškovnik to review it.",
+  "shared.message":
+    "A shared group has an update. Open Troškovnik to review it.",
   "priceMovement.title": "Price change alert: {{ symbol }} ({{ percent }}%)",
   "priceMovement.message":
     "{{ symbol }}: {{ percent }}% compared with the previous available session.",
@@ -71,7 +72,8 @@ export const NOTIFICATION_EMAIL_MESSAGES = {
   "security.oauthTitle": "New app connected: {{ clientName }}",
   "security.oauthMessage":
     "The application {{ clientName }} was just granted access to your Troškovnik account. If this wasn't you, change your password now: that revokes every connected application's access.",
-  "security.oauthConnectedTitle": "New app connected to your Troškovnik account",
+  "security.oauthConnectedTitle":
+    "New app connected to your Troškovnik account",
   "security.oauthConnectedMessage":
     "An application calling itself {{ clientName }} was granted access, and its authorizations go to {{ destination }}. If this wasn't you, revoke it in Settings under Connected Apps.",
   "security.relayTitle": "A new connection answered your AI chat",

@@ -1,6 +1,6 @@
 import { TestingModule } from "@nestjs/testing";
 import { DataSource } from "typeorm";
-import { manifestDocument } from "@/bonds/adapters/pl/pl-test-input";
+import { manifestDocument } from "@/bonds/test-support/test-input";
 import { BondCatalogService } from "@/bonds/bond-catalog.service";
 import { bondInstrumentId, bondProgramId } from "@/bonds/bond-instrument-id";
 import { withUserContext } from "@/common/db/with-context";

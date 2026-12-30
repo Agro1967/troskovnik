@@ -52,7 +52,9 @@ describe("classifyBackupFileName", () => {
 
   it("does not match a name that merely contains one", () => {
     expect(
-      classifyBackupFileName("copy-of-troskovnik-backup-daily-2026-04-15.json.gz"),
+      classifyBackupFileName(
+        "copy-of-troskovnik-backup-daily-2026-04-15.json.gz",
+      ),
     ).toBeNull();
   });
 });

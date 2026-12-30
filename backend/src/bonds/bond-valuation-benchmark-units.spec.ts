@@ -1,6 +1,6 @@
 import { DataSource } from "typeorm";
 import { createScopedDbMocks } from "../test-helpers/scoped-db-testing";
-import { manifestDocument } from "./adapters/pl/pl-test-input";
+import { manifestDocument } from "./test-support/test-input";
 import { BondDataInconsistentError } from "./bond-errors";
 import { BondValuationService } from "./bond-valuation.service";
 

@@ -99,5 +99,6 @@
     "balanceAccount": "Een rekening afstemmen",
     "importStatement": "Een afschrift importeren"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

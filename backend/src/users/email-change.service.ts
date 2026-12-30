@@ -107,7 +107,10 @@ export class EmailChangeService {
     try {
       await email.sendMail(
         change.newEmail,
-        t("emails.emailChangeConfirm.subject", "Confirm your new Troškovnik email"),
+        t(
+          "emails.emailChangeConfirm.subject",
+          "Confirm your new Troškovnik email",
+        ),
         emailChangeConfirmTemplate(firstName, confirmUrl, t),
       );
     } catch (error) {
@@ -121,7 +124,10 @@ export class EmailChangeService {
     try {
       await email.sendMail(
         change.oldEmail,
-        t("emails.emailChangeNotice.subject", "Troškovnik email change requested"),
+        t(
+          "emails.emailChangeNotice.subject",
+          "Troškovnik email change requested",
+        ),
         emailChangeNoticeTemplate(firstName, change.newEmail, t),
       );
     } catch (error) {

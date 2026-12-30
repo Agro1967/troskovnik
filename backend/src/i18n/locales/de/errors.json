@@ -1426,5 +1426,12 @@
       "securities": "Wertpapiere",
       "retirementPlanKinds": "Beitragsarten von Altersvorsorgeplänen"
     }
+  },
+  "taxRates": {
+    "notFound": "Tax rate not found",
+    "duplicate": "A rate with this code, payer and start date already exists.",
+    "needsValue": "Enter a rate, an amount, or both.",
+    "periodReversed": "The end date cannot be before the start date.",
+    "limitReached": "You already have {{ max }} rates, the most that can be kept."
   }
 }

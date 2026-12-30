@@ -36,7 +36,10 @@ describe("autoForwarderOf", () => {
       ),
     ).toBeNull();
     expect(
-      autoForwarderOf(["sandi@example.com xtroskovnikmorley@gmail.com"], "morley"),
+      autoForwarderOf(
+        ["sandi@example.com xtroskovnikmorley@gmail.com"],
+        "morley",
+      ),
     ).toBeNull();
   });
 

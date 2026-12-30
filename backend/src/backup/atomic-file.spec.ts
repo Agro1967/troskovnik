@@ -115,7 +115,8 @@ describe("atomic backup file writes", () => {
    * is being asserted is still what the directory looks like afterwards.
    */
   describe("writeFileAtomic under a short write", () => {
-    const target = () => join(dir, "troskovnik-backup-daily-2026-01-01.json.gz");
+    const target = () =>
+      join(dir, "troskovnik-backup-daily-2026-01-01.json.gz");
     const payload = Buffer.from("0123456789ABCDEF", "utf-8");
 
     /** Wrap the next opened handle so its `write` behaves as `impl` says. */
@@ -295,9 +296,9 @@ describe("atomic backup file writes", () => {
 
   describe("isTempBackupName", () => {
     it("does not classify a real backup as temporary", () => {
-      expect(isTempBackupName("troskovnik-backup-daily-2026-04-01.json.gz")).toBe(
-        false,
-      );
+      expect(
+        isTempBackupName("troskovnik-backup-daily-2026-04-01.json.gz"),
+      ).toBe(false);
       expect(isTempBackupName("troskovnik-backup-weekly-2026-04-01.mzbe")).toBe(
         false,
       );

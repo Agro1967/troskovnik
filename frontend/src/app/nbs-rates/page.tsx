@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -39,34 +39,44 @@ function NbsRatesContent() {
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setFailed(false);
-    try {
-      const { data } = await apiClient.get<NbsList | null>('/currencies/nbs-list');
-      setList(data);
-      setFailed(data === null);
-    } catch {
-      setFailed(true);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let cancelled = false;
+    apiClient
+      .get<NbsList | null>('/currencies/nbs-list')
+      .then(({ data }) => {
+        if (cancelled) return;
+        setList(data);
+        setFailed(data === null);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [attempt]);
+
+  const retry = () => {
+    setLoading(true);
+    setFailed(false);
+    setAttempt((n) => n + 1);
+  };
 
   const rate = (n: number) => formatNumber(n, 4);
 
   return (
     <PageLayout>
-      <PageHeader title={t('title')} subtitle={t('subtitle')} />
+      <PageHeader title={t('title')} subtitle={t('subtitle')} help="currencies" />
       {loading && <LoadingSpinner />}
       {!loading && failed && (
         <div className={`${CARD_CLASS} p-6 flex items-center gap-4`}>
           <p className="text-gray-700 dark:text-gray-300">{t('loadFailed')}</p>
-          <Button onClick={() => void load()}>{t('retry')}</Button>
+          <Button onClick={retry}>{t('retry')}</Button>
         </div>
       )}
       {!loading && list && (

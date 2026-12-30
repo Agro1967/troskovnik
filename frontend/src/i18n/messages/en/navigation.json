@@ -99,5 +99,6 @@
     "balanceAccount": "Balance an account",
     "importStatement": "Import a statement"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

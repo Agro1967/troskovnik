@@ -374,9 +374,17 @@ describe("OAuthInteractionController", () => {
 
   describe("POST /oauth-consent/:uid/confirm", () => {
     const consentDetails = {
-      missingOIDCScope: ["openid", "profile", "troskovnik:read", "troskovnik:write"],
+      missingOIDCScope: [
+        "openid",
+        "profile",
+        "troskovnik:read",
+        "troskovnik:write",
+      ],
       missingResourceScopes: {
-        "https://app.troskovnik.test/api/v1/mcp": ["troskovnik:read", "troskovnik:write"],
+        "https://app.troskovnik.test/api/v1/mcp": [
+          "troskovnik:read",
+          "troskovnik:write",
+        ],
       },
     };
 
@@ -863,7 +871,9 @@ describe("OAuthInteractionController", () => {
       const res = makeRes();
       await controller.confirm(req, res);
       expect(GrantMock.find).toHaveBeenCalledWith("g1");
-      expect(existing.addOIDCScope).toHaveBeenCalledWith("openid troskovnik:read");
+      expect(existing.addOIDCScope).toHaveBeenCalledWith(
+        "openid troskovnik:read",
+      );
       expect(existing.save).toHaveBeenCalled();
     });
 
@@ -997,7 +1007,9 @@ describe("OAuthInteractionController", () => {
         // Nothing was added to the foreign grant, and it was not saved.
         expect(foreign.addOIDCScope).not.toHaveBeenCalled();
         expect(foreign.save).not.toHaveBeenCalled();
-        expect(created.addOIDCScope).toHaveBeenCalledWith("openid troskovnik:read");
+        expect(created.addOIDCScope).toHaveBeenCalledWith(
+          "openid troskovnik:read",
+        );
         expect(created.save).toHaveBeenCalled();
       },
     );

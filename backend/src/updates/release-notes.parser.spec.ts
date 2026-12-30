@@ -1,6 +1,7 @@
 import { parseReleaseNotes } from "./release-notes.parser";
 
-const RELEASE_URL = "https://github.com/Agro1967/troskovnik/releases/tag/v1.2.3";
+const RELEASE_URL =
+  "https://github.com/Agro1967/troskovnik/releases/tag/v1.2.3";
 
 describe("parseReleaseNotes", () => {
   it("extracts the intro paragraph before the first section", () => {

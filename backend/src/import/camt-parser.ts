@@ -33,7 +33,10 @@ function decodeXml(value: string): string {
 /** The inner text of the first `<tag>` in `xml`, ignoring a namespace prefix. */
 function firstTag(xml: string, tag: string): string {
   const m = xml.match(
-    new RegExp(`<(?:\\w+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?${tag}>`, "i"),
+    new RegExp(
+      `<(?:\\w+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?${tag}>`,
+      "i",
+    ),
   );
   return m ? m[1] : "";
 }
@@ -94,7 +97,10 @@ export function parseCamt(content: string): QifParseResult {
     if (!date) {
       unreadableDateRows!.push({
         rowNumber: index + 1,
-        rawDate: truncate(firstTag(entry, "BookgDt").replace(/<[^>]*>/g, ""), 50),
+        rawDate: truncate(
+          firstTag(entry, "BookgDt").replace(/<[^>]*>/g, ""),
+          50,
+        ),
         amount: isNaN(amount) ? 0 : roundMoney(amount, MONEY_SCALE),
         payee,
       });

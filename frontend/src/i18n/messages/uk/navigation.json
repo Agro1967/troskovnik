@@ -99,5 +99,6 @@
     "balanceAccount": "Звірити рахунок",
     "importStatement": "Імпортувати виписку"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

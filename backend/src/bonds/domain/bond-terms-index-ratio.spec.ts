@@ -1,4 +1,4 @@
-import { manifestDocument } from "../adapters/pl/pl-test-input";
+import { manifestDocument } from "../test-support/test-input";
 import { BondTermsError, parseBondTerms } from "./bond-terms";
 import { INDEX_ID, indexedDoc } from "@/test-helpers/bond-indexed-terms";
 

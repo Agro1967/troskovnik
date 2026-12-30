@@ -85,7 +85,10 @@ export function renderConsentPage(params: ConsentParams): string {
     ),
   );
   const pageTitle = escapeHtml(
-    tr("common.oauthConsent.pageTitle", "Allow access to your Troškovnik account?"),
+    tr(
+      "common.oauthConsent.pageTitle",
+      "Allow access to your Troškovnik account?",
+    ),
   );
   const destination = describeRedirectTarget(redirectUri);
   const destinationBlock = destination

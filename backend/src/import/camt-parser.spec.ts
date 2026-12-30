@@ -19,9 +19,14 @@ describe("camt.053 parser", () => {
 
   it("reads debits as negative, credits as positive, with the counterparty", () => {
     const r = parseCamt(
-      doc(entry("DBIT", "1234.56", "Maxi doo", "A1") + entry("CRDT", "85000.00", "Poslodavac", "A2")),
+      doc(
+        entry("DBIT", "1234.56", "Maxi doo", "A1") +
+          entry("CRDT", "85000.00", "Poslodavac", "A2"),
+      ),
     );
-    expect(r.transactions.map((t) => [t.date, t.amount, t.payee, t.fitId])).toEqual([
+    expect(
+      r.transactions.map((t) => [t.date, t.amount, t.payee, t.fitId]),
+    ).toEqual([
       ["2026-03-05", -1234.56, "Maxi doo", "A1"],
       ["2026-03-05", 85000, "Poslodavac", "A2"],
     ]);

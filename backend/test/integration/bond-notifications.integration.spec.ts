@@ -8,7 +8,7 @@ import { NotificationService } from "@/notification-center/notification.service"
 import {
   ManifestName,
   manifestDocument,
-} from "@/bonds/adapters/pl/pl-test-input";
+} from "@/bonds/test-support/test-input";
 
 import {
   cleanTables,

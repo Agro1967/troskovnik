@@ -7,7 +7,9 @@ describe("i18nFormatter", () => {
 
   it("substitutes numeric values via String coercion", () => {
     expect(
-      i18nFormatter("Troškovnik: {{ count }} alerts need attention", { count: 3 }),
+      i18nFormatter("Troškovnik: {{ count }} alerts need attention", {
+        count: 3,
+      }),
     ).toBe("Troškovnik: 3 alerts need attention");
   });
 

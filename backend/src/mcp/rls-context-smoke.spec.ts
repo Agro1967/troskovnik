@@ -56,7 +56,9 @@ describe("MCP transport RLS context smoke (real withScopedDb)", () => {
         },
         {
           provide: ConfigService,
-          useValue: { get: jest.fn().mockReturnValue("https://troskovnik.test") },
+          useValue: {
+            get: jest.fn().mockReturnValue("https://troskovnik.test"),
+          },
         },
         { provide: DataSource, useValue: timezoneDb.dataSource },
       ],

@@ -8,7 +8,7 @@ import {
   ActionHistoryService,
   settlePendingHistoryWrites,
 } from "@/action-history/action-history.service";
-import { manifestDocument } from "@/bonds/adapters/pl/pl-test-input";
+import { manifestDocument } from "@/bonds/test-support/test-input";
 import { BondCatalogService } from "@/bonds/bond-catalog.service";
 import { BondHoldingsService } from "@/bonds/bond-holdings.service";
 import { bondInstrumentId, bondProgramId } from "@/bonds/bond-instrument-id";

@@ -342,7 +342,9 @@ describe("Email Templates", () => {
         "https://troskovnik.local/reset?token=abc123",
       );
 
-      expect(html).toContain('href="https://troskovnik.local/reset?token=abc123"');
+      expect(html).toContain(
+        'href="https://troskovnik.local/reset?token=abc123"',
+      );
     });
 
     it("includes the name in the greeting", () => {
@@ -469,7 +471,9 @@ describe("Email Templates", () => {
     it("mentions that an administrator created the account", () => {
       const html = accountInviteTemplate("Alice", "https://troskovnik.local/x");
 
-      expect(html).toContain("An administrator has created a Troškovnik account");
+      expect(html).toContain(
+        "An administrator has created a Troškovnik account",
+      );
       expect(html).toContain("This link will expire in 24 hours");
     });
 

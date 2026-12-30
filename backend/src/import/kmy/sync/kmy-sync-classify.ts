@@ -195,7 +195,11 @@ export function classifyKmySync(
       outcomes.push(conflict("investmentChanged"));
       continue;
     }
-    const plan = planKmySyncUpdate(troskovnik.group, mapped, input.accountIdByKey);
+    const plan = planKmySyncUpdate(
+      troskovnik.group,
+      mapped,
+      input.accountIdByKey,
+    );
     if (plan === null) {
       outcomes.push(conflict("shapeChanged"));
       continue;

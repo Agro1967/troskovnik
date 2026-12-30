@@ -69,6 +69,7 @@ export const DEMO_CLEAR_TABLES: readonly (readonly [string, string])[] = [
   ["custom_reports", "user_id"],
   ["investment_reports", "user_id"],
   ["saved_filters", "user_id"],
+  ["tax_rates", "user_id"],
   ["notifications", "user_id"],
   ["notification_reminders", "user_id"],
   ["notification_portfolio_state", "user_id"],

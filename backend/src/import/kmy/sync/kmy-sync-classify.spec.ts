@@ -167,7 +167,9 @@ describe("classifyKmySync: the truth table (spec 5.2)", () => {
   it("row 3: an equal source hash is unchanged, whatever Troškovnik did", () => {
     const result = classifyKmySync(
       input({
-        stored: [storedKey({ sourceHash: "new", troskovnikFingerprint: "other" })],
+        stored: [
+          storedKey({ sourceHash: "new", troskovnikFingerprint: "other" }),
+        ],
       }),
     );
     expect(result.outcomes).toMatchObject([
@@ -202,7 +204,9 @@ describe("classifyKmySync: the truth table (spec 5.2)", () => {
     expect(
       classifyKmySync(
         input({
-          troskovnik: new Map([["T2", { fingerprint: "edited", group: GROUP }]]),
+          troskovnik: new Map([
+            ["T2", { fingerprint: "edited", group: GROUP }],
+          ]),
         }),
       ).outcomes,
     ).toMatchObject([{ kind: "conflict", reason: "changedInTroskovnik" }]);
@@ -218,7 +222,9 @@ describe("classifyKmySync: the truth table (spec 5.2)", () => {
     expect(
       classifyKmySync(
         input({
-          troskovnik: new Map([["T2", { fingerprint: "fp", group: reconciled }]]),
+          troskovnik: new Map([
+            ["T2", { fingerprint: "fp", group: reconciled }],
+          ]),
         }),
       ).outcomes,
     ).toMatchObject([{ kind: "conflict", reason: "reconciledInTroskovnik" }]);

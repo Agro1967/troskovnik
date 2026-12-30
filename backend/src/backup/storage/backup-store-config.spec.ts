@@ -129,7 +129,10 @@ describe("backup store configuration", () => {
       // bucket.
       expect(() =>
         resolveBackupStoreS3Config(
-          get({ BACKUP_S3_BUCKET: "troskovnik-offsite", BACKUP_S3_PREFIX: "x/" }),
+          get({
+            BACKUP_S3_BUCKET: "troskovnik-offsite",
+            BACKUP_S3_PREFIX: "x/",
+          }),
         ),
       ).toThrow(/BACKUP_STORE_S3_BUCKET must be set/);
     });
@@ -166,7 +169,10 @@ describe("backup store configuration", () => {
 
     it("refuses the same bucket and prefix", () => {
       expect(
-        sharesLocation(store(), { bucket: "troskovnik-store", prefix: "backups/" }),
+        sharesLocation(store(), {
+          bucket: "troskovnik-store",
+          prefix: "backups/",
+        }),
       ).toBe(true);
     });
 

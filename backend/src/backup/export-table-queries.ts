@@ -103,6 +103,7 @@ export const INTENTIONALLY_EXCLUDED_TABLES: ReadonlySet<string> = new Set([
   "shared_invitations", // Bearer capabilities never travel.
   "shared_delivery_receipts", // Delivery acknowledgements for this live installation, not journal content.
   "shared_commands", // Deployment-local command receipts are not replayed.
+  "tax_rates", // editable Serbian rates, reseeded with the defaults on first read (TaxRatesService.list)
   "users", // the account row itself; a restore targets an existing user
   "action_history", // undo/redo log, wiped on restore (not undoable to prior state)
   "ai_insights", // regenerable AI cache

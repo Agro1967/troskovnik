@@ -445,7 +445,9 @@ export class OAuthProviderService implements OnModuleInit {
       const scopes = rawScopes
         .split(/\s+/)
         .filter(Boolean)
-        .map((s) => (s.startsWith("troskovnik:") ? s.slice("troskovnik:".length) : s))
+        .map((s) =>
+          s.startsWith("troskovnik:") ? s.slice("troskovnik:".length) : s,
+        )
         .join(",");
       // The grant, not the individual access token: an MCP client refreshes
       // access tokens routinely, and a session must survive that while still

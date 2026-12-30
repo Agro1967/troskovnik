@@ -1,8 +1,9 @@
+import "./test-support/install-test-adapter";
 import { Logger } from "@nestjs/common";
 import { DataSource } from "typeorm";
 import { createScopedDbMocks } from "../test-helpers/scoped-db-testing";
-import { POLISH_BOND_ADAPTER } from "./adapters/pl";
-import { FIXTURE_CATALOG } from "./adapters/pl/pl-test-input";
+import { TEST_BOND_ADAPTER } from "./test-support/test-adapter";
+import { FIXTURE_CATALOG } from "./test-support/test-input";
 import { BondAdapter } from "./bond-adapter";
 import { BondCatalogService } from "./bond-catalog.service";
 import { bondInstrumentId, bondProgramId } from "./bond-instrument-id";
@@ -162,8 +163,8 @@ describe("BondCatalogService", () => {
   afterEach(() => jest.restoreAllMocks());
 
   it("seeds the eight programs and nothing else: no series, no terms, no benchmark row", async () => {
-    const { service, db, statements } = setup([POLISH_BOND_ADAPTER]);
-    await service.seed([POLISH_BOND_ADAPTER]);
+    const { service, db, statements } = setup([TEST_BOND_ADAPTER]);
+    await service.seed([TEST_BOND_ADAPTER]);
     expect(db.programs.map((p) => p.program_code).sort()).toEqual([
       "COI",
       "DOR",
@@ -196,16 +197,16 @@ describe("BondCatalogService", () => {
   });
 
   it("is a no-op the second time: no second program, nothing logged", async () => {
-    const { service, db } = setup([POLISH_BOND_ADAPTER]);
-    await service.seed([POLISH_BOND_ADAPTER]);
+    const { service, db } = setup([TEST_BOND_ADAPTER]);
+    await service.seed([TEST_BOND_ADAPTER]);
     const before = JSON.stringify(db.programs);
-    await service.seed([POLISH_BOND_ADAPTER]);
+    await service.seed([TEST_BOND_ADAPTER]);
     expect(JSON.stringify(db.programs)).toBe(before);
     expect(error).not.toHaveBeenCalled();
   });
 
   it("never overwrites a stored program whose currency differs, and logs it", async () => {
-    const { service, db } = setup([POLISH_BOND_ADAPTER], {
+    const { service, db } = setup([TEST_BOND_ADAPTER], {
       programs: [
         {
           id: bondProgramId("PL", "PL_MF", "TOS"),
@@ -216,7 +217,7 @@ describe("BondCatalogService", () => {
         },
       ],
     });
-    await service.seed([POLISH_BOND_ADAPTER]);
+    await service.seed([TEST_BOND_ADAPTER]);
     expect(db.programs.find((p) => p.program_code === "TOS")).toMatchObject({
       currency_code: "EUR",
     });
@@ -226,7 +227,7 @@ describe("BondCatalogService", () => {
   });
 
   it("stores each program in its own transaction, so one program's SQL failure does not lose the others", async () => {
-    const { service, db, manager, dataSource } = setup([POLISH_BOND_ADAPTER]);
+    const { service, db, manager, dataSource } = setup([TEST_BOND_ADAPTER]);
     const base = manager.query.getMockImplementation()!;
     manager.query.mockImplementation(async (sql: string, params: unknown[]) => {
       if (sql.includes("INSERT INTO bond_programs") && params[3] === "ROR") {
@@ -234,7 +235,7 @@ describe("BondCatalogService", () => {
       }
       return base(sql, params);
     });
-    await service.seed([POLISH_BOND_ADAPTER]);
+    await service.seed([TEST_BOND_ADAPTER]);
     expect(db.programs).toHaveLength(7);
     expect(error).toHaveBeenCalledTimes(1);
     expect(error.mock.calls[0][0]).toMatch(
@@ -244,11 +245,10 @@ describe("BondCatalogService", () => {
   });
 
   it("creates the program's currency on demand on a fresh deployment", async () => {
-    const { service, db, ensureCatalogCurrency } = setup(
-      [POLISH_BOND_ADAPTER],
-      { currencies: [] },
-    );
-    await service.seed([POLISH_BOND_ADAPTER]);
+    const { service, db, ensureCatalogCurrency } = setup([TEST_BOND_ADAPTER], {
+      currencies: [],
+    });
+    await service.seed([TEST_BOND_ADAPTER]);
     expect(ensureCatalogCurrency).toHaveBeenCalledWith("PLN");
     expect(db.currencies).toEqual(["PLN"]);
     expect(db.programs).toHaveLength(8);
@@ -256,7 +256,7 @@ describe("BondCatalogService", () => {
   });
 
   it("inserts each stored series under its deterministic id, so a link survives a restore elsewhere", async () => {
-    const { service, manager, db } = setup([POLISH_BOND_ADAPTER]);
+    const { service, manager, db } = setup([TEST_BOND_ADAPTER]);
     for (const entry of FIXTURE_CATALOG)
       await service.storeEntry(manager as never, entry);
     const inserts = manager.query.mock.calls.filter(([s]) =>
@@ -274,7 +274,7 @@ describe("BondCatalogService", () => {
   });
 
   it("stores the content hash of the canonical terms", async () => {
-    const { service, manager, db } = setup([POLISH_BOND_ADAPTER]);
+    const { service, manager, db } = setup([TEST_BOND_ADAPTER]);
     for (const entry of FIXTURE_CATALOG)
       await service.storeEntry(manager as never, entry);
     expect(db.versions.get("id-TOS1029:1")).toBe(
@@ -289,7 +289,7 @@ describe("BondCatalogService", () => {
   });
 
   it("lists the catalog ordered by country, issuer and series, in the API's shape", async () => {
-    const { service, statements } = setup([POLISH_BOND_ADAPTER]);
+    const { service, statements } = setup([TEST_BOND_ADAPTER]);
     await expect(service.listInstruments()).resolves.toEqual([
       {
         id: "i-1",
@@ -324,7 +324,7 @@ describe("BondCatalogService", () => {
   });
 
   it("finds a stored series by country and series code, compared without case, and only with version 1 stored", async () => {
-    const { service, manager } = setup([POLISH_BOND_ADAPTER]);
+    const { service, manager } = setup([TEST_BOND_ADAPTER]);
     await expect(
       service.findStoredSeries(manager as never, "PL", "tos1029"),
     ).resolves.toMatchObject({ id: "i-1", termsProvider: "curated" });
@@ -335,7 +335,7 @@ describe("BondCatalogService", () => {
   });
 
   it("answers which of many series codes are stored with version 1, in one query", async () => {
-    const { service, manager } = setup([POLISH_BOND_ADAPTER]);
+    const { service, manager } = setup([TEST_BOND_ADAPTER]);
     manager.query.mockResolvedValueOnce([{ series_code: "TOS1029" }]);
     await expect(
       service.storedSeriesCodes(manager as never, "PL", ["tos1029", "EDO1036"]),
@@ -352,7 +352,7 @@ describe("BondCatalogService", () => {
   });
 
   it("finds one instrument by id, or null", async () => {
-    const { service, manager } = setup([POLISH_BOND_ADAPTER]);
+    const { service, manager } = setup([TEST_BOND_ADAPTER]);
     await expect(
       service.findSummary(manager as never, "i-1"),
     ).resolves.toMatchObject({ seriesCode: "TOS1029" });
@@ -360,88 +360,6 @@ describe("BondCatalogService", () => {
     await expect(
       service.findSummary(manager as never, "nope"),
     ).resolves.toBeNull();
-  });
-
-  it("lists no auctions for a US savings program, which is sold in windows", async () => {
-    const { manager, dataSource } = createScopedDbMocks();
-    manager.query.mockResolvedValue(
-      ["I", "EE", "BILL"].map((program_code) => ({
-        id: `p-${program_code}`,
-        issuer_country_code: "US",
-        issuer_code: "US_TREASURY",
-        program_code,
-        currency_code: "USD",
-        series_count: 0,
-        newest_series_code: null,
-      })),
-    );
-    const service = new BondCatalogService(
-      dataSource as unknown as DataSource,
-      { ensureCatalogCurrency: jest.fn() },
-    );
-    await expect(service.listPrograms()).resolves.toMatchObject([
-      { programCode: "I", faceValue: "0.01", listsAuctions: false },
-      { programCode: "EE", faceValue: "0.01", listsAuctions: false },
-      { programCode: "BILL", faceValue: "100", listsAuctions: true },
-    ]);
-  });
-
-  it("gives a US program its face value of 100 for the unit hint", async () => {
-    const { manager, dataSource } = createScopedDbMocks();
-    manager.query.mockResolvedValue([
-      {
-        id: "p-note",
-        issuer_country_code: "US",
-        issuer_code: "US_TREASURY",
-        program_code: "NOTE",
-        currency_code: "USD",
-        series_count: 0,
-        newest_series_code: null,
-      },
-    ]);
-    const service = new BondCatalogService(
-      dataSource as unknown as DataSource,
-      { ensureCatalogCurrency: jest.fn() },
-    );
-    await expect(service.listPrograms()).resolves.toMatchObject([
-      {
-        programCode: "NOTE",
-        faceValue: "100",
-        cashPriced: true,
-        indexedPrincipal: false,
-        listsAuctions: true,
-        infoUrl:
-          "https://www.treasurydirect.gov/marketable-securities/treasury-notes/",
-      },
-    ]);
-  });
-
-  it("says which programs price a unit as a cash price and which index the principal", async () => {
-    const { manager, dataSource } = createScopedDbMocks();
-    const row = (program_code: string) => ({
-      id: `p-${program_code}`,
-      issuer_country_code: "US",
-      issuer_code: "US_TREASURY",
-      program_code,
-      currency_code: "USD",
-      series_count: 0,
-      newest_series_code: null,
-    });
-    manager.query.mockResolvedValue(
-      ["BILL", "TIPS", "FRN"].map((code) => row(code)),
-    );
-    const service = new BondCatalogService(
-      dataSource as unknown as DataSource,
-      { ensureCatalogCurrency: jest.fn() },
-    );
-    const programs = await service.listPrograms();
-    expect(
-      programs.map((p) => [p.programCode, p.cashPriced, p.indexedPrincipal]),
-    ).toEqual([
-      ["BILL", false, false],
-      ["TIPS", true, true],
-      ["FRN", true, false],
-    ]);
   });
 
   it("lists the programs with their series count and newest series", async () => {
@@ -481,13 +399,12 @@ describe("BondCatalogService", () => {
         currency: "PLN",
         seriesCount: 3,
         newestSeriesCode: "EDO1036",
-        // The installed adapter's product page, which redirects to the series on sale.
-        infoUrl:
-          "https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-10-letnie-edo/",
+        // The installed adapter's product page.
+        infoUrl: "https://example.test/edo",
         faceValue: "100.00",
         cashPriced: false,
         indexedPrincipal: false,
-        // Poland sells in monthly sale windows, not by auction.
+        // The test adapter lists no auctions.
         listsAuctions: false,
       },
       {
@@ -516,7 +433,7 @@ describe("BondCatalogService", () => {
     const entry = FIXTURE_CATALOG[0];
 
     it("inserts a new instrument and version", async () => {
-      const { service, manager, db } = setup([POLISH_BOND_ADAPTER]);
+      const { service, manager, db } = setup([TEST_BOND_ADAPTER]);
       const outcome = await service.storeEntry(manager as never, entry);
       expect(outcome).toMatchObject({ kind: "inserted" });
       expect(db.versions.size).toBe(1);
@@ -524,7 +441,7 @@ describe("BondCatalogService", () => {
     });
 
     it("is unchanged when the same content is stored, and writes no version", async () => {
-      const { service, manager, db } = setup([POLISH_BOND_ADAPTER]);
+      const { service, manager, db } = setup([TEST_BOND_ADAPTER]);
       await service.storeEntry(manager as never, entry);
       const again = await service.storeEntry(manager as never, entry);
       expect(again).toMatchObject({ kind: "unchanged" });
@@ -532,7 +449,7 @@ describe("BondCatalogService", () => {
     });
 
     it("is a conflict when version 1 is stored with different content", async () => {
-      const { service, manager, db } = setup([POLISH_BOND_ADAPTER]);
+      const { service, manager, db } = setup([TEST_BOND_ADAPTER]);
       await service.storeEntry(manager as never, entry);
       const [key] = [...db.versions.keys()];
       db.versions.set(key, "another-hash");
@@ -542,7 +459,7 @@ describe("BondCatalogService", () => {
     });
 
     it("reports an instrument row that disagrees with the entry", async () => {
-      const { service, manager, db } = setup([POLISH_BOND_ADAPTER]);
+      const { service, manager, db } = setup([TEST_BOND_ADAPTER]);
       await service.storeEntry(manager as never, entry);
       db.instruments[0].program_code = "OTHER";
       const outcome = await service.storeEntry(manager as never, entry);
@@ -553,7 +470,7 @@ describe("BondCatalogService", () => {
     });
 
     it("stores the program under its deterministic id before its instrument, once per program", async () => {
-      const { service, manager, db } = setup([POLISH_BOND_ADAPTER]);
+      const { service, manager, db } = setup([TEST_BOND_ADAPTER]);
       await service.storeEntry(manager as never, entry);
       const calls = manager.query.mock.calls.map(([sql]) => String(sql));
       const firstProgram = calls.findIndex((c) =>
@@ -577,7 +494,7 @@ describe("BondCatalogService", () => {
     });
 
     it("refuses a series whose currency differs from its stored program's, writing no instrument", async () => {
-      const { service, manager, db } = setup([POLISH_BOND_ADAPTER]);
+      const { service, manager, db } = setup([TEST_BOND_ADAPTER]);
       await service.storeEntry(manager as never, entry);
       db.programs[0].currency_code = "EUR";
       db.instruments.length = 0;
@@ -590,7 +507,7 @@ describe("BondCatalogService", () => {
     });
 
     it("reports terms the strict parser refuses", async () => {
-      const { service, manager } = setup([POLISH_BOND_ADAPTER]);
+      const { service, manager } = setup([TEST_BOND_ADAPTER]);
       await expect(
         service.storeEntry(manager as never, {
           termsVersion: 1,
@@ -602,21 +519,21 @@ describe("BondCatalogService", () => {
   });
 
   it("seeds the benchmark rows alone, and only the codes asked for", async () => {
-    const { service, db, statements } = setup([POLISH_BOND_ADAPTER]);
-    await service.seedBenchmarkSeries([POLISH_BOND_ADAPTER]);
+    const { service, db, statements } = setup([TEST_BOND_ADAPTER]);
+    await service.seedBenchmarkSeries([TEST_BOND_ADAPTER]);
     expect(db.instruments).toHaveLength(0);
     expect(statements).toHaveLength(2);
     statements.length = 0;
     await service.seedBenchmarkSeries(
-      [POLISH_BOND_ADAPTER],
+      [TEST_BOND_ADAPTER],
       new Set(["PL_CPI_GUS_YOY"]),
     );
     expect(statements).toHaveLength(1);
   });
 
   it("never writes covered_through or updated_at when seeding a benchmark row", async () => {
-    const { service, statements } = setup([POLISH_BOND_ADAPTER]);
-    await service.seedBenchmarkSeries([POLISH_BOND_ADAPTER]);
+    const { service, statements } = setup([TEST_BOND_ADAPTER]);
+    await service.seedBenchmarkSeries([TEST_BOND_ADAPTER]);
     const upsert = statements.find((s) =>
       s.includes("INSERT INTO benchmark_series"),
     )!;
@@ -626,7 +543,7 @@ describe("BondCatalogService", () => {
   });
 
   it("seeds at bootstrap under a system context, and never crashes the boot", async () => {
-    const { service } = setup([POLISH_BOND_ADAPTER]);
+    const { service } = setup([TEST_BOND_ADAPTER]);
     const seed = jest
       .spyOn(service, "seed")
       .mockRejectedValueOnce(new Error("db down"));

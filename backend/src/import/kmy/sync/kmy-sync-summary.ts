@@ -166,7 +166,9 @@ export async function summarizeKmySync(
   for (const outcome of reported) {
     const ids = keyRows.get(outcome.stored.id);
     const troskovnik = ids ? summaryRow(rows, ids) : null;
-    const account = troskovnik ? accountById.get(troskovnik.accountId) : undefined;
+    const account = troskovnik
+      ? accountById.get(troskovnik.accountId)
+      : undefined;
     const mapped = session.mappedGroups.get(outcome.key);
     // The KMyMoney row on the same account as the Troškovnik row shown, so the
     // two figures side by side are one row's (a transfer's legs differ).

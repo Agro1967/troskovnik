@@ -312,9 +312,13 @@ export class SystemAlertService {
         },
         t,
       );
-      const subject = t("emails.systemAlert.subject", `Troškovnik: ${copy.title}`, {
-        title: copy.title,
-      });
+      const subject = t(
+        "emails.systemAlert.subject",
+        `Troškovnik: ${copy.title}`,
+        {
+          title: copy.title,
+        },
+      );
       await this.emailService.sendMail(admin.email, subject, html);
       return true;
     } catch (error) {

@@ -512,5 +512,42 @@
       "kindNameDuplicate": "Druga vrsta uplate već ima ovaj naziv",
       "nothingToMatch": "Postavi bar jedno: primaoca, kategoriju ili prenose u plan"
     }
+  },
+  "taxRates": {
+    "title": "Stope poreza i doprinosa",
+    "subtitle": "Srpski porezi i doprinosi sa tekućim vrednostima; izmeni ih kada se promene",
+    "add": "Dodaj stopu",
+    "newTitle": "Nova stopa",
+    "editTitle": "Izmena stope",
+    "colCode": "Šifra",
+    "colName": "Naziv",
+    "colKind": "Vrsta",
+    "colPayer": "Plaća",
+    "colRate": "Stopa",
+    "colAmount": "Iznos (RSD)",
+    "colPeriod": "Važi",
+    "fieldRate": "Stopa (%)",
+    "fieldAmount": "Iznos (RSD)",
+    "fieldValidFrom": "Važi od",
+    "fieldValidTo": "Važi do (opciono)",
+    "fieldNote": "Napomena (opciono)",
+    "needsValue": "Unesi stopu, iznos ili oba.",
+    "kind": {
+      "tax": "Porez",
+      "contribution": "Doprinos"
+    },
+    "payer": {
+      "employee": "Zaposleni",
+      "employer": "Poslodavac",
+      "both": "Oba"
+    },
+    "created": "Stopa je dodata",
+    "updated": "Stopa je izmenjena",
+    "deleted": "Stopa je obrisana",
+    "loadFailed": "Stope nije moguće učitati",
+    "saveFailed": "Stopu nije moguće sačuvati",
+    "deleteFailed": "Stopu nije moguće obrisati",
+    "deleteTitle": "Brisanje stope",
+    "deleteMessage": "Obrisati stopu {code}? Ovo se ne može poništiti."
   }
 }

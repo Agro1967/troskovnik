@@ -8,6 +8,7 @@ import { INSTALLED_BOND_ADAPTERS } from "./bond-adapters";
 import { BondCatalogService } from "./bond-catalog.service";
 import { BondSeriesService } from "./bond-series.service";
 import { SeriesHttp } from "./series-http";
+import { TEST_BOND_ADAPTER } from "./test-support/test-adapter";
 
 jest.mock("../common/db/scoped-db", () =>
   jest.requireActual("../test-helpers/scoped-db-testing").scopedDbMockModule(),
@@ -25,6 +26,15 @@ jest.mock("../common/db/with-context", () => ({
  */
 const RULE =
   "INV-BOND-008: no bond data without a person's action, see docs/backend/securities-and-providers.md";
+
+/**
+ * Every installed adapter plus the test adapter, so the rules are exercised
+ * even while no country is installed.
+ */
+const GUARDED: readonly BondAdapter[] = [
+  ...INSTALLED_BOND_ADAPTERS,
+  TEST_BOND_ADAPTER,
+];
 
 /** Every network door an adapter has, as a spy that records and answers nothing. */
 function watched(adapter: BondAdapter) {
@@ -56,7 +66,7 @@ function setup() {
     queries.push(sql);
     return [];
   });
-  const calls = INSTALLED_BOND_ADAPTERS.flatMap(watched);
+  const calls = GUARDED.flatMap(watched);
   const globalFetch = jest
     .spyOn(globalThis, "fetch")
     .mockRejectedValue(new Error(RULE));
@@ -96,13 +106,13 @@ function setup() {
 describe("no bond data without a person's action (INV-BOND-008)", () => {
   afterEach(() => jest.restoreAllMocks());
 
-  it("the installed adapters are known", () => {
-    expect(INSTALLED_BOND_ADAPTERS.length).toBeGreaterThan(0);
+  it("the guarded adapters are known", () => {
+    expect(GUARDED.length).toBeGreaterThan(0);
   });
 
   it(`the boot seed stores programs only and fetches nothing. ${RULE}`, async () => {
     const { catalog, storeEntry, queries, calls, globalFetch } = setup();
-    await catalog.seed();
+    await catalog.seed(GUARDED);
     expect({ rule: RULE, storeEntry: storeEntry.mock.calls.length }).toEqual({
       rule: RULE,
       storeEntry: 0,
@@ -193,9 +203,8 @@ describe("no bond data without a person's action (INV-BOND-008)", () => {
       return into;
     }
 
-    it.each(INSTALLED_BOND_ADAPTERS.map((a) => a.countryCode))(
-      `%s has templates and none holds a series value. ${RULE}`,
-      (countryCode) => {
+    it(`every installed adapter has templates and none holds a series value. ${RULE}`, () => {
+      for (const { countryCode } of INSTALLED_BOND_ADAPTERS) {
         const dir = join(root, countryCode.toLowerCase(), "templates");
         expect(existsSync(dir)).toBe(true);
         const files = readdirSync(dir).filter((f) =>
@@ -209,8 +218,8 @@ describe("no bond data without a person's action (INV-BOND-008)", () => {
             offenders: [],
           });
         }
-      },
-    );
+      }
+    });
   });
 
   describe("the bond notification producer fetches nothing", () => {
@@ -267,7 +276,7 @@ describe("no bond data without a person's action (INV-BOND-008)", () => {
   });
 
   it(`a BondAdapter has no series catalog. ${RULE}`, () => {
-    const adapter = INSTALLED_BOND_ADAPTERS[0];
+    const adapter = GUARDED[0];
     // @ts-expect-error INV-BOND-008: an adapter ships programs, never series
     const catalog: unknown = adapter.catalog;
     expect(catalog).toBeUndefined();

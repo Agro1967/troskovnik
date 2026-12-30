@@ -2,30 +2,13 @@ import { TestingModule } from "@nestjs/testing";
 import { DataSource } from "typeorm";
 import { withScopedDb } from "@/common/db/scoped-db";
 import { todayInTimezone } from "@/common/date-utils";
-import { withSystemContext, withUserContext } from "@/common/db/with-context";
-import { FetchSyncService } from "@/common/jobs/fetch-sync.service";
+import { withUserContext } from "@/common/db/with-context";
 import { CurrenciesService } from "@/currencies/currencies.service";
-import { AuthAttemptCounterService } from "@/auth/auth-attempt-counter.service";
-import { ProviderHealthService } from "@/provider-health/provider-health.service";
-import { POLISH_BOND_ADAPTER } from "@/bonds/adapters/pl/index";
-import {
-  fakeFetch,
-  fakePdfText,
-  SITE,
-  SLUGS,
-  seriesRoutes,
-} from "@/bonds/adapters/pl/series/fixture-helpers";
-import { extractPdfText } from "@/common/pdf-text";
-import { FIXTURE_CATALOG } from "@/bonds/adapters/pl/pl-test-input";
-import { BenchmarkRefreshService } from "@/bonds/benchmark-refresh.service";
-import { BondAdapter, BondFetch } from "@/bonds/bond-adapter";
+import { FIXTURE_CATALOG } from "@/bonds/test-support/test-input";
 import { BondCatalogService } from "@/bonds/bond-catalog.service";
 import { BondOfferService } from "@/bonds/bond-offer.service";
-import { BondPriceService } from "../../src/bonds/bond-price.service";
-import { BondSeriesService } from "@/bonds/bond-series.service";
 import { BondValuationService } from "@/bonds/bond-valuation.service";
 import { ExactDecimal } from "@/bonds/domain/exact-decimal";
-import { SeriesHttp } from "@/bonds/series-http";
 import {
   cleanTables,
   createIntegrationModule,
@@ -36,12 +19,6 @@ import { FxProviderChain } from "@/currencies/providers/fx-provider-chain";
 
 // The bond catalog only ensures a currency row; it never asks the FX chain.
 const NO_FX_CHAIN = {} as unknown as FxProviderChain;
-
-// The letter is read as text: the fake PDF is the magic plus the saved letter
-// text, so the real adapter parses the real fixture without pdfjs.
-jest.mock("@/common/pdf-text", () => ({
-  extractPdfText: jest.fn(),
-}));
 
 // The seeded series are the October 2026 ones; a fixed Warsaw date keeps them
 // "on sale" whenever the suite runs. The database's own NOW() is untouched.
@@ -61,15 +38,11 @@ const ORIGINAL_SERIES = [
   "ROS1032",
   "TOS1029",
 ];
-const page = (code: string, slug: string) =>
-  `${SITE}/oferta-obligacji/${slug}/${code.toLowerCase()}/`;
 
 /**
- * `docs/specs/bond-offer-and-history.md` section 6, "On sale", "History" and
- * "Backfill" against a real PostgreSQL: the sale-window predicate over the
- * newest terms version, the owner-agnostic read of reference data and a rerun
- * of the backfill that fetches nothing. Never the network: the series fetch is
- * a fake over the saved issuer pages.
+ * `docs/specs/bond-offer-and-history.md` section 6, "On sale" and "History"
+ * against a real PostgreSQL: the sale-window predicate over the
+ * newest terms version, the owner-agnostic read of reference data .
  */
 describe("bond offer, history and backfill (integration)", () => {
   let module: TestingModule;
@@ -113,9 +86,6 @@ describe("bond offer, history and backfill (integration)", () => {
 
   beforeEach(async () => {
     (todayInTimezone as jest.Mock).mockImplementation(() => "2026-10-10");
-    (extractPdfText as jest.Mock).mockImplementation(async (b: Uint8Array) =>
-      fakePdfText(b),
-    );
     await cleanTables(dataSource, [
       "bond_programs",
       "bond_instruments",
@@ -313,97 +283,6 @@ describe("bond offer, history and backfill (integration)", () => {
         firstPeriodRate: null,
       });
       expect((await historyOf("XYZ")).programs).toEqual([]);
-    });
-  });
-
-  describe("Backfill", () => {
-    const EDO_PAGE = page("EDO1036", SLUGS.EDO);
-    const ROR_PAGE = page("ROR1027", SLUGS.ROR);
-
-    const build = (door: BondFetch): BondSeriesService =>
-      new BondSeriesService(
-        dataSource,
-        catalog,
-        { gated: () => door } as unknown as SeriesHttp,
-        new ProviderHealthService(dataSource),
-        new FetchSyncService(dataSource),
-        {
-          recomputeLinkedSecuritiesOfSeries: async () => undefined,
-        } as unknown as BondPriceService,
-        {
-          refreshNeverFetched: async () => undefined,
-        } as unknown as BenchmarkRefreshService,
-        new AuthAttemptCounterService(dataSource),
-      );
-    const adapterFor = (...codes: string[]): BondAdapter => ({
-      ...POLISH_BOND_ADAPTER,
-      backfillCodes: () => codes,
-    });
-    const run = (service: BondSeriesService, adapter: BondAdapter) =>
-      withSystemContext(() =>
-        service.backfillHistory({
-          adapters: [adapter],
-          sleep: async () => undefined,
-          today: "2026-10-10",
-        }),
-      );
-
-    beforeEach(async () => {
-      // The backfill must store what it fetches, so start from an empty catalog.
-      await cleanTables(dataSource, ["bond_programs", "bond_instruments"]);
-    });
-
-    it("a rerun after a complete run fetches nothing", async () => {
-      const door = fakeFetch(seriesRoutes("EDO1036", SLUGS.EDO));
-      const service = build(door);
-      const adapter = adapterFor("EDO1036");
-
-      await expect(run(service, adapter)).resolves.toMatchObject({
-        candidates: 1,
-        stored: 1,
-        stoppedEarly: false,
-      });
-      expect(door).toHaveBeenCalled();
-
-      door.mockClear();
-      await expect(run(service, adapter)).resolves.toMatchObject({
-        candidates: 1,
-        alreadyStored: 1,
-        stored: 0,
-      });
-      expect(door).not.toHaveBeenCalled();
-    });
-
-    it("a rerun asks only for the series that are not stored: a month the source does not publish is asked again", async () => {
-      const routes = {
-        ...seriesRoutes("EDO1036", SLUGS.EDO),
-        [ROR_PAGE]: { status: 404, body: new Uint8Array() },
-      };
-      const door = fakeFetch(routes);
-      const service = build(door);
-      const adapter = adapterFor("EDO1036", "ROR1027");
-
-      await expect(run(service, adapter)).resolves.toMatchObject({
-        stored: 1,
-        notPublished: 1,
-        failed: 0,
-      });
-      const urls = () => door.mock.calls.map(([url]) => url);
-      expect(urls()).toContain(EDO_PAGE);
-      expect(urls()).toContain(ROR_PAGE);
-
-      door.mockClear();
-      await run(service, adapter);
-      expect(urls()).toEqual([ROR_PAGE]);
-    });
-
-    it("stops the pass on the first unavailable source", async () => {
-      const door = jest.fn(async () => {
-        throw new Error("connection refused");
-      }) as unknown as jest.MockedFunction<BondFetch>;
-      const outcome = await run(build(door), adapterFor("EDO1036", "ROR1027"));
-      expect(outcome).toMatchObject({ stored: 0, stoppedEarly: true });
-      expect(door).toHaveBeenCalledTimes(1);
     });
   });
 });

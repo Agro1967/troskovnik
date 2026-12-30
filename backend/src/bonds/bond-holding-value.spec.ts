@@ -1,5 +1,6 @@
+import "./test-support/install-test-adapter";
 import { execFileSync } from "child_process";
-import { readFileSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import { join } from "path";
 import { bondHoldingValue } from "./bond-holding-value";
 import { SecurityValueByAccount } from "./bond-valuation.service";
@@ -96,7 +97,13 @@ describe("every holdings surface values a bond-linked holding through bondHoldin
       encoding: "utf8",
     })
       .split("\n")
-      .filter((f) => f.endsWith(".ts") && !f.endsWith(".spec.ts"));
+      .filter(
+        (f) =>
+          f.endsWith(".ts") &&
+          !f.endsWith(".spec.ts") &&
+          // tracked but removed from the working tree (an uncommitted deletion)
+          existsSync(join(__dirname, "..", "..", f)),
+      );
     const offenders = files.filter((file) => {
       if (file.endsWith("bonds/bond-valuation.service.ts")) return false;
       const source = readFileSync(join(__dirname, "..", "..", file), "utf8");

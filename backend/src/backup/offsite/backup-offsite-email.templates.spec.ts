@@ -175,6 +175,8 @@ describe("backupOffsiteTooLargeTemplate", () => {
       ]),
     );
     const translated = backupOffsiteTooLargeTemplate(keyEchoT, data);
-    expect(translated.html).not.toContain("Your Troškovnik backup was not emailed");
+    expect(translated.html).not.toContain(
+      "Your Troškovnik backup was not emailed",
+    );
   });
 });

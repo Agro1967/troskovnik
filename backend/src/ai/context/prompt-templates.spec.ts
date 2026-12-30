@@ -92,7 +92,9 @@ describe("prompt-templates", () => {
       expect(QUERY_SYSTEM_PROMPT).toMatch(/troskovnik:\/\/payee\/<id>/);
       expect(QUERY_SYSTEM_PROMPT).toMatch(/troskovnik:\/\/category\/<id>/);
       expect(QUERY_SYSTEM_PROMPT).toMatch(/troskovnik:\/\/transaction\/<id>/);
-      expect(QUERY_SYSTEM_PROMPT).toMatch(/troskovnik:\/\/security\/<securityId>/);
+      expect(QUERY_SYSTEM_PROMPT).toMatch(
+        /troskovnik:\/\/security\/<securityId>/,
+      );
       expect(QUERY_SYSTEM_PROMPT).toMatch(/troskovnik:\/\/scheduled\/<id>/);
     });
 

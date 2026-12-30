@@ -3,8 +3,8 @@ import {
   lotInput,
   manifestDocument,
   ManifestName,
-  polishCalendars,
-} from "../adapters/pl/pl-test-input";
+  testCalendars,
+} from "../test-support/test-input";
 import { parseBondTerms } from "../domain/bond-terms";
 import { BondEngineError, BondEngineInput, valueBondLot } from "./bond-engine";
 
@@ -685,7 +685,7 @@ describe("valueBondLot: unknown calendars are incomplete terms, never guessed", 
 
   it("a complete registry gives complete terms", () => {
     expect(
-      ror("2026-11-15", { calendars: polishCalendars }).dataCompleteness,
+      ror("2026-11-15", { calendars: testCalendars }).dataCompleteness,
     ).toEqual({
       termsComplete: true,
       referenceDataComplete: true,

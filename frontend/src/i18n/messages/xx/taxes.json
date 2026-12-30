@@ -512,5 +512,42 @@
       "kindNameDuplicate": "[XX-Another contribution kind already has this name-XX]",
       "nothingToMatch": "[XX-Set at least one: a payee, a category or transfers into the plan-XX]"
     }
+  },
+  "taxRates": {
+    "title": "[XX-Tax rates-XX]",
+    "subtitle": "[XX-Serbian taxes and contributions with their current values; edit them when they change-XX]",
+    "add": "[XX-Add rate-XX]",
+    "newTitle": "[XX-New rate-XX]",
+    "editTitle": "[XX-Edit rate-XX]",
+    "colCode": "[XX-Code-XX]",
+    "colName": "[XX-Name-XX]",
+    "colKind": "[XX-Type-XX]",
+    "colPayer": "[XX-Paid by-XX]",
+    "colRate": "[XX-Rate-XX]",
+    "colAmount": "[XX-Amount (RSD)-XX]",
+    "colPeriod": "[XX-Valid-XX]",
+    "fieldRate": "[XX-Rate (%)-XX]",
+    "fieldAmount": "[XX-Amount (RSD)-XX]",
+    "fieldValidFrom": "[XX-Valid from-XX]",
+    "fieldValidTo": "[XX-Valid to (optional)-XX]",
+    "fieldNote": "[XX-Note (optional)-XX]",
+    "needsValue": "[XX-Enter a rate, an amount, or both.-XX]",
+    "kind": {
+      "tax": "[XX-Tax-XX]",
+      "contribution": "[XX-Contribution-XX]"
+    },
+    "payer": {
+      "employee": "[XX-Employee-XX]",
+      "employer": "[XX-Employer-XX]",
+      "both": "[XX-Both-XX]"
+    },
+    "created": "[XX-Rate added-XX]",
+    "updated": "[XX-Rate updated-XX]",
+    "deleted": "[XX-Rate deleted-XX]",
+    "loadFailed": "[XX-Could not load the rates-XX]",
+    "saveFailed": "[XX-Could not save the rate-XX]",
+    "deleteFailed": "[XX-Could not delete the rate-XX]",
+    "deleteTitle": "[XX-Delete rate-XX]",
+    "deleteMessage": "[XX-Delete the rate {code}? This cannot be undone.-XX]"
   }
 }

@@ -1,4 +1,4 @@
-import { lotInput } from "./adapters/pl/pl-test-input";
+import { lotInput } from "./test-support/test-input";
 import { BenchmarkData } from "./domain/benchmark";
 import { ExactDecimal } from "./domain/exact-decimal";
 import { scenarioOf } from "./bond-scenarios";

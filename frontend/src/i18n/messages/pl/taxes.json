@@ -512,5 +512,42 @@
       "kindNameDuplicate": "Inny rodzaj wpłaty ma już tę nazwę",
       "nothingToMatch": "Ustaw co najmniej jedno: odbiorcę, kategorię lub przelewy do planu"
     }
+  },
+  "taxRates": {
+    "title": "Tax rates",
+    "subtitle": "Serbian taxes and contributions with their current values; edit them when they change",
+    "add": "Add rate",
+    "newTitle": "New rate",
+    "editTitle": "Edit rate",
+    "colCode": "Code",
+    "colName": "Name",
+    "colKind": "Type",
+    "colPayer": "Paid by",
+    "colRate": "Rate",
+    "colAmount": "Amount (RSD)",
+    "colPeriod": "Valid",
+    "fieldRate": "Rate (%)",
+    "fieldAmount": "Amount (RSD)",
+    "fieldValidFrom": "Valid from",
+    "fieldValidTo": "Valid to (optional)",
+    "fieldNote": "Note (optional)",
+    "needsValue": "Enter a rate, an amount, or both.",
+    "kind": {
+      "tax": "Tax",
+      "contribution": "Contribution"
+    },
+    "payer": {
+      "employee": "Employee",
+      "employer": "Employer",
+      "both": "Both"
+    },
+    "created": "Rate added",
+    "updated": "Rate updated",
+    "deleted": "Rate deleted",
+    "loadFailed": "Could not load the rates",
+    "saveFailed": "Could not save the rate",
+    "deleteFailed": "Could not delete the rate",
+    "deleteTitle": "Delete rate",
+    "deleteMessage": "Delete the rate {code}? This cannot be undone."
   }
 }

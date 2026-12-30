@@ -1,6 +1,7 @@
+import "../test-support/install-test-adapter";
 import { addDaysYMD } from "@/common/date-utils";
 import { BenchmarkData } from "../domain/benchmark";
-import { lotInput, ManifestName } from "../adapters/pl/pl-test-input";
+import { lotInput, ManifestName } from "../test-support/test-input";
 import {
   BondEngineError,
   BondEngineInput,

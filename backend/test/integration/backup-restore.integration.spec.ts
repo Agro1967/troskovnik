@@ -14,13 +14,6 @@ import { BondSeriesService } from "@/bonds/bond-series.service";
 import { BenchmarkRefreshService } from "@/bonds/benchmark-refresh.service";
 import { BondFetch } from "@/bonds/bond-adapter";
 import { SeriesHttp } from "@/bonds/series-http";
-import {
-  fakeFetch,
-  fakePdfText,
-  SLUGS,
-  seriesRoutes,
-} from "@/bonds/adapters/pl/series/fixture-helpers";
-import { extractPdfText } from "@/common/pdf-text";
 import { AuthAttemptCounterService } from "@/auth/auth-attempt-counter.service";
 import { CurrenciesService } from "@/currencies/currencies.service";
 import { FxProviderChain } from "@/currencies/providers/fx-provider-chain";
@@ -53,11 +46,12 @@ import {
 import { applyRlsPolicies } from "../helpers/rls-setup";
 import { withUserContext } from "@/common/db/with-context";
 
-// The issuer's letter is read as text: the fake PDF is the magic plus the saved
-// letter text, so the real adapter parses the real fixture without pdfjs.
-jest.mock("@/common/pdf-text", () => ({
-  extractPdfText: jest.fn(),
-}));
+/** A door that answers every request with a 404: no adapter is installed, so nothing is fetched. */
+const fakeFetch = (_routes: Record<string, never>) =>
+  jest.fn<ReturnType<BondFetch>, Parameters<BondFetch>>(async () => ({
+    status: 404,
+    body: new Uint8Array(),
+  }));
 
 /**
  * Full backup -> restore round-trip against a real PostgreSQL database.
@@ -224,9 +218,6 @@ describe("Backup export/restore round-trip (integration)", () => {
   });
 
   beforeEach(async () => {
-    (extractPdfText as jest.Mock).mockImplementation(async (b: Uint8Array) =>
-      fakePdfText(b),
-    );
     door = fakeFetch({});
     await dataSource.query(`
       TRUNCATE transaction_tags, transaction_splits, transactions, tags,
@@ -2390,83 +2381,13 @@ describe("Backup export/restore round-trip (integration)", () => {
       );
     });
 
-    it("fetches the series the catalog lacks, once, and gives the rows their series back", async () => {
-      const { userB, buffer } = await backupThenEmptyCatalog(
-        "recover-a@example.com",
-      );
-      door = fakeFetch(seriesRoutes(CODE, SLUGS.EDO));
-
-      const result = await withUserContext(userB.id, () =>
-        service.restoreData(userB.id, {
-          compressedData: buffer,
-          password: PASSWORD,
-        }),
-      );
-
-      expect(result.unrecoveredBondSeries).toBeUndefined();
-      expect(result.unlinkedBondSeries).toBeUndefined();
-      expect(result.unlinkedBondSecurities).toBeUndefined();
-      // Two rows, one series: the issuer's documents were each read once.
-      const urls = door.mock.calls.map(([url]) => url);
-      expect(urls.length).toBeGreaterThan(0);
-      expect(new Set(urls).size).toBe(urls.length);
-      // The series is in the catalog now, from the official source.
-      const stored = await dataSource.query(
-        `SELECT i.id, v.terms -> 'source' ->> 'provider' AS provider
-           FROM bond_instruments i JOIN bond_terms_versions v ON v.bond_instrument_id = i.id`,
-      );
-      expect(stored).toEqual([
-        { id: SERIES_ID, provider: "obligacjeskarbowe.pl" },
-      ]);
-      // Including an ADD_SHARES row, whose series nothing could re-infer.
-      expect(await restoredSeries(userB.id)).toEqual([
-        { action: "BUY", bond_instrument_id: SERIES_ID },
-        { action: "ADD_SHARES", bond_instrument_id: SERIES_ID },
-      ]);
-      const linked = await dataSource.query(
-        `SELECT bond_program_id FROM securities WHERE user_id = $1`,
-        [userB.id],
-      );
-      expect(linked).toEqual([{ bond_program_id: PROGRAM_ID }]);
-    });
-
-    it("restores the rows without the series and reports it when the official source cannot supply it", async () => {
-      const { userB, buffer } = await backupThenEmptyCatalog(
-        "refused-a@example.com",
-      );
-      // Nothing is served: every request the adapter makes fails.
-      door = fakeFetch({});
-
-      const result = await withUserContext(userB.id, () =>
-        service.restoreData(userB.id, {
-          compressedData: buffer,
-          password: PASSWORD,
-        }),
-      );
-
-      expect(result.unrecoveredBondSeries?.count).toBe(1);
-      expect(result.unrecoveredBondSeries?.series[0]).toMatchObject({
-        issuerCountryCode: "PL",
-        seriesCode: CODE,
-      });
-      expect(result.unlinkedBondSeries?.count).toBe(2);
-      expect(await restoredSeries(userB.id)).toEqual([
-        { action: "BUY", bond_instrument_id: null },
-        { action: "ADD_SHARES", bond_instrument_id: null },
-      ]);
-      // The restore itself succeeded and nothing was stored.
-      expect(
-        await dataSource.query(`SELECT 1 FROM bond_instruments`),
-      ).toHaveLength(0);
-    });
-
     it("restores a backup without the catalog-identity member exactly as before, fetching nothing", async () => {
       const { userB, buffer } = await backupThenEmptyCatalog(
         "legacy-a@example.com",
       );
       const legacy = JSON.parse(gunzipSync(buffer).toString("utf-8"));
       delete legacy.bondCatalog;
-      door = fakeFetch(seriesRoutes(CODE, SLUGS.EDO));
+      door = fakeFetch({});
 
       const result = await withUserContext(userB.id, () =>
         service.restoreData(userB.id, {

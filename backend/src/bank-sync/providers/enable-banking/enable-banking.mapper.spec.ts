@@ -37,7 +37,9 @@ describe("mapApplication", () => {
     expect(
       mapApplication({
         name: "  My Troškovnik  ",
-        redirect_urls: ["https://troskovnik.example/settings/bank-sync/callback"],
+        redirect_urls: [
+          "https://troskovnik.example/settings/bank-sync/callback",
+        ],
       }),
     ).toEqual({
       applicationName: "My Troškovnik",

@@ -512,5 +512,42 @@
       "kindNameDuplicate": "किसी और योगदान प्रकार का यही नाम पहले से है",
       "nothingToMatch": "कम से कम एक चुनें: प्राप्तकर्ता, श्रेणी या प्लान में आने वाले ट्रांसफ़र"
     }
+  },
+  "taxRates": {
+    "title": "Tax rates",
+    "subtitle": "Serbian taxes and contributions with their current values; edit them when they change",
+    "add": "Add rate",
+    "newTitle": "New rate",
+    "editTitle": "Edit rate",
+    "colCode": "Code",
+    "colName": "Name",
+    "colKind": "Type",
+    "colPayer": "Paid by",
+    "colRate": "Rate",
+    "colAmount": "Amount (RSD)",
+    "colPeriod": "Valid",
+    "fieldRate": "Rate (%)",
+    "fieldAmount": "Amount (RSD)",
+    "fieldValidFrom": "Valid from",
+    "fieldValidTo": "Valid to (optional)",
+    "fieldNote": "Note (optional)",
+    "needsValue": "Enter a rate, an amount, or both.",
+    "kind": {
+      "tax": "Tax",
+      "contribution": "Contribution"
+    },
+    "payer": {
+      "employee": "Employee",
+      "employer": "Employer",
+      "both": "Both"
+    },
+    "created": "Rate added",
+    "updated": "Rate updated",
+    "deleted": "Rate deleted",
+    "loadFailed": "Could not load the rates",
+    "saveFailed": "Could not save the rate",
+    "deleteFailed": "Could not delete the rate",
+    "deleteTitle": "Delete rate",
+    "deleteMessage": "Delete the rate {code}? This cannot be undone."
   }
 }

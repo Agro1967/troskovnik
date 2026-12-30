@@ -1,8 +1,8 @@
 import {
   FIXTURE_CATALOG,
   manifestDocument,
-  polishCalendars,
-} from "./adapters/pl/pl-test-input";
+  testCalendars,
+} from "./test-support/test-input";
 import { CatalogEntry } from "./bond-adapter";
 import { BenchmarkData } from "./domain/benchmark";
 import { BondTerms, parseBondTerms } from "./domain/bond-terms";
@@ -109,7 +109,7 @@ function valueAll(catalog: readonly CatalogEntry[]) {
               termsVersion,
               announcedRates: new Map(),
               benchmarks: BENCHMARKS,
-              calendars: polishCalendars,
+              calendars: testCalendars,
               lot: { purchaseDate, quantity },
               asOf,
             }),
@@ -173,7 +173,7 @@ describe("catalog stability: a later series changes no figure of an earlier one"
       termsVersion: later.termsVersion,
       announcedRates: new Map(),
       benchmarks: BENCHMARKS,
-      calendars: polishCalendars,
+      calendars: testCalendars,
       lot: { purchaseDate: "2026-11-02", quantity: 1 },
       asOf: "2027-05-03",
     });

@@ -61,6 +61,7 @@ import { OAuthModule } from "./oauth/oauth.module";
 import { BudgetsModule } from "./budgets/budgets.module";
 import { CalendarModule } from "./calendar/calendar.module";
 import { SavedFiltersModule } from "./saved-filters/saved-filters.module";
+import { TaxRatesModule } from "./tax-rates/tax-rates.module";
 import { WarrantiesModule } from "./warranties/warranties.module";
 import { DeliveriesModule } from "./deliveries/deliveries.module";
 import { PayrollDeductionsModule } from "./payroll-deductions/payroll-deductions.module";
@@ -225,6 +226,7 @@ import { SharedExpensesModule } from "./shared-expenses/shared-expenses.module";
     BudgetsModule,
     CalendarModule,
     SavedFiltersModule,
+    TaxRatesModule,
     WarrantiesModule,
     DeliveriesModule,
     PayrollDeductionsModule,

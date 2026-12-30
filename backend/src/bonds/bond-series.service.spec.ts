@@ -10,7 +10,7 @@ import {
 import { ProviderHealthService } from "../provider-health/provider-health.service";
 import { ProviderUnavailableError } from "../provider-health/provider-unavailable.error";
 import { createScopedDbMocks } from "../test-helpers/scoped-db-testing";
-import { FIXTURE_CATALOG } from "./adapters/pl/pl-test-input";
+import { FIXTURE_CATALOG } from "./test-support/test-input";
 import {
   BondAdapter,
   CatalogEntry,

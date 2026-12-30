@@ -1,8 +1,9 @@
+import "./test-support/install-test-adapter";
 import { Logger, NotFoundException } from "@nestjs/common";
 import { DataSource } from "typeorm";
 import { FetchSyncJob } from "../common/jobs/fetch-sync.service";
 import { createScopedDbMocks } from "../test-helpers/scoped-db-testing";
-import { manifest, manifestDocument } from "./adapters/pl/pl-test-input";
+import { manifest, manifestDocument } from "./test-support/test-input";
 import { parseBondTerms } from "./domain/bond-terms";
 import { ExactDecimal } from "./domain/exact-decimal";
 import {

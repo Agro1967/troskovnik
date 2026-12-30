@@ -99,5 +99,6 @@
     "balanceAccount": "Согласовать счёт",
     "importStatement": "Импортировать выписку"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

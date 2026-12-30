@@ -99,5 +99,6 @@
     "balanceAccount": "Rapprocher un compte",
     "importStatement": "Importer un relevé"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

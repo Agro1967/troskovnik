@@ -1,4 +1,4 @@
-import { manifest } from "../adapters/pl/pl-test-input";
+import { manifest } from "../test-support/test-input";
 import { benchmarkReadsOf, readsBenchmark } from "./benchmark-reads";
 
 describe("benchmarkReadsOf", () => {

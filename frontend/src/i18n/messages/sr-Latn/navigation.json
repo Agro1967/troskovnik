@@ -99,5 +99,6 @@
     "balanceAccount": "Usaglasi račun",
     "importStatement": "Uvezi izvod"
   },
-  "nbsRates": "NBS kursna lista"
+  "nbsRates": "NBS kursna lista",
+  "taxRates": "Stope poreza i doprinosa"
 }

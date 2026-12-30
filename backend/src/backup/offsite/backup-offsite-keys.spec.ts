@@ -19,8 +19,14 @@ const DIGEST = "9f3c1a2b4d5e" + "0".repeat(52);
 describe("the off-site object key", () => {
   it("shards by user and disambiguates by digest", () => {
     expect(
-      offsiteObjectKey(USER_ID, "troskovnik-backup-daily-2026-09-14.mzbe", DIGEST),
-    ).toBe(`22/22/${USER_ID}/troskovnik-backup-daily-2026-09-14-9f3c1a2b4d5e.mzbe`);
+      offsiteObjectKey(
+        USER_ID,
+        "troskovnik-backup-daily-2026-09-14.mzbe",
+        DIGEST,
+      ),
+    ).toBe(
+      `22/22/${USER_ID}/troskovnik-backup-daily-2026-09-14-9f3c1a2b4d5e.mzbe`,
+    );
   });
 
   it("distinguishes two artifacts of the same day", () => {
@@ -50,7 +56,11 @@ describe("the off-site object key", () => {
     // The shard segments are path segments; an id outside the safe alphabet
     // would be a traversal an append-only destination could never un-write.
     expect(() =>
-      offsiteObjectKey("../etc", "troskovnik-backup-daily-2026-09-14.mzbe", DIGEST),
+      offsiteObjectKey(
+        "../etc",
+        "troskovnik-backup-daily-2026-09-14.mzbe",
+        DIGEST,
+      ),
     ).toThrow(/off-site object key/);
   });
 });

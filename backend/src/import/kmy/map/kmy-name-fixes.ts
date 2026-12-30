@@ -94,7 +94,10 @@ function accountKind(account: KmyAccount): MnyRenameKind | null {
   if (isCategoryType(account.type) || account.type === KMY_TYPE.EQUITY) {
     return "category";
   }
-  if (TROSKOVNIK_TYPE.has(account.type) || account.type === KMY_TYPE.INVESTMENT) {
+  if (
+    TROSKOVNIK_TYPE.has(account.type) ||
+    account.type === KMY_TYPE.INVESTMENT
+  ) {
     return "account";
   }
   return null;

@@ -8,7 +8,7 @@ import { createScopedDbMocks } from "../test-helpers/scoped-db-testing";
 import { BondHoldingsService } from "./bond-holdings.service";
 import { BondValuationService } from "./bond-valuation.service";
 import { BondAdapter } from "./bond-adapter";
-import { POLISH_BOND_ADAPTER } from "./adapters/pl";
+import { TEST_BOND_ADAPTER } from "./test-support/test-adapter";
 import type { RedemptionSplit } from "./engine/redemption-split";
 
 jest.mock("../common/db/scoped-db", () =>
@@ -178,7 +178,7 @@ describe("BondHoldingsService.seriesOnSale", () => {
 });
 
 describe("BondHoldingsService.expectedSeries", () => {
-  const adapters = [POLISH_BOND_ADAPTER];
+  const adapters = [TEST_BOND_ADAPTER];
 
   it("names the Polish series sold on the date, from the adapter's grammar, and says it is fetchable", async () => {
     await expect(
@@ -227,7 +227,7 @@ describe("BondHoldingsService.expectedSeries", () => {
       fetchable: false,
     });
     const bare = {
-      ...POLISH_BOND_ADAPTER,
+      ...TEST_BOND_ADAPTER,
       fetchSeries: undefined,
       seriesCodeFor: undefined,
     } as BondAdapter;

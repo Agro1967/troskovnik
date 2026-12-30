@@ -112,9 +112,12 @@ function buildListener(
 }
 
 describe("assertValidChannel", () => {
-  it.each(["troskovnik_wakeups", "a", "a_1", "z9_z"])("accepts %s", (channel) => {
-    expect(() => assertValidChannel(channel)).not.toThrow();
-  });
+  it.each(["troskovnik_wakeups", "a", "a_1", "z9_z"])(
+    "accepts %s",
+    (channel) => {
+      expect(() => assertValidChannel(channel)).not.toThrow();
+    },
+  );
 
   it.each([
     ["Uppercase", "Wakeups"],

@@ -44,8 +44,12 @@ describe("EmailReceiptOAuthConfig", () => {
 
   it("builds the redirect URI from PUBLIC_APP_URL without a trailing slash", () => {
     expect(
-      config({ PUBLIC_APP_URL: "https://troskovnik.example.com///" }).redirectUri(),
-    ).toBe("https://troskovnik.example.com/settings/email-receipts/oauth-callback");
+      config({
+        PUBLIC_APP_URL: "https://troskovnik.example.com///",
+      }).redirectUri(),
+    ).toBe(
+      "https://troskovnik.example.com/settings/email-receipts/oauth-callback",
+    );
     expect(OAUTH_CALLBACK_PATH).toBe("/settings/email-receipts/oauth-callback");
   });
 

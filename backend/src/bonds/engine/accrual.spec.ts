@@ -1,4 +1,4 @@
-import { manifestDocument } from "../adapters/pl/pl-test-input";
+import { manifestDocument } from "../test-support/test-input";
 import { BondTerms, parseBondTerms } from "../domain/bond-terms";
 import { ExactDecimal } from "../domain/exact-decimal";
 import { principalAt, roundMoney, yearFraction } from "./accrual";

@@ -99,5 +99,6 @@
     "balanceAccount": "口座を照合する",
     "importStatement": "明細書をインポート"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

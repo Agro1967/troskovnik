@@ -13,7 +13,7 @@ A country-agnostic engine (`backend/src/bonds/engine/`) values a lot of bonds fr
 | Member | Required | What it is for |
 |---|---|---|
 | `countryCode` | yes | ISO 3166-1 alpha-2, upper case. It is the `issuerCountryCode` of every program and series and the `countryCode` of `GET /bonds/offer`, `GET /bonds/history` and `POST /bonds/instruments/fetch` (`^[A-Z]{2}$`). |
-| `specDoc` | yes | The repo-relative path of the country's spec under `docs/specs/` (Poland: `docs/specs/polish-retail-bonds.md`). A country is not installed without it; `adapter-docs.guard.spec.ts` requires that the file exists and names every program code, every benchmark code, the country code and an official `https://` source (section 5). |
+| `specDoc` | yes | The repo-relative path of the country's spec under `docs/specs/` . A country is not installed without it; `adapter-docs.guard.spec.ts` requires that the file exists and names every program code, every benchmark code, the country code and an official `https://` source (section 5). |
 | `timezone` | yes | IANA zone of the market's publishers. The adapter's own calendar day decides whether its benchmark is fresh (`BenchmarkRefreshService`) and what "today" is for `backfillCodes`. |
 | `registerCalendars(registry)` | yes | Adds the business-day calendars (`BusinessDayCalendar`: `id`, `isBusinessDay`) the terms name in a `calendarId`; returns a new registry and throws on a duplicate id. `BOND_CALENDARS` is built from every adapter. A schedule always names a calendar, so register one even for a product that uses no business-day rule: an unknown id makes the terms incomplete. |
 | `benchmarks` | yes (may be empty) | `BenchmarkSeriesDefinition`: `code` (at most 40 characters, the id a rate rule reads), `kind` (`STEP`: a value in force from a date; `MONTHLY`: one value per `YYYY-MM`), `publisher`, `sourceUrl`, `hosts` (every host the fetcher requests, exact names: the door refuses any other address, a redirect target included), `unit` (`RATE_FRACTION`: a rate as a fraction, read by a rate rule; `INDEX_LEVEL`: an index level as published, read by a principal rule; the valuation refuses a stored series whose unit is not the one the terms read it in, `BENCHMARK_UNIT_MISMATCH`), `providerId` (the `TrackedProviderId` its fetch is gated and reported under). A new kind needs a migration (`benchmark_series.kind` CHECK). |
@@ -31,30 +31,9 @@ A country-agnostic engine (`backend/src/bonds/engine/`) values a lot of bonds fr
 
 The templates are not a member: they are adapter data, `backend/src/bonds/adapters/<cc>/templates/<product>.template.json`, and the directory must exist for every installed adapter (`no-automatic-bonds.guard.spec.ts`). A template is a terms document with every per-series value left out (series code, rates, margin or spread, fee, sale window, source); the series fetch and the manual entry fill it and the result goes through `parseBondTerms`.
 
-### The Polish adapter, file by file
+### Installed adapters
 
-`backend/src/bonds/adapters/pl/`:
-
-| File | What it does |
-|---|---|
-| `index.ts` | `POLISH_BOND_ADAPTER`: country `PL`, zone `Europe/Warsaw`, the two benchmarks, one program per template (with `infoUrl` from `productPageUrl`), `seriesProviderId` `obligacjeskarbowe`, and `fetchBenchmark` dispatching on the code. |
-| `pl-calendar.ts` | `plCalendar` (id `PL`): weekends and Polish public holidays (`polishHolidays`, `easterSunday`). |
-| `pl-benchmarks.ts` | The benchmark ids `PL_NBP_REFERENCE` (`STEP`) and `PL_CPI_GUS_YOY` (`MONTHLY`). |
-| `pl-nbp-reference.ts`, `pl-gus-cpi.ts` | The two benchmark fetchers: NBP rate changes (and the proof that `coveredThrough` holds) and GUS year-on-year CPI (link discovery, a stale-feed refusal after `GUS_MAX_STALE_MONTHS`). |
-| `templates/*.template.json`, `series/templates.ts` | The eight product templates (`SERIES_TEMPLATES`), each with `validFrom`, the per-series fields it takes (`addend`, `hasFee`) and `fillTemplate`. |
-| `series/series-code.ts` | The series-code grammar (`parseSeriesCode`, `seriesCodeFor`, `PRODUCT_TENOR_MONTHS`, the page slugs). |
-| `series/series-source.ts` | The issuer's host, the page and letter URLs, and `getFromIssuer`: one GET on the issuer's host, refusing another host, a redirect elsewhere, a status other than 200 and an oversized body. |
-| `series/page-parser.ts`, `series/letter-parser.ts` | Read the series page and the issue letter. |
-| `src/common/pdf-text.ts` | `extractPdfText(bytes, maxPages?)`: the one PDF text reader (`pdfjs-dist`), shared with the relay attachment resource; the letter reader passes a page cap. |
-| `series/series-values.ts`, `series-entry.ts` | `SeriesValues` and its bounds (`assertSeriesValues`), the template's `validFrom` check (`assertTemplateCovers`) and `buildSeriesEntry` (template plus values, through `parseBondTerms`): one path for a fetch and a manual entry. |
-| `series/fetch-series.ts` | `fetchSeries`: page and letter, cross-checked field by field, then `buildSeriesEntry`. |
-| `series/manual-series.ts`, `current-offer.ts`, `backfill-codes.ts` | `manualSeries`, `fetchCurrentSeries` (the issuer's home page), `backfillCodes` and `SERIES_VALID_FROM`. |
-| `*-cases.json`, `golden.spec.ts`, `redemption-split.golden.spec.ts`, `pl-test-input.ts`, `fixtures/` | Golden cases from the issuer's published examples and letters, and the terms fixtures they read. |
-| `series/fixtures/` | The saved pages, letters and PDF the fetch specs read; the network is never used by a test. |
-
-### The US adapter, file by file
-
-`backend/src/bonds/adapters/us/` (country spec `docs/specs/us-treasury-securities.md`): `index.ts` (`UNITED_STATES_BOND_ADAPTER`: zone `America/New_York`, programs `BILL`, `NOTE`, `BOND`, `TIPS`, `FRN`, and the savings bonds `I` and `EE` (`docs/specs/us-savings-bonds.md`) from the templates, benchmarks `US_CPI_U_NSA` (provider `bls`), `US_TBILL_13W_MMY` and `US_I_BOND_INFLATION` (provider `fiscaldata`, `us-i-bond-inflation.ts`), `seriesProviderId` `treasurydirect`, `auctionsNear` (`series/auctions-near.ts`), `seriesCodeFor` for the savings programs only, no `currentSeries`, `backfillCodes` or `manualSeries`), `us-calendar.ts` (`US`: Federal Reserve Bank holidays), `cusip.ts` (check digit, the 9 and 15 character series codes, `programOf`), `templates/*.template.json` and `series/templates.ts` (`fillBill`, `fillCoupon`), `series/fetch-series.ts` (the TA_WS auction record and its results XML, cross-checked), `series/auction.ts` (the field readers and bounds), `series/results-check.ts` and `results-xml.ts` (the XML side), `series/series-source.ts` (the one host, `getFromTreasury`), `us-benchmarks.ts`, `us-bls-cpi.ts` and `us-tbill-13w.ts` (the two benchmark fetchers; `benchmark-fixtures/README.md`), `series/fixtures/` (`README.md` says which are recorded and which constructed), `savings/` (`savings-code.ts`, the `I202611` and `EE202611` window codes; `fetch-savings.ts` and `rate-page.ts`, the program's rate page read and cross-checked; `savings-templates.ts`; `savings/fixtures/`), `bill-cases.json`, `note-cases.json`, `tips-cases.json`, `frn-cases.json`, `savings-cases.json`, `golden.spec.ts`, `golden-indexed.spec.ts`, `golden-savings.spec.ts`.
+None. The Polish and US adapters were removed; `INSTALLED_BOND_ADAPTERS` in `backend/src/bonds/bond-adapters.ts` is empty and the engine, the domain and the services run unchanged. Service specs use the test adapter in `backend/src/bonds/test-support/test-adapter.ts`. The sections below describe how a country is added; examples that name Poland or the United States are historical.
 
 ## 3. The engine primitive catalogue
 

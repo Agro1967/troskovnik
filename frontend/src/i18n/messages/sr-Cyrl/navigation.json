@@ -99,5 +99,6 @@
     "balanceAccount": "Усагласи рачун",
     "importStatement": "Увези извод"
   },
-  "nbsRates": "НБС курсна листа"
+  "nbsRates": "НБС курсна листа",
+  "taxRates": "Стопе пореза и доприноса"
 }

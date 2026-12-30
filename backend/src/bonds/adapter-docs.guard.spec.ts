@@ -72,17 +72,14 @@ const advice = (problems: string[]) =>
   `source links) and name it in the adapter's specDoc. See ${GUIDE} sections 5 and 6.`;
 
 describe("every installed bond adapter is documented", () => {
-  it("finds the adapters it guards", () => {
-    expect(INSTALLED_BOND_ADAPTERS.length).toBeGreaterThan(0);
+  // A loop, not it.each: jest refuses an empty table, and no country is installed now.
+  it("every installed adapter has a spec that names its programs, benchmarks, country code and an official source", () => {
+    expect(Array.isArray(INSTALLED_BOND_ADAPTERS)).toBe(true);
+    const problems = INSTALLED_BOND_ADAPTERS.flatMap((adapter) =>
+      adapterDocProblems(adapter, fromRepo),
+    );
+    if (problems.length > 0) throw new Error(advice(problems));
   });
-
-  it.each(INSTALLED_BOND_ADAPTERS.map((a) => [a.countryCode, a] as const))(
-    "%s has a spec that names its programs, benchmarks, country code and an official source",
-    (_country, adapter) => {
-      const problems = adapterDocProblems(adapter, fromRepo);
-      if (problems.length > 0) throw new Error(advice(problems));
-    },
-  );
 
   it("the check itself reports what is missing", () => {
     const adapter = {

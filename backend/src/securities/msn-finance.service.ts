@@ -618,7 +618,8 @@ export class MsnFinanceService implements QuoteProvider {
       "primaryExchange",
     );
     const exchange =
-      this.mapMsnExchangeToTroskovnik(rawExchange) || this.scanExchangeCode(item);
+      this.mapMsnExchangeToTroskovnik(rawExchange) ||
+      this.scanExchangeCode(item);
 
     // Name candidates. Ordering matters: MSN's `DisplayName` is unreliable
     // for mutual funds (it's often the *ticker* like "TDB164", not the

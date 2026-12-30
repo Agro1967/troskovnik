@@ -2,11 +2,7 @@ import { execFileSync } from "child_process";
 import { join } from "path";
 import { PDF_OPEN_OPTIONS, pagesToText, PdfTextItem } from "./pdf-text";
 
-const LETTER = join(
-  __dirname,
-  "../bonds/adapters/pl/series/fixtures",
-  "edo0934-letter.pdf",
-);
+const LETTER = join(__dirname, "../bonds/test-support", "edo0934-letter.pdf");
 const PDFJS = join(
   __dirname,
   "../../node_modules/pdfjs-dist/legacy/build/pdf.mjs",

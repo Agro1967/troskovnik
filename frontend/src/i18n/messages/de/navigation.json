@@ -99,5 +99,6 @@
     "balanceAccount": "Konto abgleichen",
     "importStatement": "Kontoauszug importieren"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

@@ -1,5 +1,3 @@
-import { POLISH_BOND_ADAPTER } from "./adapters/pl";
-import { UNITED_STATES_BOND_ADAPTER } from "./adapters/us";
 import { BondAdapter, BondProgramDefinition } from "./bond-adapter";
 import {
   CalendarRegistry,
@@ -10,10 +8,7 @@ import {
  * Every installed country adapter, the one place adapters are wired. Adding a
  * country is one more entry here; the domain and the engine never learn of it.
  */
-export const INSTALLED_BOND_ADAPTERS: readonly BondAdapter[] = [
-  POLISH_BOND_ADAPTER,
-  UNITED_STATES_BOND_ADAPTER,
-];
+export const INSTALLED_BOND_ADAPTERS: readonly BondAdapter[] = [];
 
 export const BOND_CALENDARS: CalendarRegistry = INSTALLED_BOND_ADAPTERS.reduce(
   (registry, adapter) => adapter.registerCalendars(registry),

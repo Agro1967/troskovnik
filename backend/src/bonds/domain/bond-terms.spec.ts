@@ -1,4 +1,4 @@
-import { manifestDocument, ManifestName } from "../adapters/pl/pl-test-input";
+import { manifestDocument, ManifestName } from "../test-support/test-input";
 import { BondTermsError, parseBondTerms } from "./bond-terms";
 
 type Doc = Record<string, any>;

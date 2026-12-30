@@ -99,5 +99,6 @@
     "balanceAccount": "Rekonsiliasi akun",
     "importStatement": "Impor rekening koran"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

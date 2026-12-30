@@ -1426,5 +1426,12 @@
       "securities": "[XX-securities-XX]",
       "retirementPlanKinds": "[XX-retirement plan contribution kinds-XX]"
     }
+  },
+  "taxRates": {
+    "notFound": "[XX-Tax rate not found-XX]",
+    "duplicate": "[XX-A rate with this code, payer and start date already exists.-XX]",
+    "needsValue": "[XX-Enter a rate, an amount, or both.-XX]",
+    "periodReversed": "[XX-The end date cannot be before the start date.-XX]",
+    "limitReached": "[XX-You already have {{ max }} rates, the most that can be kept.-XX]"
   }
 }

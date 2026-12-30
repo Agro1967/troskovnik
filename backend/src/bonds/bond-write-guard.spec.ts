@@ -1,3 +1,7 @@
+import "./test-support/install-test-adapter";
+import { INSTALLED_BOND_ADAPTERS } from "./bond-adapters";
+import { BondAdapter } from "./bond-adapter";
+import { TEST_BOND_ADAPTER } from "./test-support/test-adapter";
 import {
   BadRequestException,
   UnprocessableEntityException,
@@ -434,6 +438,22 @@ describe("lotsRefusalException", () => {
   });
 });
 
+// A generic cash-priced program, as a coupon program of an installed adapter would be.
+(INSTALLED_BOND_ADAPTERS as BondAdapter[]).push({
+  ...TEST_BOND_ADAPTER,
+  countryCode: "XX",
+  programs: [
+    {
+      issuerCountryCode: "XX",
+      issuerCode: "XX_ISSUER",
+      programCode: "CASH",
+      currency: "XXX",
+      faceValue: "100",
+      cashPriced: true,
+    },
+  ],
+});
+
 describe("assertManualPriceIsCashPrice (INV-BOND-005: the manual price of a marketable coupon series)", () => {
   /** A manager answering the three reads in order: the link, the program, the band. */
   function managerFor(program: string | null, outside: string[] = []) {
@@ -444,8 +464,8 @@ describe("assertManualPriceIsCashPrice (INV-BOND-005: the manual price of a mark
       if (sql.includes("FROM bond_programs")) {
         return [
           {
-            issuer_country_code: "US",
-            issuer_code: "US_TREASURY",
+            issuer_country_code: "XX",
+            issuer_code: "XX_ISSUER",
             program_code: program,
           },
         ];
@@ -456,7 +476,7 @@ describe("assertManualPriceIsCashPrice (INV-BOND-005: the manual price of a mark
   }
 
   it("refuses a price above five times the face value with its code, the price and the face value", async () => {
-    const { manager } = managerFor("NOTE", ["9950"]);
+    const { manager } = managerFor("CASH", ["9950"]);
     const body = await refusalCode(
       assertManualPriceIsCashPrice(manager, USER, SEC, [9950, null, undefined]),
     );
@@ -466,7 +486,7 @@ describe("assertManualPriceIsCashPrice (INV-BOND-005: the manual price of a mark
   });
 
   it("reads the supplied prices only, against five times the face value of 100", async () => {
-    const { manager, query } = managerFor("NOTE");
+    const { manager, query } = managerFor("CASH");
     await assertManualPriceIsCashPrice(manager, USER, SEC, [99.5, undefined]);
     const band = query.mock.calls.find(([sql]) => sql.includes("unnest"));
     expect(band?.[0]).toContain("* 5::numeric");
@@ -492,7 +512,7 @@ describe("assertManualPriceIsCashPrice (INV-BOND-005: the manual price of a mark
   });
 
   it("reads no prices when none is supplied", async () => {
-    const { manager, query } = managerFor("NOTE");
+    const { manager, query } = managerFor("CASH");
     await assertManualPriceIsCashPrice(manager, USER, SEC, [undefined]);
     expect(query).not.toHaveBeenCalled();
   });

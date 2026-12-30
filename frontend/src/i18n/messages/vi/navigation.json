@@ -99,5 +99,6 @@
     "balanceAccount": "Đối soát tài khoản",
     "importStatement": "Nhập sao kê"
   },
-  "nbsRates": "NBS exchange rates"
+  "nbsRates": "NBS exchange rates",
+  "taxRates": "Tax rates"
 }

@@ -1426,5 +1426,12 @@
       "securities": "hartije",
       "retirementPlanKinds": "vrste uplata u penzione planove"
     }
+  },
+  "taxRates": {
+    "notFound": "Stopa nije pronađena",
+    "duplicate": "Stopa sa istom šifrom, obveznikom i datumom početka već postoji.",
+    "needsValue": "Unesi stopu, iznos ili oba.",
+    "periodReversed": "Datum završetka ne može biti pre datuma početka.",
+    "limitReached": "Već imaš {{ max }} stopa, što je najviše što se može čuvati."
   }
 }

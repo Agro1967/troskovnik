@@ -569,9 +569,9 @@ describe("readNamedRoleFacts", () => {
   it("passes the role name as a parameter and reads the same facts", async () => {
     const querier = arrayQuerier(SAFE_ROW);
 
-    await expect(readNamedRoleFacts(querier, "troskovnik_app")).resolves.toEqual(
-      SAFE,
-    );
+    await expect(
+      readNamedRoleFacts(querier, "troskovnik_app"),
+    ).resolves.toEqual(SAFE);
     expect(querier.query).toHaveBeenCalledWith(NAMED_ROLE_FACTS_SQL, [
       "troskovnik_app",
     ]);
